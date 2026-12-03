@@ -40,10 +40,13 @@
         <button type="button" data-tab="figures" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabFigures">6. Figures (5)</button>
       </nav>
 
-      <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 shrink-0">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="team-share-btn" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition" data-i18n="teamBtn">Team Share</button>
+        <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
         <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-md text-xs font-bold bg-blue-600 text-white">EN</button>
         <button type="button" data-lang="ja" class="lang-btn px-2 py-1 rounded-md text-xs font-bold text-slate-600">日本語</button>
         <button type="button" data-lang="zh" class="lang-btn px-2 py-1 rounded-md text-xs font-bold text-slate-600">中文</button>
+        </div>
       </div>
     </div>
   </header>
@@ -340,19 +343,19 @@
             </div>
 
             <svg viewBox="0 0 560 270" class="w-full h-auto select-none">
-              <rect x="6" y="10" width="76" height="250" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+              <g class="diagram-node layer-svg" data-layer="gov"><rect x="6" y="10" width="76" height="250" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
               <text x="44" y="105" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="800">Governance</text>
               <text x="44" y="128" text-anchor="middle" fill="#475569" font-size="9.5">Consent</text>
               <text x="44" y="144" text-anchor="middle" fill="#475569" font-size="9.5">Privacy</text>
               <text x="44" y="160" text-anchor="middle" fill="#475569" font-size="9.5">Safety</text>
-              <text x="44" y="176" text-anchor="middle" fill="#475569" font-size="9.5">Audit</text>
+              <text x="44" y="176" text-anchor="middle" fill="#475569" font-size="9.5">Audit</text></g>
 
-              <rect x="478" y="10" width="76" height="250" rx="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
+              <g class="diagram-node layer-svg" data-layer="eval"><rect x="478" y="10" width="76" height="250" rx="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
               <text x="516" y="102" text-anchor="middle" fill="#312e81" font-size="11" font-weight="800">Evaluate</text>
               <text x="516" y="124" text-anchor="middle" fill="#4338ca" font-size="9.5">Traces</text>
               <text x="516" y="140" text-anchor="middle" fill="#4338ca" font-size="9.5">Replay</text>
               <text x="516" y="156" text-anchor="middle" fill="#4338ca" font-size="9.5">Reprod.</text>
-              <text x="516" y="172" text-anchor="middle" fill="#4338ca" font-size="9.5">Oversight</text>
+              <text x="516" y="172" text-anchor="middle" fill="#4338ca" font-size="9.5">Oversight</text></g>
 
               <g class="diagram-node layer-svg" data-layer="packs">
                 <rect x="92" y="10" width="376" height="52" rx="9" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.8"/>
@@ -651,6 +654,35 @@
     </div>
   </div>
 
+
+  <!-- Team Share & Collaborative Edit Modal -->
+  <div id="team-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900" data-i18n="teamModalTitle">Team Sharing &amp; Collaborative Editing</h3>
+        <button type="button" id="team-modal-close" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700" data-i18n="modalClose">✕ Close</button>
+      </div>
+      <div class="space-y-2.5 text-xs text-slate-700">
+        <div class="rounded-xl bg-blue-50 border border-blue-200 p-3 space-y-1.5">
+          <div class="font-bold text-blue-900" data-i18n="teamViewTitle">1. Share with Lab Members (Read &amp; Discuss)</div>
+          <p data-i18n="teamViewDesc">Anyone in the lab can open the live GitHub Pages link without logging in (including all figures &amp; 4 videos).</p>
+          <div class="flex items-center gap-2 pt-1">
+            <input type="text" id="share-url-input" readonly value="https://lifeiwang678-create.github.io/lila-portal/" class="flex-1 bg-white border border-blue-200 rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-slate-700" />
+            <button type="button" id="copy-url-btn" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold shrink-0" data-i18n="copyUrl">Copy Link</button>
+          </div>
+        </div>
+        <div class="rounded-xl bg-teal-50 border border-teal-200 p-3 space-y-1.5">
+          <div class="font-bold text-teal-900" data-i18n="teamEditTitle">2. Collaborative Editing &amp; Feedback</div>
+          <p data-i18n="teamEditDesc">Add Walid &amp; team members as Collaborators on the GitHub repository to co-edit figures, videos, or text, or submit feedback via GitHub Issues.</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="https://github.com/lifeiwang678-create/lila-portal" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-bold inline-block" data-i18n="openRepo">Open GitHub Repo →</a>
+            <a href="https://github.com/lifeiwang678-create/lila-portal/issues/new" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white border border-teal-300 hover:bg-teal-100 text-teal-900 font-bold inline-block" data-i18n="openIssue">Leave Feedback (Issue) →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer class="border-t border-slate-200 bg-white py-2.5 text-center text-xs text-slate-500">
     Sources: <span class="font-medium text-slate-700">LILA Research Overview v0.2 (J. Ma)</span> &amp; <span class="font-medium text-slate-700">Core Platform Draft 4 (Nov 2026)</span>
   </footer>
@@ -706,7 +738,7 @@
         vidSub: "Plays directly from the bundled videos/ folder; or click \"Load .mp4\" to preview a local file.",
         figTitle: "LILA Concept & Mechanism Figures (Click to zoom)",
         figSub: "Reference diagrams covering Concept & Vision, L–I–LA Interrelationships, Operational Loop, Core Platform, and Math Summary.",
-        ft0: "1. Concept & Vision", ft1: "2. L–I–LA Relations", ft2: "3. Operational Loop", ft3: "4. Core Platform", ft4: "5. 6-Panel Summary", viewOriginal: "View Full Image", pillQuiet: "✓ Quiet Hours OK", pillBudget: "✓ Budget 4/5", btnOff: "⌚ I took the watch off (itchy)", btnBad: "😴 I slept badly", valid30: "Valid 30 days", pathAll: "All", modalClose: "✕ Close", v1t: "1/4 · What is LILA? (1:25)", v2t: "2/4 · Using LILA Core, step by step (1:50)", v3t: "3/4 · How LILA Core works (1:23)", v4t: "4/4 · How LILA improves itself (1:41)"
+        ft0: "1. Concept & Vision", ft1: "2. L–I–LA Relations", ft2: "3. Operational Loop", ft3: "4. Core Platform", ft4: "5. 6-Panel Summary", viewOriginal: "View Full Image", pillQuiet: "✓ Quiet Hours OK", pillBudget: "✓ Budget 4/5", btnOff: "⌚ I took the watch off (itchy)", btnBad: "😴 I slept badly", valid30: "Valid 30 days", pathAll: "All", modalClose: "✕ Close", teamBtn: "Team Share", teamModalTitle: "Team Sharing & Collaborative Editing", teamViewTitle: "1. Share with Lab Members (Read & Discuss)", teamViewDesc: "Anyone in the lab can open the live GitHub Pages link without logging in (including all figures & 4 videos).", copyUrl: "Copy Link", teamEditTitle: "2. Collaborative Editing & Feedback", teamEditDesc: "Add Walid & team members as Collaborators on the GitHub repository to co-edit figures, videos, or text, or submit feedback via GitHub Issues.", openRepo: "Open GitHub Repo →", openIssue: "Leave Feedback (Issue) →", v1t: "1/4 · What is LILA? (1:25)", v2t: "2/4 · Using LILA Core, step by step (1:50)", v3t: "3/4 · How LILA Core works (1:23)", v4t: "4/4 · How LILA improves itself (1:41)"
       },
       ja: {
         draftBadge: "v1 提案",
@@ -757,7 +789,7 @@
         vidSub: "ZIP内の videos/ フォルダから直接再生、または「Load .mp4」でローカル動画を選択できます。",
         figTitle: "LILA コンセプト＆仕組み図版集（クリックで拡大）",
         figSub: "ビジョン、L-I-LA相互関係、運用ループ、コア基盤、数式まとめの5枚の図版。",
-        ft0: "1. 概念とビジョン", ft1: "2. 三者の相互関係", ft2: "3. 運用と適応", ft3: "4. コア基盤", ft4: "5. 全体要約", viewOriginal: "原寸で見る", pillQuiet: "✓ 夜間ルールOK", pillBudget: "✓ 予算 4/5", btnOff: "⌚ 時計を外した（痒くて）", btnBad: "😴 よく眠れなかった", valid30: "30日間有効", pathAll: "すべて", modalClose: "✕ 閉じる", v1t: "1/4 · LILAとは？ (1:25)", v2t: "2/4 · LILA Coreの使い方 (1:50)", v3t: "3/4 · LILA Coreの仕組み (1:23)", v4t: "4/4 · 自己改善ループ (1:41)"
+        ft0: "1. 概念とビジョン", ft1: "2. 三者の相互関係", ft2: "3. 運用と適応", ft3: "4. コア基盤", ft4: "5. 全体要約", viewOriginal: "原寸で見る", pillQuiet: "✓ 夜間ルールOK", pillBudget: "✓ 予算 4/5", btnOff: "⌚ 時計を外した（痒くて）", btnBad: "😴 よく眠れなかった", valid30: "30日間有効", pathAll: "すべて", modalClose: "✕ 閉じる", teamBtn: "チーム共有", teamModalTitle: "チーム共有・共同編集の方法", teamViewTitle: "1. 研究室メンバーへの共有（閲覧・議論）", teamViewDesc: "GitHub PagesのURLを共有すれば、ログイン不要で図版と4本の動画をそのまま閲覧できます。", copyUrl: "URLをコピー", teamEditTitle: "2. 共同編集とフィードバック", teamEditDesc: "GitHubリポジトリにWalidやメンバーをCollaboratorとして招待すると直接編集でき、Issueで意見も残せます。", openRepo: "GitHubリポジトリを開く →", openIssue: "フィードバックを書く →", v1t: "1/4 · LILAとは？ (1:25)", v2t: "2/4 · LILA Coreの使い方 (1:50)", v3t: "3/4 · LILA Coreの仕組み (1:23)", v4t: "4/4 · 自己改善ループ (1:41)"
       },
       zh: {
         draftBadge: "v1 提案",
@@ -768,22 +800,22 @@
         tabVideos: "5. 演示视频 (4)",
         tabFigures: "6. 原图图库 (5)",
         rqLabel: "v1 问题:",
-        rqLeft: "CI门控Agent + 个人模型",
-        rqMid: "被动 / 无门控",
-        rqRight: "更好校准 · 更低打扰",
+        rqLeft: "置信度门控 Agent + 个体模型",
+        rqMid: "被动模型 / 无门控",
+        rqRight: "校准更准 · 负担更低",
         lTitle: "L · 纵向建模 (Longitudinal)", lSub: "个体基线 · 区分长期变化与偶发波动",
         iTitle: "I · 不完美数据 (Imperfect)", iSub: "缺失 ≠ 零 · 四维置信度指标 (CI)",
         laTitle: "LA · LLM–Agent 赋能", laSub: "策略门控 · 推断 / 追问 / 暂缓判断",
         panoramaTitle: "闭环全景图（点击任意节点）",
         panoramaHint: "点击下方节点看一句话说明",
-        exBadge: "可视化演示 · Sam 第 23 晚",
+        exBadge: "交互示例 · Sam 第 23 晚",
         exTitle: "03:10–05:00 信号丢失 → 不误判“没睡好”，而是发 1 句确认",
         chartTitle: "1–3. 观测 → 计算 CI → 对照个人基线",
         ciBadge: "CI: 偏低 (覆盖率 60%)",
         gateTitle: "第 4 步 · Policy Gate（代码规则门控）",
         samQuestion: "“你的手表在凌晨 3 点左右信号断了，当时发生了什么？”",
         memTitle: "更新后的个人记忆 (5 → 3)",
-        s5Prompt: "5. 点击模拟 Sam 回复:",
+        s5Prompt: "5. 点击模拟参与者回复:",
         platLeftTitle: "软件四层架构（点击任意层）",
         platRightTitle: "实验室硬件与隐私红线",
         s1Tag: "Cloud · 提案", s2Tag: "Edge · 提案",
@@ -791,7 +823,7 @@
         jumpS2: "在平台图中高亮 S2 Edge 路径 →",
         roadmapTitle: "9 个月建设路线（1 硕士 + 3 本科生分工）",
         p4Head: "准备怎么验证 LILA：2 个试点研究 → 9 个月建设路线",
-        p4Sub: "先在实验室做低风险试点（研究者在场），再用同一套底层平台无缝跑到居家睡眠研究。",
+        p4Sub: "先在实验室开展低风险试点（研究者现场在场），再以同一套核心平台拓展至居家睡眠研究。",
         p4Badge: "草案 · 时间待定",
         s2Goal: "<strong>测什么：</strong>实时质量告警能不能减少传感器接触不良导致的废数据？",
         s2Why: "<strong>为什么先做：</strong>研究者就在实验室现场，对参与者零风险。",
@@ -799,7 +831,7 @@
         s1Why: "<strong>为什么后做：</strong>验证不改一行核心代码就能直接跑第二个全新课题。",
         loopNote: "每天：自动微调个人基线 · 阶段间：离线回放 + 人工审批后升级规则",
         rm1t: "搭环境与伦理", rm1d: "配好服务器、NAS 备份、设备时钟同步与伦理审批。",
-        rm2t: "搭核心与仿真", rm2d: "写好 CI、记忆与 Agent，先用模拟数据跑通全流程。",
+        rm2t: "搭核心与仿真", rm2d: "完成 CI、记忆与 Agent 模块，先用仿真数据跑通全流程。",
         rm3t: "先跑 S2 实验室", rm3d: "开展每周实验室采集，测试实时告警与视频打标。",
         rm4t: "再跑 S1 居家睡眠", rm4d: "零改核心代码接入睡眠研究，对比 L0 与 L2 效果。",
         rm5t: "对外开放复用", rm5d: "启动外部试点，新同学 1 天就能基于模板开启新研究。",
@@ -808,7 +840,7 @@
         vidSub: "解压配套 ZIP 后即可直接播放；也可点击右上角 Load .mp4 选择本地视频预览。",
         figTitle: "LILA 概念与机制高清图库（点击查看大图）",
         figSub: "包含 Fig. 1 愿景、Fig. 2 三维关系、Fig. 3 运行机制、Fig. 4 核心平台架构与 6 格汇总图。",
-        ft0: "1. 概念与愿景", ft1: "2. 三者关系", ft2: "3. 运行与适应", ft3: "4. 核心平台", ft4: "5. 全景汇总", viewOriginal: "查看原图", pillQuiet: "✓ 非静默时段", pillBudget: "✓ 预算 4/5", btnOff: "⌚ 我把手表摘了（有点痒）", btnBad: "😴 我昨晚没睡好", valid30: "有效期 30 天", pathAll: "全部", modalClose: "✕ 关闭", v1t: "1/4 · 什么是 LILA？ (1:25)", v2t: "2/4 · 逐步使用 LILA Core (1:50)", v3t: "3/4 · LILA Core 如何运行 (1:23)", v4t: "4/4 · LILA 如何持续自我优化 (1:41)"
+        ft0: "1. 概念与愿景", ft1: "2. 三者关系", ft2: "3. 运行与适应", ft3: "4. 核心平台", ft4: "5. 全景汇总", viewOriginal: "查看原图", pillQuiet: "✓ 非静默时段", pillBudget: "✓ 预算 4/5", btnOff: "⌚ 我把手表摘了（有点痒）", btnBad: "😴 我昨晚没睡好", valid30: "有效期 30 天", pathAll: "全部", modalClose: "✕ 关闭", teamBtn: "团队共享", teamModalTitle: "团队共享与协同编辑", teamViewTitle: "1. 组内直接查看（免登录）", teamViewDesc: "将 GitHub Pages 链接发给老师、Walid 和日本同学即可直接浏览全部图版与 4 个演示视频。", copyUrl: "复制链接", teamEditTitle: "2. 多人协同编辑与意见反馈", teamEditDesc: "在 GitHub 仓库中添加 Walid 和团队成员为 Collaborators 即可协同修改内容，或通过 Issues 提交修改建议。", openRepo: "打开 GitHub 仓库 →", openIssue: "提交修改建议 →", v1t: "1/4 · 什么是 LILA？ (1:25)", v2t: "2/4 · 逐步使用 LILA Core (1:50)", v3t: "3/4 · LILA Core 如何运行 (1:23)", v4t: "4/4 · LILA 如何持续自我优化 (1:41)"
       }
     };
 
@@ -865,19 +897,25 @@
         packs: "<strong>Study Packs:</strong> YAML configs + prompts. Add new studies without editing core code.",
         agents: "<strong>4 Agents:</strong> Coordinator (protocol), Data Steward (CI), Liaison (participant), Analyst (cited Q&A).",
         tools: "<strong>Tools &amp; RAG:</strong> MCP R/A/P/C permissions · Local 24GB GPU for participant text · 4-Collection RAG.",
-        data: "<strong>Data &amp; Memory:</strong> TimescaleDB + pgvector storing raw refs, 4 CI metrics, baselines &amp; facts."
+        data: "<strong>Data &amp; Memory:</strong> TimescaleDB + pgvector storing raw refs, 4 CI metrics, baselines &amp; facts.",
+        gov: "<strong>Governance:</strong> Consent scope on every record, pseudonymous IDs, isolated NAS keys, and local-only participant text.",
+        eval: "<strong>Evaluate &amp; Oversight:</strong> Full Langfuse traces, deterministic L0 vs L2 replay, synthetic simulation, and human approval gates."
       },
       ja: {
         packs: "<strong>Study Packs:</strong> YAML設定のみ。コアコードを変更せず新規研究を追加可能。",
         agents: "<strong>4 Agents:</strong> Coordinator(進行), Steward(品質), Liaison(対話), Analyst(引用Q&A)。",
         tools: "<strong>Tools &amp; RAG:</strong> MCP R/A/P/C権限 · 被験者テキストはローカル24GB GPU · 4種RAG。",
-        data: "<strong>Data &amp; Memory:</strong> TimescaleDB + pgvector に生データ参照・CI・個人基準を保存。"
+        data: "<strong>Data &amp; Memory:</strong> TimescaleDB + pgvector に生データ参照・CI・個人基準を保存。",
+        gov: "<strong>ガバナンス:</strong> 全レコードへの同意スコープ付与、仮名化ID、NAS上の鍵分離、被験者テキストのローカル処理。",
+        eval: "<strong>評価・監督:</strong> Langfuseトレース、L0対L2リプレイ、合成シミュレーション、人間による承認ゲート。"
       },
       zh: {
         packs: "<strong>Study Packs：</strong>纯 YAML 配置与提示词，新增研究不改核心代码。",
         agents: "<strong>4 类 Agent：</strong>Coordinator(流程)、Steward(质量)、Liaison(对人)、Analyst(带引用问答)。",
         tools: "<strong>Tools &amp; RAG：</strong>MCP 四级权限 · 参与者文本走本地 24GB GPU · 4 个隔离 RAG 集合。",
-        data: "<strong>Data &amp; Memory：</strong>TimescaleDB + pgvector，存原始引用、CI 四项与个人记忆。"
+        data: "<strong>Data &amp; Memory：</strong>TimescaleDB + pgvector，存原始引用、CI 四项与个人记忆。",
+        gov: "<strong>治理与隐私：</strong>每条记录附带知情同意范围、假名化 ID、NAS 密钥隔离，参与者文本仅限本地模型处理。",
+        eval: "<strong>观测与评估：</strong>全量 Langfuse 轨迹留痕、L0 vs L2 确定性回放、仿真压力测试与人工审批门控。"
       }
     };
 
@@ -977,6 +1015,17 @@
     }
 
     function renderPillar() {
+      const mapSteps = { L: ["1", "3"], I: ["2"], LA: ["4", "5"] };
+      const activeSteps = mapSteps[state.pillar] || [];
+      document.querySelectorAll("[data-ov-step]").forEach(g => {
+        const sid = g.getAttribute("data-ov-step");
+        if (["1", "2", "3", "4", "5"].includes(sid)) {
+          const rect = g.querySelector("rect");
+          const isMatch = activeSteps.includes(sid);
+          g.style.opacity = isMatch ? "1" : "0.55";
+          if (rect) rect.setAttribute("stroke-width", isMatch ? "3.2" : "1.8");
+        }
+      });
       document.getElementById("pillar-detail").innerHTML = PILLAR_DETAILS[state.lang][state.pillar];
       document.querySelectorAll(".pillar-btn").forEach(btn => {
         const p = btn.getAttribute("data-pillar");
@@ -1005,8 +1054,38 @@
       });
     }
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") document.getElementById("fig-modal").classList.add("hidden");
+      if (e.key === "Escape") {
+        document.getElementById("fig-modal").classList.add("hidden");
+        document.getElementById("team-modal").classList.add("hidden");
+      }
     });
+
+    document.getElementById("team-share-btn").addEventListener("click", () => {
+      document.getElementById("team-modal").classList.remove("hidden");
+    });
+    document.getElementById("team-modal-close").addEventListener("click", () => {
+      document.getElementById("team-modal").classList.add("hidden");
+    });
+    document.getElementById("team-modal").addEventListener("click", (e) => {
+      if (e.target.id === "team-modal") document.getElementById("team-modal").classList.add("hidden");
+    });
+    document.getElementById("copy-url-btn").addEventListener("click", () => {
+      const inp = document.getElementById("share-url-input");
+      inp.select();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(inp.value);
+        } else {
+          document.execCommand("copy");
+        }
+      } catch (err) {
+        try { document.execCommand("copy"); } catch (e2) {}
+      }
+      const btn = document.getElementById("copy-url-btn");
+      btn.textContent = state.lang === "zh" ? "✓ 已复制" : (state.lang === "ja" ? "✓ コピー済み" : "✓ Copied");
+      setTimeout(() => applyLanguage(), 1500);
+    });
+
 
     function renderPathFilter() {
       document.getElementById("hw-cloud").style.opacity = (state.path === "edge") ? "0.2" : "1";
