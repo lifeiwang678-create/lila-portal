@@ -68,44 +68,50 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
-          <div class="rounded-xl bg-blue-50/70 border border-blue-200 px-3.5 py-2.5 flex items-center gap-3">
+          <button type="button" data-pillar="L" class="pillar-btn text-left rounded-xl bg-blue-50/70 border-2 border-blue-400 px-3.5 py-2.5 flex items-center gap-3 hover:bg-blue-50 transition">
             <svg width="42" height="32" viewBox="0 0 42 32" class="shrink-0">
               <rect width="42" height="32" rx="7" fill="#2563eb"/>
               <polyline points="6,22 14,17 21,19 29,11 36,9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
               <circle cx="36" cy="9" r="2.5" fill="#93c5fd"/>
             </svg>
-            <div>
+            <div class="flex-1">
               <div class="font-extrabold text-sm text-slate-900" data-i18n="lTitle">L · Longitudinal</div>
               <div class="text-xs font-medium text-slate-600" data-i18n="lSub">Personal History · Drift vs Noise</div>
             </div>
-          </div>
+            <span class="text-[10px] font-bold text-blue-600">ⓘ</span>
+          </button>
 
-          <div class="rounded-xl bg-amber-50/70 border border-amber-200 px-3.5 py-2.5 flex items-center gap-3">
+          <button type="button" data-pillar="I" class="pillar-btn text-left rounded-xl bg-amber-50/70 border border-amber-200 px-3.5 py-2.5 flex items-center gap-3 hover:bg-amber-50 transition">
             <svg width="42" height="32" viewBox="0 0 42 32" class="shrink-0">
               <rect width="42" height="32" rx="7" fill="#d97706"/>
               <rect x="6" y="10" width="7" height="14" rx="2" fill="#fff"/>
               <rect x="17" y="10" width="7" height="14" rx="2" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="2.5 2"/>
               <rect x="28" y="10" width="7" height="14" rx="2" fill="#fff"/>
             </svg>
-            <div>
+            <div class="flex-1">
               <div class="font-extrabold text-sm text-slate-900" data-i18n="iTitle">I · Imperfect data</div>
               <div class="text-xs font-medium text-slate-600" data-i18n="iSub">Missing ≠ Zero · 4-Component CI</div>
             </div>
-          </div>
+            <span class="text-[10px] font-bold text-amber-600">ⓘ</span>
+          </button>
 
-          <div class="rounded-xl bg-teal-50/70 border border-teal-200 px-3.5 py-2.5 flex items-center gap-3">
+          <button type="button" data-pillar="LA" class="pillar-btn text-left rounded-xl bg-teal-50/70 border border-teal-200 px-3.5 py-2.5 flex items-center gap-3 hover:bg-teal-50 transition">
             <svg width="42" height="32" viewBox="0 0 42 32" class="shrink-0">
               <rect width="42" height="32" rx="7" fill="#0d9488"/>
               <rect x="11" y="8" width="20" height="15" rx="4" fill="none" stroke="#fff" stroke-width="2"/>
               <circle cx="17" cy="15" r="1.8" fill="#fff"/><circle cx="25" cy="15" r="1.8" fill="#fff"/>
               <path d="M21 4v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
             </svg>
-            <div>
+            <div class="flex-1">
               <div class="font-extrabold text-sm text-slate-900" data-i18n="laTitle">LA · LLM–Agent</div>
               <div class="text-xs font-medium text-slate-600" data-i18n="laSub">Policy-Gated · Infer / Ask / Abstain</div>
             </div>
-          </div>
+            <span class="text-[10px] font-bold text-teal-600">ⓘ</span>
+          </button>
         </div>
+
+        <!-- Interactive Pillar Explanation Strip -->
+        <div id="pillar-detail" class="mt-2.5 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2 text-xs text-slate-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"></div>
       </div>
 
       <!-- Visual Panorama SVG -->
@@ -210,12 +216,12 @@
 
             <rect x="10" y="274" width="1080" height="42" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
             <text x="26" y="299" fill="#0f172a" font-size="11.5" font-weight="800">Directions:</text>
-            <rect x="120" y="282" width="152" height="26" rx="6" fill="#eff6ff" stroke="#93c5fd"/><text x="196" y="299" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800">LILA-S · Sleep (v1)</text>
-            <rect x="282" y="282" width="146" height="26" rx="6" fill="#fef2f2" stroke="#fecaca"/><text x="355" y="299" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="800">LILA-H · Health</text>
-            <rect x="438" y="282" width="146" height="26" rx="6" fill="#fffbeb" stroke="#fcd34d"/><text x="511" y="299" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="800">LILA-A · Affect</text>
-            <rect x="594" y="282" width="152" height="26" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/><text x="670" y="299" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="800">LILA-B · Behavior</text>
-            <rect x="756" y="282" width="168" height="26" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/><text x="840" y="299" text-anchor="middle" fill="#6d28d9" font-size="10.5" font-weight="800">LILA-C · Cognition (Exp)</text>
-            <rect x="934" y="282" width="144" height="26" rx="6" fill="#fdf2f8" stroke="#fbcfe8"/><text x="1006" y="299" text-anchor="middle" fill="#be185d" font-size="10.5" font-weight="800">LILA-W · Wellbeing</text>
+            <rect x="120" y="282" width="152" height="26" rx="6" fill="#eff6ff" stroke="#93c5fd"/><text x="196" y="299" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800" class="diagram-node" data-ov-step="S">LILA-S · Sleep (v1)</text>
+            <rect x="282" y="282" width="146" height="26" rx="6" fill="#fef2f2" stroke="#fecaca"/><text x="355" y="299" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="800" class="diagram-node" data-ov-step="H">LILA-H · Health</text>
+            <rect x="438" y="282" width="146" height="26" rx="6" fill="#fffbeb" stroke="#fcd34d"/><text x="511" y="299" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="800" class="diagram-node" data-ov-step="A">LILA-A · Affect</text>
+            <rect x="594" y="282" width="152" height="26" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/><text x="670" y="299" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="800" class="diagram-node" data-ov-step="B">LILA-B · Behavior</text>
+            <rect x="756" y="282" width="168" height="26" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/><text x="840" y="299" text-anchor="middle" fill="#6d28d9" font-size="10.5" font-weight="800" class="diagram-node" data-ov-step="C">LILA-C · Cognition (Exp)</text>
+            <rect x="934" y="282" width="144" height="26" rx="6" fill="#fdf2f8" stroke="#fbcfe8"/><text x="1006" y="299" text-anchor="middle" fill="#be185d" font-size="10.5" font-weight="800" class="diagram-node" data-ov-step="W">LILA-W · Wellbeing</text>
           </svg>
         </div>
       </div>
@@ -764,16 +770,16 @@
         rqLabel: "v1 问题:",
         rqLeft: "CI门控Agent + 个人模型",
         rqMid: "被动 / 无门控",
-        rqRight: "更准校准 · 更低负担",
-        lTitle: "L · 纵向 (Longitudinal)", lSub: "个人历史 · 区分趋势与噪声",
-        iTitle: "I · 不完美数据", iSub: "缺失 ≠ 零 · 四维置信度 (CI)",
-        laTitle: "LA · LLM–Agent", laSub: "规则门控 · 推断 / 追问 / 弃权",
+        rqRight: "更好校准 · 更低打扰",
+        lTitle: "L · 纵向建模 (Longitudinal)", lSub: "个体基线 · 区分长期变化与偶发波动",
+        iTitle: "I · 不完美数据 (Imperfect)", iSub: "缺失 ≠ 零 · 四维置信度指标 (CI)",
+        laTitle: "LA · LLM–Agent 赋能", laSub: "策略门控 · 推断 / 追问 / 暂缓判断",
         panoramaTitle: "闭环全景图（点击任意节点）",
         panoramaHint: "点击下方节点看一句话说明",
         exBadge: "可视化演示 · Sam 第 23 晚",
         exTitle: "03:10–05:00 信号丢失 → 不误判“没睡好”，而是发 1 句确认",
         chartTitle: "1–3. 观测 → 计算 CI → 对照个人基线",
-        ciBadge: "CI: 低 (覆盖率 60%)",
+        ciBadge: "CI: 偏低 (覆盖率 60%)",
         gateTitle: "第 4 步 · Policy Gate（代码规则门控）",
         samQuestion: "“你的手表在凌晨 3 点左右信号断了，当时发生了什么？”",
         memTitle: "更新后的个人记忆 (5 → 3)",
@@ -802,7 +808,7 @@
         vidSub: "解压配套 ZIP 后即可直接播放；也可点击右上角 Load .mp4 选择本地视频预览。",
         figTitle: "LILA 概念与机制高清图库（点击查看大图）",
         figSub: "包含 Fig. 1 愿景、Fig. 2 三维关系、Fig. 3 运行机制、Fig. 4 核心平台架构与 6 格汇总图。",
-        ft0: "1. 概念与愿景", ft1: "2. 三者关系", ft2: "3. 运行与适应", ft3: "4. 核心平台", ft4: "5. 全景汇总", viewOriginal: "查看原图", pillQuiet: "✓ 非静默时段", pillBudget: "✓ 预算 4/5", btnOff: "⌚ 我把手表摘了（有点痒）", btnBad: "😴 我昨晚没睡好", valid30: "有效期 30 天", pathAll: "全部", modalClose: "✕ 关闭", v1t: "1/4 · 什么是 LILA？ (1:25)", v2t: "2/4 · 逐步使用 LILA Core (1:50)", v3t: "3/4 · LILA Core 如何运行 (1:23)", v4t: "4/4 · LILA 如何自我改进 (1:41)"
+        ft0: "1. 概念与愿景", ft1: "2. 三者关系", ft2: "3. 运行与适应", ft3: "4. 核心平台", ft4: "5. 全景汇总", viewOriginal: "查看原图", pillQuiet: "✓ 非静默时段", pillBudget: "✓ 预算 4/5", btnOff: "⌚ 我把手表摘了（有点痒）", btnBad: "😴 我昨晚没睡好", valid30: "有效期 30 天", pathAll: "全部", modalClose: "✕ 关闭", v1t: "1/4 · 什么是 LILA？ (1:25)", v2t: "2/4 · 逐步使用 LILA Core (1:50)", v3t: "3/4 · LILA Core 如何运行 (1:23)", v4t: "4/4 · LILA 如何持续自我优化 (1:41)"
       }
     };
 
@@ -825,7 +831,7 @@
         1: "1. 观测：手表、传感器与自评对齐到同一条时间轴。",
         2: "2. 质量与 CI：识别 A–D 类问题并输出四项 CI 指标（非单一黑盒分数）。",
         3: "3. 个人模型：对照 14 天个人基线、事件与背景事实。",
-        4: "4. LLM–Agent：Policy Gate (L0–L3) 决定推断/追问/弃权/上报。",
+        4: "4. LLM–Agent：Policy Gate (L0–L3) 决定推断 / 追问 / 暂缓判断 / 上报研究者。",
         5: "5. 反馈：更新记忆(5→3)、触发下次观测(5→1)及外环回放。"
       }
     };
@@ -875,7 +881,29 @@
       }
     };
 
-    let state = { lang: "en", tab: "overview", autonomy: "L2", reply: "off", layer: "agents", path: "all", ovStep: null, figIdx: 0, spotIdx: 0, tourTimer: null };
+    const PILLAR_DETAILS = {
+      en: {
+        L: "<strong>L · Longitudinal:</strong> Judge each person against their own weeks-long baseline, not a single snapshot. <em>Example:</em> 6 h sleep is normal for one person and short for another; a 3-week drift matters more than 1 bad night.",
+        I: "<strong>I · Imperfect Data:</strong> Measure how reliable data is, carry uncertainty forward, and limit actions accordingly. <em>Example:</em> Watch off for 90 min = missing (not zero activity); 60% coverage gets low CI.",
+        LA: "<strong>LA · LLM–Agent:</strong> Agents reason with tools, respect confidence gates, and use language to clarify. <em>Example:</em> On a low-CI short night, ask 1 short question instead of guessing."
+      },
+      ja: {
+        L: "<strong>L · 縦断モデリング:</strong> 1回の値や集団平均ではなく、数週間の個人基準と比較して変化を捉えます。<em>例:</em> 6時間睡眠は人により正常範囲が異なり、1晩の乱れより3週間の緩やかな変化を重視します。",
+        I: "<strong>I · 不完全データ:</strong> データの信頼度を測り、不確実性を保持したまま結論や行動を制限します。<em>例:</em> 90分の未装着は「活動ゼロ」ではなく「欠損」とし、カバー率60%には低いCIを付与します。",
+        LA: "<strong>LA · LLM–Agent:</strong> ツールで推論し、信頼度ゲートに従って行動・対話します。<em>例:</em> 信頼度が低い短い夜には推測せず、短い確認質問を1つだけ送ります。"
+      },
+      zh: {
+        L: "<strong>L · 纵向建模（Longitudinal）：</strong>对照个人数周的纵向基线而非单次快照做判断。<em>示例：</em>同样睡 6 小时对甲是常态、对乙是偏短；连续三周的缓慢漂移比单晚波动更关键。",
+        I: "<strong>I · 不完美数据（Imperfect Data）：</strong>显式刻画缺失、噪声与冲突，传递置信度（CI）并限制盲目推断。<em>示例：</em>摘表 90 分钟是“数据缺失”而非“零活动”，覆盖率 60% 会标为低置信度。",
+        LA: "<strong>LA · LLM–Agent 赋能：</strong>在置信度门控与策略约束下调用工具并自然交互。<em>示例：</em>遇到低置信度的异常短夜，不直接猜原因，而是发起 1 句简短确认。"
+      }
+    };
+    const DOMAIN_HINTS = {
+      en: { S: "LILA-S (Sleep): v1 Anchor (S1). Longitudinal sleep trajectories & clarification.", H: "LILA-H (Health): Decision support, risk indicators & confidence-aware escalation.", A: "LILA-A (Affect): Personal mood baselines, weak labels & multimodal uncertainty.", B: "LILA-B (Behavior): Routine deviations & context-aware activity understanding.", C: "LILA-C (Cognition): Exploratory cognitive-state indicators with strict safeguards.", W: "LILA-W (Wellbeing): Conversation-centered support & autonomy/trust evaluation." },
+      ja: { S: "LILA-S (睡眠): v1 アンカー(S1)。縦断的な睡眠推移と確認対話。", H: "LILA-H (健康): 意思決定支援・リスク指標・信頼度に応じたエスカレーション。", A: "LILA-A (感情): 個人の気分ベースラインと弱いラベル・不確実性の扱い。", B: "LILA-B (行動): 日常ルーチンからの逸脱と文脈に即した行動理解。", C: "LILA-C (認知): 厳格な検証を要する探索的な認知状態指標。", W: "LILA-W (福祉): 会話中心の支援と自律性・信頼性の評価。" },
+      zh: { S: "LILA-S（睡眠）：v1 首选锚点（S1），研究纵向睡眠轨迹与低置信度澄清。", H: "LILA-H（健康）：纵向健康状态解读、风险提示与置信度分级上报（非诊断）。", A: "LILA-A（情感）：个体情绪基线、弱标签与多模态不确定性建模。", B: "LILA-B（行为）：日常规律偏离检测与情境感知的活动理解。", C: "LILA-C（认知）：探索性方向，需严格构念定义与防误判保护。", W: "LILA-W（健康福祉）：以对话为中心的陪伴支持及自主性、信任度评估。" }
+    };
+    let state = { lang: "en", pillar: "L", tab: "overview", autonomy: "L2", reply: "off", layer: "agents", path: "all", ovStep: null, figIdx: 0, spotIdx: 0, tourTimer: null };
 
     function applyLanguage() {
       const dict = I18N[state.lang];
@@ -887,8 +915,8 @@
         const active = btn.getAttribute("data-lang") === state.lang;
         btn.className = active ? "lang-btn px-2 py-1 rounded-md text-xs font-bold bg-blue-600 text-white" : "lang-btn px-2 py-1 rounded-md text-xs font-bold text-slate-600";
       });
-      renderAutonomy(); renderReply(); renderLayerDetail(); renderFigureViewer();
-      if (state.ovStep) document.getElementById("panorama-hint").textContent = STEP_HINTS[state.lang][state.ovStep];
+      renderPillar(); renderAutonomy(); renderReply(); renderLayerDetail(); renderFigureViewer();
+      if (state.ovStep) { const txt = STEP_HINTS[state.lang][state.ovStep] || DOMAIN_HINTS[state.lang][state.ovStep]; if (txt) document.getElementById("panorama-hint").textContent = txt; }
     }
 
     function switchTab(tabId) {
@@ -948,6 +976,26 @@
       });
     }
 
+    function renderPillar() {
+      document.getElementById("pillar-detail").innerHTML = PILLAR_DETAILS[state.lang][state.pillar];
+      document.querySelectorAll(".pillar-btn").forEach(btn => {
+        const p = btn.getAttribute("data-pillar");
+        const active = p === state.pillar;
+        btn.classList.toggle("border-2", active);
+        btn.classList.toggle("border", !active);
+        btn.classList.toggle("ring-2", active);
+        btn.classList.toggle("ring-offset-1", active);
+        if (p === "L") btn.classList.toggle("ring-blue-500", active);
+        if (p === "I") btn.classList.toggle("ring-amber-500", active);
+        if (p === "LA") btn.classList.toggle("ring-teal-500", active);
+      });
+    }
+    document.querySelectorAll(".pillar-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.pillar = btn.getAttribute("data-pillar");
+        renderPillar();
+      });
+    });
     function renderLayerDetail() {
       document.getElementById("layer-detail").innerHTML = LAYER_DETAILS[state.lang][state.layer];
       document.querySelectorAll(".layer-svg").forEach(g => {
@@ -973,7 +1021,7 @@
     document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => { state.lang = b.getAttribute("data-lang"); applyLanguage(); }));
     document.querySelectorAll("[data-ov-step]").forEach(n => n.addEventListener("click", () => {
       state.ovStep = n.getAttribute("data-ov-step");
-      document.getElementById("panorama-hint").textContent = STEP_HINTS[state.lang][state.ovStep];
+      const txt = STEP_HINTS[state.lang][state.ovStep] || DOMAIN_HINTS[state.lang][state.ovStep]; if (txt) document.getElementById("panorama-hint").textContent = txt;
     }));
     document.querySelectorAll(".auto-btn").forEach(b => b.addEventListener("click", () => { state.autonomy = b.getAttribute("data-level"); renderAutonomy(); }));
     document.querySelectorAll(".reply-btn").forEach(b => b.addEventListener("click", () => { state.reply = b.getAttribute("data-reply"); renderReply(); }));
