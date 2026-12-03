@@ -38,6 +38,7 @@
         <button type="button" data-tab="pilots" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabPilots">4. Pilots &amp; Roadmap</button>
         <button type="button" data-tab="videos" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabVideos">5. Videos (4)</button>
         <button type="button" data-tab="figures" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabFigures">6. Figures (5)</button>
+        <button type="button" data-tab="progress" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabProgress">7. Team Progress</button>
       </nav>
 
       <div class="flex items-center gap-1.5 shrink-0 order-2 lg:order-3">
@@ -685,6 +686,35 @@
       </div>
     </section>
 
+
+    <!-- ==================== TAB 7: TEAM PROGRESS BY LILA-X BRANCH ==================== -->
+    <section id="view-progress" class="tab-view hidden fade-in space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900" data-i18n="progHead">Team Research &amp; Progress Board (by LILA-X Branch)</h2>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="progSub">Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" id="open-add-prog-btn" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition" data-i18n="addProgBtn">+ Add Progress</button>
+          <button type="button" id="export-prog-btn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold transition" data-i18n="exportProgBtn">Copy / Export JSON</button>
+        </div>
+      </div>
+
+      <!-- Branch Filter Bar -->
+      <div class="flex flex-wrap items-center gap-1.5" id="branch-filter-bar">
+        <button type="button" data-branch="ALL" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white" data-i18n="branchAll">All Branches</button>
+        <button type="button" data-branch="LILA-S" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">LILA-S · Sleep</button>
+        <button type="button" data-branch="LILA-H" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-red-50 text-red-800 border border-red-200">LILA-H · Health</button>
+        <button type="button" data-branch="LILA-A" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">LILA-A · Affect</button>
+        <button type="button" data-branch="LILA-B" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-green-50 text-green-800 border border-green-200">LILA-B · Behavior</button>
+        <button type="button" data-branch="LILA-C" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-50 text-purple-800 border border-purple-200">LILA-C · Cognition</button>
+        <button type="button" data-branch="LILA-W" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-pink-50 text-pink-800 border border-pink-200">LILA-W · Wellbeing</button>
+      </div>
+
+      <!-- 6 Branch Cards Grid -->
+      <div id="branch-board" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
   </main>  </main>
 
   <!-- In-Page Figure Lightbox Modal -->
@@ -727,6 +757,56 @@
     </div>
   </div>
 
+
+  <!-- Add Research / Progress Modal -->
+  <div id="prog-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900" data-i18n="progModalTitle">Add Research / Progress</h3>
+        <button type="button" id="prog-modal-close" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700" data-i18n="modalClose">✕ Close</button>
+      </div>
+      <form id="prog-form" class="space-y-2.5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1" data-i18n="fBranch">LILA Branch</label>
+          <select id="f-branch" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 bg-white font-semibold">
+            <option value="LILA-S">LILA-S · Sleep</option>
+            <option value="LILA-H">LILA-H · Health</option>
+            <option value="LILA-A">LILA-A · Affect</option>
+            <option value="LILA-B">LILA-B · Behavior</option>
+            <option value="LILA-C">LILA-C · Cognition</option>
+            <option value="LILA-W">LILA-W · Wellbeing</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1" data-i18n="fAuthor">Member / Lead</label>
+            <input type="text" id="f-author" required placeholder="e.g., Your Name" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1" data-i18n="fStatus">Status</label>
+            <select id="f-status" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 bg-white font-semibold">
+              <option value="Proposal">Proposal</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Pilot">Pilot</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1" data-i18n="fTitle">Project / Milestone Title</label>
+          <input type="text" id="f-title" required placeholder="e.g., Sleep CI baseline evaluation" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1" data-i18n="fSummary">Progress / Next Step (1–2 lines)</label>
+          <textarea id="f-summary" rows="2" required placeholder="What was done and next step..." class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold" data-i18n="fSubmit">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <footer class="border-t border-slate-200 bg-white py-2.5 text-center text-xs text-slate-500">
     Sources: <span class="font-medium text-slate-700">LILA Research Overview v0.2 (J. Ma)</span> &amp; <span class="font-medium text-slate-700">Core Platform Draft 4 (Nov 2026)</span>
   </footer>
@@ -740,7 +820,7 @@
         tabPlatform: "3. Platform & Hardware",
         tabPilots: "4. Pilots & Roadmap",
         tabVideos: "5. Videos (4)",
-        tabFigures: "6. Figures (5)",
+        tabFigures: "6. Figures (5)", tabProgress: "7. Team Progress", progHead: "Team Research & Progress Board (by LILA-X Branch)", progSub: "Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.", addProgBtn: "+ Add Progress", exportProgBtn: "Copy / Export JSON", branchAll: "All Branches", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
         rqLabel: "v1 RQ:",
         rqLeft: "CI-Gated Agent + Personal Model",
         rqMid: "Passive / Ungated",
@@ -791,7 +871,7 @@
         tabPlatform: "3. 基盤・ハード図",
         tabPilots: "4. 実証・計画",
         tabVideos: "5. 動画 (4本)",
-        tabFigures: "6. 図版集 (5枚)",
+        tabFigures: "6. 図版集 (5枚)", tabProgress: "7. 研究進捗", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
         rqLabel: "v1 問い:",
         rqLeft: "CIゲートAgent + 個人モデル",
         rqMid: "受動 / ゲートなし",
@@ -842,7 +922,7 @@
         tabPlatform: "3. 平台与硬件图",
         tabPilots: "4. 试点与路线",
         tabVideos: "5. 演示视频 (4)",
-        tabFigures: "6. 原图图库 (5)",
+        tabFigures: "6. 原图图库 (5)", tabProgress: "7. 团队进展", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
         rqLabel: "v1 问题:",
         rqLeft: "置信度门控 Agent + 个体模型",
         rqMid: "被动模型 / 无门控",
@@ -1055,7 +1135,94 @@
         R1: "<strong>Stage R1 完成标志：</strong>启动外部试点与自进化闭环 v0，新同学 1 天内即可基于模板开启新研究。"
       }
     };
-    let state = { lang: "en", hw: "desktop", rm: "F0", pillar: "L", tab: "overview", autonomy: "L2", reply: "off", layer: "agents", path: "all", ovStep: null, figIdx: 0, spotIdx: 0, tourTimer: null };
+
+    const BRANCH_META = [
+      { id: "LILA-S", name: "LILA-S · Sleep", tag: { en: "v1 Anchor", ja: "v1 アンカー", zh: "v1 首选锚点" }, cls: "border-blue-200", hdr: "bg-blue-50 text-blue-900" },
+      { id: "LILA-H", name: "LILA-H · Health", tag: { en: "Decision Support", ja: "意思決定支援", zh: "健康决策支持" }, cls: "border-red-200", hdr: "bg-red-50 text-red-900" },
+      { id: "LILA-A", name: "LILA-A · Affect", tag: { en: "Emotion & Mood", ja: "感情・気分", zh: "情感与心境" }, cls: "border-amber-200", hdr: "bg-amber-50 text-amber-900" },
+      { id: "LILA-B", name: "LILA-B · Behavior", tag: { en: "Activity & Routine", ja: "行動・ルーチン", zh: "行为与规律" }, cls: "border-green-200", hdr: "bg-green-50 text-green-900" },
+      { id: "LILA-C", name: "LILA-C · Cognition", tag: { en: "Exploratory", ja: "探索的", zh: "探索性方向" }, cls: "border-purple-200", hdr: "bg-purple-50 text-purple-900" },
+      { id: "LILA-W", name: "LILA-W · Wellbeing", tag: { en: "Companionship", ja: "伴走・福祉", zh: "健康福祉" }, cls: "border-pink-200", hdr: "bg-pink-50 text-pink-900" }
+    ];
+    const DEFAULT_PROJECTS = [
+      { id: "seed-s1", branch: "LILA-S", author: "v1 Pilot Pack (S1)", status: "Proposal", title: "S1 · Sleep at Home", summary: "Multi-week smartwatch sleep trajectories & confidence-gated check-ins (Draft 4).", locked: true },
+      { id: "seed-s2", branch: "LILA-B", author: "v1 Pilot Pack (S2)", status: "Proposal", title: "S2 · Lab Sessions", summary: "Repeated weekly Polar H10, Arduino GSR/HR & camera sessions with live quality alerts.", locked: true }
+    ];
+    function loadProjects() {
+      try {
+        const raw = localStorage.getItem("lila_team_projects_v1");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_PROJECTS.slice();
+    }
+    function saveProjects(list) {
+      try { localStorage.setItem("lila_team_projects_v1", JSON.stringify(list)); } catch (e) {}
+    }
+
+    function renderProgressBoard() {
+      const board = document.getElementById("branch-board");
+      if (!board) return;
+      board.innerHTML = "";
+      const list = state.branchFilter === "ALL" ? BRANCH_META : BRANCH_META.filter(b => b.id === state.branchFilter);
+      list.forEach(b => {
+        const items = state.projects.filter(p => p.branch === b.id);
+        const card = document.createElement("div");
+        card.className = `bg-white rounded-2xl border-2 ${b.cls} p-4 shadow-sm flex flex-col justify-between space-y-3`;
+
+        let itemsHtml = "";
+        if (items.length === 0) {
+          const emptyTxt = state.lang === "zh" ? "暂无已登记课题，点击下方添加。" : (state.lang === "ja" ? "まだ登録がありません。下から追加できます。" : "No entries yet. Click below to add.");
+          itemsHtml = `<div class="rounded-xl border border-dashed border-slate-200 p-3 text-xs text-slate-400 text-center">${emptyTxt}</div>`;
+        } else {
+          itemsHtml = items.map(it => {
+            const delBtn = it.locked ? "" : `<button type="button" data-del-id="${it.id}" class="del-prog-btn text-[10px] font-bold text-red-500 hover:underline ml-2">✕</button>`;
+            return `<div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 space-y-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-extrabold text-slate-900">${it.title}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600 shrink-0">${it.status}</span>
+              </div>
+              <div class="text-[11px] text-slate-600">${it.summary}</div>
+              <div class="flex items-center justify-between text-[10px] font-semibold text-slate-500 pt-0.5">
+                <span>👤 ${it.author}</span>${delBtn}
+              </div>
+            </div>`;
+          }).join("");
+        }
+
+        const addLbl = state.lang === "zh" ? "+ 在此分支添加" : (state.lang === "ja" ? "+ この分野に追加" : "+ Add to " + b.id);
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="rounded-xl ${b.hdr} px-3 py-2 flex items-center justify-between">
+              <span class="text-sm font-extrabold">${b.name}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/80">${b.tag[state.lang]}</span>
+            </div>
+            <div class="space-y-2">${itemsHtml}</div>
+          </div>
+          <button type="button" data-add-branch="${b.id}" class="quick-add-branch w-full py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px] font-bold text-slate-600 transition">${addLbl}</button>
+        `;
+        board.appendChild(card);
+      });
+
+      document.querySelectorAll(".quick-add-branch").forEach(btn => btn.addEventListener("click", () => {
+        document.getElementById("f-branch").value = btn.getAttribute("data-add-branch");
+        document.getElementById("prog-modal").classList.remove("hidden");
+      }));
+      document.querySelectorAll(".del-prog-btn").forEach(btn => btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-del-id");
+        state.projects = state.projects.filter(p => p.id !== id);
+        saveProjects(state.projects);
+        renderProgressBoard();
+      }));
+      document.querySelectorAll(".branch-btn").forEach(btn => {
+        const active = btn.getAttribute("data-branch") === state.branchFilter;
+        btn.classList.toggle("ring-2", active);
+        btn.classList.toggle("ring-slate-900", active);
+      });
+    }
+    let state = { lang: "en", branchFilter: "ALL", projects: loadProjects(), hw: "desktop", rm: "F0", pillar: "L", tab: "overview", autonomy: "L2", reply: "off", layer: "agents", path: "all", ovStep: null, figIdx: 0, spotIdx: 0, tourTimer: null };
 
     function applyLanguage() {
       const dict = I18N[state.lang];
@@ -1067,7 +1234,7 @@
         const active = btn.getAttribute("data-lang") === state.lang;
         btn.className = active ? "lang-btn px-2 py-1 rounded-md text-xs font-bold bg-blue-600 text-white" : "lang-btn px-2 py-1 rounded-md text-xs font-bold text-slate-600";
       });
-      renderPillar(); renderAutonomy(); renderReply(); renderLayerDetail(); renderHwDetail(); renderRmDetail(); renderFigureViewer();
+      renderPillar(); renderProgressBoard(); renderAutonomy(); renderReply(); renderLayerDetail(); renderHwDetail(); renderRmDetail(); renderFigureViewer();
       renderOvStep();
     }
 
@@ -1171,7 +1338,51 @@
       if (e.key === "Escape") {
         document.getElementById("fig-modal").classList.add("hidden");
         document.getElementById("team-modal").classList.add("hidden");
+        document.getElementById("prog-modal").classList.add("hidden");
       }
+    });
+
+    
+    document.querySelectorAll(".branch-btn").forEach(btn => btn.addEventListener("click", () => {
+      state.branchFilter = btn.getAttribute("data-branch");
+      renderProgressBoard();
+    }));
+    document.getElementById("open-add-prog-btn").addEventListener("click", () => {
+      document.getElementById("prog-modal").classList.remove("hidden");
+    });
+    document.getElementById("prog-modal-close").addEventListener("click", () => {
+      document.getElementById("prog-modal").classList.add("hidden");
+    });
+    document.getElementById("prog-modal").addEventListener("click", (e) => {
+      if (e.target.id === "prog-modal") document.getElementById("prog-modal").classList.add("hidden");
+    });
+    document.getElementById("prog-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entry = {
+        id: "proj-" + Date.now(),
+        branch: document.getElementById("f-branch").value,
+        author: document.getElementById("f-author").value.trim(),
+        status: document.getElementById("f-status").value,
+        title: document.getElementById("f-title").value.trim(),
+        summary: document.getElementById("f-summary").value.trim(),
+        locked: false
+      };
+      state.projects.push(entry);
+      saveProjects(state.projects);
+      document.getElementById("prog-form").reset();
+      document.getElementById("prog-modal").classList.add("hidden");
+      renderProgressBoard();
+    });
+    document.getElementById("export-prog-btn").addEventListener("click", () => {
+      const jsonStr = JSON.stringify(state.projects, null, 2);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(jsonStr);
+        }
+      } catch (e) {}
+      const btn = document.getElementById("export-prog-btn");
+      btn.textContent = state.lang === "zh" ? "✓ 已复制 JSON" : (state.lang === "ja" ? "✓ JSONコピー済み" : "✓ JSON Copied");
+      setTimeout(() => applyLanguage(), 1800);
     });
 
     document.getElementById("team-share-btn").addEventListener("click", () => {
