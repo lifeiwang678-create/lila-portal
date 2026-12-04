@@ -10,10 +10,10 @@ body:
       options:
         - LILA-S
         - LILA-H
+        - LILA-E
         - LILA-A
-        - LILA-B
         - LILA-C
-        - LILA-W
+        - LILA-B
     validations:
       required: true
   - type: dropdown

@@ -5,7 +5,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-ALL_BRANCHES = ["LILA-S", "LILA-H", "LILA-A", "LILA-B", "LILA-C", "LILA-W"]
+ALL_BRANCHES = ["LILA-S", "LILA-H", "LILA-E", "LILA-A", "LILA-C", "LILA-B"]
 
 def parse_issue_body(body: str) -> dict:
     fields = {}
@@ -33,7 +33,7 @@ def fetch_weekly_issues(repo: str, token: str):
         headers={
             "Authorization": f"Bearer {token}",
             "Accept": "application/vnd.github+json",
-            "User-Agent": "LILA-Weekly-Digest/1.0",
+            "User-Agent": "LILA-Weekly-Digest/1.1",
         },
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
@@ -70,16 +70,20 @@ def main():
     merged = list(by_id.values())
     proj_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Build Markdown + WeChat digest
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    missing = [b for b in ALL_BRANCHES if not any(p.get("branch") == b for p in merged)]
     lines = [f"# LILA Weekly Digest ({now_str})", ""]
+    if missing:
+        lines.append(f"> ⚠️ Pending Branches ({len(missing)}/6): {', '.join(missing)}")
+        lines.append("")
+
     wechat = [f"【LILA 实验室周报 {now_str}】"]
     for b in ALL_BRANCHES:
         items = [p for p in merged if p.get("branch") == b]
         lines.append(f"## {b} ({len(items)})")
         if not items:
             lines.append("- _Pending update_")
-            wechat.append(f"• {b}: 待更新")
+            wechat.append(f"• {b}: 待认领/更新")
         else:
             for it in items:
                 lines.append(f"- **{it['title']}** ({it['status']} · {it['author']}): {it['summary']}")
@@ -87,7 +91,7 @@ def main():
                     lines.append(f"  - Blocker: {it['blocker']}")
                 if it.get("next"):
                     lines.append(f"  - Next: {it['next']}")
-                wechat.append(f"• {b} | {it['title']} ({it['author']}): {it['summary'][:40]}")
+                wechat.append(f"• {b} | {it['title']} ({it['author']}): {it['summary'][:45]}")
         lines.append("")
 
     lines.append("## WeChat Summary")
@@ -97,7 +101,7 @@ def main():
 
     Path("reports").mkdir(exist_ok=True)
     Path("reports/weekly-latest.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Digest generated with {len(merged)} project entries.")
+    print(f"Digest generated with {len(merged)} project entries ({len(missing)} branches pending).")
 
 if __name__ == "__main__":
     main()

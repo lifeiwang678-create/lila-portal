@@ -744,6 +744,7 @@
           <p id="t7-sub" class="text-xs text-slate-500" data-i18n="progSub">Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="https://github.com/lifeiwang678-create/lila-portal/issues/new?template=weekly-update.yml" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition" data-i18n="ghIssueBtn">📝 GitHub Weekly Issue ↗</a>
           <button type="button" id="open-add-prog-btn" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition" data-i18n="addProgBtn">+ Add Progress</button>
           <button type="button" id="gen-report-btn" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition" data-i18n="genReportBtn">🤖 Agent Weekly Report</button>
           <button type="button" id="open-add-feed-btn" class="hidden px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition" data-i18n="addFeedBtn">+ Post Paper / News</button>
@@ -763,6 +764,9 @@
         <button type="button" data-branch="LILA-B" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-pink-50 text-pink-800 border border-pink-200">LILA-B · Brain / EEG</button>
       </div>
 
+      <!-- 6-Branch Coverage Bar -->
+      <div id="branch-coverage-bar" class="bg-white rounded-xl border border-slate-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
+
       <!-- 6 Branch Cards Grid -->
       <div id="branch-board" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
@@ -774,6 +778,7 @@
           <button type="button" data-ftype="Paper" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200" data-i18n="fPaper">Papers</button>
           <button type="button" data-ftype="Tool" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200" data-i18n="fTool">Tools / APIs</button>
           <button type="button" data-ftype="News" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200" data-i18n="fNews">Lab Updates</button>
+          <input type="text" id="feed-search-input" placeholder="Search papers, tools, tags..." class="ml-auto w-full sm:w-64 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
         </div>
         <div id="feed-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
@@ -790,9 +795,12 @@
               </div>
               <p class="text-xs text-slate-600 mt-1" data-i18n="ag1d">Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.</p>
             </div>
-            <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px]">
-              <span id="ops-status" class="font-semibold text-teal-700">✓ 0 broken links · 6 branches active</span>
-              <button type="button" id="run-ops-btn" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold" data-i18n="runCheck">Run Check</button>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px]">
+              <span id="ops-status" class="font-semibold text-teal-700">✓ 0 broken links · 2/6 branches active</span>
+              <div class="flex items-center gap-1.5">
+                <a href="https://github.com/lifeiwang678-create/lila-portal/actions/workflows/ops-check.yml" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Actions ↗</a>
+                <button type="button" id="run-ops-btn" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold" data-i18n="runCheck">Run Check</button>
+              </div>
             </div>
           </div>
 
@@ -804,9 +812,12 @@
               </div>
               <p class="text-xs text-slate-600 mt-1" data-i18n="ag2d">Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers &amp; outputs weekly report.</p>
             </div>
-            <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px]">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px]">
               <span class="text-slate-500" data-i18n="ag2s">Output: Markdown + WeChat summary</span>
-              <button type="button" id="ag-run-rep-btn" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold" data-i18n="genReportBtn2">Generate Report →</button>
+              <div class="flex items-center gap-1.5">
+                <a href="https://github.com/lifeiwang678-create/lila-portal/actions/workflows/weekly-digest.yml" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Actions ↗</a>
+                <button type="button" id="ag-run-rep-btn" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold" data-i18n="genReportBtn2">Generate Report →</button>
+              </div>
             </div>
           </div>
 
@@ -818,9 +829,13 @@
               </div>
               <p class="text-xs text-slate-600 mt-1" data-i18n="ag3d">Fetches new wearable-LLM, longitudinal &amp; EEG papers weekly, summarizes LILA fit, and updates the Feed.</p>
             </div>
-            <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px]">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px]">
               <span class="text-slate-500" data-i18n="ag3s">6 papers indexed in Feed</span>
-              <button type="button" id="ag-open-feed-btn" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold" data-i18n="viewFeedBtn">Open Papers Feed →</button>
+              <div class="flex items-center gap-1.5">
+                <a href="https://github.com/lifeiwang678-create/lila-portal/pulls" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">PRs ↗</a>
+                <a href="https://github.com/lifeiwang678-create/lila-portal/actions/workflows/paper-scout.yml" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Actions ↗</a>
+                <button type="button" id="ag-open-feed-btn" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold" data-i18n="viewFeedBtn">Open Papers Feed →</button>
+              </div>
             </div>
           </div>
 
@@ -1023,7 +1038,9 @@
       <textarea id="report-output" readonly rows="13" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs font-mono text-slate-800"></textarea>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-[11px] text-slate-500" data-i18n="repNote">Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.</span>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="load-gh-digest-btn" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold">Load GitHub Digest</button>
+          <button type="button" id="copy-wechat-btn" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Copy WeChat Summary</button>
           <button type="button" id="copy-report-btn" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold" data-i18n="copyRepBtn">Copy Report</button>
           <button type="button" id="dl-report-btn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold" data-i18n="dlRepBtn">Download .md</button>
         </div>
@@ -1450,6 +1467,29 @@
         saveProjects(state.projects);
         renderProgressBoard(); renderFeed(); renderSubOv(); renderSubHow(); renderSubBuild(); renderT7Subtab();
       }));
+      const covBar = document.getElementById("branch-coverage-bar");
+      if (covBar) {
+        const activeCount = BRANCH_META.filter(b => state.projects.some(p => p.branch === b.id)).length;
+        const pills = BRANCH_META.map(b => {
+          const cnt = state.projects.filter(p => p.branch === b.id).length;
+          const cls = cnt > 0 ? "bg-teal-50 text-teal-800 border-teal-200" : "bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100";
+          const txt = cnt > 0 ? `${b.id} (${cnt})` : `${b.id} · +`;
+          return `<button type="button" data-cov-branch="${b.id}" class="cov-pill px-2 py-0.5 rounded-md border text-[11px] font-bold transition ${cls}">${txt}</button>`;
+        }).join("");
+        const label = state.lang === "zh" ? `分支覆盖率 ${activeCount}/6：` : (state.lang === "ja" ? `分野カバー率 ${activeCount}/6：` : `Branch Coverage ${activeCount}/6:`);
+        covBar.innerHTML = `<div class="flex flex-wrap items-center gap-1.5"><span class="font-bold text-slate-700">${label}</span>${pills}</div>`;
+        covBar.querySelectorAll(".cov-pill").forEach(btn => btn.addEventListener("click", () => {
+          const br = btn.getAttribute("data-cov-branch");
+          const has = state.projects.some(p => p.branch === br);
+          if (has) {
+            state.branchFilter = br;
+            renderProgressBoard();
+          } else {
+            document.getElementById("f-branch").value = br;
+            document.getElementById("prog-modal").classList.remove("hidden");
+          }
+        }));
+      }
       document.querySelectorAll(".branch-btn").forEach(btn => {
         const active = btn.getAttribute("data-branch") === state.branchFilter;
         btn.classList.toggle("ring-2", active);
@@ -1478,13 +1518,30 @@
     function saveFeed(list) {
       try { localStorage.setItem("lila_research_feed_v1", JSON.stringify(list)); } catch (e) {}
     }
+    function makeBibtex(item) {
+      const yr = (item.date || "2026").slice(0, 4);
+      const key = (item.id || "lila").replace(/[^a-zA-Z0-9]/g, "") + yr;
+      const author = item.authors || item.by || "LILA Reference";
+      const eprint = item.arxivId ? `\n  eprint={${item.arxivId}},\n  archivePrefix={arXiv},` : "";
+      return `@misc{${key},\n  title={${item.title}},\n  author={${author}},\n  year={${yr}},${eprint}\n  url={${item.url || ""}}\n}`;
+    }
     function renderFeed() {
       const box = document.getElementById("feed-list");
       if (!box) return;
       box.innerHTML = "";
-      const list = state.feedFilter === "ALL" ? state.feed : state.feed.filter(x => x.type === state.feedFilter);
+      const qEl = document.getElementById("feed-search-input");
+      const fq = qEl ? qEl.value.trim().toLowerCase() : "";
+      const list = state.feed.filter(x => {
+        if (state.feedFilter !== "ALL" && x.type !== state.feedFilter) return false;
+        if (!fq) return true;
+        return `${x.title} ${x.note} ${x.tag} ${x.by} ${x.authors || ""}`.toLowerCase().includes(fq);
+      });
+      if (list.length === 0) {
+        box.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-8">No matching items found.</div>`;
+      }
       list.forEach(item => {
         const typeCls = item.type === "Paper" ? "bg-blue-100 text-blue-800" : (item.type === "Tool" ? "bg-amber-100 text-amber-800" : "bg-teal-100 text-teal-800");
+        const bibBtn = item.type === "Paper" ? `<button type="button" data-bib-id="${item.id}" class="copy-bib-btn text-[11px] font-bold text-slate-600 hover:text-slate-900 px-1.5 py-0.5 rounded bg-slate-100">📋 BibTeX</button>` : "";
         const linkHtml = item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-blue-600 hover:underline">Open Link →</a>` : "";
         const delBtn = item.locked ? "" : `<button type="button" data-del-feed="${item.id}" class="del-feed-btn text-[10px] font-bold text-red-500 hover:underline ml-2">✕</button>`;
         const el = document.createElement("div");
@@ -1501,13 +1558,20 @@
             <div class="text-sm font-extrabold text-slate-900 leading-snug">${item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 hover:underline transition">${item.title} ↗</a>` : item.title}</div>
             <p class="text-xs text-slate-600">${item.note}</p>
           </div>
-          <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px] text-slate-500">
-            <span>📌 ${item.by}${delBtn}</span>
-            ${linkHtml}
+          <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px] text-slate-500 gap-2">
+            <span class="truncate">📌 ${item.by}${delBtn}</span>
+            <div class="flex items-center gap-2 shrink-0">${bibBtn}${linkHtml}</div>
           </div>
         `;
         box.appendChild(el);
       });
+      box.querySelectorAll(".copy-bib-btn").forEach(btn => btn.addEventListener("click", () => {
+        const it = state.feed.find(f => f.id === btn.getAttribute("data-bib-id"));
+        if (!it || !navigator.clipboard) return;
+        navigator.clipboard.writeText(makeBibtex(it));
+        btn.textContent = "✓ Copied";
+        setTimeout(() => { btn.textContent = "📋 BibTeX"; }, 1400);
+      }));
       document.querySelectorAll(".del-feed-btn").forEach(btn => btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-del-feed");
         state.feed = state.feed.filter(x => x.id !== id);
@@ -2207,6 +2271,45 @@
       } catch (e) {
         // Offline or file:// preview fallback silently keeps local defaults
       }
+    }
+
+    const feedSearchEl = document.getElementById("feed-search-input");
+    if (feedSearchEl) feedSearchEl.addEventListener("input", renderFeed);
+
+    const loadDigestBtn = document.getElementById("load-gh-digest-btn");
+    if (loadDigestBtn) {
+      loadDigestBtn.addEventListener("click", async () => {
+        try {
+          const res = await fetch("./reports/weekly-latest.md", { cache: "no-store" });
+          if (res.ok) {
+            document.getElementById("report-output").value = await res.text();
+            loadDigestBtn.textContent = "✓ Loaded";
+            setTimeout(() => { loadDigestBtn.textContent = "Load GitHub Digest"; }, 1500);
+          } else {
+            loadDigestBtn.textContent = "No digest yet (run Action)";
+            setTimeout(() => { loadDigestBtn.textContent = "Load GitHub Digest"; }, 2000);
+          }
+        } catch (e) {}
+      });
+    }
+
+    const copyWechatBtn = document.getElementById("copy-wechat-btn");
+    if (copyWechatBtn) {
+      copyWechatBtn.addEventListener("click", () => {
+        const today = new Date().toISOString().slice(0, 10);
+        const lines = [`【LILA 实验室周报 ${today}】`];
+        BRANCH_META.forEach(b => {
+          const items = state.projects.filter(p => p.branch === b.id);
+          if (!items.length) {
+            lines.push(`• ${b.id}: 待认领/更新`);
+          } else {
+            items.forEach(it => lines.push(`• ${b.id} | ${it.title} (${it.author}): ${it.summary.slice(0, 45)}`));
+          }
+        });
+        if (navigator.clipboard) navigator.clipboard.writeText(lines.join("\n"));
+        copyWechatBtn.textContent = "✓ Copied WeChat";
+        setTimeout(() => { copyWechatBtn.textContent = "Copy WeChat Summary"; }, 1500);
+      });
     }
 
     applyLanguage();
