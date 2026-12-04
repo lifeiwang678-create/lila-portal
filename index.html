@@ -1863,84 +1863,130 @@
 
     const DEFAULT_ASSETS = [
       {
-            "id": "ast-lifesnaps",
+            "id": "ast-dreamt",
             "category": "Dataset",
             "branch": "LILA-S",
-            "name": "LifeSnaps Fitbit Multimodal Dataset",
-            "location": "\\Ma-Lab-NAS\MaLab-Storage\public_datasets (Z:\public_datasets)",
-            "owner": "S1 Sleep Pilot",
+            "name": "DREAMT (v2.1.0 & v2.2.0) · Wearable Sleep Stages",
+            "location": "\\Ma-Lab-NAS\MaLab-Storage\public_datasets\dreamt-dataset-for-real-time-sleep-stage-estimation-using-multisensor-wearable-technology-2.2.0",
+            "owner": "Ma-Lab Public Datasets",
             "status": "Ready",
-            "note": "Multi-month Fitbit sleep, HRV, steps & EMA mood/stress survey records stored in MaLab-Storage public_datasets."
+            "note": {
+                  "en": "Multisensor wearable sleep-stage estimation dataset (v2.1.0 & v2.2.0 on NAS); ideal for LILA-S longitudinal sleep & missingness experiments.",
+                  "ja": "マルチセンサ・ウェアラブル睡眠段階推定データセット（v2.1.0 / v2.2.0）。LILA-Sの縦断睡眠・欠損実験に最適。",
+                  "zh": "多传感器可穿戴睡眠分期数据集（NAS 存有 v2.1.0 与 v2.2.0 两个版本），非常适合 LILA-S 纵向睡眠与缺失实验。"
+            }
       },
       {
-            "id": "ast-tiles",
+            "id": "ast-sleep-posture",
+            "category": "Dataset",
+            "branch": "LILA-S",
+            "name": "Sleep Posture Transition & DROZY Drowsiness Datasets",
+            "location": "\\Ma-Lab-NAS\MaLab-Storage\public_datasets\Sleep Posture Transition Dataset",
+            "owner": "Ma-Lab Public Datasets",
+            "status": "Ready",
+            "note": {
+                  "en": "Sleep posture transition & DROZY drowsiness/vigilance datasets (also see DROZY_dataset in public_datasets) for sleep & fatigue modeling.",
+                  "ja": "睡眠姿勢遷移データセットおよびDROZY眠気データセット（public_datasets内）—睡眠・覚醒度研究向け。",
+                  "zh": "睡眠睡姿转换数据集与 DROZY 困倦数据集（同目录下另有 DROZY_dataset），支撑睡眠与疲劳度建模。"
+            }
+      },
+      {
+            "id": "ast-eeg-affect",
+            "category": "Dataset",
+            "branch": "LILA-B",
+            "name": "SEED / SEED-V / DEAP / AMIGOS / TUH EEG Corpus",
+            "location": "\\Ma-Lab-NAS\MaLab-Storage\public_datasets\SEED",
+            "owner": "Ma-Lab Public Datasets",
+            "status": "Ready",
+            "note": {
+                  "en": "Core EEG & multimodal affect datasets on NAS: SEED, SEED-V, DEAP dataset, AMIGOS Dataset, and TUH EEG Corpus dataset.",
+                  "ja": "NAS上の主要EEG・感情データセット群：SEED、SEED-V、DEAP、AMIGOS、TUH EEG Corpus。",
+                  "zh": "实验室 NAS 现存脑波与多模态情感核心数据集：SEED、SEED-V、DEAP、AMIGOS 与 TUH EEG Corpus。"
+            }
+      },
+      {
+            "id": "ast-stress",
             "category": "Dataset",
             "branch": "LILA-E",
-            "name": "TILES-2018 Hospital Worker Dataset",
-            "location": "\\Ma-Lab-NAS\MaLab-Storage\public_datasets (Z:\public_datasets)",
-            "owner": "LILA-E / LILA-H",
+            "name": "Stress Recognition in Automobile Drivers (1.0.0) & VRMN-bD",
+            "location": "\\Ma-Lab-NAS\MaLab-Storage\public_datasets\stress-recognition-in-automobile-drivers-1.0.0",
+            "owner": "Ma-Lab Public Datasets",
             "status": "Ready",
-            "note": "10-week longitudinal wearable + ambient + self-report study; stored under MaLab-Storage public_datasets."
+            "note": {
+                  "en": "Physiological stress recognition (ECG/GSR/Resp) and VRMN-bD datasets for LILA-E affect & real-world noise studies.",
+                  "ja": "運転中の生理的ストレス認識（ECG/GSR/呼吸）およびVRMN-bDデータセット。LILA-Eの感情・ノイズ研究向け。",
+                  "zh": "驾驶员生理应激识别（ECG/GSR/呼吸）与 VRMN-bD 数据集，适合 LILA-E 情绪与真实噪声评估。"
+            }
       },
       {
-            "id": "ast-wesad",
-            "category": "Dataset",
-            "branch": "LILA-E",
-            "name": "WESAD (Wearable Stress & Affect)",
-            "location": "\\Ma-Lab-NAS\MaLab-Storage\public_datasets (Z:\public_datasets)",
-            "owner": "S2 Lab Sessions",
-            "status": "Ready",
-            "note": "Synchronized chest + wrist physiological signals under baseline, stress, and amusement conditions."
-      },
-      {
-            "id": "ast-exp-data",
+            "id": "ast-mmwave-pub",
             "category": "Dataset",
             "branch": "LILA-A",
-            "name": "Lab Experimental Data (S2 Sessions & Wearables)",
-            "location": "\\Ma-Lab-NAS\MaLab-Storage\experimental_data (Z:\experimental_data)",
-            "owner": "Ma Lab Members",
-            "status": "Active",
-            "note": "Internal experimental recordings (Polar H10, Arduino GSR/HR, EEG & pilot sessions) on Ma-Lab-NAS."
-      },
-      {
-            "id": "ast-code-repo",
-            "category": "Code/Infra",
-            "branch": "Core",
-            "name": "Ma-Lab Shared Code Repositories",
-            "location": "\\Ma-Lab-NAS\MaLab-Storage\code_repo (Z:\code_repo)",
-            "owner": "Ma Lab Members",
-            "status": "Active",
-            "note": "Shared preprocessing, sensor synchronization, and baseline modeling scripts on Ma-Lab-NAS."
-      },
-      {
-            "id": "ast-llm",
-            "category": "Code/Infra",
-            "branch": "Core",
-            "name": "Local LLM Weights & Model Store",
-            "location": "\\Ma-Lab-NAS\MaLab-Storage\LLM (Z:\LLM)",
-            "owner": "Ma Lab Infra",
+            "name": "mmWaveECG, ColoRadar, RadarEyes, MIMOGR & Gesture Datasets",
+            "location": "\\Ma-Lab-NAS\MaLab-Storage\public_datasets\mmWaveECG Dataset - Source",
+            "owner": "Ma-Lab Sensing Team",
             "status": "Ready",
-            "note": "Shared local LLM checkpoints and inference assets for privacy-preserving experiments."
+            "note": {
+                  "en": "Non-contact radar & gesture datasets on NAS: mmWaveECG, radareyes, ColoRadar, MIMOGRdataset, External_dataset_gesture, and Children Dataset.",
+                  "ja": "非接触レーダ・ジェスチャデータ群：mmWaveECG、radareyes、ColoRadar、MIMOGRdataset、External_dataset_gesture 等。",
+                  "zh": "非接触雷达与动作数据集汇总：mmWaveECG、radareyes、ColoRadar、MIMOGRdataset、手势数据集等。"
+            }
+      },
+      {
+            "id": "ast-exp-radar",
+            "category": "Dataset",
+            "branch": "LILA-A",
+            "name": "Lab Experimental Data (IWR6843 100fps / Radar 16fps / W2026)",
+            "location": "\\Ma-Lab-NAS\MaLab-Storage\experimental_data",
+            "owner": "Ma-Lab Members",
+            "status": "Active",
+            "note": {
+                  "en": "In-house lab recordings: iwr6843_100fps_8chirp_12ant_4cm, radar_16fps_dataset, and W2026 campaign.",
+                  "ja": "研究室独自計測データ：iwr6843_100fps_8chirp_12ant_4cm、radar_16fps_dataset、W2026。",
+                  "zh": "实验室内部实测数据：iwr6843_100fps_8chirp_12ant_4cm、radar_16fps_dataset 与 W2026 实验目录。"
+            }
+      },
+      {
+            "id": "ast-archive",
+            "category": "Code/Infra",
+            "branch": "Core",
+            "name": "Lab Archive (Graduates & Undergraduates)",
+            "location": "\\Ma-Lab-NAS\MaLab-Storage\archive",
+            "owner": "Ma-Lab Archive",
+            "status": "Ready",
+            "note": {
+                  "en": "Past Graduates & Undergraduates theses, experimental scripts, and archived project materials.",
+                  "ja": "過去の大学院生・学部生の卒業論文・実験コード・アーカイブ資料。",
+                  "zh": "历届研究生（Graduates）与本科生（Undergraduates）归档材料与历史项目代码。"
+            }
+      },
+      {
+            "id": "ast-code-llm",
+            "category": "Code/Infra",
+            "branch": "Core",
+            "name": "Ma-Lab Code Repo, Local LLM & Software Store",
+            "location": "\\Ma-Lab-NAS\MaLab-Storage\code_repo",
+            "owner": "Ma-Lab Infra",
+            "status": "Active",
+            "note": {
+                  "en": "Shared code_repo, local LLM weights (Z:\LLM), and software tools (Z:\software) on Ma-Lab-NAS.",
+                  "ja": "共有コード（Z:\code_repo）、ローカルLLM（Z:\LLM）、ソフトウェア（Z:\software）。",
+                  "zh": "实验室共享代码库（Z:\code_repo）、本地大模型权重（Z:\LLM）与常用软件工具（Z:\software）。"
+            }
       },
       {
             "id": "ast-polar",
             "category": "Hardware",
             "branch": "LILA-A",
-            "name": "Polar H10 Chest Strap & AccessLink API",
-            "location": "Lab Cabinet B · Sync → Z:\experimental_data",
+            "name": "Polar H10 + Arduino GSR/HR + TI IWR6843 mmWave Rig",
+            "location": "Lab Bench · Sync → \\Ma-Lab-NAS\MaLab-Storage\experimental_data",
             "owner": "Hardware Team",
             "status": "In Use",
-            "note": "Gold-standard ECG/HR/RR-interval sensor for S2 weekly lab sessions; paired with Open Wearables MCP."
-      },
-      {
-            "id": "ast-arduino",
-            "category": "Hardware",
-            "branch": "LILA-E",
-            "name": "Arduino GSR + PPG + Sync Trigger Rig",
-            "location": "Lab Workbench 2 · Code → Z:\code_repo",
-            "owner": "S2 Lab Sessions",
-            "status": "In Use",
-            "note": "Custom skin conductance & pulse sensor setup for controlled affect elicitation and artifact benchmarks."
+            "note": {
+                  "en": "Wearable ECG/GSR and 60GHz mmWave radar hardware setup for S2 weekly lab sessions.",
+                  "ja": "S2実験セッション用のウェアラブルECG/GSRおよび60GHzミリ波レーダ計測環境。",
+                  "zh": "用于 S2 每周实验室采集的可穿戴 ECG/GSR 与 TI IWR6843 毫米波雷达硬件平台。"
+            }
       },
       {
             "id": "ast-portal",
@@ -1950,7 +1996,11 @@
             "location": "github.com/lifeiwang678-create/lila-portal",
             "owner": "Portal Maintainers",
             "status": "Active",
-            "note": "GitHub Pages + zero-key GitHub Actions (ops-check, paper-scout, weekly-digest, eval-replay) with PR approval."
+            "note": {
+                  "en": "GitHub Pages + zero-key GitHub Actions (ops-check, paper-scout, weekly-digest, eval-replay) with PR approval.",
+                  "ja": "GitHub Pages + ゼロAPIキーGitHub Actions（リンク点検・arXiv収集・週報集計・オフライン評価）。",
+                  "zh": "GitHub Pages + 零 API Key 自动化工作流（链接巡检、arXiv 抓取、周报汇总、离线回放评估）。"
+            }
       }
 ];
     function loadFeed() {
@@ -2102,7 +2152,7 @@
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${a.status}</span>
             </div>
             <div class="text-sm font-extrabold text-slate-900">${a.name}</div>
-            <p class="text-xs text-slate-600">${a.note}</p>
+            <p class="text-xs text-slate-600">${tVal(a.note)}</p>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px] text-slate-500">
             <button type="button" data-copy-loc="${a.location}" class="copy-loc-btn font-mono text-[10px] bg-slate-100 hover:bg-slate-200 px-1.5 py-0.5 rounded transition" title="Click to copy path">📋 ${a.location}</button>
@@ -2186,8 +2236,8 @@
         }
       });
       state.assets.forEach(a => {
-        if (!q || (a.name + " " + a.note + " " + a.location + " " + a.branch + " " + a.category).toLowerCase().includes(q)) {
-          hits.push({ title: `${a.name} (${a.location})`, desc: a.note, type: a.category, fn: () => { state.assetFilter = "ALL"; state.t7Sub = "assets"; renderT7Subtab(); renderAssets(); } });
+        if (!q || (a.name + " " + tVal(a.note) + " " + a.location + " " + a.branch + " " + a.category).toLowerCase().includes(q)) {
+          hits.push({ title: `${a.name} (${a.location})`, desc: tVal(a.note), type: a.category, fn: () => { state.assetFilter = "ALL"; state.t7Sub = "assets"; renderT7Subtab(); renderAssets(); } });
         }
       });
 
