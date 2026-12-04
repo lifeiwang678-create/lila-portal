@@ -1,0 +1,68 @@
+[
+  {
+    "id": "fd-1",
+    "type": "Tool",
+    "tag": "LILA-S",
+    "date": "2026-11-27",
+    "by": "Draft 4 §10.5",
+    "title": "Open Wearables & Smartwatch APIs (Polar AccessLink)",
+    "url": "https://github.com/the-momentum/open-wearables",
+    "note": "MIT self-hosted wearable data API + MCP server; Polar AccessLink (OAuth) is the top v1 choice after Fitbit Web API switch-off.",
+    "locked": true
+  },
+  {
+    "id": "fd-6",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2026-11-26",
+    "by": "arXiv",
+    "title": "AskWearables: Computed, Minimum-Necessary Context for Wearable Agents",
+    "url": "https://arxiv.org/abs/2611.36646",
+    "note": "Policy-gated broker turning questions into typed queries with per-agent grants & hash-chained receipts; directly relevant to LILA MCP.",
+    "locked": true
+  },
+  {
+    "id": "fd-2",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2026-10",
+    "by": "Draft 4 §6",
+    "title": "HiMe (EMNLP 2026 Demo) · Self-Hosted Personal Agent Platform",
+    "url": "https://aclanthology.org/2026.emnlp-demos.9/",
+    "note": "Real-time self-hosted wearable agent with DB-first design & local models; lacks study packs & confidence-gated check-ins.",
+    "locked": true
+  },
+  {
+    "id": "fd-3",
+    "type": "Paper",
+    "tag": "LILA-S",
+    "date": "2026-04",
+    "by": "Draft 4 §6",
+    "title": "SAGE (CHI EA 2026) · Sensor-Augmented Grounding Engine for Sleep Care",
+    "url": "https://arxiv.org/abs/2604.16342",
+    "note": "Normalizes wearable sleep/physio data into queryable time-series with selective baseline-deviation alerts.",
+    "locked": true
+  },
+  {
+    "id": "fd-4",
+    "type": "Paper",
+    "tag": "LILA-H",
+    "date": "2025-08",
+    "by": "Draft 4 §6",
+    "title": "The Anatomy of a Personal Health Agent (Google Research)",
+    "url": "https://arxiv.org/abs/2508.20148",
+    "note": "Multi-agent (Data Science, Domain Expert, Health Coach) framework; not designed for research collection or abstention gating.",
+    "locked": true
+  },
+  {
+    "id": "fd-5",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2024-06",
+    "by": "Draft 4 §6",
+    "title": "PHIA (2024) · Personal Health Insights Agent",
+    "url": "https://arxiv.org/abs/2406.06464",
+    "note": "Early ReAct + Python code-gen agent over wearable data; lacks LILA's quality/CI propagation and formal study packs.",
+    "locked": true
+  }
+]

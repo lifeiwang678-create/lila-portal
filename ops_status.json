@@ -1,0 +1,15 @@
+{
+  "last_checked": "2026-12-04T04:00:00Z",
+  "total_links": 6,
+  "broken_links": [],
+  "active_branches": [
+    "LILA-S",
+    "LILA-A"
+  ],
+  "missing_branches": [
+    "LILA-H",
+    "LILA-B",
+    "LILA-C",
+    "LILA-W"
+  ]
+}

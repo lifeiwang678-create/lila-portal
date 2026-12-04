@@ -1,0 +1,28 @@
+name: LILA Paper Scout (arXiv)
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"    # Weekly Monday 09:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  paper-scout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Fetch latest arXiv papers
+        run: python3 scripts/paper_scout.py
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore: add newly discovered arXiv papers"
+          title: "Paper Scout: Weekly arXiv update"
+          body: "Automated weekly arXiv fetch (zero API key). Please review and merge."
+          branch: bot/paper-scout

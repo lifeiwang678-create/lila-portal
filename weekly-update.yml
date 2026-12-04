@@ -1,0 +1,54 @@
+name: Weekly LILA Progress Update
+description: Submit your weekly research progress to sync with the LILA Portal
+title: "[Weekly] "
+labels: ["weekly-update"]
+body:
+  - type: dropdown
+    id: branch
+    attributes:
+      label: Branch
+      options:
+        - LILA-S
+        - LILA-H
+        - LILA-A
+        - LILA-B
+        - LILA-C
+        - LILA-W
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options:
+        - Proposal
+        - In Progress
+        - Data Collection
+        - Writing
+        - Blocked
+    validations:
+      required: true
+  - type: input
+    id: task_title
+    attributes:
+      label: Project / Task Title
+      placeholder: "e.g., Polar H10 + GSR synchronization pipeline"
+    validations:
+      required: true
+  - type: textarea
+    id: progress
+    attributes:
+      label: Weekly Progress
+      placeholder: "What did you complete this week?"
+    validations:
+      required: true
+  - type: textarea
+    id: blockers
+    attributes:
+      label: Blockers
+      placeholder: "Any blockers or questions? (leave blank if none)"
+  - type: textarea
+    id: next_step
+    attributes:
+      label: Next Step
+      placeholder: "Plan for next week"

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "seed-s1",
+    "branch": "LILA-S",
+    "author": "v1 Pilot Pack (S1)",
+    "status": "Proposal",
+    "title": "S1 · Sleep at Home",
+    "summary": "Multi-week smartwatch sleep trajectories & confidence-gated check-ins (Draft 4).",
+    "updatedAt": "2026-12-04",
+    "locked": true
+  },
+  {
+    "id": "seed-s2",
+    "branch": "LILA-A",
+    "author": "v1 Pilot Pack (S2)",
+    "status": "Proposal",
+    "title": "S2 · Lab Sessions",
+    "summary": "Repeated weekly Polar H10, Arduino GSR/HR & camera sessions with live quality alerts.",
+    "updatedAt": "2026-12-04",
+    "locked": true
+  }
+]

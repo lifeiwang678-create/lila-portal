@@ -1,0 +1,28 @@
+name: LILA Ops & Link Check
+
+on:
+  schedule:
+    - cron: "0 12 * * 0"   # Weekly Sunday 21:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  ops-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run link & branch check
+        run: python3 scripts/ops_check.py
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore: update ops_status.json"
+          title: "Ops Check: Update link & branch status"
+          body: "Automated link check and missing-branch summary for LILA Portal."
+          branch: bot/ops-check

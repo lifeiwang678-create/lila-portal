@@ -1,0 +1,32 @@
+name: LILA Weekly Progress Digest
+
+on:
+  schedule:
+    - cron: "0 13 * * 0"   # Weekly Sunday 22:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+
+jobs:
+  weekly-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Collect weekly-update issues & build digest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 scripts/weekly_digest.py
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore: update weekly progress & digest"
+          title: "Weekly Digest: Team progress & report"
+          body: "Collected from GitHub weekly-update issues. Review and merge."
+          branch: bot/weekly-digest
