@@ -738,6 +738,7 @@
           <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl" id="t7-subtabs">
             <button type="button" data-sub="projects" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm" data-i18n="subProj">Project Progress</button>
             <button type="button" data-sub="feed" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900" data-i18n="subFeed">Papers &amp; News Feed</button>
+            <button type="button" data-sub="assets" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900" data-i18n="subAssets">📦 Lab Assets</button>
             <button type="button" data-sub="agents" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900" data-i18n="subAgents">🤖 Portal Agents</button>
           </div>
           <h2 id="t7-title" class="text-lg font-extrabold text-slate-900" data-i18n="progHead">Team Research &amp; Progress Board (by LILA-X Branch)</h2>
@@ -778,9 +779,40 @@
           <button type="button" data-ftype="Paper" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200" data-i18n="fPaper">Papers</button>
           <button type="button" data-ftype="Tool" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200" data-i18n="fTool">Tools / APIs</button>
           <button type="button" data-ftype="News" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200" data-i18n="fNews">Lab Updates</button>
-          <input type="text" id="feed-search-input" placeholder="Search papers, tools, tags..." class="ml-auto w-full sm:w-64 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+          <div class="inline-flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200 ml-1">
+            <button type="button" id="feed-view-cards" data-i18n="fvCards" class="px-2.5 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm">Cards</button>
+            <button type="button" id="feed-view-matrix" data-i18n="fvMatrix" class="px-2.5 py-1 rounded-md text-xs font-bold text-slate-600">📊 LILA Matrix</button>
+          </div>
+          <button type="button" id="export-matrix-btn" data-i18n="expMat" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200">Copy Matrix (.md)</button>
+          <input type="text" id="feed-search-input" placeholder="Search papers, tools, tags..." class="ml-auto w-full sm:w-56 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
         </div>
         <div id="feed-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <div id="feed-matrix" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                <th class="p-3 font-bold">Work / Resource</th>
+                <th class="p-3 font-bold">Branch</th>
+                <th class="p-3 font-bold">What Evolves</th>
+                <th class="p-3 font-bold">Layer</th>
+                <th class="p-3 font-bold">Imperfect (I)?</th>
+                <th class="p-3 font-bold">LILA Relevance</th>
+              </tr>
+            </thead>
+            <tbody id="feed-matrix-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Lab Assets Panel (Datasets & Hardware) -->
+      <div id="t7-panel-assets" class="hidden space-y-3">
+        <div class="flex flex-wrap items-center gap-1.5" id="asset-filter-bar">
+          <button type="button" data-atype="ALL" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">All Assets</button>
+          <button type="button" data-atype="Dataset" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">Datasets</button>
+          <button type="button" data-atype="Hardware" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Hardware</button>
+          <button type="button" data-atype="Code/Infra" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">Code / Infra</button>
+        </div>
+        <div id="assets-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
 
       <!-- Portal Agents Control & Data Query Panel -->
@@ -830,7 +862,7 @@
               <p class="text-xs text-slate-600 mt-1" data-i18n="ag3d">Fetches new wearable-LLM, longitudinal &amp; EEG papers weekly, summarizes LILA fit, and updates the Feed.</p>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px]">
-              <span class="text-slate-500" data-i18n="ag3s">12 items indexed in Feed</span>
+              <span class="text-slate-500" data-i18n="ag3s">13 items indexed in Feed</span>
               <div class="flex items-center gap-1.5">
                 <a href="https://github.com/lifeiwang678-create/lila-portal/pulls" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">PRs ↗</a>
                 <a href="https://github.com/lifeiwang678-create/lila-portal/actions/workflows/paper-scout.yml" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Actions ↗</a>
@@ -1071,7 +1103,7 @@
         tabPlatform: "3. Platform & Hardware",
         tabPilots: "4. Pilots & Roadmap",
         tabVideos: "5. Videos (4)",
-        tabFigures: "6. Figures (5)", tabProgress: "4. Team & Papers", subProj: "Project Progress", subFeed: "Papers & News Feed", subAgents: "🤖 Portal Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Fetches new wearable-LLM, longitudinal & EEG papers weekly, summarizes LILA fit, and updates the Feed.", ag3s: "12 items indexed in Feed", viewFeedBtn: "Open Papers Feed →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "Team Research & Progress Board (by LILA-X Branch)", progSub: "Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All Branches", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
+        tabFigures: "6. Figures (5)", tabProgress: "4. Team & Papers", subProj: "Project Progress", subFeed: "Papers & News Feed", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", subAgents: "🤖 Portal Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Fetches new wearable-LLM, longitudinal & EEG papers weekly, summarizes LILA fit, and updates the Feed.", ag3s: "13 items indexed in Feed", viewFeedBtn: "Open Papers Feed →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "Team Research & Progress Board (by LILA-X Branch)", progSub: "Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All Branches", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
         rqLabel: "v1 RQ:",
         rqLeft: "CI-Gated Agent + Personal Model",
         rqMid: "Passive / Ungated",
@@ -1122,7 +1154,7 @@
         tabPlatform: "3. 基盤・ハード図",
         tabPilots: "4. 実証・計画",
         tabVideos: "5. 動画 (4本)",
-        tabFigures: "6. 図版集 (5枚)", tabProgress: "4. 進捗・論文", subProj: "研究進捗", subFeed: "最新論文・ニュース", subAgents: "🤖 Portal Agents", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "arXiv等からウェアラブルLLM・縦断・脳波論文を自動取得し、フィードを更新します。", ag3s: "6本の論文・API情報を登録済み", viewFeedBtn: "論文フィードへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
+        tabFigures: "6. 図版集 (5枚)", tabProgress: "4. 進捗・論文", subProj: "研究進捗", subFeed: "最新論文・ニュース", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", subAgents: "🤖 Portal Agents", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "arXiv等からウェアラブルLLM・縦断・脳波論文を自動取得し、フィードを更新します。", ag3s: "6本の論文・API情報を登録済み", viewFeedBtn: "論文フィードへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
         rqLabel: "v1 問い:",
         rqLeft: "CIゲートAgent + 個人モデル",
         rqMid: "受動 / ゲートなし",
@@ -1173,7 +1205,7 @@
         tabPlatform: "3. 平台与硬件图",
         tabPilots: "4. 试点与路线",
         tabVideos: "5. 演示视频 (4)",
-        tabFigures: "6. 原图图库 (5)", tabProgress: "4. 团队与论文", subProj: "项目进展", subFeed: "论文与时事资讯", subAgents: "🤖 Portal Agents (运维中枢)", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周定时抓取 arXiv / ACL / CHI 的可穿戴、纵向建模与脑波论文，自动写入资讯流。", ag3s: "已收录 12 条文献与工具动态", viewFeedBtn: "进入论文资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
+        tabFigures: "6. 原图图库 (5)", tabProgress: "4. 团队与论文", subProj: "项目进展", subFeed: "论文与时事资讯", subAssets: "📦 数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", subAgents: "🤖 Portal Agents (运维中枢)", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周定时抓取 arXiv / ACL / CHI 的可穿戴、纵向建模与脑波论文，自动写入资讯流。", ag3s: "已收录 13 条文献与工具动态", viewFeedBtn: "进入论文资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
         rqLabel: "v1 问题:",
         rqLeft: "置信度门控 Agent + 个体模型",
         rqMid: "被动模型 / 无门控",
@@ -1499,14 +1531,57 @@
 
     const DEFAULT_FEED = [
       {
+            "id": "fd-self-evolving",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2025-07-28",
+            "by": {
+                  "en": "GitHub · CharlesQ9 (1.4k★)",
+                  "ja": "GitHub · CharlesQ9 (1.4k★)",
+                  "zh": "GitHub · CharlesQ9 (1.4k★)"
+            },
+            "authors": "Huan-ang Gao, Jiahao Qiu, Cheng Qian, Heng Ji, Mengdi Wang et al.",
+            "arxivId": "2507.21046",
+            "title": "A Survey of Self-Evolving Agents: On Path to Artificial Super Intelligence",
+            "url": "https://github.com/CharlesQ9/Self-Evolving-Agents",
+            "note": {
+                  "en": "Proposes a What / When / How taxonomy for self-evolving agents (Model, Memory, Policy, Tool, Architecture; Intra/Inter-test-time), closely aligning with LILA's dual-loop design while LILA adds quality-gated longitudinal updates.",
+                  "ja": "自己進化エージェントの What / When / How の3軸分類を体系化。LILAの二層ループと高く共鳴し、LILAは不完全な縦断データに対する品質ゲート更新を補完します。",
+                  "zh": "提出 What / When / How 三维自进化智能体分类法（Model/Memory/Policy/Tool/Architecture；Intra/Inter-test-time），与 LILA 双层闭环高度共振；LILA 进一步补足了不完美纵向人体数据下的质量门控与安全审批。"
+            },
+            "lilaDims": {
+                  "evolve": "Memory + Policy + Tool + Arch",
+                  "layer": "Both",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
             "id": "fd-kimi-sci",
             "type": "News",
             "tag": "Core",
             "date": "2026-12-02",
-            "by": "马建华老师推荐 · Moonshot AI",
-            "title": "Kimi for Science 科研支持计划开放申请（最高 15 万元 API 额度）",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Moonshot AI",
+                  "ja": "馬先生推薦 · Moonshot AI",
+                  "zh": "马建华老师推荐 · Moonshot AI"
+            },
+            "title": {
+                  "en": "Kimi for Science Research Support Program (Up to ¥150k API Credits)",
+                  "ja": "Kimi for Science 研究支援プログラム公募（最大15万元API枠）",
+                  "zh": "Kimi for Science 科研支持计划开放申请（最高 15 万元 API 额度）"
+            },
             "url": "https://www.kimi.com/news/kimi-for-science-program",
-            "note": "面向自然科学与交叉学科科研人员开放，入选可获最高 15 万元 Kimi API 额度（约 70 亿 tokens）与技术支持；首期截止 2026-12-08。适合接入 LILA 论文摘要与周报工作流。",
+            "note": {
+                  "en": "Open to natural sciences & interdisciplinary researchers with up to ¥150k Kimi API credits (~7B tokens) and technical support; Round 1 deadline Dec 8, 2026. Ideal for powering LILA paper digests.",
+                  "ja": "自然科学・学際分野の研究者向けに最大15万元相当（約70億トークン）のAPI枠と技術支援を提供（第1期締切：2026-12-08）。LILAの論文要約・週報自動化に活用可能。",
+                  "zh": "面向自然科学与交叉学科科研人员开放，入选可获最高 15 万元 Kimi API 额度（约 70 亿 tokens）与技术支持；首期截止 2026-12-08。适合接入 LILA 论文摘要与周报工作流。"
+            },
+            "lilaDims": {
+                  "evolve": "Foundation API",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
             "locked": true
       },
       {
@@ -1514,12 +1589,25 @@
             "type": "Paper",
             "tag": "LILA-H",
             "date": "2026-11-05",
-            "by": "马建华老师推荐 · Google Research",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Google Research",
+                  "ja": "馬先生推薦 · Google Research",
+                  "zh": "马建华老师推荐 · Google Research"
+            },
             "authors": "Esmaeilpour et al. (Google Research)",
             "arxivId": "2611.08568",
             "title": "Personalized coaching via coachable health age and counterfactual wearable trajectories (SensorWM)",
             "url": "https://www.nature.com/articles/s41746-026-03433-4",
-            "note": "提出可干预健康年龄（Coachable Health Age）与可穿戴世界模型（SensorWM），结合纵向可穿戴追踪与反事实行为轨迹推演（12周 What-if 模拟）实现个性化健康指导。",
+            "note": {
+                  "en": "Introduces Coachable Health Age and SensorWM, an action-conditioned wearable world model simulating 12-week counterfactual behavioral trajectories for personalized health coaching.",
+                  "ja": "介入可能な健康年齢（Coachable Health Age）とウェアラブル世界モデル（SensorWM）を提案し、12週間の反事実行動シミュレーションによる個別コーチングを実現。",
+                  "zh": "提出可干预健康年龄（Coachable Health Age）与可穿戴世界模型（SensorWM），结合纵向可穿戴追踪与反事实行为轨迹推演（12周 What-if 模拟）实现个性化健康指导。"
+            },
+            "lilaDims": {
+                  "evolve": "World Model + Memory",
+                  "layer": "Individual",
+                  "handlesImperfect": true
+            },
             "locked": true
       },
       {
@@ -1527,11 +1615,24 @@
             "type": "Paper",
             "tag": "LILA-S",
             "date": "2026-11-25",
-            "by": "马建华老师推荐 · Nature Communications",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Nature Communications",
+                  "ja": "馬先生推薦 · Nature Communications",
+                  "zh": "马建华老师推荐 · Nature Communications"
+            },
             "authors": "USC Sleep & ECE Team",
             "title": "LRIA: AI framework rapidly estimates sleep apnea severity using 10-minute physiological snapshots",
             "url": "https://www.icthealth.org/news/ai-assesses-sleep-apnea-using-just-ten-minutes-of-data",
-            "note": "《自然·通讯》2026：仅用 10 分钟多通道生理信号提取长程互依耦合矩阵（LRIA），在超 3.5 万人的 5 个队列中准确评估阻塞性睡眠呼吸暂停严重程度（AUROC > 0.91）。",
+            "note": {
+                  "en": "Nature Communications (2026): Extracts Long-Range Interdependencies Aware (LRIA) coupling matrices from just 10-minute multi-channel signals to assess sleep apnea severity across 5 cohorts (n>35,000, AUROC > 0.91).",
+                  "ja": "Nature Communications (2026)：わずか10分間の多チャネル生体信号から長距離相互依存結合行列（LRIA）を抽出し、5コホート（3.5万人超）で睡眠時無呼吸の重症度を評価（AUROC > 0.91）。",
+                  "zh": "《自然·通讯》2026：仅用 10 分钟多通道生理信号提取长程互依耦合矩阵（LRIA），在超 3.5 万人的 5 个队列中准确评估阻塞性睡眠呼吸暂停严重程度（AUROC > 0.91）。"
+            },
+            "lilaDims": {
+                  "evolve": "Signal Model",
+                  "layer": "Individual",
+                  "handlesImperfect": true
+            },
             "locked": true
       },
       {
@@ -1539,11 +1640,24 @@
             "type": "Paper",
             "tag": "LILA-H",
             "date": "2026-10-21",
-            "by": "马建华老师推荐 · Nature (Google)",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Nature (Google)",
+                  "ja": "馬先生推薦 · Nature (Google)",
+                  "zh": "马建华老师推荐 · Nature (Google)"
+            },
             "authors": "A. Ali Heydari, Ken Gu, Xuhai Orson Xu et al.",
             "title": "The Anatomy of a Personal Health Agent (Nature 2026)",
             "url": "https://www.nature.com/articles/s41586-026-11161-8",
-            "note": "正式发表于 Nature（659, 197–207）：将个人健康智能体拆解为 Data Science、Domain Expert、Health Coach 三个专精智能体，并在 11 项基准任务与超 1,100 小时人工评估中验证。",
+            "note": {
+                  "en": "Published in Nature (659, 197–207): Decomposes a personal health agent into Data Science, Domain Expert, and Health Coach sub-agents, evaluated across 11 benchmark tasks and >1,100 hours of human evaluation.",
+                  "ja": "Nature（659, 197–207）掲載：個人健康エージェントをデータ科学・領域専門家・健康コーチの3体に分解し、11ベンチマークと1,100時間超の人間評価で検証。",
+                  "zh": "正式发表于 Nature（659, 197–207）：将个人健康智能体拆解为 Data Science、Domain Expert、Health Coach 三个专精智能体，并在 11 项基准任务与超 1,100 小时人工评估中验证。"
+            },
+            "lilaDims": {
+                  "evolve": "Multi-Agent + Tool",
+                  "layer": "Individual",
+                  "handlesImperfect": false
+            },
             "locked": true
       },
       {
@@ -1551,11 +1665,24 @@
             "type": "Paper",
             "tag": "LILA-H",
             "date": "2026-09-01",
-            "by": "马建华老师推荐 · Nature Sensors",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Nature Sensors",
+                  "ja": "馬先生推薦 · Nature Sensors",
+                  "zh": "马建华老师推荐 · Nature Sensors"
+            },
             "authors": "Rory Lambe, David Burke, Cailbhe Doherty et al.",
             "title": "Promise, proof and practice: how to realize the clinical value of consumer wearables",
             "url": "https://doi.org/10.1038/s44460-026-00121-4",
-            "note": "Nature Sensors (2026) 1, 847–850：剖析消费级可穿戴设备在医疗转化中的“临床集成僵局”，提出从数据验证到临床决策的 V3 三阶段验证转化管道。",
+            "note": {
+                  "en": "Nature Sensors (2026) 1, 847–850: Analyzes the clinical integration impasse of consumer wearables and proposes a V3 verification-to-clinical-decision translation pipeline.",
+                  "ja": "Nature Sensors (2026) 1, 847–850：民生用ウェアラブルの「臨床統合の行き詰まり」を分析し、V3検証から臨床意思決定への変換パイプラインを提案。",
+                  "zh": "Nature Sensors (2026) 1, 847–850：剖析消费级可穿戴设备在医疗转化中的“临床集成僵局”，提出从数据验证到临床决策的 V3 三阶段验证转化管道。"
+            },
+            "lilaDims": {
+                  "evolve": "Evaluation / Governance",
+                  "layer": "System",
+                  "handlesImperfect": true
+            },
             "locked": true
       },
       {
@@ -1563,11 +1690,24 @@
             "type": "Paper",
             "tag": "LILA-S",
             "date": "2026-01-06",
-            "by": "马建华老师推荐 · Nature Medicine",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Nature Medicine",
+                  "ja": "馬先生推薦 · Nature Medicine",
+                  "zh": "马建华老师推荐 · Nature Medicine"
+            },
             "authors": "Stanford Medicine (Emmanuel Mignot, James Zou et al.)",
             "title": "SleepFM: A multimodal sleep foundation model for disease prediction",
             "url": "https://pubmed.ncbi.nlm.nih.gov/41495409/",
-            "note": "斯坦福团队发表于 Nature Medicine：基于 6.5 万名参与者近 60 万小时 PSG 睡眠记录训练的基座模型，单晚睡眠即可预测 130 余种未来疾病风险（C-Index ≥ 0.75）。",
+            "note": {
+                  "en": "Stanford Medicine (Nature Medicine): Multimodal foundation model trained on ~600,000 hours of PSG recordings from 65,000 participants, predicting 130+ future disease risks from a single night of sleep (C-Index ≥ 0.75).",
+                  "ja": "スタンフォード大（Nature Medicine）：6.5万人・約60万時間のPSG睡眠記録で学習した基盤モデル。1晩の睡眠データから130以上の疾患リスクを予測（C-Index ≥ 0.75）。",
+                  "zh": "斯坦福团队发表于 Nature Medicine：基于 6.5 万名参与者近 60 万小时 PSG 睡眠记录训练的基座模型，单晚睡眠即可预测 130 余种未来疾病风险（C-Index ≥ 0.75）。"
+            },
+            "lilaDims": {
+                  "evolve": "Foundation Model",
+                  "layer": "Individual",
+                  "handlesImperfect": true
+            },
             "locked": true
       },
       {
@@ -1575,11 +1715,24 @@
             "type": "Paper",
             "tag": "LILA-H",
             "date": "2025-12-15",
-            "by": "马建华老师推荐 · Google Research",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Google Research",
+                  "ja": "馬先生推薦 · Google Research",
+                  "zh": "马建华老师推荐 · Google Research"
+            },
             "authors": "Google Research (AI-PPG-ACC-HTN)",
             "title": "Opportunistically Detecting Signs of Hypertension on a Consumer Smartwatch",
             "url": "https://www.medrxiv.org/content/10.64898/2025.12.10.25341972v1.full.pdf",
-            "note": "Google 基于 Pixel Watch 3 的 PPG 与加速度计波形做自监督预训练并跨天聚合，实现无需袖带与标定的机会性高血压筛查。",
+            "note": {
+                  "en": "Google Research: Self-supervised pretraining on Pixel Watch 3 PPG & accelerometer waveforms with multi-day longitudinal aggregation for cuffless, calibration-free opportunistic hypertension screening.",
+                  "ja": "Google Research：Pixel Watch 3のPPGと加速度波形の自己教師あり事前学習＋複数日集約により、カフ・校正不要の機会的高血圧スクリーニングを実現。",
+                  "zh": "Google 基于 Pixel Watch 3 的 PPG 与加速度计波形做自监督预训练并跨天聚合，实现无需袖带与标定的机会性高血压筛查。"
+            },
+            "lilaDims": {
+                  "evolve": "Longitudinal Aggregation",
+                  "layer": "Individual",
+                  "handlesImperfect": true
+            },
             "locked": true
       },
       {
@@ -1591,6 +1744,11 @@
             "title": "Open Wearables & Smartwatch APIs (Polar AccessLink)",
             "url": "https://github.com/the-momentum/open-wearables",
             "note": "MIT self-hosted wearable data API + MCP server; Polar AccessLink (OAuth) is the top v1 choice after Fitbit Web API switch-off.",
+            "lilaDims": {
+                  "evolve": "Tool / MCP",
+                  "layer": "System",
+                  "handlesImperfect": true
+            },
             "locked": true
       },
       {
@@ -1603,6 +1761,11 @@
             "title": "AskWearables: Computed, Minimum-Necessary Context for Wearable Agents",
             "url": "https://arxiv.org/abs/2611.36646",
             "note": "Policy-gated broker turning questions into typed queries with per-agent grants & hash-chained receipts; directly relevant to LILA MCP.",
+            "lilaDims": {
+                  "evolve": "Policy + Governance",
+                  "layer": "System",
+                  "handlesImperfect": true
+            },
             "locked": true
       },
       {
@@ -1614,6 +1777,11 @@
             "title": "HiMe (EMNLP 2026 Demo) · Self-Hosted Personal Agent Platform",
             "url": "https://aclanthology.org/2026.emnlp-demos.9/",
             "note": "Real-time self-hosted wearable agent with DB-first design & local models; lacks study packs & confidence-gated check-ins.",
+            "lilaDims": {
+                  "evolve": "Memory + Tool",
+                  "layer": "Individual",
+                  "handlesImperfect": false
+            },
             "locked": true
       },
       {
@@ -1626,6 +1794,11 @@
             "title": "SAGE (CHI EA 2026) · Sensor-Augmented Grounding Engine for Sleep Care",
             "url": "https://arxiv.org/abs/2604.16342",
             "note": "Normalizes wearable sleep/physio data into queryable time-series with selective baseline-deviation alerts.",
+            "lilaDims": {
+                  "evolve": "Context Grounding",
+                  "layer": "Individual",
+                  "handlesImperfect": true
+            },
             "locked": true
       },
       {
@@ -1638,7 +1811,95 @@
             "title": "PHIA (2024) · Personal Health Insights Agent",
             "url": "https://arxiv.org/abs/2406.06464",
             "note": "Early ReAct + Python code-gen agent over wearable data; lacks LILA's quality/CI propagation and formal study packs.",
+            "lilaDims": {
+                  "evolve": "Tool / Code-Gen",
+                  "layer": "Individual",
+                  "handlesImperfect": false
+            },
             "locked": true
+      }
+];
+
+    const DEFAULT_ASSETS = [
+      {
+            "id": "ast-lifesnaps",
+            "category": "Dataset",
+            "branch": "LILA-S",
+            "name": "LifeSnaps Fitbit Multimodal Dataset",
+            "location": "Lab NAS / datasets/lifesnaps/ (Public Zenodo)",
+            "owner": "S1 Sleep Pilot",
+            "status": "Ready",
+            "note": "Multi-month Fitbit sleep, HRV, steps & EMA mood/stress survey records; ideal for longitudinal missingness & baseline shift tests."
+      },
+      {
+            "id": "ast-tiles",
+            "category": "Dataset",
+            "branch": "LILA-E",
+            "name": "TILES-2018 Hospital Worker Dataset",
+            "location": "Lab NAS / datasets/tiles-2018/",
+            "owner": "LILA-E / LILA-H",
+            "status": "Ready",
+            "note": "10-week longitudinal wearable + ambient + self-report study of hospital staff; supports cross-modal quality & affect modeling."
+      },
+      {
+            "id": "ast-wesad",
+            "category": "Dataset",
+            "branch": "LILA-E",
+            "name": "WESAD (Wearable Stress & Affect)",
+            "location": "Lab NAS / datasets/wesad/",
+            "owner": "S2 Lab Sessions",
+            "status": "Ready",
+            "note": "Synchronized chest (RespiBAN) + wrist (Empatica E4) physiological signals under baseline, stress, and amusement conditions."
+      },
+      {
+            "id": "ast-polar",
+            "category": "Hardware",
+            "branch": "LILA-A",
+            "name": "Polar H10 Chest Strap & AccessLink API",
+            "location": "Lab Cabinet B · BLE + OAuth Pipeline",
+            "owner": "Hardware Team",
+            "status": "In Use",
+            "note": "Gold-standard ECG/HR/RR-interval sensor for S2 weekly lab sessions; paired with Open Wearables MCP ingestion."
+      },
+      {
+            "id": "ast-arduino",
+            "category": "Hardware",
+            "branch": "LILA-E",
+            "name": "Arduino GSR + PPG + Sync Trigger Rig",
+            "location": "Lab Workbench 2 · Arduino Serial",
+            "owner": "S2 Lab Sessions",
+            "status": "In Use",
+            "note": "Custom skin conductance & pulse sensor setup for controlled affect elicitation and artifact-injection benchmarks."
+      },
+      {
+            "id": "ast-watch",
+            "category": "Hardware",
+            "branch": "LILA-S",
+            "name": "Consumer Smartwatch (Sleep / PPG / ACC)",
+            "location": "Participant Take-Home Kit (S1)",
+            "owner": "S1 Sleep Pilot",
+            "status": "Ready",
+            "note": "Multi-week home sleep & daily activity collection with expected real-world non-wear gaps and charging dropouts."
+      },
+      {
+            "id": "ast-eeg",
+            "category": "Hardware",
+            "branch": "LILA-B",
+            "name": "Portable EEG & Neural Signal Kit",
+            "location": "Lab Cabinet A · LILA-B Bench",
+            "owner": "LILA-B / LILA-C",
+            "status": "Standby",
+            "note": "Supports exploratory brain/cognitive workload sessions and cross-checking wearable sleep/stress representations."
+      },
+      {
+            "id": "ast-portal",
+            "category": "Code/Infra",
+            "branch": "Core",
+            "name": "LILA Research Portal & Automation Suite",
+            "location": "github.com/lifeiwang678-create/lila-portal",
+            "owner": "Portal Maintainers",
+            "status": "Active",
+            "note": "GitHub Pages + zero-key GitHub Actions (ops-check, paper-scout, weekly-digest, eval-replay) with PR human approval."
       }
 ];
     function loadFeed() {
@@ -1654,12 +1915,16 @@
     function saveFeed(list) {
       try { localStorage.setItem("lila_research_feed_v1", JSON.stringify(list)); } catch (e) {}
     }
+    function tVal(v) {
+      if (v && typeof v === "object") return v[state.lang] || v.en || v.zh || v.ja || "";
+      return v || "";
+    }
     function makeBibtex(item) {
       const yr = (item.date || "2026").slice(0, 4);
       const key = (item.id || "lila").replace(/[^a-zA-Z0-9]/g, "") + yr;
-      const author = item.authors || item.by || "LILA Reference";
+      const author = item.authors || tVal(item.by) || "LILA Reference";
       const eprint = item.arxivId ? `\n  eprint={${item.arxivId}},\n  archivePrefix={arXiv},` : "";
-      return `@misc{${key},\n  title={${item.title}},\n  author={${author}},\n  year={${yr}},${eprint}\n  url={${item.url || ""}}\n}`;
+      return `@misc{${key},\n  title={${tVal(item.title)}},\n  author={${author}},\n  year={${yr}},${eprint}\n  url={${item.url || ""}}\n}`;
     }
     function renderFeed() {
       const box = document.getElementById("feed-list");
@@ -1670,7 +1935,7 @@
       const list = state.feed.filter(x => {
         if (state.feedFilter !== "ALL" && x.type !== state.feedFilter) return false;
         if (!fq) return true;
-        return `${x.title} ${x.note} ${x.tag} ${x.by} ${x.authors || ""}`.toLowerCase().includes(fq);
+        return `${tVal(x.title)} ${tVal(x.note)} ${x.tag} ${tVal(x.by)} ${x.authors || ""}`.toLowerCase().includes(fq);
       });
       if (list.length === 0) {
         box.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-8">No matching items found.</div>`;
@@ -1691,11 +1956,11 @@
               </div>
               <span class="text-[10px] font-semibold text-slate-400">${item.date}</span>
             </div>
-            <div class="text-sm font-extrabold text-slate-900 leading-snug">${item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 hover:underline transition">${item.title} ↗</a>` : item.title}</div>
-            <p class="text-xs text-slate-600">${item.note}</p>
+            <div class="text-sm font-extrabold text-slate-900 leading-snug">${item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 hover:underline transition">${tVal(item.title)} ↗</a>` : tVal(item.title)}</div>
+            <p class="text-xs text-slate-600">${tVal(item.note)}</p>
           </div>
           <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px] text-slate-500 gap-2">
-            <span class="truncate">📌 ${item.by}${delBtn}</span>
+            <span class="truncate">📌 ${tVal(item.by)}${delBtn}</span>
             <div class="flex items-center gap-2 shrink-0">${bibBtn}${linkHtml}</div>
           </div>
         `;
@@ -1708,6 +1973,37 @@
         btn.textContent = "✓ Copied";
         setTimeout(() => { btn.textContent = "📋 BibTeX"; }, 1400);
       }));
+      const tbody = document.getElementById("feed-matrix-body");
+      if (tbody) {
+        tbody.innerHTML = list.map(item => {
+          const d = item.lilaDims || {};
+          const impBadge = d.handlesImperfect
+            ? `<span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-bold">✓ Yes</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-semibold">— Gap</span>`;
+          const titleCell = item.url
+            ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 hover:underline">${tVal(item.title)} ↗</a>`
+            : `<span class="font-bold text-slate-900">${tVal(item.title)}</span>`;
+          return `<tr class="hover:bg-slate-50">
+            <td class="p-3 max-w-xs">${titleCell}<div class="text-[10px] text-slate-400 mt-0.5">${item.date} · ${tVal(item.by)}</div></td>
+            <td class="p-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-slate-100 font-bold text-slate-700">${item.tag}</span></td>
+            <td class="p-3 whitespace-nowrap text-slate-700">${d.evolve || item.type}</td>
+            <td class="p-3 whitespace-nowrap text-slate-700">${d.layer || "—"}</td>
+            <td class="p-3 whitespace-nowrap">${impBadge}</td>
+            <td class="p-3 text-slate-600 max-w-sm">${tVal(item.note)}</td>
+          </tr>`;
+        }).join("");
+      }
+      const cardsBtn = document.getElementById("feed-view-cards");
+      const matBtn = document.getElementById("feed-view-matrix");
+      const listEl = document.getElementById("feed-list");
+      const matEl = document.getElementById("feed-matrix");
+      if (cardsBtn && matBtn && listEl && matEl) {
+        const isMat = state.feedView === "matrix";
+        listEl.classList.toggle("hidden", isMat);
+        matEl.classList.toggle("hidden", !isMat);
+        cardsBtn.className = !isMat ? "px-2.5 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm" : "px-2.5 py-1 rounded-md text-xs font-bold text-slate-600";
+        matBtn.className = isMat ? "px-2.5 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm" : "px-2.5 py-1 rounded-md text-xs font-bold text-slate-600";
+      }
       document.querySelectorAll(".del-feed-btn").forEach(btn => btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-del-feed");
         state.feed = state.feed.filter(x => x.id !== id);
@@ -1721,6 +2017,37 @@
       });
     }
 
+
+    function renderAssets() {
+      const box = document.getElementById("assets-list");
+      if (!box) return;
+      const list = state.assetFilter === "ALL" ? state.assets : state.assets.filter(a => a.category === state.assetFilter);
+      box.innerHTML = list.map(a => {
+        const badgeCls = a.category === "Dataset" ? "bg-blue-100 text-blue-800" : (a.category === "Hardware" ? "bg-amber-100 text-amber-800" : "bg-teal-100 text-teal-800");
+        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-2">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${badgeCls}">${a.category}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${a.branch}</span>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${a.status}</span>
+            </div>
+            <div class="text-sm font-extrabold text-slate-900">${a.name}</div>
+            <p class="text-xs text-slate-600">${a.note}</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px] text-slate-500">
+            <span class="font-mono text-[10px] bg-slate-100 px-1.5 py-0.5 rounded">${a.location}</span>
+            <span>👤 ${a.owner}</span>
+          </div>
+        </div>`;
+      }).join("");
+      document.querySelectorAll(".asset-filter-btn").forEach(btn => {
+        const active = btn.getAttribute("data-atype") === state.assetFilter;
+        btn.classList.toggle("ring-2", active);
+        btn.classList.toggle("ring-slate-900", active);
+      });
+    }
     function renderSubOv() {
       const isLoop = state.subOv === "loop";
       document.getElementById("ov-panel-loop").classList.toggle("hidden", !isLoop);
@@ -1780,8 +2107,13 @@
         }
       });
       state.feed.forEach(f => {
-        if (!q || (f.title + " " + f.note + " " + f.tag).toLowerCase().includes(q)) {
-          hits.push({ title: f.title, desc: f.note, type: f.type, url: f.url, fn: () => { state.t7Sub = "feed"; renderT7Subtab(); } });
+        if (!q || (tVal(f.title) + " " + tVal(f.note) + " " + f.tag).toLowerCase().includes(q)) {
+          hits.push({ title: tVal(f.title), desc: tVal(f.note), type: f.type, url: f.url, fn: () => { state.t7Sub = "feed"; renderT7Subtab(); } });
+        }
+      });
+      state.assets.forEach(a => {
+        if (!q || (a.name + " " + a.note + " " + a.location + " " + a.branch + " " + a.category).toLowerCase().includes(q)) {
+          hits.push({ title: `${a.name} (${a.location})`, desc: a.note, type: a.category, fn: () => { state.assetFilter = "ALL"; state.t7Sub = "assets"; renderT7Subtab(); renderAssets(); } });
         }
       });
 
@@ -1805,13 +2137,16 @@
     function renderT7Subtab() {
       const isProj = state.t7Sub === "projects";
       const isFeed = state.t7Sub === "feed";
+      const isAst = state.t7Sub === "assets";
       const isAg = state.t7Sub === "agents";
       document.getElementById("t7-panel-projects").classList.toggle("hidden", !isProj);
       document.getElementById("t7-panel-feed").classList.toggle("hidden", !isFeed);
+      document.getElementById("t7-panel-assets").classList.toggle("hidden", !isAst);
       document.getElementById("t7-panel-agents").classList.toggle("hidden", !isAg);
       document.getElementById("open-add-prog-btn").classList.toggle("hidden", !isProj);
       document.getElementById("gen-report-btn").classList.toggle("hidden", !isProj);
       document.getElementById("open-add-feed-btn").classList.toggle("hidden", !isFeed);
+      if (isAst) renderAssets();
       if (isAg) runAgentQuery();
       document.querySelectorAll(".t7-sub-btn").forEach(btn => {
         const active = btn.getAttribute("data-sub") === state.t7Sub;
@@ -1820,7 +2155,7 @@
           : "t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900";
       });
     }
-    let state = { lang: "en", subOv: "loop", subHow: "sam", subBuild: "plat", t7Sub: "projects", feedFilter: "ALL", feed: loadFeed(), branchFilter: "ALL", projects: loadProjects(), hw: "desktop", rm: "F0", pillar: "L", tab: "overview", autonomy: "L2", reply: "off", layer: "agents", path: "all", ovStep: null, figIdx: 0, spotIdx: 0, tourTimer: null };
+    let state = { lang: "en", subOv: "loop", subHow: "sam", subBuild: "plat", t7Sub: "projects", feedFilter: "ALL", feedView: "cards", feed: loadFeed(), assetFilter: "ALL", assets: DEFAULT_ASSETS.slice(), branchFilter: "ALL", projects: loadProjects(), hw: "desktop", rm: "F0", pillar: "L", tab: "overview", autonomy: "L2", reply: "off", layer: "agents", path: "all", ovStep: null, figIdx: 0, spotIdx: 0, tourTimer: null };
 
     function applyLanguage() {
       const dict = I18N[state.lang];
@@ -2363,10 +2698,11 @@
 
     async function syncRemotePortalData() {
       try {
-        const [projRes, feedRes, opsRes] = await Promise.all([
+        const [projRes, feedRes, opsRes, astRes] = await Promise.all([
           fetch("./data/projects.json", { cache: "no-store" }),
           fetch("./data/feed.json", { cache: "no-store" }),
-          fetch("./data/ops_status.json", { cache: "no-store" })
+          fetch("./data/ops_status.json", { cache: "no-store" }),
+          fetch("./data/assets.json", { cache: "no-store" })
         ]);
         let changed = false;
         if (projRes.ok) {
@@ -2394,14 +2730,23 @@
             const brokenCount = Array.isArray(ops.broken_links) ? ops.broken_links.length : 0;
             const activeCount = Array.isArray(ops.active_branches) ? ops.active_branches.length : 0;
             const dateStr = (ops.last_checked || "").slice(0, 10);
+            const ev = ops.eval_metrics ? ` · Replay ${ops.eval_metrics.passed}/${ops.eval_metrics.total} (${ops.eval_metrics.accuracy}%)` : "";
             st.textContent = state.lang === "zh"
-              ? `✓ 最近巡检 (${dateStr})：${ops.total_links} 条链接（${brokenCount} 失效）· ${activeCount}/6 分支活跃`
-              : `✓ Last check (${dateStr}): ${brokenCount} broken / ${ops.total_links} links · ${activeCount}/6 branches active`;
+              ? `✓ 最近巡检 (${dateStr})：${ops.total_links} 条链接（${brokenCount} 失效）· ${activeCount}/6 分支活跃${ev}`
+              : `✓ Last check (${dateStr}): ${brokenCount} broken / ${ops.total_links} links · ${activeCount}/6 branches active${ev}`;
+          }
+        }
+        if (astRes && astRes.ok) {
+          const remoteAst = await astRes.json();
+          if (Array.isArray(remoteAst) && remoteAst.length) {
+            state.assets = remoteAst;
+            changed = true;
           }
         }
         if (changed) {
           renderProgressBoard();
           renderFeed();
+          renderAssets();
           runAgentQuery();
         }
       } catch (e) {
@@ -2447,6 +2792,31 @@
         setTimeout(() => { copyWechatBtn.textContent = "Copy WeChat Summary"; }, 1500);
       });
     }
+
+
+    const fvCards = document.getElementById("feed-view-cards");
+    const fvMatrix = document.getElementById("feed-view-matrix");
+    if (fvCards && fvMatrix) {
+      fvCards.addEventListener("click", () => { state.feedView = "cards"; renderFeed(); });
+      fvMatrix.addEventListener("click", () => { state.feedView = "matrix"; renderFeed(); });
+    }
+    const expMatBtn = document.getElementById("export-matrix-btn");
+    if (expMatBtn) {
+      expMatBtn.addEventListener("click", () => {
+        const rows = ["| Work | Branch | What Evolves | Layer | Handles Imperfect (I)? | Link |", "|---|---|---|---|---|---|"];
+        state.feed.forEach(item => {
+          const d = item.lilaDims || {};
+          rows.push(`| ${tVal(item.title).replace(/\|/g, "/")} | ${item.tag} | ${d.evolve || item.type} | ${d.layer || "—"} | ${d.handlesImperfect ? "Yes" : "Gap"} | ${item.url || ""} |`);
+        });
+        if (navigator.clipboard) navigator.clipboard.writeText(rows.join("\n"));
+        expMatBtn.textContent = "✓ Copied .md";
+        setTimeout(() => { expMatBtn.textContent = "Copy Matrix (.md)"; }, 1500);
+      });
+    }
+    document.querySelectorAll(".asset-filter-btn").forEach(btn => btn.addEventListener("click", () => {
+      state.assetFilter = btn.getAttribute("data-atype");
+      renderAssets();
+    }));
 
     applyLanguage();
     renderPathFilter();

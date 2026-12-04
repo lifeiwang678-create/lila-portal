@@ -1,0 +1,31 @@
+name: LILA Offline Eval Replay
+
+on:
+  pull_request:
+    paths:
+      - "scripts/paper_scout.py"
+      - "data/eval_traces.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  eval-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run offline replay evaluation
+        run: python3 scripts/eval_replay.py
+      - name: Update ops_status.json on manual run
+        if: github.event_name == 'workflow_dispatch'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore: update offline replay eval metrics"
+          title: "Eval Replay: Update paper scout benchmark metrics"
+          body: "Automated offline replay check over data/eval_traces.json."
+          branch: bot/eval-replay

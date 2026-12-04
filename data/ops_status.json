@@ -12,5 +12,11 @@
     "LILA-E",
     "LILA-C",
     "LILA-B"
-  ]
+  ],
+  "eval_metrics": {
+    "last_replay": "2026-12-04T04:50:37Z",
+    "passed": 6,
+    "total": 6,
+    "accuracy": 100.0
+  }
 }

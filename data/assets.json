@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ast-lifesnaps",
+    "category": "Dataset",
+    "branch": "LILA-S",
+    "name": "LifeSnaps Fitbit Multimodal Dataset",
+    "location": "Lab NAS / datasets/lifesnaps/ (Public Zenodo)",
+    "owner": "S1 Sleep Pilot",
+    "status": "Ready",
+    "note": "Multi-month Fitbit sleep, HRV, steps & EMA mood/stress survey records; ideal for longitudinal missingness & baseline shift tests."
+  },
+  {
+    "id": "ast-tiles",
+    "category": "Dataset",
+    "branch": "LILA-E",
+    "name": "TILES-2018 Hospital Worker Dataset",
+    "location": "Lab NAS / datasets/tiles-2018/",
+    "owner": "LILA-E / LILA-H",
+    "status": "Ready",
+    "note": "10-week longitudinal wearable + ambient + self-report study of hospital staff; supports cross-modal quality & affect modeling."
+  },
+  {
+    "id": "ast-wesad",
+    "category": "Dataset",
+    "branch": "LILA-E",
+    "name": "WESAD (Wearable Stress & Affect)",
+    "location": "Lab NAS / datasets/wesad/",
+    "owner": "S2 Lab Sessions",
+    "status": "Ready",
+    "note": "Synchronized chest (RespiBAN) + wrist (Empatica E4) physiological signals under baseline, stress, and amusement conditions."
+  },
+  {
+    "id": "ast-polar",
+    "category": "Hardware",
+    "branch": "LILA-A",
+    "name": "Polar H10 Chest Strap & AccessLink API",
+    "location": "Lab Cabinet B · BLE + OAuth Pipeline",
+    "owner": "Hardware Team",
+    "status": "In Use",
+    "note": "Gold-standard ECG/HR/RR-interval sensor for S2 weekly lab sessions; paired with Open Wearables MCP ingestion."
+  },
+  {
+    "id": "ast-arduino",
+    "category": "Hardware",
+    "branch": "LILA-E",
+    "name": "Arduino GSR + PPG + Sync Trigger Rig",
+    "location": "Lab Workbench 2 · Arduino Serial",
+    "owner": "S2 Lab Sessions",
+    "status": "In Use",
+    "note": "Custom skin conductance & pulse sensor setup for controlled affect elicitation and artifact-injection benchmarks."
+  },
+  {
+    "id": "ast-watch",
+    "category": "Hardware",
+    "branch": "LILA-S",
+    "name": "Consumer Smartwatch (Sleep / PPG / ACC)",
+    "location": "Participant Take-Home Kit (S1)",
+    "owner": "S1 Sleep Pilot",
+    "status": "Ready",
+    "note": "Multi-week home sleep & daily activity collection with expected real-world non-wear gaps and charging dropouts."
+  },
+  {
+    "id": "ast-eeg",
+    "category": "Hardware",
+    "branch": "LILA-B",
+    "name": "Portable EEG & Neural Signal Kit",
+    "location": "Lab Cabinet A · LILA-B Bench",
+    "owner": "LILA-B / LILA-C",
+    "status": "Standby",
+    "note": "Supports exploratory brain/cognitive workload sessions and cross-checking wearable sleep/stress representations."
+  },
+  {
+    "id": "ast-portal",
+    "category": "Code/Infra",
+    "branch": "Core",
+    "name": "LILA Research Portal & Automation Suite",
+    "location": "github.com/lifeiwang678-create/lila-portal",
+    "owner": "Portal Maintainers",
+    "status": "Active",
+    "note": "GitHub Pages + zero-key GitHub Actions (ops-check, paper-scout, weekly-digest, eval-replay) with PR human approval."
+  }
+]

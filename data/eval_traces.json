@@ -1,0 +1,44 @@
+[
+  {
+    "id": "tr-01",
+    "title": "Longitudinal Wearable Health Agent under Missing Sensor Streams",
+    "summary": "An LLM agent that tracks wearable sleep and heart rate over months and abstains when missingness is high.",
+    "expected_keep": true,
+    "expected_tag": "LILA-S"
+  },
+  {
+    "id": "tr-02",
+    "title": "Uncertainty-Aware EEG Foundation Model for Cognitive Load",
+    "summary": "Longitudinal EEG representation learning with confidence estimation and artifact rejection.",
+    "expected_keep": true,
+    "expected_tag": "LILA-B"
+  },
+  {
+    "id": "tr-03",
+    "title": "Daily Affect and Stress Recognition from Imperfect Wearable Data",
+    "summary": "Personalizing emotion and stress inference from noisy wearable GSR and heart rate variability.",
+    "expected_keep": true,
+    "expected_tag": "LILA-E"
+  },
+  {
+    "id": "tr-04",
+    "title": "Personal Health Agent with Longitudinal Memory and Tool Calling",
+    "summary": "Multi-agent framework for longitudinal health coaching under missing wearable observations.",
+    "expected_keep": true,
+    "expected_tag": "LILA-H"
+  },
+  {
+    "id": "tr-05",
+    "title": "High-Efficiency CMOS Amplifier Design for 5G Millimeter-Wave Antennas",
+    "summary": "Hardware circuit layout optimization for wireless RF front-end modules.",
+    "expected_keep": false,
+    "expected_tag": null
+  },
+  {
+    "id": "tr-06",
+    "title": "Autonomous Drone Path Planning in Dense Urban Wind Fields",
+    "summary": "Aerodynamic trajectory control using model predictive control for quadrotors.",
+    "expected_keep": false,
+    "expected_tag": null
+  }
+]
