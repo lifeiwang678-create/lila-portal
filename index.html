@@ -847,7 +847,7 @@
       </div>
     </section>
 
-  </main>  </main>
+  </main>
 
   <!-- In-Page Figure Lightbox Modal -->
   <div id="fig-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -2160,8 +2160,59 @@
       if (e.target.id === "fig-modal") document.getElementById("fig-modal").classList.add("hidden");
     });
 
+
+    async function syncRemotePortalData() {
+      try {
+        const [projRes, feedRes, opsRes] = await Promise.all([
+          fetch("./data/projects.json", { cache: "no-store" }),
+          fetch("./data/feed.json", { cache: "no-store" }),
+          fetch("./data/ops_status.json", { cache: "no-store" })
+        ]);
+        let changed = false;
+        if (projRes.ok) {
+          const remoteProj = await projRes.json();
+          if (Array.isArray(remoteProj) && remoteProj.length) {
+            const remoteIds = new Set(remoteProj.map(p => p.id));
+            const localExtra = state.projects.filter(p => !p.locked && !remoteIds.has(p.id));
+            state.projects = [...remoteProj, ...localExtra];
+            changed = true;
+          }
+        }
+        if (feedRes.ok) {
+          const remoteFeed = await feedRes.json();
+          if (Array.isArray(remoteFeed) && remoteFeed.length) {
+            const remoteIds = new Set(remoteFeed.map(x => x.id));
+            const localExtra = state.feed.filter(x => !x.locked && !remoteIds.has(x.id));
+            state.feed = [...remoteFeed, ...localExtra];
+            changed = true;
+          }
+        }
+        if (opsRes.ok) {
+          const ops = await opsRes.json();
+          const st = document.getElementById("ops-status");
+          if (st && ops && typeof ops.total_links === "number") {
+            const brokenCount = Array.isArray(ops.broken_links) ? ops.broken_links.length : 0;
+            const activeCount = Array.isArray(ops.active_branches) ? ops.active_branches.length : 0;
+            const dateStr = (ops.last_checked || "").slice(0, 10);
+            st.textContent = state.lang === "zh"
+              ? `✓ 最近巡检 (${dateStr})：${ops.total_links} 条链接（${brokenCount} 失效）· ${activeCount}/6 分支活跃`
+              : `✓ Last check (${dateStr}): ${brokenCount} broken / ${ops.total_links} links · ${activeCount}/6 branches active`;
+          }
+        }
+        if (changed) {
+          renderProgressBoard();
+          renderFeed();
+          runAgentQuery();
+        }
+      } catch (e) {
+        // Offline or file:// preview fallback silently keeps local defaults
+      }
+    }
+
     applyLanguage();
     renderPathFilter();
+    syncRemotePortalData();
+
   </script>
 </body>
 </html>
