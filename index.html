@@ -41,6 +41,7 @@
       </nav>
 
       <div class="flex items-center gap-1.5 shrink-0 order-2 lg:order-3">
+        <button type="button" id="guide-open-btn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition" data-i18n="guideBtn">? Guide</button>
         <button type="button" id="team-share-btn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition" data-i18n="teamBtn">Team Share</button>
         <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
           <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-md text-xs font-bold bg-blue-600 text-white">EN</button>
@@ -317,6 +318,7 @@
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="fig-play-btn" class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">▶ Play Tour</button>
+              <span id="fig-counter" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">1/4</span>
               <span id="fig-spot-title" class="text-sm font-extrabold text-slate-900"></span>
             </div>
             <p id="fig-spot-desc" class="text-xs text-slate-600"></p>
@@ -852,6 +854,7 @@
           <button type="button" data-atype="Dataset" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">Datasets</button>
           <button type="button" data-atype="Hardware" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Hardware</button>
           <button type="button" data-atype="Code/Infra" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">Code / Infra</button>
+          <input type="text" id="asset-search-input" placeholder="Search datasets, NAS paths, hardware..." class="ml-auto w-full sm:w-64 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
         </div>
         <div id="assets-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
@@ -888,6 +891,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px]">
               <span class="text-slate-500" data-i18n="ag2s">Output: Markdown + WeChat summary</span>
               <div class="flex items-center gap-1.5">
+                <a href="https://github.com/lifeiwang678-create/lila-portal/issues/new?template=weekly-update.yml" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Issue ↗</a>
                 <a href="https://github.com/lifeiwang678-create/lila-portal/actions/workflows/weekly-digest.yml" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Actions ↗</a>
                 <button type="button" id="ag-run-rep-btn" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold" data-i18n="genReportBtn2">Generate Report →</button>
               </div>
@@ -1121,6 +1125,18 @@
     </div>
   </div>
 
+
+  <!-- Portal Quick Guide Modal -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 class="text-base font-extrabold text-slate-900" data-i18n="guideModalTitle">📖 LILA Research Portal — Quick Guide</h3>
+        <button type="button" id="guide-modal-close" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700" data-i18n="modalClose">✕ Close</button>
+      </div>
+      <div id="guide-modal-body" class="space-y-3 text-xs text-slate-700 leading-relaxed"></div>
+    </div>
+  </div>
+
   <footer class="border-t border-slate-200 bg-white py-3.5 mt-4">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <div>
@@ -1186,7 +1202,7 @@
         vidSub: "Plays directly from the bundled videos/ folder; or click \"Load .mp4\" to preview a local file.",
         figTitle: "LILA Concept & Mechanism Figures (Click to zoom)",
         figSub: "Reference diagrams covering Concept & Vision, L–I–LA Interrelationships, Operational Loop, Core Platform, and Math Summary.",
-        ft0: "1. Concept & Vision", ft1: "2. L–I–LA Relations", ft2: "3. Operational Loop", ft3: "4. Core Platform", ft4: "5. Research Domains", viewOriginal: "View Full Image", pillQuiet: "✓ Quiet Hours OK", pillBudget: "✓ Budget 4/5", btnOff: "⌚ I took the watch off (itchy)", btnBad: "😴 I slept badly", valid30: "Valid 30 days", pathAll: "All", modalClose: "✕ Close", teamBtn: "Team Share", teamModalTitle: "Team Sharing & Collaborative Editing", teamViewTitle: "1. Share with Lab Members (Read & Discuss)", teamViewDesc: "Anyone in the lab can open the live GitHub Pages link without logging in (including all figures & 4 videos).", copyUrl: "Copy Link", teamEditTitle: "2. Collaborative Editing & Feedback", teamEditDesc: "Add Walid & team members as Collaborators on the GitHub repository to co-edit figures, videos, or text, or submit feedback via GitHub Issues.", openRepo: "Open GitHub Repo →", openIssue: "Leave Feedback (Issue) →", v1t: "1/4 · What is LILA? (1:25)", v2t: "2/4 · Using LILA Core, step by step (1:50)", v3t: "3/4 · How LILA Core works (1:23)", v4t: "4/4 · How LILA improves itself (1:41)", v1d: "Introduces L, I, LA and walks through Sam's 6-week sleep example.", v2d: "Follows Yuki from creating a study pack to live alerts, analyst Q&A, and v2 release.", v3d: "Explains the 5-layer stack, hardware setup, MCP + Policy Engine, L0–L3, and NAS tiers.", v4d: "Shows the Inner/Outer improvement loops, 4 adaptation levels, and 5 safety guardrails."
+        ft0: "1. Concept & Vision", ft1: "2. L–I–LA Relations", ft2: "3. Operational Loop", ft3: "4. Core Platform", ft4: "5. Research Domains", viewOriginal: "View Full Image", pillQuiet: "✓ Quiet Hours OK", pillBudget: "✓ Budget 4/5", btnOff: "⌚ I took the watch off (itchy)", btnBad: "😴 I slept badly", valid30: "Valid 30 days", pathAll: "All", modalClose: "✕ Close", guideBtn: "? Guide", guideModalTitle: "📖 LILA Research Portal — Quick Guide", teamBtn: "Team Share", teamModalTitle: "Team Sharing & Collaborative Editing", teamViewTitle: "1. Share with Lab Members (Read & Discuss)", teamViewDesc: "Anyone in the lab can open the live GitHub Pages link without logging in (including all figures & 4 videos).", copyUrl: "Copy Link", teamEditTitle: "2. Collaborative Editing & Feedback", teamEditDesc: "Add Walid & team members as Collaborators on the GitHub repository to co-edit figures, videos, or text, or submit feedback via GitHub Issues.", openRepo: "Open GitHub Repo →", openIssue: "Leave Feedback (Issue) →", v1t: "1/4 · What is LILA? (1:25)", v2t: "2/4 · Using LILA Core, step by step (1:50)", v3t: "3/4 · How LILA Core works (1:23)", v4t: "4/4 · How LILA improves itself (1:41)", v1d: "Introduces L, I, LA and walks through Sam's 6-week sleep example.", v2d: "Follows Yuki from creating a study pack to live alerts, analyst Q&A, and v2 release.", v3d: "Explains the 5-layer stack, hardware setup, MCP + Policy Engine, L0–L3, and NAS tiers.", v4d: "Shows the Inner/Outer improvement loops, 4 adaptation levels, and 5 safety guardrails."
       },
       ja: {
         draftBadge: "v1 提案",
@@ -1237,7 +1253,7 @@
         vidSub: "ZIP内の videos/ フォルダから直接再生、または「Load .mp4」でローカル動画を選択できます。",
         figTitle: "LILA コンセプト＆仕組み図版集（クリックで拡大）",
         figSub: "ビジョン、L-I-LA相互関係、運用ループ、コア基盤、数式まとめの5枚の図版。",
-        ft0: "1. 概念とビジョン", ft1: "2. 三者の相互関係", ft2: "3. 運用と適応", ft3: "4. コア基盤", ft4: "5. 研究領域", viewOriginal: "原寸で見る", pillQuiet: "✓ 夜間ルールOK", pillBudget: "✓ 予算 4/5", btnOff: "⌚ 時計を外した（痒くて）", btnBad: "😴 よく眠れなかった", valid30: "30日間有効", pathAll: "すべて", modalClose: "✕ 閉じる", teamBtn: "チーム共有", teamModalTitle: "チーム共有・共同編集の方法", teamViewTitle: "1. 研究室メンバーへの共有（閲覧・議論）", teamViewDesc: "GitHub PagesのURLを共有すれば、ログイン不要で図版と4本の動画をそのまま閲覧できます。", copyUrl: "URLをコピー", teamEditTitle: "2. 共同編集とフィードバック", teamEditDesc: "GitHubリポジトリにWalidやメンバーをCollaboratorとして招待すると直接編集でき、Issueで意見も残せます。", openRepo: "GitHubリポジトリを開く →", openIssue: "フィードバックを書く →", v1t: "1/4 · LILAとは？ (1:25)", v2t: "2/4 · LILA Coreの使い方 (1:50)", v3t: "3/4 · LILA Coreの仕組み (1:23)", v4t: "4/4 · 自己改善ループ (1:41)", v1d: "L・I・LAの3要素とSamの6週間睡眠の例をわかりやすく紹介します。", v2d: "研究パック作成からライブ警告、分析Q&A、v2公開までの流れを解説します。", v3d: "5層構造、機器構成、MCPとポリシーエンジン、L0–L3、NAS階層を説明します。", v4d: "内側/外側の改善ループ、4段階の適応、5つの安全ガードレールを紹介します。"
+        ft0: "1. 概念とビジョン", ft1: "2. 三者の相互関係", ft2: "3. 運用と適応", ft3: "4. コア基盤", ft4: "5. 研究領域", viewOriginal: "原寸で見る", pillQuiet: "✓ 夜間ルールOK", pillBudget: "✓ 予算 4/5", btnOff: "⌚ 時計を外した（痒くて）", btnBad: "😴 よく眠れなかった", valid30: "30日間有効", pathAll: "すべて", modalClose: "✕ 閉じる", guideBtn: "? 使い方", guideModalTitle: "📖 LILA Research Portal — クイックガイド", teamBtn: "チーム共有", teamModalTitle: "チーム共有・共同編集の方法", teamViewTitle: "1. 研究室メンバーへの共有（閲覧・議論）", teamViewDesc: "GitHub PagesのURLを共有すれば、ログイン不要で図版と4本の動画をそのまま閲覧できます。", copyUrl: "URLをコピー", teamEditTitle: "2. 共同編集とフィードバック", teamEditDesc: "GitHubリポジトリにWalidやメンバーをCollaboratorとして招待すると直接編集でき、Issueで意見も残せます。", openRepo: "GitHubリポジトリを開く →", openIssue: "フィードバックを書く →", v1t: "1/4 · LILAとは？ (1:25)", v2t: "2/4 · LILA Coreの使い方 (1:50)", v3t: "3/4 · LILA Coreの仕組み (1:23)", v4t: "4/4 · 自己改善ループ (1:41)", v1d: "L・I・LAの3要素とSamの6週間睡眠の例をわかりやすく紹介します。", v2d: "研究パック作成からライブ警告、分析Q&A、v2公開までの流れを解説します。", v3d: "5層構造、機器構成、MCPとポリシーエンジン、L0–L3、NAS階層を説明します。", v4d: "内側/外側の改善ループ、4段階の適応、5つの安全ガードレールを紹介します。"
       },
       zh: {
         draftBadge: "v1 提案",
@@ -2139,7 +2155,13 @@
     function renderAssets() {
       const box = document.getElementById("assets-list");
       if (!box) return;
-      const list = state.assetFilter === "ALL" ? state.assets : state.assets.filter(a => a.category === state.assetFilter);
+      const aqEl = document.getElementById("asset-search-input");
+      const aq = aqEl ? aqEl.value.trim().toLowerCase() : "";
+      const list = state.assets.filter(a => {
+        if (state.assetFilter !== "ALL" && a.category !== state.assetFilter) return false;
+        if (!aq) return true;
+        return `${a.name} ${tVal(a.note)} ${a.location} ${a.branch} ${a.owner}`.toLowerCase().includes(aq);
+      });
       box.innerHTML = list.map(a => {
         const badgeCls = a.category === "Dataset" ? "bg-blue-100 text-blue-800" : (a.category === "Hardware" ? "bg-amber-100 text-amber-800" : "bg-teal-100 text-teal-800");
         return `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-2">
@@ -2738,6 +2760,8 @@
       const thumbImg = document.querySelector(`.fig-thumb[data-fig-idx="${state.figIdx}"] img`);
       document.getElementById("fig-main-img").src = thumbImg.src;
       document.getElementById("fig-spot-title").textContent = spot.label[state.lang];
+      const fc = document.getElementById("fig-counter");
+      if (fc) fc.textContent = `${state.spotIdx + 1}/${fig.spots.length}`;
       document.getElementById("fig-spot-desc").textContent = spot.desc[state.lang];
 
       const [l, t, w, h] = spot.box;
@@ -3037,6 +3061,68 @@
     }
 
     renderSimulator();
+
+    function renderGuideModal() {
+      const el = document.getElementById("guide-modal-body");
+      if (!el) return;
+      const content = {
+        en: `
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
+            <div class="font-extrabold text-slate-900">1. Four Core Tabs</div>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><b>Overview</b>: Explore the LILA loop and click directly on any module inside the <b>5 Reference Figures</b> (or press Play Tour).</li>
+              <li><b>How It Works</b>: Test Autonomy levels (L0–L2), morning check-in replies, and drag the <b>Uncertainty &amp; Policy Gate Simulator</b> sliders.</li>
+              <li><b>Platform &amp; Pilots</b>: Review the 5-layer stack, hardware tiers, S1/S2 pilots, and 9-month roadmap.</li>
+              <li><b>Team &amp; Papers</b>: Track 6 LILA branches, search papers + ⭐ Must-Read + 📋 BibTeX + <b>LILA Matrix</b>, copy real <b>Ma-Lab-NAS</b> dataset paths, and run Portal Agents.</li>
+            </ul>
+          </div>
+          <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3 space-y-1.5">
+            <div class="font-extrabold text-blue-900">2. Weekly Lab Workflow (No Code Edits Needed)</div>
+            <p>Click <b>📝 GitHub Weekly Issue ↗</b> to submit weekly progress via GitHub Issues. Scheduled GitHub Actions automatically check links, scout arXiv papers, run offline replay evals, and open Pull Requests for human approval.</p>
+          </div>`,
+        ja: `
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
+            <div class="font-extrabold text-slate-900">1. 4つの主要タブ</div>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><b>Overview</b>：LILAループや <b>5枚の参照図</b>（図内の各モジュールを直接クリックして拡大解説可能）を確認できます。</li>
+              <li><b>How It Works</b>：自律レベル（L0–L2）や朝の応答例に加え、<b>不確実性・ポリシーゲート体験シミュレータ</b>でスライダー操作を試せます。</li>
+              <li><b>Platform &amp; Pilots</b>：5層コア基盤・ハードウェア構成・S1/S2パイロット・9ヶ月計画を確認できます。</li>
+              <li><b>Team &amp; Papers</b>：6分野の進捗管理、論文検索・⭐必読・📋BibTeX・<b>LILA比較表</b>、<b>Ma-Lab-NAS</b>の実パスコピー、ポータルAgentsを利用できます。</li>
+            </ul>
+          </div>
+          <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3 space-y-1.5">
+            <div class="font-extrabold text-blue-900">2. 週次運用フロー（コード編集不要）</div>
+            <p><b>📝 GitHub 週報提出 ↗</b> からIssueテンプレートで進捗を送信すると、GitHub Actionsが自動でリンク点検・arXiv収集・オフライン評価・週報PRを作成します。</p>
+          </div>`,
+        zh: `
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
+            <div class="font-extrabold text-slate-900">1. 四个核心模块</div>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><b>1. Overview</b>：查看 LILA 闭环架构，在 <b>5 Reference Figures</b> 中直接点击大图里的任意模块即可高亮讲解，或点 Play Tour 自动导览。</li>
+              <li><b>2. How It Works</b>：切换 L0–L2 自主度与用户回复，或拖动底部<b>不完美数据与决策门控沙盒</b>滑块，实时演示 推断 / 追问 / 弃权 / 上报。</li>
+              <li><b>3. Platform &amp; Pilots</b>：查看 5 层软件架构、硬件配置、S1/S2 试点对比及 9 个月推进计划。</li>
+              <li><b>4. Team &amp; Papers</b>：管理 6 大分支进展，检索文献并 ⭐收藏 / 📋复制 BibTeX / 导出 <b>LILA 定位矩阵</b>，一键复制 <b>Ma-Lab-NAS</b> 真实数据集路径，并查看 Portal Agents。</li>
+            </ul>
+          </div>
+          <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3 space-y-1.5">
+            <div class="font-extrabold text-blue-900">2. 课题组日常协作（无需改代码）</div>
+            <p>点击 <b>📝 GitHub 提交周报 ↗</b> 通过 Issue 模板填写本周进展；GitHub Actions 每周会自动巡检链接、抓取 arXiv 新论文、跑离线回放评估并生成 Pull Request，合并后网页自动更新。</p>
+          </div>`
+      };
+      el.innerHTML = content[state.lang] || content.en;
+    }
+
+    const guideOpenBtn = document.getElementById("guide-open-btn");
+    const guideModal = document.getElementById("guide-modal");
+    const guideCloseBtn = document.getElementById("guide-modal-close");
+    if (guideOpenBtn && guideModal && guideCloseBtn) {
+      guideOpenBtn.addEventListener("click", () => { renderGuideModal(); guideModal.classList.remove("hidden"); });
+      guideCloseBtn.addEventListener("click", () => guideModal.classList.add("hidden"));
+      guideModal.addEventListener("click", (e) => { if (e.target === guideModal) guideModal.classList.add("hidden"); });
+    }
+    const assetSearchEl = document.getElementById("asset-search-input");
+    if (assetSearchEl) assetSearchEl.addEventListener("input", renderAssets);
+
     applyLanguage();
     renderPathFilter();
     syncRemotePortalData();
