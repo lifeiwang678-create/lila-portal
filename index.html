@@ -327,7 +327,7 @@
 
         <!-- Main Large Image + Spotlight Highlight Box -->
         <div class="relative mx-auto max-w-5xl rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-          <img id="fig-main-img" src="./LILA：不完美数据下的纵向智能.png" alt="Selected LILA Figure" class="w-full h-auto block" />
+          <img id="fig-main-img" src="./LILA：不完美数据下的纵向智能.png" alt="Selected LILA Figure" class="w-full h-auto block cursor-pointer" title="Click any module to spotlight" />
           <div id="fig-spotlight" class="absolute pointer-events-none rounded-xl border-4 border-blue-600 bg-blue-500/10 shadow-[0_0_0_9999px_rgba(15,23,42,0.22)] transition-all duration-300"></div>
         </div>
       </div>
@@ -441,6 +441,46 @@
         </div>
       </div>
 
+
+      <!-- Interactive Imperfect-Data & Policy Gate Simulator -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900" data-i18n="simTitle">🎛️ Interactive Uncertainty &amp; Policy Gate Simulator (L · I → LA)</h3>
+            <p class="text-[11px] text-slate-500" data-i18n="simSub">Drag sliders or click a preset to see how missingness (m_t), signal quality (r_t), and urgency drive Infer / Ask / Abstain / Escalate.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-sim-preset="clean" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100" data-i18n="simP1">Clean Night</button>
+            <button type="button" data-sim-preset="gap" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100" data-i18n="simP2">Watch Removed</button>
+            <button type="button" data-sim-preset="abstain" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100" data-i18n="simP3">Noisy + Sparse</button>
+            <button type="button" data-sim-preset="risk" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-red-50 text-red-800 border border-red-200 hover:bg-red-100" data-i18n="simP4">High Risk</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="block space-y-1 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+              <div class="flex justify-between text-[11px] font-bold text-slate-700"><span data-i18n="simComp">Completeness</span><span id="sim-comp-val">65%</span></div>
+              <input id="sim-comp" type="range" min="0" max="100" value="65" class="w-full accent-blue-600 cursor-pointer" />
+            </label>
+            <label class="block space-y-1 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+              <div class="flex justify-between text-[11px] font-bold text-slate-700"><span data-i18n="simQual">Signal Quality</span><span id="sim-qual-val">70%</span></div>
+              <input id="sim-qual" type="range" min="0" max="100" value="70" class="w-full accent-teal-600 cursor-pointer" />
+            </label>
+            <label class="block space-y-1 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+              <div class="flex justify-between text-[11px] font-bold text-slate-700"><span data-i18n="simUrg">Clinical Urgency</span><span id="sim-urg-val">25%</span></div>
+              <input id="sim-urg" type="range" min="0" max="100" value="25" class="w-full accent-rose-600 cursor-pointer" />
+            </label>
+          </div>
+          <div class="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-slate-600">CI = <span id="sim-ci-num" class="font-mono text-slate-900">0.68</span></span>
+              <span id="sim-action-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold">Ask</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden"><div id="sim-ci-bar" class="h-full bg-blue-600 transition-all duration-150" style="width:68%"></div></div>
+            <p id="sim-action-desc" class="text-xs text-slate-700"></p>
+          </div>
+        </div>
+      </div>
       </div>
       <div id="how-panel-vids" class="hidden space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
@@ -779,6 +819,7 @@
           <button type="button" data-ftype="Paper" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200" data-i18n="fPaper">Papers</button>
           <button type="button" data-ftype="Tool" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200" data-i18n="fTool">Tools / APIs</button>
           <button type="button" data-ftype="News" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200" data-i18n="fNews">Lab Updates</button>
+          <button type="button" data-ftype="STARRED" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-yellow-50 text-yellow-800 border border-yellow-200" data-i18n="fStar">⭐ Must-Read</button>
           <div class="inline-flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200 ml-1">
             <button type="button" id="feed-view-cards" data-i18n="fvCards" class="px-2.5 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm">Cards</button>
             <button type="button" id="feed-view-matrix" data-i18n="fvMatrix" class="px-2.5 py-1 rounded-md text-xs font-bold text-slate-600">📊 LILA Matrix</button>
@@ -1103,7 +1144,7 @@
         tabPlatform: "3. Platform & Hardware",
         tabPilots: "4. Pilots & Roadmap",
         tabVideos: "5. Videos (4)",
-        tabFigures: "6. Figures (5)", tabProgress: "4. Team & Papers", subProj: "Project Progress", subFeed: "Papers & News Feed", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", subAgents: "🤖 Portal Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Fetches new wearable-LLM, longitudinal & EEG papers weekly, summarizes LILA fit, and updates the Feed.", ag3s: "13 items indexed in Feed", viewFeedBtn: "Open Papers Feed →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "Team Research & Progress Board (by LILA-X Branch)", progSub: "Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All Branches", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
+        tabFigures: "6. Figures (5)", tabProgress: "4. Team & Papers", subProj: "Project Progress", subFeed: "Papers & News Feed", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "🎛️ Interactive Uncertainty & Policy Gate Simulator (L · I → LA)", simSub: "Drag sliders or click a preset to see how missingness (m_t), signal quality (r_t), and urgency drive Infer / Ask / Abstain / Escalate.", simP1: "Clean Night", simP2: "Watch Removed", simP3: "Noisy + Sparse", simP4: "High Risk", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "🤖 Portal Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Fetches new wearable-LLM, longitudinal & EEG papers weekly, summarizes LILA fit, and updates the Feed.", ag3s: "13 items indexed in Feed", viewFeedBtn: "Open Papers Feed →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "Team Research & Progress Board (by LILA-X Branch)", progSub: "Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All Branches", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
         rqLabel: "v1 RQ:",
         rqLeft: "CI-Gated Agent + Personal Model",
         rqMid: "Passive / Ungated",
@@ -1154,7 +1195,7 @@
         tabPlatform: "3. 基盤・ハード図",
         tabPilots: "4. 実証・計画",
         tabVideos: "5. 動画 (4本)",
-        tabFigures: "6. 図版集 (5枚)", tabProgress: "4. 進捗・論文", subProj: "研究進捗", subFeed: "最新論文・ニュース", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", subAgents: "🤖 Portal Agents", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "arXiv等からウェアラブルLLM・縦断・脳波論文を自動取得し、フィードを更新します。", ag3s: "6本の論文・API情報を登録済み", viewFeedBtn: "論文フィードへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
+        tabFigures: "6. 図版集 (5枚)", tabProgress: "4. 進捗・論文", subProj: "研究進捗", subFeed: "最新論文・ニュース", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "🎛️ Interactive Uncertainty & Policy Gate Simulator (L · I → LA)", simSub: "Drag sliders or click a preset to see how missingness (m_t), signal quality (r_t), and urgency drive Infer / Ask / Abstain / Escalate.", simP1: "Clean Night", simP2: "Watch Removed", simP3: "Noisy + Sparse", simP4: "High Risk", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "🤖 Portal Agents", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "arXiv等からウェアラブルLLM・縦断・脳波論文を自動取得し、フィードを更新します。", ag3s: "6本の論文・API情報を登録済み", viewFeedBtn: "論文フィードへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
         rqLabel: "v1 問い:",
         rqLeft: "CIゲートAgent + 個人モデル",
         rqMid: "受動 / ゲートなし",
@@ -1205,7 +1246,7 @@
         tabPlatform: "3. 平台与硬件图",
         tabPilots: "4. 试点与路线",
         tabVideos: "5. 演示视频 (4)",
-        tabFigures: "6. 原图图库 (5)", tabProgress: "4. 团队与论文", subProj: "项目进展", subFeed: "论文与时事资讯", subAssets: "📦 数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", subAgents: "🤖 Portal Agents (运维中枢)", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周定时抓取 arXiv / ACL / CHI 的可穿戴、纵向建模与脑波论文，自动写入资讯流。", ag3s: "已收录 13 条文献与工具动态", viewFeedBtn: "进入论文资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
+        tabFigures: "6. 原图图库 (5)", tabProgress: "4. 团队与论文", subProj: "项目进展", subFeed: "论文与时事资讯", subAssets: "📦 数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "🎛️ 交互式不完美数据与决策门控沙盒 (L · I → LA)", simSub: "拖动滑块或点击预设场景，实时观察数据完整度、信号质量与紧急度如何触发 推断 / 追问 / 弃权 / 上报。", simP1: "完整夜间", simP2: "摘表缺失", simP3: "高噪低质", simP4: "高风险告警", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "🤖 Portal Agents (运维中枢)", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周定时抓取 arXiv / ACL / CHI 的可穿戴、纵向建模与脑波论文，自动写入资讯流。", ag3s: "已收录 13 条文献与工具动态", viewFeedBtn: "进入论文资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
         rqLabel: "v1 问题:",
         rqLeft: "置信度门控 Agent + 个体模型",
         rqMid: "被动模型 / 无门控",
@@ -1915,6 +1956,12 @@
     function saveFeed(list) {
       try { localStorage.setItem("lila_research_feed_v1", JSON.stringify(list)); } catch (e) {}
     }
+    function loadStars() {
+      try { return new Set(JSON.parse(localStorage.getItem("lila_feed_stars_v1") || "[]")); } catch (e) { return new Set(); }
+    }
+    function saveStars(set) {
+      try { localStorage.setItem("lila_feed_stars_v1", JSON.stringify([...set])); } catch (e) {}
+    }
     function tVal(v) {
       if (v && typeof v === "object") return v[state.lang] || v.en || v.zh || v.ja || "";
       return v || "";
@@ -1932,8 +1979,10 @@
       box.innerHTML = "";
       const qEl = document.getElementById("feed-search-input");
       const fq = qEl ? qEl.value.trim().toLowerCase() : "";
+      const stars = loadStars();
       const list = state.feed.filter(x => {
-        if (state.feedFilter !== "ALL" && x.type !== state.feedFilter) return false;
+        if (state.feedFilter === "STARRED" && !stars.has(x.id)) return false;
+        if (state.feedFilter !== "ALL" && state.feedFilter !== "STARRED" && x.type !== state.feedFilter) return false;
         if (!fq) return true;
         return `${tVal(x.title)} ${tVal(x.note)} ${x.tag} ${tVal(x.by)} ${x.authors || ""}`.toLowerCase().includes(fq);
       });
@@ -1942,6 +1991,8 @@
       }
       list.forEach(item => {
         const typeCls = item.type === "Paper" ? "bg-blue-100 text-blue-800" : (item.type === "Tool" ? "bg-amber-100 text-amber-800" : "bg-teal-100 text-teal-800");
+        const isStar = stars.has(item.id);
+        const starBtn = `<button type="button" data-star-id="${item.id}" class="star-feed-btn text-[11px] font-bold px-1.5 py-0.5 rounded ${isStar ? "bg-yellow-100 text-yellow-800" : "bg-slate-100 text-slate-500 hover:text-slate-800"}">${isStar ? "⭐" : "☆"}</button>`;
         const bibBtn = item.type === "Paper" ? `<button type="button" data-bib-id="${item.id}" class="copy-bib-btn text-[11px] font-bold text-slate-600 hover:text-slate-900 px-1.5 py-0.5 rounded bg-slate-100">📋 BibTeX</button>` : "";
         const linkHtml = item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-blue-600 hover:underline">Open Link →</a>` : "";
         const delBtn = item.locked ? "" : `<button type="button" data-del-feed="${item.id}" class="del-feed-btn text-[10px] font-bold text-red-500 hover:underline ml-2">✕</button>`;
@@ -1961,11 +2012,18 @@
           </div>
           <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px] text-slate-500 gap-2">
             <span class="truncate">📌 ${tVal(item.by)}${delBtn}</span>
-            <div class="flex items-center gap-2 shrink-0">${bibBtn}${linkHtml}</div>
+            <div class="flex items-center gap-2 shrink-0">${starBtn}${bibBtn}${linkHtml}</div>
           </div>
         `;
         box.appendChild(el);
       });
+      box.querySelectorAll(".star-feed-btn").forEach(btn => btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-star-id");
+        const s = loadStars();
+        if (s.has(id)) s.delete(id); else s.add(id);
+        saveStars(s);
+        renderFeed();
+      }));
       box.querySelectorAll(".copy-bib-btn").forEach(btn => btn.addEventListener("click", () => {
         const it = state.feed.find(f => f.id === btn.getAttribute("data-bib-id"));
         if (!it || !navigator.clipboard) return;
@@ -2037,11 +2095,17 @@
             <p class="text-xs text-slate-600">${a.note}</p>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px] text-slate-500">
-            <span class="font-mono text-[10px] bg-slate-100 px-1.5 py-0.5 rounded">${a.location}</span>
+            <button type="button" data-copy-loc="${a.location}" class="copy-loc-btn font-mono text-[10px] bg-slate-100 hover:bg-slate-200 px-1.5 py-0.5 rounded transition" title="Click to copy path">📋 ${a.location}</button>
             <span>👤 ${a.owner}</span>
           </div>
         </div>`;
       }).join("");
+      box.querySelectorAll(".copy-loc-btn").forEach(btn => btn.addEventListener("click", () => {
+        const loc = btn.getAttribute("data-copy-loc");
+        if (navigator.clipboard) navigator.clipboard.writeText(loc);
+        btn.textContent = "✓ Copied";
+        setTimeout(() => { btn.textContent = "📋 " + loc; }, 1200);
+      }));
       document.querySelectorAll(".asset-filter-btn").forEach(btn => {
         const active = btn.getAttribute("data-atype") === state.assetFilter;
         btn.classList.toggle("ring-2", active);
@@ -2167,7 +2231,7 @@
         const active = btn.getAttribute("data-lang") === state.lang;
         btn.className = active ? "lang-btn px-2 py-1 rounded-md text-xs font-bold bg-blue-600 text-white" : "lang-btn px-2 py-1 rounded-md text-xs font-bold text-slate-600";
       });
-      renderPillar(); renderProgressBoard(); renderFeed(); renderSubOv(); renderSubHow(); renderSubBuild(); renderT7Subtab(); renderAutonomy(); renderReply(); renderLayerDetail(); renderHwDetail(); renderRmDetail(); renderFigureViewer();
+      renderPillar(); renderProgressBoard(); renderFeed(); renderSubOv(); renderSubHow(); renderSubBuild(); renderT7Subtab(); renderAutonomy(); renderReply(); renderLayerDetail(); renderHwDetail(); renderRmDetail(); renderFigureViewer(); renderSimulator();
       renderOvStep();
     }
 
@@ -2818,6 +2882,101 @@
       renderAssets();
     }));
 
+
+    function renderSimulator() {
+      const cEl = document.getElementById("sim-comp");
+      const qEl = document.getElementById("sim-qual");
+      const uEl = document.getElementById("sim-urg");
+      if (!cEl || !qEl || !uEl) return;
+      const comp = Number(cEl.value), qual = Number(qEl.value), urg = Number(uEl.value);
+      document.getElementById("sim-comp-val").textContent = comp + "%";
+      document.getElementById("sim-qual-val").textContent = qual + "%";
+      document.getElementById("sim-urg-val").textContent = urg + "%";
+      const ci = Math.round(((0.55 * comp + 0.45 * qual) / 100) * 100) / 100;
+      document.getElementById("sim-ci-num").textContent = ci.toFixed(2);
+      const bar = document.getElementById("sim-ci-bar");
+      bar.style.width = Math.round(ci * 100) + "%";
+
+      let act = "Infer", cls = "bg-teal-100 text-teal-800", barCls = "bg-teal-600";
+      const msg = {
+        en: {
+          Infer: "High confidence (CI ≥ 0.75): safely infer state and update personal baseline.",
+          Ask: "Moderate uncertainty: send 1 low-burden check-in question to confirm context.",
+          Abstain: "Too sparse/noisy (CI < 0.40): abstain from guessing; log missingness without polluting baseline.",
+          Escalate: "High urgency with uncertain/anomalous evidence: escalate for human or clinician review."
+        },
+        ja: {
+          Infer: "高信頼度（CI ≥ 0.75）：安全に状態を推定し、個人ベースラインを更新します。",
+          Ask: "中程度の不確実性：1問だけ軽い確認質問を送り、文脈を補完します。",
+          Abstain: "欠損・ノイズ過多（CI < 0.40）：推測を保留し、ベースラインを汚さずに欠損として記録します。",
+          Escalate: "緊急度が高く不確実な兆候：人間または専門家へエスカレーションします。"
+        },
+        zh: {
+          Infer: "高置信度（CI ≥ 0.75）：可直接安全推断状态并更新个人基线模型。",
+          Ask: "中等不确定性：发起 1 条低打扰追问，确认是否是摘表或异常导致。",
+          Abstain: "数据过稀或噪声过大（CI < 0.40）：主动弃权不瞎猜，仅记录缺失而不污染基线。",
+          Escalate: "高风险紧迫度且证据异常/不足：触发上报机制，交由人工或专业人员介入。"
+        }
+      }[state.lang];
+
+      if (urg >= 75) {
+        act = "Escalate"; cls = "bg-red-100 text-red-800"; barCls = "bg-red-600";
+      } else if (ci >= 0.75) {
+        act = "Infer"; cls = "bg-teal-100 text-teal-800"; barCls = "bg-teal-600";
+      } else if (ci >= 0.40) {
+        act = "Ask"; cls = "bg-blue-100 text-blue-800"; barCls = "bg-blue-600";
+      } else {
+        act = "Abstain"; cls = "bg-amber-100 text-amber-800"; barCls = "bg-amber-500";
+      }
+      const badge = document.getElementById("sim-action-badge");
+      badge.textContent = act;
+      badge.className = "px-2.5 py-0.5 rounded-full text-xs font-extrabold " + cls;
+      bar.className = "h-full transition-all duration-150 " + barCls;
+      document.getElementById("sim-action-desc").textContent = msg[act];
+    }
+
+    ["sim-comp", "sim-qual", "sim-urg"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", renderSimulator);
+    });
+    document.querySelectorAll(".sim-preset").forEach(btn => btn.addEventListener("click", () => {
+      const p = btn.getAttribute("data-sim-preset");
+      const map = { clean: [92, 90, 15], gap: [52, 75, 20], abstain: [22, 30, 25], risk: [45, 50, 88] }[p];
+      if (!map) return;
+      document.getElementById("sim-comp").value = map[0];
+      document.getElementById("sim-qual").value = map[1];
+      document.getElementById("sim-urg").value = map[2];
+      renderSimulator();
+    }));
+
+    const mainFigEl = document.getElementById("fig-main-img");
+    if (mainFigEl) {
+      mainFigEl.addEventListener("click", (e) => {
+        const rect = mainFigEl.getBoundingClientRect();
+        const px = ((e.clientX - rect.left) / rect.width) * 100;
+        const py = ((e.clientY - rect.top) / rect.height) * 100;
+        const spots = FIGURES_DATA[state.figIdx].spots;
+        let idx = spots.findIndex(sp => {
+          const [l, t, w, h] = sp.box;
+          return px >= l && px <= l + w && py >= t && py <= t + h;
+        });
+        if (idx === -1) {
+          let bestD = 1e9;
+          spots.forEach((sp, i) => {
+            const [l, t, w, h] = sp.box;
+            const d = Math.hypot(px - (l + w / 2), py - (t + h / 2));
+            if (d < bestD) { bestD = d; idx = i; }
+          });
+        }
+        if (idx >= 0) {
+          stopFigTour();
+          state.spotIdx = idx;
+          renderFigureViewer();
+        }
+      });
+    }
+
+    renderSimulator();
     applyLanguage();
     renderPathFilter();
     syncRemotePortalData();
