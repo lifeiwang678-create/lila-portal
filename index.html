@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LILA — Longitudinal · Imperfect · LLM · Agent</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Inter', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -17,6 +19,8 @@
     .diagram-node { cursor: pointer; }
     .diagram-node:hover { filter: brightness(0.96); }
     .fade-in { animation: fadeIn 0.18s ease-out; }
+    summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
     .kw-line { font-size: clamp(12px, 3.6vw, 24px); }
     @media (min-width: 640px) { .kw-line { font-size: 1.5rem; } }
     /* Sam's chart scales to the phone width; enlarge its text so it stays readable */
@@ -48,10 +52,10 @@
       </nav>
 
       <div class="flex items-center gap-1.5 shrink-0 order-2 lg:order-3">
-        <button type="button" id="guide-open-btn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition" data-i18n="guideBtn">? Guide</button>
+        <button type="button" id="guide-open-btn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition" data-i18n="guideBtn">? Guide</button>
         <button type="button" id="team-share-btn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition" data-i18n="teamBtn">Team Share</button>
         <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
-          <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-md text-xs font-bold bg-blue-600 text-white">EN</button>
+          <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-md text-xs font-bold bg-slate-900 text-white">EN</button>
           <button type="button" data-lang="ja" class="lang-btn px-2 py-1 rounded-md text-xs font-bold text-slate-600">日本語</button>
           <button type="button" data-lang="zh" class="lang-btn px-2 py-1 rounded-md text-xs font-bold text-slate-600">中文</button>
         </div>
@@ -74,25 +78,18 @@
         <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
           <div class="space-y-1.5">
             <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+              <span class="w-2 h-2 rounded-full bg-slate-400"></span>
               <span data-i18n="labKicker">Hosei University · Research Concept &amp; Core Platform Proposal</span>
             </div>
             <h1 class="font-extrabold tracking-tight text-slate-900 leading-tight">
               <span class="text-2xl">LILA</span><span class="hidden sm:inline text-2xl"> — </span><span class="kw-line block sm:inline whitespace-nowrap"><span class="text-blue-600">Longitudinal</span> · <span class="text-amber-600">Imperfect</span> · <span class="text-teal-600">LLM · Agent</span></span>
             </h1>
-            <div class="flex flex-wrap items-center gap-2 pt-0.5">
-              <button type="button" data-quick-tab="how" data-quick-sub="sam" class="quick-jump-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition" data-i18n="qjSam">Try Sam's Night Demo →</button>
-              <button type="button" data-quick-tab="how" data-quick-sub="vids" class="quick-jump-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition" data-i18n="qjVids">Watch 4 Videos →</button>
-              <button type="button" data-quick-tab="progress" data-quick-sub="feed" class="quick-jump-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition" data-i18n="qjPapers">Papers &amp; News →</button>
+            <p class="max-w-3xl text-sm sm:text-base text-slate-700 leading-relaxed" data-i18n="heroLead">LILA is a shared lab platform for studying people over weeks and months.</p>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
+              <button type="button" data-quick-tab="how" data-quick-sub="sam" class="quick-jump-btn px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition" data-i18n="qjSam">Try Sam's Night Demo →</button>
+              <button type="button" data-quick-tab="how" data-quick-sub="vids" class="quick-jump-btn py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 hover:underline transition" data-i18n="qjVids">Watch 4 Videos →</button>
+              <button type="button" data-quick-tab="progress" data-quick-sub="feed" class="quick-jump-btn py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 hover:underline transition" data-i18n="qjPapers">Papers &amp; News →</button>
             </div>
-          </div>
-          <div class="inline-flex flex-wrap items-center gap-1.5 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-1.5 text-xs font-bold text-indigo-900">
-            <span class="text-indigo-600 uppercase text-[10px]" data-i18n="rqLabel">v1 RQ:</span>
-            <span class="bg-white px-2 py-0.5 rounded border border-indigo-200" data-i18n="rqLeft">CI-Gated Agent + Personal Model</span>
-            <span>vs</span>
-            <span class="bg-white px-2 py-0.5 rounded border border-slate-200 text-slate-600" data-i18n="rqMid">Passive / Ungated</span>
-            <span>→</span>
-            <span class="text-teal-700" data-i18n="rqRight">Better Calibration · Less Burden</span>
           </div>
         </div>
 
@@ -140,14 +137,15 @@
         </div>
 
         <!-- Interactive Pillar Explanation Strip -->
-        <div id="pillar-detail" class="mt-2.5 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2 text-xs text-slate-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"></div>
+        <div id="pillar-detail" class="mt-2.5 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm text-slate-700 leading-relaxed"></div>
+        <p class="mt-3 text-sm text-slate-600"><span class="font-bold text-slate-800" data-i18n="rqLabel">First research question:</span> <span data-i18n="rqPlain"></span></p>
       </div>
 
       <!-- Visual Panorama SVG -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="flex items-center justify-between mb-2">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600" data-i18n="panoramaTitle">Closed-Loop Panorama (Click any step)</h2>
-          <span id="panorama-hint" class="text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200" data-i18n="panoramaHint">Click any node for a 1-line summary</span>
+          <h2 class="text-base font-extrabold text-slate-900" data-i18n="panoramaTitle">Closed-Loop Panorama (Click any step)</h2>
+          <span id="panorama-hint" class="text-xs text-slate-500" data-i18n="panoramaHint">Click any node for a 1-line summary</span>
         </div>
 
         <!-- Mobile Vertical 5-Step Flow (no horizontal scroll needed) -->
@@ -176,13 +174,13 @@
             Shared Core Platform: Data · CI · Memory · MCP/LLM · Agents · Oversight
           </div>
           <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold text-center">
-            <button type="button" data-ov-step="LILA-S" class="rounded-lg bg-blue-50 border border-blue-200 py-1.5 text-blue-800">LILA-S · Sleep (v1)</button>
-            <button type="button" data-ov-step="LILA-H" class="rounded-lg bg-red-50 border border-red-200 py-1.5 text-red-800">LILA-H · Health</button>
-            <button type="button" data-ov-step="LILA-E" class="rounded-lg bg-amber-50 border border-amber-200 py-1.5 text-amber-800">LILA-E · Emotion</button>
-            <button type="button" data-ov-step="LILA-A" class="rounded-lg bg-green-50 border border-green-200 py-1.5 text-green-800">LILA-A · Activity</button>
-            <button type="button" data-ov-step="LILA-C" class="rounded-lg bg-purple-50 border border-purple-200 py-1.5 text-purple-800">LILA-C · Cognition</button>
-            <button type="button" data-ov-step="LILA-B" class="rounded-lg bg-pink-50 border border-pink-200 py-1.5 text-pink-800">LILA-B · Brainwave</button>
-            <button type="button" data-ov-step="LILA-R" class="rounded-lg bg-cyan-50 border border-cyan-200 py-1.5 text-cyan-800 col-span-2">LILA-R · Robot</button>
+            <button type="button" data-ov-step="LILA-S" class="rounded-lg bg-white border border-slate-200 py-1.5 text-slate-700 inline-flex items-center justify-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#6366f1"></span>LILA-S · Sleep (v1)</button>
+            <button type="button" data-ov-step="LILA-H" class="rounded-lg bg-white border border-slate-200 py-1.5 text-slate-700 inline-flex items-center justify-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#f43f5e"></span>LILA-H · Health</button>
+            <button type="button" data-ov-step="LILA-E" class="rounded-lg bg-white border border-slate-200 py-1.5 text-slate-700 inline-flex items-center justify-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#f59e0b"></span>LILA-E · Emotion</button>
+            <button type="button" data-ov-step="LILA-A" class="rounded-lg bg-white border border-slate-200 py-1.5 text-slate-700 inline-flex items-center justify-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#22c55e"></span>LILA-A · Activity</button>
+            <button type="button" data-ov-step="LILA-C" class="rounded-lg bg-white border border-slate-200 py-1.5 text-slate-700 inline-flex items-center justify-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#a855f7"></span>LILA-C · Cognition</button>
+            <button type="button" data-ov-step="LILA-B" class="rounded-lg bg-white border border-slate-200 py-1.5 text-slate-700 inline-flex items-center justify-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#ec4899"></span>LILA-B · Brainwave</button>
+            <button type="button" data-ov-step="LILA-R" class="rounded-lg bg-white border border-slate-200 py-1.5 text-slate-700 inline-flex items-center justify-center gap-1.5 col-span-2"><span class="w-2 h-2 rounded-full" style="background:#06b6d4"></span>LILA-R · Robot</button>
           </div>
         </div>
 
@@ -190,7 +188,7 @@
         <div class="hidden md:block overflow-x-auto">
           <svg viewBox="0 0 1100 325" class="w-full min-w-[780px] h-auto select-none">
             <defs>
-              <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2563eb"/></marker>
+              <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#94a3b8"/></marker>
               <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#0d9488"/></marker>
             </defs>
 
@@ -207,7 +205,7 @@
               <rect x="108" y="94" width="74" height="34" rx="7" fill="#fff" stroke="#bfdbfe"/>
               <circle cx="122" cy="108" r="4" fill="none" stroke="#2563eb" stroke-width="1.8"/><text x="152" y="115" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="700">Context</text>
             </g>
-            <line x1="198" y1="81" x2="229" y2="81" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)"/>
+            <line x1="198" y1="81" x2="229" y2="81" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arr-b)"/>
 
             <g class="diagram-node" data-ov-step="2">
               <rect x="234" y="14" width="188" height="135" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
@@ -222,7 +220,7 @@
               <rect x="248" y="114" width="160" height="24" rx="6" fill="#d97706"/>
               <text x="328" y="130" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">CI Vector (4 Metrics)</text>
             </g>
-            <line x1="422" y1="81" x2="453" y2="81" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)"/>
+            <line x1="422" y1="81" x2="453" y2="81" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arr-b)"/>
 
             <g class="diagram-node" data-ov-step="3">
               <rect x="458" y="14" width="188" height="135" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
@@ -236,21 +234,21 @@
               <rect x="527" y="114" width="50" height="24" rx="5" fill="#fff" stroke="#93c5fd"/><text x="552" y="130" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="700">Episodes</text>
               <rect x="582" y="114" width="50" height="24" rx="5" fill="#fff" stroke="#93c5fd"/><text x="607" y="130" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="700">Context</text>
             </g>
-            <line x1="646" y1="81" x2="677" y2="81" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)"/>
+            <line x1="646" y1="81" x2="677" y2="81" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arr-b)"/>
 
             <g class="diagram-node" data-ov-step="4">
               <rect x="682" y="14" width="188" height="135" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
               <circle cx="704" cy="34" r="11" fill="#0d9488"/><text x="704" y="38" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">4</text>
               <text x="722" y="38" fill="#0f172a" font-size="13.5" font-weight="800">LLM–Agent</text>
-              <rect x="696" y="52" width="160" height="30" rx="7" fill="#fef3c7" stroke="#f59e0b"/>
-              <text x="776" y="71" text-anchor="middle" fill="#92400e" font-size="11" font-weight="800">Policy Gate · L0–L3</text>
+              <rect x="696" y="52" width="160" height="30" rx="7" fill="#fff" stroke="#5eead4"/>
+              <text x="776" y="71" text-anchor="middle" fill="#115e59" font-size="11" font-weight="800">Policy Gate · L0–L3</text>
               <text x="776" y="95" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="900">↓</text>
               <rect x="696" y="102" width="35" height="34" rx="6" fill="#dcfce7" stroke="#86efac"/><text x="713" y="123" text-anchor="middle" fill="#166534" font-size="9.5" font-weight="800">Infer</text>
-              <rect x="735" y="102" width="33" height="34" rx="6" fill="#dbeafe" stroke="#93c5fd"/><text x="751" y="123" text-anchor="middle" fill="#1e40af" font-size="9.5" font-weight="800">Ask</text>
-              <rect x="772" y="102" width="40" height="34" rx="6" fill="#fef3c7" stroke="#fcd34d"/><text x="792" y="123" text-anchor="middle" fill="#92400e" font-size="8.8" font-weight="800">Abstain</text>
+              <rect x="735" y="102" width="33" height="34" rx="6" fill="#ede9fe" stroke="#c4b5fd"/><text x="751" y="123" text-anchor="middle" fill="#5b21b6" font-size="9.5" font-weight="800">Ask</text>
+              <rect x="772" y="102" width="40" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="792" y="123" text-anchor="middle" fill="#334155" font-size="8.8" font-weight="800">Abstain</text>
               <rect x="816" y="102" width="40" height="34" rx="6" fill="#fee2e2" stroke="#fca5a5"/><text x="836" y="123" text-anchor="middle" fill="#991b1b" font-size="8.5" font-weight="800">Escalate</text>
             </g>
-            <line x1="870" y1="81" x2="901" y2="81" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)"/>
+            <line x1="870" y1="81" x2="901" y2="81" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arr-b)"/>
 
             <g class="diagram-node" data-ov-step="5">
               <rect x="906" y="14" width="184" height="135" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
@@ -259,8 +257,8 @@
               <rect x="920" y="52" width="156" height="36" rx="7" fill="#fff" stroke="#99f6e4"/>
               <text x="998" y="68" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="800">Inner Loop (Daily)</text>
               <text x="998" y="81" text-anchor="middle" fill="#475569" font-size="9.5">Update CI &amp; Memory</text>
-              <rect x="920" y="96" width="156" height="38" rx="7" fill="#f5f3ff" stroke="#c4b5fd"/>
-              <text x="998" y="112" text-anchor="middle" fill="#5b21b6" font-size="10.5" font-weight="800">Outer Loop (Studies)</text>
+              <rect x="920" y="96" width="156" height="38" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="998" y="112" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="800">Outer Loop (Studies)</text>
               <text x="998" y="125" text-anchor="middle" fill="#475569" font-size="9">Trace → Replay → Approve</text>
             </g>
 
@@ -282,16 +280,16 @@
 
             <rect x="10" y="274" width="1080" height="42" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
             <text x="26" y="299" fill="#0f172a" font-size="11.5" font-weight="800">Directions:</text>
-            <g class="diagram-node" data-ov-step="LILA-S"><rect x="120" y="282" width="128" height="26" rx="6" fill="#eff6ff" stroke="#93c5fd"/><text x="184" y="299" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800">LILA-S · Sleep (v1)</text></g>
-            <g class="diagram-node" data-ov-step="LILA-H"><rect x="257" y="282" width="128" height="26" rx="6" fill="#fef2f2" stroke="#fecaca"/><text x="321" y="299" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="800">LILA-H · Health</text></g>
-            <g class="diagram-node" data-ov-step="LILA-E"><rect x="394" y="282" width="128" height="26" rx="6" fill="#fffbeb" stroke="#fcd34d"/><text x="458" y="299" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="800">LILA-E · Emotion</text></g>
-            <g class="diagram-node" data-ov-step="LILA-A"><rect x="531" y="282" width="128" height="26" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/><text x="595" y="299" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="800">LILA-A · Activity</text></g>
-            <g class="diagram-node" data-ov-step="LILA-C"><rect x="668" y="282" width="128" height="26" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/><text x="732" y="299" text-anchor="middle" fill="#6d28d9" font-size="10.5" font-weight="800">LILA-C · Cognition</text></g>
-            <g class="diagram-node" data-ov-step="LILA-B"><rect x="805" y="282" width="128" height="26" rx="6" fill="#fdf2f8" stroke="#fbcfe8"/><text x="869" y="299" text-anchor="middle" fill="#be185d" font-size="10.5" font-weight="800">LILA-B · Brainwave</text></g>
-            <g class="diagram-node" data-ov-step="LILA-R"><rect x="942" y="282" width="128" height="26" rx="6" fill="#ecfeff" stroke="#a5f3fc"/><text x="1006" y="299" text-anchor="middle" fill="#0e7490" font-size="10.5" font-weight="800">LILA-R · Robot</text></g>
+            <g class="diagram-node" data-ov-step="LILA-S"><rect x="120" y="282" width="128" height="26" rx="6" fill="#fff" stroke="#e2e8f0"/><circle cx="133" cy="295" r="4" fill="#6366f1"/><text x="191" y="299" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="800">LILA-S · Sleep (v1)</text></g>
+            <g class="diagram-node" data-ov-step="LILA-H"><rect x="257" y="282" width="128" height="26" rx="6" fill="#fff" stroke="#e2e8f0"/><circle cx="270" cy="295" r="4" fill="#f43f5e"/><text x="328" y="299" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="800">LILA-H · Health</text></g>
+            <g class="diagram-node" data-ov-step="LILA-E"><rect x="394" y="282" width="128" height="26" rx="6" fill="#fff" stroke="#e2e8f0"/><circle cx="407" cy="295" r="4" fill="#f59e0b"/><text x="465" y="299" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="800">LILA-E · Emotion</text></g>
+            <g class="diagram-node" data-ov-step="LILA-A"><rect x="531" y="282" width="128" height="26" rx="6" fill="#fff" stroke="#e2e8f0"/><circle cx="544" cy="295" r="4" fill="#22c55e"/><text x="602" y="299" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="800">LILA-A · Activity</text></g>
+            <g class="diagram-node" data-ov-step="LILA-C"><rect x="668" y="282" width="128" height="26" rx="6" fill="#fff" stroke="#e2e8f0"/><circle cx="681" cy="295" r="4" fill="#a855f7"/><text x="739" y="299" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="800">LILA-C · Cognition</text></g>
+            <g class="diagram-node" data-ov-step="LILA-B"><rect x="805" y="282" width="128" height="26" rx="6" fill="#fff" stroke="#e2e8f0"/><circle cx="818" cy="295" r="4" fill="#ec4899"/><text x="876" y="299" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="800">LILA-B · Brainwave</text></g>
+            <g class="diagram-node" data-ov-step="LILA-R"><rect x="942" y="282" width="128" height="26" rx="6" fill="#fff" stroke="#e2e8f0"/><circle cx="955" cy="295" r="4" fill="#06b6d4"/><text x="1013" y="299" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="800">LILA-R · Robot</text></g>
           </svg>
         </div>
-        <div id="panorama-detail" class="mt-2.5 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2 text-xs text-slate-700 hidden"></div>
+        <div id="panorama-detail" class="mt-2.5 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2 text-sm text-slate-700 hidden"></div>
       </div>
 
       </div>
@@ -326,7 +324,7 @@
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 border-b border-slate-100 pb-3">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="fig-play-btn" class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">▶ Play Tour</button>
+              <button type="button" id="fig-play-btn" class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">▶ Play Tour</button>
               <span id="fig-counter" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">1/4</span>
               <span id="fig-spot-title" class="text-sm font-extrabold text-slate-900"></span>
             </div>
@@ -355,13 +353,13 @@
       <!-- Top Bar: Scenario + Autonomy Switch -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200" data-i18n="exBadge">Interactive Example · Sam's Night 23</span>
+          <span class="text-xs font-semibold text-slate-500" data-i18n="exBadge">Interactive Example · Sam's Night 23</span>
           <h2 class="text-base sm:text-xl font-extrabold text-slate-900 mt-1" data-i18n="exTitle">Watch lost signal 03:10–05:00 → Don't guess "poor sleep", check &amp; ask 1 question</h2>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl shrink-0" id="autonomy-btns">
           <button type="button" data-level="L0" class="auto-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700">L0 · Rules</button>
           <button type="button" data-level="L1" class="auto-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700">L1 · Approve</button>
-          <button type="button" data-level="L2" class="auto-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white">L2 · Policy</button>
+          <button type="button" data-level="L2" class="auto-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">L2 · Policy</button>
         </div>
       </div>
 
@@ -370,30 +368,30 @@
         <!-- Left 7 cols: 7-Night Chart + Policy Gate Visual -->
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-600" data-i18n="chartTitle">Steps 1–3 · Compare Night 23 to Sam's 7h Normal</span>
+            <span class="text-base font-extrabold text-slate-900" data-i18n="chartTitle">Steps 1–3 · Compare Night 23 to Sam's 7h Normal</span>
             <span id="n23-status-pill" class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">Coverage 60% (low)</span>
           </div>
 
           <div><svg viewBox="0 0 600 220" class="sam-chart w-full h-auto select-none">
             <rect x="45" y="40" width="530" height="36" fill="#dbeafe" opacity="0.65" rx="4"/>
-            <rect x="52" y="4" width="14" height="10" rx="2" fill="#bfdbfe"/><text x="72" y="13" text-anchor="start" fill="#1d4ed8" font-size="10.5" font-weight="800">Sam's Normal: 7.0 h ± 0.4 h</text><circle cx="430" cy="9" r="4.5" fill="#0d9488"/><text x="440" y="13" fill="#475569" font-size="9.5" font-weight="600">High CI</text><circle cx="512" cy="9" r="4.5" fill="#d97706"/><text x="522" y="13" fill="#b45309" font-size="9.5" font-weight="700">Low CI</text>
+            <rect x="52" y="4" width="14" height="10" rx="2" fill="#bfdbfe"/><text x="72" y="13" text-anchor="start" fill="#1d4ed8" font-size="10.5" font-weight="800">Sam's Normal: 7.0 h ± 0.4 h</text><circle cx="430" cy="9" r="4.5" fill="#94a3b8"/><text x="440" y="13" fill="#475569" font-size="9.5" font-weight="600">High CI</text><circle cx="512" cy="9" r="4.5" fill="#d97706"/><text x="522" y="13" fill="#b45309" font-size="9.5" font-weight="700">Low CI</text>
             <line x1="45" y1="15" x2="45" y2="188" stroke="#94a3b8" stroke-width="1.2"/>
             <line x1="45" y1="188" x2="575" y2="188" stroke="#94a3b8" stroke-width="1.2"/>
             <text x="36" y="38" text-anchor="end" fill="#64748b" font-size="10">8h</text>
             <text x="36" y="83" text-anchor="end" fill="#64748b" font-size="10">6h</text>
             <text x="36" y="128" text-anchor="end" fill="#64748b" font-size="10">4h</text>
 
-            <rect x="68" y="48" width="44" height="140" rx="6" fill="#2563eb"/><text x="90" y="205" text-anchor="middle" fill="#475569" font-size="10">N17</text><circle cx="90" cy="33" r="5" fill="#0d9488"/>
-            <rect x="136" y="41" width="44" height="147" rx="6" fill="#2563eb"/><text x="158" y="205" text-anchor="middle" fill="#475569" font-size="10">N18</text><circle cx="158" cy="33" r="5" fill="#0d9488"/>
-            <rect x="204" y="55" width="44" height="133" rx="6" fill="#2563eb"/><text x="226" y="205" text-anchor="middle" fill="#475569" font-size="10">N19</text><circle cx="226" cy="33" r="5" fill="#0d9488"/>
-            <rect x="272" y="45" width="44" height="143" rx="6" fill="#2563eb"/><text x="294" y="205" text-anchor="middle" fill="#475569" font-size="10">N20</text><circle cx="294" cy="33" r="5" fill="#0d9488"/>
-            <rect x="340" y="51" width="44" height="137" rx="6" fill="#2563eb"/><text x="362" y="205" text-anchor="middle" fill="#475569" font-size="10">N21</text><circle cx="362" cy="33" r="5" fill="#0d9488"/>
-            <rect x="408" y="43" width="44" height="145" rx="6" fill="#2563eb"/><text x="430" y="205" text-anchor="middle" fill="#475569" font-size="10">N22</text><circle cx="430" cy="33" r="5" fill="#0d9488"/>
+            <rect x="68" y="48" width="44" height="140" rx="6" fill="#2563eb"/><text x="90" y="205" text-anchor="middle" fill="#475569" font-size="10">N17</text><circle cx="90" cy="33" r="5" fill="#94a3b8"/>
+            <rect x="136" y="41" width="44" height="147" rx="6" fill="#2563eb"/><text x="158" y="205" text-anchor="middle" fill="#475569" font-size="10">N18</text><circle cx="158" cy="33" r="5" fill="#94a3b8"/>
+            <rect x="204" y="55" width="44" height="133" rx="6" fill="#2563eb"/><text x="226" y="205" text-anchor="middle" fill="#475569" font-size="10">N19</text><circle cx="226" cy="33" r="5" fill="#94a3b8"/>
+            <rect x="272" y="45" width="44" height="143" rx="6" fill="#2563eb"/><text x="294" y="205" text-anchor="middle" fill="#475569" font-size="10">N20</text><circle cx="294" cy="33" r="5" fill="#94a3b8"/>
+            <rect x="340" y="51" width="44" height="137" rx="6" fill="#2563eb"/><text x="362" y="205" text-anchor="middle" fill="#475569" font-size="10">N21</text><circle cx="362" cy="33" r="5" fill="#94a3b8"/>
+            <rect x="408" y="43" width="44" height="145" rx="6" fill="#2563eb"/><text x="430" y="205" text-anchor="middle" fill="#475569" font-size="10">N22</text><circle cx="430" cy="33" r="5" fill="#94a3b8"/>
 
             <!-- Night 23 Dynamic Bar -->
             <rect x="480" y="90" width="52" height="98" rx="6" fill="#2563eb"/>
-            <rect id="n23-gap-box" x="480" y="45" width="52" height="43" rx="6" fill="#f0fdf4" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 3"/>
-            <text id="n23-gap-label" class="sc-sm" x="506" y="70" text-anchor="middle" fill="#0f766e" font-size="9.5" font-weight="800">Missing</text>
+            <rect id="n23-gap-box" x="480" y="45" width="52" height="43" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"/>
+            <text id="n23-gap-label" class="sc-sm" x="506" y="70" text-anchor="middle" fill="#b45309" font-size="9.5" font-weight="800">Missing</text>
             <text x="506" y="142" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">5.4h</text>
             <text x="506" y="205" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="800">Night 23</text>
             <circle cx="506" cy="33" r="5.5" fill="#d97706"/>
@@ -403,19 +401,19 @@
           <!-- Step 4: Policy Gate Visual Strip -->
           <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-teal-700" data-i18n="gateTitle">Step 4 · Policy Gate (Plain Code Check)</span>
-              <span id="autonomy-foot" class="text-[11px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200"></span>
+              <span class="text-sm font-bold text-slate-900" data-i18n="gateTitle">Step 4 · Policy Gate (Plain Code Check)</span>
+              <span id="autonomy-foot" class="text-xs font-semibold text-teal-700"></span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold mb-2">
               <span class="px-2 py-1 rounded-md bg-amber-100 text-amber-900" data-i18n="pillCov">⚑ Coverage 60% &lt; 70%</span>
               <span>→</span>
-              <span class="px-2 py-1 rounded-md bg-emerald-100 text-emerald-900" data-i18n="pillQuiet">✓ 08:05 · not quiet hours</span>
+              <span class="px-2 py-1 rounded-md bg-slate-100 text-slate-700" data-i18n="pillQuiet">✓ 08:05 · not quiet hours</span>
               <span>→</span>
-              <span class="px-2 py-1 rounded-md bg-blue-100 text-blue-900" data-i18n="pillBudget">✓ Questions today 0/2</span>
+              <span class="px-2 py-1 rounded-md bg-slate-100 text-slate-700" data-i18n="pillBudget">✓ Questions today 0/2</span>
               <span>→</span>
-              <span id="gate-result-pill" class="px-2 py-1 rounded-md bg-teal-600 text-white">Ask 1 Question</span>
+              <span id="gate-result-pill" class="px-2 py-1 rounded-md bg-violet-600 text-white">Ask 1 Question</span>
             </div>
-            <div id="autonomy-box" class="text-xs text-slate-700"></div>
+            <div id="autonomy-box" class="text-sm text-slate-700"></div>
           </div>
         </div>
 
@@ -423,7 +421,7 @@
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-600" data-i18n="s5Prompt">Step 5 · Morning Check-in (Tap Sam's Reply)</span>
+              <span class="text-sm font-bold text-slate-900" data-i18n="s5Prompt">Step 5 · Morning Check-in (Tap Sam's Reply)</span>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">08:05 AM</span>
             </div>
 
@@ -435,7 +433,7 @@
               </div>
 
               <div class="grid grid-cols-1 gap-1.5" id="sam-reply-btns">
-                <button type="button" data-reply="off" class="reply-btn text-left px-3 py-2 rounded-xl text-xs font-bold border-2 border-emerald-500 bg-emerald-50 text-emerald-900" data-i18n="btnOff">⌚ I took the watch off (itchy)</button>
+                <button type="button" data-reply="off" class="reply-btn text-left px-3 py-2 rounded-xl text-xs font-bold border-2 border-slate-900 bg-white text-slate-900" data-i18n="btnOff">⌚ I took the watch off (itchy)</button>
                 <button type="button" data-reply="bad" class="reply-btn text-left px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100" data-i18n="btnBad">😴 I slept badly</button>
               </div>
             </div>
@@ -444,10 +442,10 @@
           <!-- Resulting Memory Update Card -->
           <div class="rounded-xl border-2 border-blue-200 bg-blue-50/70 p-3 space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold uppercase text-blue-900" data-i18n="memTitle">Updated Personal Memory (5 → 3)</span>
+              <span class="text-sm font-bold text-blue-900" data-i18n="memTitle">Updated Personal Memory (5 → 3)</span>
               <span class="text-[10px] font-bold text-blue-700" data-i18n="valid30">Valid 30 days</span>
             </div>
-            <div id="sam-outcome" class="text-xs font-semibold text-slate-800"></div>
+            <div id="sam-outcome" class="text-sm font-medium text-slate-800"></div>
           </div>
         </div>
       </div>
@@ -461,10 +459,10 @@
             <p class="text-[11px] text-slate-500" data-i18n="simSub">Set the four quality checks for one night. Plain rules, not the LLM, decide what the agent may do.</p>
           </div>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" data-sim-preset="clean" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100" data-i18n="simP1">Clean Night</button>
-            <button type="button" data-sim-preset="gap" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100" data-i18n="simP2">Sam's Night 23</button>
-            <button type="button" data-sim-preset="abstain" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100" data-i18n="simP3">Noisy + Sparse</button>
-            <button type="button" data-sim-preset="noreply" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-red-50 text-red-800 border border-red-200 hover:bg-red-100" data-i18n="simP4">No Reply 48 h</button>
+            <button type="button" data-sim-preset="clean" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50" data-i18n="simP1">Clean Night</button>
+            <button type="button" data-sim-preset="gap" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50" data-i18n="simP2">Sam's Night 23</button>
+            <button type="button" data-sim-preset="abstain" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50" data-i18n="simP3">Noisy + Sparse</button>
+            <button type="button" data-sim-preset="noreply" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50" data-i18n="simP4">No Reply 48 h</button>
           </div>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
@@ -472,33 +470,33 @@
             <div class="grid grid-cols-2 gap-2">
               <label class="block space-y-1 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
                 <div class="flex justify-between text-[11px] font-bold text-slate-700"><span data-i18n="simCov">Coverage</span><span id="sim-cov-val"></span></div>
-                <input id="sim-cov" type="range" min="0" max="100" value="60" class="w-full accent-blue-600 cursor-pointer" />
+                <input id="sim-cov" type="range" min="0" max="100" value="60" class="w-full accent-slate-700 cursor-pointer" />
               </label>
               <label class="block space-y-1 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
                 <div class="flex justify-between text-[11px] font-bold text-slate-700"><span data-i18n="simVal">Validity</span><span id="sim-val-val"></span></div>
-                <input id="sim-val" type="range" min="0" max="100" value="85" class="w-full accent-teal-600 cursor-pointer" />
+                <input id="sim-val" type="range" min="0" max="100" value="85" class="w-full accent-slate-700 cursor-pointer" />
               </label>
               <label class="block space-y-1 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
                 <div class="flex justify-between text-[11px] font-bold text-slate-700"><span data-i18n="simCon">Consistency</span><span id="sim-con-val"></span></div>
-                <input id="sim-con" type="range" min="0" max="100" value="80" class="w-full accent-amber-600 cursor-pointer" />
+                <input id="sim-con" type="range" min="0" max="100" value="80" class="w-full accent-slate-700 cursor-pointer" />
               </label>
               <label class="block space-y-1 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
                 <div class="flex justify-between text-[11px] font-bold text-slate-700"><span data-i18n="simBase">Baseline Ready</span><span id="sim-base-val"></span></div>
-                <input id="sim-base" type="range" min="0" max="100" value="95" class="w-full accent-indigo-600 cursor-pointer" />
+                <input id="sim-base" type="range" min="0" max="100" value="95" class="w-full accent-slate-700 cursor-pointer" />
               </label>
             </div>
             <div class="flex flex-col sm:flex-row gap-2 text-[11px] font-bold text-slate-700">
-              <label class="flex items-center gap-2 bg-slate-50 rounded-xl px-2.5 py-2 border border-slate-200 cursor-pointer flex-1"><input id="sim-dev" type="checkbox" class="accent-blue-600" /><span data-i18n="simDev">Unexplained change vs. baseline</span></label>
-              <label class="flex items-center gap-2 bg-slate-50 rounded-xl px-2.5 py-2 border border-slate-200 cursor-pointer flex-1"><input id="sim-esc" type="checkbox" class="accent-rose-600" /><span data-i18n="simEsc">No reply in 48 h or worrying reply</span></label>
+              <label class="flex items-center gap-2 bg-slate-50 rounded-xl px-2.5 py-2 border border-slate-200 cursor-pointer flex-1"><input id="sim-dev" type="checkbox" class="accent-slate-700" /><span data-i18n="simDev">Unexplained change vs. baseline</span></label>
+              <label class="flex items-center gap-2 bg-slate-50 rounded-xl px-2.5 py-2 border border-slate-200 cursor-pointer flex-1"><input id="sim-esc" type="checkbox" class="accent-slate-700" /><span data-i18n="simEsc">No reply in 48 h or worrying reply</span></label>
             </div>
           </div>
           <div class="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600" data-i18n="simDecision">Decision</span>
+              <span class="text-xs font-bold text-slate-600" data-i18n="simDecision">Decision</span>
               <span id="sim-action-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold">Ask</span>
             </div>
             <p id="sim-rule" class="font-mono text-[11px] text-slate-500"></p>
-            <p id="sim-action-desc" class="text-xs text-slate-700"></p>
+            <p id="sim-action-desc" class="text-sm text-slate-700"></p>
           </div>
         </div>
       </div>
@@ -556,15 +554,59 @@
         <button type="button" data-sub-build="pilots" class="sub-build-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900" data-i18n="subBuildPilots">Pilots &amp; 9-Month Plan</button>
       </div>
       <div id="build-panel-plat" class="space-y-3.5">
+        <!-- Plain-language summary for visitors; technical diagrams are folded below -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900" data-i18n="platPlainTitle"></h2>
+            <p class="text-sm text-slate-600 mt-0.5" data-i18n="platPlainSub"></p>
+          </div>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <li class="rounded-xl border border-slate-200 p-3.5">
+              <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span><span class="text-sm font-bold text-slate-900" data-i18n="pp1t"></span></div>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed" data-i18n="pp1d"></p>
+            </li>
+            <li class="rounded-xl border border-slate-200 p-3.5">
+              <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span><span class="text-sm font-bold text-slate-900" data-i18n="pp2t"></span></div>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed" data-i18n="pp2d"></p>
+            </li>
+            <li class="rounded-xl border border-slate-200 p-3.5">
+              <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span><span class="text-sm font-bold text-slate-900" data-i18n="pp3t"></span></div>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed" data-i18n="pp3d"></p>
+            </li>
+            <li class="rounded-xl border border-slate-200 p-3.5">
+              <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-teal-600 text-white text-xs font-bold flex items-center justify-center shrink-0">4</span><span class="text-sm font-bold text-slate-900" data-i18n="pp4t"></span></div>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed" data-i18n="pp4d"></p>
+            </li>
+          </ol>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="rounded-xl bg-slate-50 p-3.5">
+              <div class="text-sm font-bold text-slate-900" data-i18n="privTitle"></div>
+              <ul class="mt-1.5 space-y-1 text-sm text-slate-600 list-disc pl-5"><li data-i18n="priv1"></li><li data-i18n="priv2"></li><li data-i18n="priv3"></li></ul>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-3.5">
+              <div class="text-sm font-bold text-slate-900" data-i18n="overTitle"></div>
+              <ul class="mt-1.5 space-y-1 text-sm text-slate-600 list-disc pl-5"><li data-i18n="over1"></li><li data-i18n="over2"></li><li data-i18n="over3"></li></ul>
+            </div>
+          </div>
+        </div>
+        <details id="tech-details" class="group">
+          <summary class="cursor-pointer select-none rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm flex items-center justify-between gap-3 hover:bg-slate-50">
+            <span>
+              <span class="block text-base font-extrabold text-slate-900" data-i18n="techDetails"></span>
+              <span class="block text-xs text-slate-500" data-i18n="techDetailsSub"></span>
+            </span>
+            <span class="text-slate-400 text-lg transition-transform group-open:rotate-180">▾</span>
+          </summary>
+          <div class="space-y-3.5 mt-3.5">
         <!-- 6 Design Principles Strip (Draft 4 §7.1) -->
         <div class="bg-white rounded-2xl border border-slate-200 px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <span class="font-extrabold uppercase tracking-wider text-slate-500" data-i18n="prinTitle">Core Design Principles:</span>
           <div class="flex flex-wrap items-center gap-1.5 font-semibold text-slate-700">
             <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200">Agent-First</span>
-            <span class="px-2 py-0.5 rounded-md bg-teal-50 border border-teal-200 text-teal-800">Autonomy L0–L3</span>
-            <span class="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-800">Safe by Construction</span>
-            <span class="px-2 py-0.5 rounded-md bg-indigo-50 border border-indigo-200 text-indigo-800">Everything Traceable</span>
-            <span class="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800">Small Core, Plug-in Packs</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200">Autonomy L0–L3</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200">Safe by Construction</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200">Everything Traceable</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200">Small Core, Plug-in Packs</span>
             <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200">MCP-Neutral</span>
           </div>
         </div>
@@ -572,7 +614,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700" data-i18n="platLeftTitle">Software Architecture (Click any layer)</h2>
+              <h2 class="text-base font-extrabold text-slate-900" data-i18n="platLeftTitle">Software Architecture (Click any layer)</h2>
               <span class="text-[11px] font-semibold text-slate-400">4 Layers · 4 Agents</span>
             </div>
 
@@ -625,17 +667,17 @@
               </g>
             </svg></div>
           </div>
-          <div id="layer-detail" class="mt-2 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-700"></div>
+          <div id="layer-detail" class="mt-2 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-sm text-slate-700"></div>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700" data-i18n="platRightTitle">Lab Hardware &amp; Privacy</h2>
+              <h2 class="text-base font-extrabold text-slate-900" data-i18n="platRightTitle">Lab Hardware &amp; Privacy</h2>
               <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg text-xs" id="path-filter">
                 <button type="button" data-path="all" class="path-btn px-2 py-1 rounded-md font-bold bg-white text-slate-900 shadow-sm" data-i18n="pathAll">All</button>
-                <button type="button" data-path="cloud" class="path-btn px-2 py-1 rounded-md font-bold text-blue-700">Cloud (S1)</button>
-                <button type="button" data-path="edge" class="path-btn px-2 py-1 rounded-md font-bold text-teal-700">Edge (S2)</button>
+                <button type="button" data-path="cloud" class="path-btn px-2 py-1 rounded-md font-bold text-slate-600">Cloud (S1)</button>
+                <button type="button" data-path="edge" class="path-btn px-2 py-1 rounded-md font-bold text-slate-600">Edge (S2)</button>
               </div>
             </div>
 
@@ -651,12 +693,12 @@
               </g>
 
               <g id="hw-edge" class="diagram-node hw-node transition-opacity duration-200" data-hw="edge">
-                <rect x="8" y="104" width="146" height="86" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
-                <text x="18" y="124" fill="#115e59" font-size="11.5" font-weight="800">🔌 Lab Edge (S2)</text>
+                <rect x="8" y="104" width="146" height="86" rx="9" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+                <text x="18" y="124" fill="#1e293b" font-size="11.5" font-weight="800">Lab Edge (S2)</text>
                 <text x="18" y="142" fill="#475569" font-size="10">Polar H10 + Arduino</text>
                 <text x="18" y="157" fill="#475569" font-size="10">+ Cameras → Collector</text>
-                <text x="18" y="174" fill="#0f766e" font-size="10" font-weight="700">LSL / NTP Clock Sync</text>
-                <line x1="154" y1="145" x2="196" y2="128" stroke="#0d9488" stroke-width="2.2" marker-end="url(#hw-arr)"/>
+                <text x="18" y="174" fill="#334155" font-size="10" font-weight="700">LSL / NTP Clock Sync</text>
+                <line x1="154" y1="145" x2="196" y2="128" stroke="#64748b" stroke-width="2.2" marker-end="url(#hw-arr)"/>
               </g>
 
               <g class="diagram-node hw-node" data-hw="desktop"><rect x="200" y="34" width="168" height="156" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
@@ -685,10 +727,12 @@
               <text x="20" y="253" fill="#334155" font-size="9.5">2. Lab video stays on NAS for named researchers; never sent to any model.</text>
             </svg></div>
           </div>
-          <div id="hw-detail" class="mt-2 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-700"></div>
+          <div id="hw-detail" class="mt-2 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-sm text-slate-700"></div>
         </div>
       </div>
 
+          </div>
+        </details>
       </div>
       <div id="build-panel-pilots" class="hidden space-y-4">
       <!-- Top Header -->
@@ -703,85 +747,85 @@
       <!-- Two Pilots: Clear Comparison (S2 First, S1 Second) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- S2 First -->
-        <div class="bg-white rounded-2xl border-2 border-teal-200 p-4 shadow-sm flex flex-col justify-between">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
               <span class="text-sm font-extrabold text-slate-900">1st · S2 Lab Sessions</span>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800" data-i18n="s2Tag">Months 3–5 · Edge</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700" data-i18n="s2Tag">Months 3–5 · Edge</span>
             </div>
-            <div class="bg-teal-50/70 rounded-xl p-2.5 flex items-center justify-between text-center text-xs font-bold text-teal-900 gap-1 mb-3">
-              <div class="bg-white rounded-lg px-2 py-1.5 border border-teal-200 flex-1">🔌 H10 + GSR<div class="text-[10px] font-normal text-slate-500">+ Cameras</div></div>
+            <div class="bg-slate-50 rounded-xl p-2.5 flex items-center justify-between text-center text-xs font-bold text-slate-900 gap-1 mb-3">
+              <div class="bg-white rounded-lg px-2 py-1.5 border border-slate-200 flex-1">H10 + GSR<div class="text-[10px] font-normal text-slate-500">+ Cameras</div></div>
               <span>→</span>
-              <div class="bg-white rounded-lg px-2 py-1.5 border border-teal-200 flex-1">⏱️ LSL Sync<div class="text-[10px] font-normal text-slate-500">Live Check</div></div>
+              <div class="bg-white rounded-lg px-2 py-1.5 border border-slate-200 flex-1">LSL Sync<div class="text-[10px] font-normal text-slate-500">Live Check</div></div>
               <span>→</span>
-              <div class="bg-white rounded-lg px-2 py-1.5 border border-teal-200 flex-1">🔔 Alert Staff<div class="text-[10px] font-normal text-slate-500">Fix Contact</div></div>
+              <div class="bg-white rounded-lg px-2 py-1.5 border border-slate-200 flex-1">Alert Staff<div class="text-[10px] font-normal text-slate-500">Fix Contact</div></div>
             </div>
             <div class="space-y-1 text-xs text-slate-700">
               <div data-i18n="s2Goal"><strong>Goal:</strong> Cut unusable sensor data with live quality alerts.</div>
               <div data-i18n="s2Why"><strong>Why first:</strong> Researcher is in the room — zero participant risk.</div>
             </div>
           </div>
-          <button type="button" data-jump-path="edge" class="jump-platform-btn mt-3 w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition" data-i18n="jumpS2">See S2 Edge Path in Hardware Diagram →</button>
+          <button type="button" data-jump-path="edge" class="jump-platform-btn mt-3 w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition" data-i18n="jumpS2">See S2 Edge Path in Hardware Diagram →</button>
         </div>
 
         <!-- S1 Second -->
-        <div class="bg-white rounded-2xl border-2 border-blue-200 p-4 shadow-sm flex flex-col justify-between">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
               <span class="text-sm font-extrabold text-slate-900">2nd · S1 Sleep at Home</span>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800" data-i18n="s1Tag">Months 5–7 · Cloud</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700" data-i18n="s1Tag">Months 5–7 · Cloud</span>
             </div>
-            <div class="bg-blue-50/70 rounded-xl p-2.5 flex items-center justify-between text-center text-xs font-bold text-blue-900 gap-1 mb-3">
-              <div class="bg-white rounded-lg px-2 py-1.5 border border-blue-200 flex-1">⌚ Smartwatch<div class="text-[10px] font-normal text-slate-500">Weeks at Home</div></div>
+            <div class="bg-slate-50 rounded-xl p-2.5 flex items-center justify-between text-center text-xs font-bold text-slate-900 gap-1 mb-3">
+              <div class="bg-white rounded-lg px-2 py-1.5 border border-slate-200 flex-1">Smartwatch<div class="text-[10px] font-normal text-slate-500">Weeks at Home</div></div>
               <span>→</span>
-              <div class="bg-white rounded-lg px-2 py-1.5 border border-blue-200 flex-1">☁️ Cloud API<div class="text-[10px] font-normal text-slate-500">Nightly CI</div></div>
+              <div class="bg-white rounded-lg px-2 py-1.5 border border-slate-200 flex-1">Cloud API<div class="text-[10px] font-normal text-slate-500">Nightly CI</div></div>
               <span>→</span>
-              <div class="bg-white rounded-lg px-2 py-1.5 border border-blue-200 flex-1">💬 Check-in<div class="text-[10px] font-normal text-slate-500">Ask if Low CI</div></div>
+              <div class="bg-white rounded-lg px-2 py-1.5 border border-slate-200 flex-1">Check-in<div class="text-[10px] font-normal text-slate-500">Ask if Low CI</div></div>
             </div>
             <div class="space-y-1 text-xs text-slate-700">
               <div data-i18n="s1Goal"><strong>Goal:</strong> Test if CI-gated questions beat fixed rules on missing nights.</div>
               <div data-i18n="s1Why"><strong>Why second:</strong> Proves the same core runs a new study with zero code edits.</div>
             </div>
           </div>
-          <button type="button" data-jump-path="cloud" class="jump-platform-btn mt-3 w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition" data-i18n="jumpS1">See S1 Cloud Path in Hardware Diagram →</button>
+          <button type="button" data-jump-path="cloud" class="jump-platform-btn mt-3 w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition" data-i18n="jumpS1">See S1 Cloud Path in Hardware Diagram →</button>
         </div>
       </div>
 
       <!-- 5-Step Plain-Language Build Roadmap -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700" data-i18n="roadmapTitle">9-Month Build Plan (1 Master + 3 Undergrad Students)</h3>
-          <span class="text-[11px] font-semibold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200" data-i18n="loopNote">Daily: Auto-update baseline · Between studies: Replay + Human approve</span>
+          <h3 class="text-base font-extrabold text-slate-900" data-i18n="roadmapTitle">9-Month Build Plan (1 Master + 3 Undergrad Students)</h3>
+          <span class="text-xs text-slate-500" data-i18n="loopNote">Daily: Auto-update baseline · Between studies: Replay + Human approve</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs" id="rm-cards">
-          <button type="button" data-rm="F0" class="rm-card text-left rounded-xl bg-slate-50 border-2 border-slate-400 p-3 hover:border-blue-400 transition">
+          <button type="button" data-rm="F0" class="rm-card text-left rounded-xl bg-slate-50 border border-slate-200 p-3 hover:border-slate-400 transition">
             <div class="font-black text-slate-900">1. F0 (M0–1)</div>
-            <div class="font-bold text-blue-700 mt-0.5" data-i18n="rm1t">Setup &amp; Ethics</div>
+            <div class="font-bold text-slate-600 mt-0.5" data-i18n="rm1t">Setup &amp; Ethics</div>
             <div class="text-slate-600 mt-1" data-i18n="rm1d">Server, NAS backups, watch/sensor sync, ethics form.</div>
           </button>
-          <button type="button" data-rm="F1" class="rm-card text-left rounded-xl bg-slate-50 border border-slate-200 p-3 hover:border-blue-400 transition">
+          <button type="button" data-rm="F1" class="rm-card text-left rounded-xl bg-slate-50 border border-slate-200 p-3 hover:border-slate-400 transition">
             <div class="font-black text-slate-900">2. F1 (M1–3)</div>
-            <div class="font-bold text-blue-700 mt-0.5" data-i18n="rm2t">Core &amp; Simulator</div>
+            <div class="font-bold text-slate-600 mt-0.5" data-i18n="rm2t">Core &amp; Simulator</div>
             <div class="text-slate-600 mt-1" data-i18n="rm2d">Build CI, Memory &amp; Agents; test on fake data first.</div>
           </button>
-          <button type="button" data-rm="P1" class="rm-card text-left rounded-xl bg-teal-50 border border-teal-300 p-3 hover:border-teal-500 transition">
-            <div class="font-black text-teal-900">3. P1 (M3–5)</div>
-            <div class="font-bold text-teal-700 mt-0.5" data-i18n="rm3t">Run S2 in Lab</div>
+          <button type="button" data-rm="P1" class="rm-card text-left rounded-xl bg-slate-50 border border-slate-200 p-3 hover:border-slate-400 transition">
+            <div class="font-black text-slate-900">3. P1 (M3–5)</div>
+            <div class="font-bold text-slate-600 mt-0.5" data-i18n="rm3t">Run S2 in Lab</div>
             <div class="text-slate-700 mt-1" data-i18n="rm3d">Lab sessions with live alerts &amp; camera markers.</div>
           </button>
-          <button type="button" data-rm="P2" class="rm-card text-left rounded-xl bg-blue-50 border border-blue-300 p-3 hover:border-blue-500 transition">
-            <div class="font-black text-blue-900">4. P2 (M5–7)</div>
-            <div class="font-bold text-blue-700 mt-0.5" data-i18n="rm4t">Run S1 at Home</div>
+          <button type="button" data-rm="P2" class="rm-card text-left rounded-xl bg-slate-50 border border-slate-200 p-3 hover:border-slate-400 transition">
+            <div class="font-black text-slate-900">4. P2 (M5–7)</div>
+            <div class="font-bold text-slate-600 mt-0.5" data-i18n="rm4t">Run S1 at Home</div>
             <div class="text-slate-700 mt-1" data-i18n="rm4d">Add sleep study with zero core edits; compare L0 vs L2.</div>
           </button>
-          <button type="button" data-rm="R1" class="rm-card text-left rounded-xl bg-indigo-50 border border-indigo-200 p-3 hover:border-indigo-400 transition">
-            <div class="font-black text-indigo-900">5. Stage R1 (M7–9)</div>
-            <div class="font-bold text-indigo-700 mt-0.5" data-i18n="rm5t">Ready for New Teams</div>
+          <button type="button" data-rm="R1" class="rm-card text-left rounded-xl bg-slate-50 border border-slate-200 p-3 hover:border-slate-400 transition">
+            <div class="font-black text-slate-900">5. Stage R1 (M7–9)</div>
+            <div class="font-bold text-slate-600 mt-0.5" data-i18n="rm5t">Ready for New Teams</div>
             <div class="text-slate-700 mt-1" data-i18n="rm5d">External pilots; a new student starts a study in 1 day.</div>
           </button>
         </div>
-        <div id="rm-detail" class="mt-3 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2 text-xs text-slate-700"></div>
+        <div id="rm-detail" class="mt-3 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2 text-sm text-slate-700"></div>
       </div>
     </div>
     </section>
@@ -807,11 +851,11 @@
           <p id="t7-sub" class="text-xs text-slate-500" data-i18n="progSub">Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <a href="https://github.com/lifeiwang678-create/lila-portal/issues/new?template=weekly-update.yml" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition" data-i18n="ghIssueBtn">📝 GitHub Weekly Issue ↗</a>
-          <button type="button" id="open-add-prog-btn" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition" data-i18n="addProgBtn">+ Add Progress</button>
-          <button type="button" id="gen-report-btn" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition" data-i18n="genReportBtn">🤖 Agent Weekly Report</button>
-          <button type="button" id="open-add-feed-btn" class="hidden px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition" data-i18n="addFeedBtn">+ Post Paper / News</button>
-          <button type="button" id="export-prog-btn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold transition" data-i18n="exportProgBtn">Copy / Export JSON</button>
+          <a href="https://github.com/lifeiwang678-create/lila-portal/issues/new?template=weekly-update.yml" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold transition" data-i18n="ghIssueBtn">📝 GitHub Weekly Issue ↗</a>
+          <button type="button" id="open-add-prog-btn" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition" data-i18n="addProgBtn">+ Add Progress</button>
+          <button type="button" id="gen-report-btn" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold transition" data-i18n="genReportBtn">🤖 Agent Weekly Report</button>
+          <button type="button" id="open-add-feed-btn" class="hidden px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition" data-i18n="addFeedBtn">+ Post Paper / News</button>
+          <button type="button" id="export-prog-btn" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold transition" data-i18n="exportProgBtn">Copy / Export JSON</button>
         </div>
       </div>
 
@@ -819,13 +863,13 @@
       <!-- Branch Filter Bar -->
       <div class="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap pb-1" id="branch-filter-bar">
         <button type="button" data-branch="ALL" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white" data-i18n="branchAll">All Branches</button>
-        <button type="button" data-branch="LILA-S" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">LILA-S · Sleep</button>
-        <button type="button" data-branch="LILA-H" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-red-50 text-red-800 border border-red-200">LILA-H · Health</button>
-        <button type="button" data-branch="LILA-E" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">LILA-E · Emotion</button>
-        <button type="button" data-branch="LILA-A" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-green-50 text-green-800 border border-green-200">LILA-A · Activity</button>
-        <button type="button" data-branch="LILA-C" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-50 text-purple-800 border border-purple-200">LILA-C · Cognition</button>
-        <button type="button" data-branch="LILA-B" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-pink-50 text-pink-800 border border-pink-200">LILA-B · Brainwave</button>
-        <button type="button" data-branch="LILA-R" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-50 text-cyan-800 border border-cyan-200">LILA-R · Robot</button>
+        <button type="button" data-branch="LILA-S" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#6366f1"></span>LILA-S · Sleep</button>
+        <button type="button" data-branch="LILA-H" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#f43f5e"></span>LILA-H · Health</button>
+        <button type="button" data-branch="LILA-E" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#f59e0b"></span>LILA-E · Emotion</button>
+        <button type="button" data-branch="LILA-A" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#22c55e"></span>LILA-A · Activity</button>
+        <button type="button" data-branch="LILA-C" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#a855f7"></span>LILA-C · Cognition</button>
+        <button type="button" data-branch="LILA-B" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#ec4899"></span>LILA-B · Brainwave</button>
+        <button type="button" data-branch="LILA-R" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#06b6d4"></span>LILA-R · Robot</button>
       </div>
 
       <!-- 6 Branch Cards Grid -->
@@ -838,7 +882,7 @@
           <button type="button" data-ftype="ALL" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white" data-i18n="fAll">All</button>
           <button type="button" data-ftype="Paper" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200" data-i18n="fPaper">Papers</button>
           <button type="button" data-ftype="Tool" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200" data-i18n="fTool">Tools / APIs</button>
-          <button type="button" data-ftype="News" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200" data-i18n="fNews">Lab Updates</button>
+          <button type="button" data-ftype="News" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-50 text-slate-800 border border-slate-200" data-i18n="fNews">Lab Updates</button>
           <button type="button" data-ftype="STARRED" class="feed-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-yellow-50 text-yellow-800 border border-yellow-200" data-i18n="fStar">⭐ Must-Read</button>
           <div class="inline-flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200 ml-1">
             <button type="button" id="feed-view-cards" data-i18n="fvCards" class="px-2.5 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm">Cards</button>
@@ -877,7 +921,7 @@
           <button type="button" data-atype="ALL" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">All Assets</button>
           <button type="button" data-atype="Dataset" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">Datasets</button>
           <button type="button" data-atype="Hardware" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Hardware</button>
-          <button type="button" data-atype="Code/Infra" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">Code / Infra</button>
+          <button type="button" data-atype="Code/Infra" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-50 text-slate-800 border border-slate-200">Code / Infra</button>
           <input type="text" id="asset-search-input" placeholder="Search datasets, NAS paths, hardware..." class="ml-auto w-full sm:w-64 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
         </div>
         <div id="assets-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -896,7 +940,7 @@
               <p class="text-xs text-slate-600 mt-1" data-i18n="ag1d">Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.</p>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px]">
-              <span id="ops-status" class="font-semibold text-teal-700">✓ 0 broken links · 2/7 branches active</span>
+              <span id="ops-status" class="font-semibold text-slate-700">✓ 0 broken links · 2/7 branches active</span>
               <div class="flex items-center gap-1.5">
                 <a href="https://github.com/lifeiwang678-create/lila-portal/actions/workflows/ops-check.yml" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Actions ↗</a>
                 <button type="button" id="run-ops-btn" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold" data-i18n="runCheck">Run Check</button>
@@ -940,24 +984,24 @@
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-teal-200 p-4 shadow-sm flex flex-col justify-between space-y-2">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-2">
             <div>
               <div class="flex items-center justify-between">
                 <span class="text-sm font-extrabold text-slate-900" data-i18n="ag4t">4. Data Query &amp; Jump Agent</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800">MCP Read-Only</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">MCP Read-Only</span>
               </div>
               <p class="text-xs text-slate-600 mt-1" data-i18n="ag4d">Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.</p>
             </div>
             <div class="flex items-center gap-1.5 pt-1">
               <input type="text" id="agent-query-input" placeholder="Try: sleep, Polar, NAS, EEG, AskWearables, S2..." class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
-              <button type="button" id="agent-query-btn" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shrink-0" data-i18n="queryBtn">Query</button>
+              <button type="button" id="agent-query-btn" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0" data-i18n="queryBtn">Query</button>
             </div>
           </div>
         </div>
 
         <!-- Instant Data Query & Jump Results -->
         <div id="agent-query-results" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="qResTitle">Query Results &amp; Direct Jumps</div>
+          <div class="text-sm font-bold text-slate-900" data-i18n="qResTitle">Query Results &amp; Direct Jumps</div>
           <div id="agent-query-list" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs"></div>
         </div>
       </div>
@@ -993,12 +1037,12 @@
             <button type="button" id="copy-url-btn" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold shrink-0" data-i18n="copyUrl">Copy Link</button>
           </div>
         </div>
-        <div class="rounded-xl bg-teal-50 border border-teal-200 p-3 space-y-1.5">
-          <div class="font-bold text-teal-900" data-i18n="teamEditTitle">2. Collaborative Editing &amp; Feedback</div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
+          <div class="font-bold text-slate-900" data-i18n="teamEditTitle">2. Collaborative Editing &amp; Feedback</div>
           <p data-i18n="teamEditDesc">Add Walid &amp; team members as Collaborators on the GitHub repository to co-edit figures, videos, or text, or submit feedback via GitHub Issues.</p>
           <div class="flex flex-wrap gap-2 pt-1">
-            <a href="https://github.com/lifeiwang678-create/lila-portal" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-bold inline-block" data-i18n="openRepo">Open GitHub Repo →</a>
-            <a href="https://github.com/lifeiwang678-create/lila-portal/issues/new" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white border border-teal-300 hover:bg-teal-100 text-teal-900 font-bold inline-block" data-i18n="openIssue">Leave Feedback (Issue) →</a>
+            <a href="https://github.com/lifeiwang678-create/lila-portal" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold inline-block" data-i18n="openRepo">Open GitHub Repo →</a>
+            <a href="https://github.com/lifeiwang678-create/lila-portal/issues/new" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-900 font-bold inline-block" data-i18n="openIssue">Leave Feedback (Issue) →</a>
           </div>
         </div>
       </div>
@@ -1121,7 +1165,7 @@
           <textarea id="ff-note" rows="2" required placeholder="What's useful or missing for LILA..." class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></textarea>
         </div>
         <div class="flex justify-end pt-1">
-          <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold" data-i18n="ffSubmit">Post Item</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold" data-i18n="ffSubmit">Post Item</button>
         </div>
       </form>
     </div>
@@ -1142,7 +1186,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-[11px] text-slate-500" data-i18n="repNote">Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.</span>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="load-gh-digest-btn" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold">Load GitHub Digest</button>
+          <button type="button" id="load-gh-digest-btn" class="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs font-bold">Load GitHub Digest</button>
           <button type="button" id="copy-wechat-btn" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Copy WeChat Summary</button>
           <button type="button" id="copy-report-btn" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold" data-i18n="copyRepBtn">Copy Report</button>
           <button type="button" id="dl-report-btn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold" data-i18n="dlRepBtn">Download .md</button>
@@ -1179,6 +1223,28 @@
   <script>
     const I18N = {
       en: {
+        techDetailsSub: "Architecture, lab hardware and design principles, for the build team.",
+        techDetails: "Technical details",
+        over3: "Researchers approve changes between studies, never during one.",
+        over2: "Changes are tested on past data and in simulation before release.",
+        over1: "Each study fixes in advance how much the agents may do on their own (levels L0–L3).",
+        overTitle: "Human oversight",
+        priv3: "Lab video stays on lab storage for named researchers only and is never sent to any model.",
+        priv2: "Cloud models see only de-identified data.",
+        priv1: "Participants' messages are processed only by a model running on the lab's own GPU.",
+        privTitle: "Privacy",
+        pp4d: "AI agents infer, ask one short question, or abstain. Fixed rules written by researchers decide which they may do, and every step is logged.",
+        pp4t: "Act within rules",
+        pp3d: "LILA keeps a personal model for each participant (their normal range and past explanations), so a change is judged against that person, not an average.",
+        pp3t: "Remember",
+        pp2d: "Every night or session gets four quality scores: how complete, how plausible, how consistent, and whether a personal baseline exists yet.",
+        pp2t: "Check",
+        pp1d: "Watches, lab sensors and short questionnaires send data to one lab server. Each study says which devices it uses.",
+        pp1t: "Collect",
+        platPlainSub: "One shared platform runs every study. Starting a new study means writing a configuration file, not new code.",
+        platPlainTitle: "How LILA is built, in plain words",
+        rqPlain: "Does an agent that asks only when the data is uncertain give more reliable results, with less burden on participants, than fixed rules?",
+        heroLead: "LILA is a shared lab platform for studying people over weeks and months. Data from watches and sensors is always incomplete, so LILA checks how reliable each piece is, and its AI agents ask a short question instead of guessing.",
         simDecision: "Decision",
         simEsc: "No reply in 48 h or worrying reply",
         simDev: "Unexplained change vs. baseline",
@@ -1188,19 +1254,19 @@
         simCov: "Coverage",
         pillCov: "⚑ Coverage 60% < 70%",
         draftBadge: "v1 Proposal",
-        tabOverview: "Overview", labKicker: "Hosei University · Research Concept & Core Platform Proposal", qjSam: "Sam's Night Demo →", qjVids: "Videos →", qjPapers: "Papers & News →", prinTitle: "Core Design Principles:", footLab: "Hosei University Lab Discussion Draft", backTop: "Back to Top ↑", tabHow: "How It Works", tabBuild: "Platform", subOvLoop: "Concept", subOvFigs: "Figures (5)", subHowSam: "Sam's Night", subHowVids: "Videos (4)", subBuildPlat: "Software & Hardware", subBuildPilots: "Pilots & Plan",
+        tabOverview: "Overview", labKicker: "Hosei University · Research Concept & Core Platform Proposal", qjSam: "Sam's Night Demo →", qjVids: "Videos →", qjPapers: "Papers & News →", prinTitle: "Core Design Principles:", footLab: "Hosei University Lab Discussion Draft", backTop: "Back to Top ↑", tabHow: "How It Works", tabBuild: "Platform", subOvLoop: "Concept", subOvFigs: "Figures (5)", subHowSam: "Sam's Night", subHowVids: "Videos (4)", subBuildPlat: "How It's Built", subBuildPilots: "Pilots & Plan",
         tabExample: "2. Sam's Night",
         tabPlatform: "3. Platform & Hardware",
         tabPilots: "4. Pilots & Roadmap",
         tabVideos: "5. Videos (4)",
-        tabFigures: "6. Figures (5)", tabProgress: "Team & Papers", subProj: "Branches", subFeed: "Papers & News", subPubs: "Publications", subAssets: "Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "Policy Gate Simulator", simSub: "Set the four quality checks for one night. Plain rules, not the LLM, decide what the agent may do.", simP1: "Clean Night", simP2: "Sam's Night 23", simP3: "Noisy + Sparse", simP4: "No Reply 48 h", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Searches arXiv weekly for wearable, longitudinal and EEG papers and proposes them for Papers & News.", ag3s: "Weekly arXiv search", viewFeedBtn: "Open Papers & News →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "LILA Research Branches", progSub: "One card per branch. Each team will refine its description and add projects.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
-        rqLabel: "v1 RQ:",
+        tabFigures: "6. Figures (5)", tabProgress: "Team & Papers", subProj: "Branches", subFeed: "Papers & News", subPubs: "Publications", subAssets: "Lab Assets", ghIssueBtn: "GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "Policy Gate Simulator", simSub: "Set the four quality checks for one night. Plain rules, not the LLM, decide what the agent may do.", simP1: "Clean Night", simP2: "Sam's Night 23", simP3: "Noisy + Sparse", simP4: "No Reply 48 h", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Searches arXiv weekly for wearable, longitudinal and EEG papers and proposes them for Papers & News.", ag3s: "Weekly arXiv search", viewFeedBtn: "Open Papers & News →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "LILA Research Branches", progSub: "One card per branch. Each team will refine its description and add projects.", addProgBtn: "+ Add Progress", genReportBtn: "Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
+        rqLabel: "First research question:",
         rqLeft: "CI-Gated Agent + Personal Model",
         rqMid: "Passive / Ungated",
         rqRight: "Better Calibration · Less Burden",
-        lTitle: "L · Longitudinal", lSub: "Personal History · Drift vs Noise",
-        iTitle: "I · Imperfect data", iSub: "Missing ≠ Zero · 4 Quality Checks",
-        laTitle: "LA · LLM–Agent", laSub: "Policy-Gated · Infer / Ask / Abstain",
+        lTitle: "L · Longitudinal", lSub: "Follows each person over weeks",
+        iTitle: "I · Imperfect data", iSub: "Treats gaps and noise as information",
+        laTitle: "LA · LLM–Agent", laSub: "Asks only when unsure, within rules",
         panoramaTitle: "The LILA Loop",
         panoramaHint: "Tap a step for a short explanation",
         exBadge: "Example · Sam, Night 23",
@@ -1238,6 +1304,28 @@
         ft0: "1. Concept & Vision", ft1: "2. L–I–LA Relations", ft2: "3. Operational Loop", ft3: "4. Core Platform", ft4: "5. Research Domains", viewOriginal: "View Full Image", pillQuiet: "✓ 08:05 · not quiet hours", pillBudget: "✓ Questions today 0/2", btnOff: "⌚ I took the watch off (itchy)", btnBad: "😴 I slept badly", valid30: "Valid 30 days", pathAll: "All", modalClose: "✕ Close", guideBtn: "? Guide", guideModalTitle: "📖 LILA Research Portal — Quick Guide", teamBtn: "Team Share", teamModalTitle: "Team Sharing & Collaborative Editing", teamViewTitle: "1. Share with Lab Members (Read & Discuss)", teamViewDesc: "Anyone in the lab can open the live GitHub Pages link without logging in (including all figures & 4 videos).", copyUrl: "Copy Link", teamEditTitle: "2. Collaborative Editing & Feedback", teamEditDesc: "Add Walid & team members as Collaborators on the GitHub repository to co-edit figures, videos, or text, or submit feedback via GitHub Issues.", openRepo: "Open GitHub Repo →", openIssue: "Leave Feedback (Issue) →", v1t: "1/4 · What is LILA? (1:25)", v2t: "2/4 · Using LILA Core, step by step (1:50)", v3t: "3/4 · How LILA Core works (1:23)", v4t: "4/4 · How LILA improves itself (1:41)", v1d: "Introduces L, I, LA and walks through Sam's 6-week sleep example.", v2d: "Follows Yuki from creating a study pack to live alerts, analyst Q&A, and v2 release.", v3d: "Explains the 5-layer stack, hardware setup, MCP + Policy Engine, L0–L3, and NAS tiers.", v4d: "Shows the Inner/Outer improvement loops, 4 adaptation levels, and 5 safety guardrails."
       },
       ja: {
+        techDetailsSub: "アーキテクチャ・研究室のハードウェア・設計原則（開発チーム向け）",
+        techDetails: "技術的な詳細",
+        over3: "変更の承認は研究と研究の間に研究者が行い、研究の途中では変えません。",
+        over2: "変更はリリース前に過去データとシミュレーションで検証します。",
+        over1: "エージェントが自分でどこまで行えるか（L0〜L3）を研究ごとに事前に決めます。",
+        overTitle: "人による監督",
+        priv3: "研究室の映像は研究室のストレージに保存し、指名された研究者だけが閲覧でき、どのモデルにも送りません。",
+        priv2: "クラウドのモデルには匿名化したデータだけを渡します。",
+        priv1: "参加者のメッセージは研究室のGPU上で動くモデルだけで処理します。",
+        privTitle: "プライバシー",
+        pp4d: "AIエージェントは「推定する」「短く1問だけ質問する」「判断を控える」のいずれかを行います。どれが許されるかは研究者が書いた固定ルールが決め、すべての手順が記録されます。",
+        pp4t: "ルールの範囲で動く",
+        pp3d: "参加者ごとに個人モデル（普段の範囲や過去の説明）を保持し、変化を平均ではなく本人と比べて判断します。",
+        pp3t: "覚える",
+        pp2d: "各夜・各セッションに4つの品質スコア（どれだけ揃っているか・妥当か・一貫しているか・個人の基準がもうあるか）を付けます。",
+        pp2t: "確かめる",
+        pp1d: "腕時計・研究室のセンサー・短いアンケートのデータを1台の研究室サーバーに集めます。使う機器は研究ごとに設定します。",
+        pp1t: "集める",
+        platPlainSub: "すべての研究を1つの共通基盤で動かします。新しい研究に必要なのは設定ファイルで、新しいコードではありません。",
+        platPlainTitle: "LILAのしくみ（かんたんな説明）",
+        rqPlain: "データが不確かなときだけ質問するエージェントは、固定ルールよりも信頼できる結果を、参加者の負担を減らしつつ得られるか？",
+        heroLead: "LILAは、人を数週間〜数か月にわたって調べるための研究室共通の基盤です。腕時計やセンサーのデータは必ずどこか欠けるため、LILAは各データの信頼度を確かめ、AIエージェントは推測せずに短い質問をします。",
         simDecision: "判定",
         simEsc: "48時間無応答・気になる返答",
         simDev: "基準からの説明のない変化",
@@ -1247,19 +1335,19 @@
         simCov: "カバー率",
         pillCov: "⚑ カバー率 60% < 70%",
         draftBadge: "v1 提案",
-        tabOverview: "概要", labKicker: "法政大学 研究構想＆コア基盤ドラフト", qjSam: "サムの夜デモ →", qjVids: "動画 →", qjPapers: "論文・ニュース →", prinTitle: "設計原則 (Draft 4):", footLab: "法政大学 研究室ディスカッション用ドラフト", backTop: "トップへ戻る ↑", tabHow: "仕組み", tabBuild: "基盤", subOvLoop: "コンセプト", subOvFigs: "図 (5)", subHowSam: "サムの夜", subHowVids: "動画 (4)", subBuildPlat: "ソフト・ハード", subBuildPilots: "パイロット・計画",
+        tabOverview: "概要", labKicker: "法政大学 研究構想＆コア基盤ドラフト", qjSam: "サムの夜デモ →", qjVids: "動画 →", qjPapers: "論文・ニュース →", prinTitle: "設計原則 (Draft 4):", footLab: "法政大学 研究室ディスカッション用ドラフト", backTop: "トップへ戻る ↑", tabHow: "仕組み", tabBuild: "基盤", subOvLoop: "コンセプト", subOvFigs: "図 (5)", subHowSam: "サムの夜", subHowVids: "動画 (4)", subBuildPlat: "しくみ", subBuildPilots: "パイロット・計画",
         tabExample: "2. 具体例 (Sam)",
         tabPlatform: "3. 基盤・ハード図",
         tabPilots: "4. 実証・計画",
         tabVideos: "5. 動画 (4本)",
-        tabFigures: "6. 図版集 (5枚)", tabProgress: "チーム・論文", subProj: "研究分野", subFeed: "論文・ニュース", subPubs: "発表論文", subAssets: "研究室資産", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "ポリシーゲート・シミュレータ", simSub: "1晩分の4つの品質指標を設定します。エージェントの行動はLLMではなく明示的なルールで決まります。", simP1: "良好な夜", simP2: "サムの23日目", simP3: "ノイズ＋欠損", simP4: "48時間無応答", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "エージェント", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "毎週arXivからウェアラブル・縦断・脳波の論文を探し、「論文・ニュース」への追加を提案します。", ag3s: "毎週arXiv検索", viewFeedBtn: "論文・ニュースへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "LILAの研究分野", progSub: "分野ごとに1枚のカード。説明とプロジェクトは各チームが追記します。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "すべて", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
-        rqLabel: "v1 問い:",
+        tabFigures: "6. 図版集 (5枚)", tabProgress: "チーム・論文", subProj: "研究分野", subFeed: "論文・ニュース", subPubs: "発表論文", subAssets: "研究室資産", ghIssueBtn: "GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "ポリシーゲート・シミュレータ", simSub: "1晩分の4つの品質指標を設定します。エージェントの行動はLLMではなく明示的なルールで決まります。", simP1: "良好な夜", simP2: "サムの23日目", simP3: "ノイズ＋欠損", simP4: "48時間無応答", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "エージェント", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "毎週arXivからウェアラブル・縦断・脳波の論文を探し、「論文・ニュース」への追加を提案します。", ag3s: "毎週arXiv検索", viewFeedBtn: "論文・ニュースへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "LILAの研究分野", progSub: "分野ごとに1枚のカード。説明とプロジェクトは各チームが追記します。", addProgBtn: "+ 進捗を追加", genReportBtn: "Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "すべて", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
+        rqLabel: "最初の研究課題：",
         rqLeft: "CIゲートAgent + 個人モデル",
         rqMid: "受動 / ゲートなし",
         rqRight: "高精度 · 負担軽減",
-        lTitle: "L · 縦断 (Longitudinal)", lSub: "個人履歴 · 変化とノイズの分離",
-        iTitle: "I · 不完全データ", iSub: "欠損 ≠ ゼロ · 4つの品質指標",
-        laTitle: "LA · LLM–Agent", laSub: "ポリシー制御 · 推論 / 質問 / 保留",
+        lTitle: "L · 縦断 (Longitudinal)", lSub: "一人ひとりを数週間追跡",
+        iTitle: "I · 不完全データ", iSub: "欠損やノイズも情報として扱う",
+        laTitle: "LA · LLM–Agent", laSub: "不確かな時だけ、ルール内で質問",
         panoramaTitle: "LILAのループ",
         panoramaHint: "各ステップをタップで説明",
         exBadge: "例 · サム、23日目の夜",
@@ -1297,6 +1385,28 @@
         ft0: "1. 概念とビジョン", ft1: "2. 三者の相互関係", ft2: "3. 運用と適応", ft3: "4. コア基盤", ft4: "5. 研究領域", viewOriginal: "原寸で見る", pillQuiet: "✓ 08:05 · 静穏時間外", pillBudget: "✓ 本日の質問 0/2", btnOff: "⌚ 時計を外した（痒くて）", btnBad: "😴 よく眠れなかった", valid30: "30日間有効", pathAll: "すべて", modalClose: "✕ 閉じる", guideBtn: "? 使い方", guideModalTitle: "📖 LILA Research Portal — クイックガイド", teamBtn: "チーム共有", teamModalTitle: "チーム共有・共同編集の方法", teamViewTitle: "1. 研究室メンバーへの共有（閲覧・議論）", teamViewDesc: "GitHub PagesのURLを共有すれば、ログイン不要で図版と4本の動画をそのまま閲覧できます。", copyUrl: "URLをコピー", teamEditTitle: "2. 共同編集とフィードバック", teamEditDesc: "GitHubリポジトリにWalidやメンバーをCollaboratorとして招待すると直接編集でき、Issueで意見も残せます。", openRepo: "GitHubリポジトリを開く →", openIssue: "フィードバックを書く →", v1t: "1/4 · LILAとは？ (1:25)", v2t: "2/4 · LILA Coreの使い方 (1:50)", v3t: "3/4 · LILA Coreの仕組み (1:23)", v4t: "4/4 · 自己改善ループ (1:41)", v1d: "L・I・LAの3要素とSamの6週間睡眠の例をわかりやすく紹介します。", v2d: "研究パック作成からライブ警告、分析Q&A、v2公開までの流れを解説します。", v3d: "5層構造、機器構成、MCPとポリシーエンジン、L0–L3、NAS階層を説明します。", v4d: "内側/外側の改善ループ、4段階の適応、5つの安全ガードレールを紹介します。"
       },
       zh: {
+        techDetailsSub: "架构、实验室硬件与设计原则（面向开发团队）",
+        techDetails: "技术细节",
+        over3: "研究者在两项研究之间批准改动，研究进行中绝不改动。",
+        over2: "任何改动在发布前都先用历史数据和仿真测试。",
+        over1: "每项研究事先确定智能体可以自主做到什么程度（L0–L3 级）。",
+        overTitle: "人工监督",
+        priv3: "实验室视频保存在实验室存储中，仅限指定研究者访问，绝不发送给任何模型。",
+        priv2: "云端模型只能看到去标识化的数据。",
+        priv1: "参与者的消息只由实验室自有 GPU 上运行的模型处理。",
+        privTitle: "隐私",
+        pp4d: "AI 智能体可以推断、提出一个简短问题或暂不判断。允许做哪一种由研究者写好的固定规则决定，每一步都有记录。",
+        pp4t: "在规则内行动",
+        pp3d: "LILA 为每位参与者保存个人模型（其正常范围与过往解释），因此变化是与本人比较，而不是与平均值比较。",
+        pp3t: "记忆",
+        pp2d: "每一晚或每次采集都会得到四项质量评分：完整程度、合理程度、一致程度，以及是否已有个人基线。",
+        pp2t: "检查",
+        pp1d: "手表、实验室传感器和简短问卷的数据汇集到同一台实验室服务器。每项研究自行设定使用哪些设备。",
+        pp1t: "采集",
+        platPlainSub: "所有研究都运行在同一个共享平台上。开展新研究只需写一份配置文件，而不需要写新代码。",
+        platPlainTitle: "LILA 的构成（通俗说明）",
+        rqPlain: "只在数据不确定时才提问的智能体，能否比固定规则得到更可靠的结果，同时减轻参与者的负担？",
+        heroLead: "LILA 是一个用于对人进行数周到数月长期研究的实验室共享平台。手表和传感器的数据总会不完整，因此 LILA 会检查每一段数据的可靠程度，其 AI 智能体在不确定时会提出一个简短问题，而不是去猜。",
         simDecision: "决策",
         simEsc: "48 小时未回复或回复令人担忧",
         simDev: "相对基线出现无法解释的变化",
@@ -1306,19 +1416,19 @@
         simCov: "覆盖率",
         pillCov: "⚑ 覆盖率 60% < 70%",
         draftBadge: "v1 提案",
-        tabOverview: "概览", labKicker: "法政大学研究室 · 研究框架与核心平台草案", qjSam: "Sam 的一夜演示 →", qjVids: "视频 →", qjPapers: "论文与资讯 →", prinTitle: "核心设计原则：", footLab: "法政大学实验室讨论草案", backTop: "返回顶部 ↑", tabHow: "工作原理", tabBuild: "平台", subOvLoop: "概念与闭环", subOvFigs: "参考图 (5)", subHowSam: "Sam 的一夜", subHowVids: "视频 (4)", subBuildPlat: "软件与硬件", subBuildPilots: "试点与计划",
+        tabOverview: "概览", labKicker: "法政大学研究室 · 研究框架与核心平台草案", qjSam: "Sam 的一夜演示 →", qjVids: "视频 →", qjPapers: "论文与资讯 →", prinTitle: "核心设计原则：", footLab: "法政大学实验室讨论草案", backTop: "返回顶部 ↑", tabHow: "工作原理", tabBuild: "平台", subOvLoop: "概念与闭环", subOvFigs: "参考图 (5)", subHowSam: "Sam 的一夜", subHowVids: "视频 (4)", subBuildPlat: "平台构成", subBuildPilots: "试点与计划",
         tabExample: "2. 具体例子 (Sam)",
         tabPlatform: "3. 平台与硬件图",
         tabPilots: "4. 试点与路线",
         tabVideos: "5. 演示视频 (4)",
-        tabFigures: "6. 原图图库 (5)", tabProgress: "团队与论文", subProj: "研究分支", subFeed: "论文与资讯", subPubs: "课题组论文", subAssets: "数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "策略门控模拟器", simSub: "设置某一晚的四项质量指标；智能体能做什么由明确规则决定，而非 LLM。", simP1: "完整夜间", simP2: "Sam 第 23 晚", simP3: "高噪低质", simP4: "48 小时未回复", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "智能体", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周检索 arXiv 上的可穿戴、纵向与脑波论文，并提议加入“论文与资讯”。", ag3s: "每周 arXiv 检索", viewFeedBtn: "进入论文与资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 研究分支", progSub: "每个分支一张卡片，具体描述与课题由各团队后续补充。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
-        rqLabel: "v1 问题:",
+        tabFigures: "6. 原图图库 (5)", tabProgress: "团队与论文", subProj: "研究分支", subFeed: "论文与资讯", subPubs: "课题组论文", subAssets: "数据集与硬件", ghIssueBtn: "GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "策略门控模拟器", simSub: "设置某一晚的四项质量指标；智能体能做什么由明确规则决定，而非 LLM。", simP1: "完整夜间", simP2: "Sam 第 23 晚", simP3: "高噪低质", simP4: "48 小时未回复", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "智能体", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周检索 arXiv 上的可穿戴、纵向与脑波论文，并提议加入“论文与资讯”。", ag3s: "每周 arXiv 检索", viewFeedBtn: "进入论文与资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 研究分支", progSub: "每个分支一张卡片，具体描述与课题由各团队后续补充。", addProgBtn: "+ 添加进展", genReportBtn: "Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
+        rqLabel: "首个研究问题：",
         rqLeft: "置信度门控 Agent + 个体模型",
         rqMid: "被动模型 / 无门控",
         rqRight: "校准更准 · 负担更低",
-        lTitle: "L · 纵向建模 (Longitudinal)", lSub: "个体基线 · 区分长期变化与偶发波动",
-        iTitle: "I · 不完美数据 (Imperfect)", iSub: "缺失 ≠ 零 · 四项质量指标",
-        laTitle: "LA · LLM–Agent 赋能", laSub: "策略门控 · 推断 / 追问 / 暂缓判断",
+        lTitle: "L · 纵向建模 (Longitudinal)", lSub: "对每个人进行数周跟踪",
+        iTitle: "I · 不完美数据 (Imperfect)", iSub: "把缺失和噪声也当作信息",
+        laTitle: "LA · LLM–Agent 赋能", laSub: "只在不确定时、在规则内提问",
         panoramaTitle: "LILA 闭环",
         panoramaHint: "点击任一步骤查看说明",
         exBadge: "示例 · Sam 第 23 晚",
@@ -1522,19 +1632,19 @@
     };
 
     const BRANCH_META = [
-      { id: "LILA-S", name: "LILA-S · Sleep", tag: { en: "v1 Anchor", ja: "v1 アンカー", zh: "v1 首选锚点" }, cls: "border-blue-200", hdr: "bg-blue-50 text-blue-900",
+      { id: "LILA-S", name: "LILA-S · Sleep", tag: { en: "v1 Anchor", ja: "v1 アンカー", zh: "v1 首选锚点" }, cls: "border-slate-200", hdr: "bg-slate-50 text-slate-900", dot: "#6366f1",
         desc: { en: "Multi-week sleep tracking that asks instead of guessing when a night is missing or unclear.", ja: "数週間の睡眠を追跡し、欠損や不明な夜は推測せずに短く確認します。", zh: "跟踪数周睡眠轨迹，夜间数据缺失或异常时不靠猜测，而是简短询问确认。" } },
-      { id: "LILA-H", name: "LILA-H · Health", tag: { en: "Decision Support", ja: "意思決定支援", zh: "健康决策支持" }, cls: "border-red-200", hdr: "bg-red-50 text-red-900",
+      { id: "LILA-H", name: "LILA-H · Health", tag: { en: "Decision Support", ja: "意思決定支援", zh: "健康决策支持" }, cls: "border-slate-200", hdr: "bg-slate-50 text-slate-900", dot: "#f43f5e",
         desc: { en: "Reads long-term health trends from wearables and flags changes with a stated confidence; no diagnosis.", ja: "ウェアラブルから長期的な健康傾向を読み取り、信頼度を添えて変化を知らせます（診断は行いません）。", zh: "从可穿戴数据解读长期健康趋势，并附带置信度提示变化（不做诊断）。" } },
-      { id: "LILA-E", name: "LILA-E · Emotion", tag: { en: "Affect & Mood", ja: "感情・気分", zh: "情感与心境" }, cls: "border-amber-200", hdr: "bg-amber-50 text-amber-900",
+      { id: "LILA-E", name: "LILA-E · Emotion", tag: { en: "Affect & Mood", ja: "感情・気分", zh: "情感与心境" }, cls: "border-slate-200", hdr: "bg-slate-50 text-slate-900", dot: "#f59e0b",
         desc: { en: "Learns each person's mood and stress baseline from physiology and occasional self-reports.", ja: "生理信号とときどきの自己報告から、個人の気分・ストレスの基準を学習します。", zh: "基于生理信号与少量自我报告，学习个人的情绪与压力基线。" } },
-      { id: "LILA-A", name: "LILA-A · Activity", tag: { en: "Activity & Routine", ja: "行動・ルーチン", zh: "行为与规律" }, cls: "border-green-200", hdr: "bg-green-50 text-green-900",
+      { id: "LILA-A", name: "LILA-A · Activity", tag: { en: "Activity & Routine", ja: "行動・ルーチン", zh: "行为与规律" }, cls: "border-slate-200", hdr: "bg-slate-50 text-slate-900", dot: "#22c55e",
         desc: { en: "Learns daily routines and spots meaningful changes in activity, in context.", ja: "日常のルーチンを学習し、文脈に応じて意味のある活動の変化を捉えます。", zh: "学习日常作息规律，结合情境识别有意义的活动变化。" } },
-      { id: "LILA-C", name: "LILA-C · Cognition", tag: { en: "Exploratory", ja: "探索的", zh: "探索性方向" }, cls: "border-purple-200", hdr: "bg-purple-50 text-purple-900",
+      { id: "LILA-C", name: "LILA-C · Cognition", tag: { en: "Exploratory", ja: "探索的", zh: "探索性方向" }, cls: "border-slate-200", hdr: "bg-slate-50 text-slate-900", dot: "#a855f7",
         desc: { en: "Explores signs of attention, fatigue and cognitive load over time, with careful validation.", ja: "注意・疲労・認知負荷の長期的な兆候を、慎重な検証のもとで探索します。", zh: "在严格验证下，探索注意力、疲劳与认知负荷的长期变化迹象。" } },
-      { id: "LILA-B", name: "LILA-B · Brainwave", tag: { en: "Brainwave (EEG)", ja: "脳波 (EEG)", zh: "脑波 (EEG)" }, cls: "border-pink-200", hdr: "bg-pink-50 text-pink-900",
+      { id: "LILA-B", name: "LILA-B · Brainwave", tag: { en: "Brainwave (EEG)", ja: "脳波 (EEG)", zh: "脑波 (EEG)" }, cls: "border-slate-200", hdr: "bg-slate-50 text-slate-900", dot: "#ec4899",
         desc: { en: "Builds personal brainwave (EEG) baselines across repeated sessions while tracking signal quality.", ja: "繰り返し計測で個人の脳波（EEG）基準を作り、信号品質も併せて評価します。", zh: "通过多次采集建立个人脑波（EEG）基线，并同步评估信号质量。" } },
-      { id: "LILA-R", name: "LILA-R · Robot", tag: { en: "Embodied Agents", ja: "身体性エージェント", zh: "具身智能" }, cls: "border-cyan-200", hdr: "bg-cyan-50 text-cyan-900",
+      { id: "LILA-R", name: "LILA-R · Robot", tag: { en: "Embodied Agents", ja: "身体性エージェント", zh: "具身智能" }, cls: "border-slate-200", hdr: "bg-slate-50 text-slate-900", dot: "#06b6d4",
         desc: { en: "Robots that use LILA's personal models and confidence gates to assist and interact with people over time.", ja: "LILAの個人モデルと信頼度ゲートを使い、人を長期的に支援・対話するロボット。", zh: "借助 LILA 的个人模型与置信度门控，长期感知、协助并与人交互的机器人。" } }
     ];
     // Overview "Directions" chips show the same one-line description as the branch cards.
@@ -1570,7 +1680,7 @@
       list.forEach(b => {
         const items = state.projects.filter(p => p.branch === b.id);
         const card = document.createElement("div");
-        card.className = `bg-white rounded-2xl border-2 ${b.cls} p-4 shadow-sm flex flex-col justify-between space-y-3`;
+        card.className = `bg-white rounded-2xl border ${b.cls} p-4 shadow-sm flex flex-col justify-between space-y-3`;
 
         let itemsHtml = "";
         if (items.length === 0) {
@@ -1595,10 +1705,10 @@
         card.innerHTML = `
           <div class="space-y-2.5">
             <div class="rounded-xl ${b.hdr} px-3 py-2 flex items-center justify-between">
-              <span class="text-sm font-extrabold">${b.name}</span>
+              <span class="text-sm font-extrabold inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${b.dot}"></span>${b.name}</span>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/80">${b.tag[state.lang]}</span>
             </div>
-            <p class="text-xs text-slate-600 leading-snug">${b.desc[state.lang]}</p>
+            <p class="text-sm text-slate-600 leading-snug">${b.desc[state.lang]}</p>
             ${itemsHtml ? `<div class="space-y-2">${itemsHtml}</div>` : ""}
           </div>
           <button type="button" data-add-branch="${b.id}" class="quick-add-branch w-full py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px] font-bold text-slate-600 transition">${addLbl}</button>
@@ -1621,7 +1731,7 @@
         const activeCount = BRANCH_META.filter(b => state.projects.some(p => p.branch === b.id)).length;
         const pills = BRANCH_META.map(b => {
           const cnt = state.projects.filter(p => p.branch === b.id).length;
-          const cls = cnt > 0 ? "bg-teal-50 text-teal-800 border-teal-200" : "bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100";
+          const cls = cnt > 0 ? "bg-slate-50 text-slate-800 border-slate-200" : "bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100";
           const txt = cnt > 0 ? `${b.id} (${cnt})` : `${b.id} · +`;
           return `<button type="button" data-cov-branch="${b.id}" class="cov-pill px-2 py-0.5 rounded-md border text-[11px] font-bold transition ${cls}">${txt}</button>`;
         }).join("");
@@ -2508,7 +2618,7 @@
         box.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-8">No matching items found.</div>`;
       }
       list.forEach(item => {
-        const typeCls = item.type === "Paper" ? "bg-blue-100 text-blue-800" : (item.type === "Tool" ? "bg-amber-100 text-amber-800" : "bg-teal-100 text-teal-800");
+        const typeCls = item.type === "Paper" ? "bg-blue-100 text-blue-800" : (item.type === "Tool" ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-800");
         const isStar = stars.has(item.id);
         const starBtn = `<button type="button" data-star-id="${item.id}" class="star-feed-btn text-[11px] font-bold px-1.5 py-0.5 rounded ${isStar ? "bg-yellow-100 text-yellow-800" : "bg-slate-100 text-slate-500 hover:text-slate-800"}">${isStar ? "⭐" : "☆"}</button>`;
         const bibBtn = item.type === "Paper" ? `<button type="button" data-bib-id="${item.id}" class="copy-bib-btn text-[11px] font-bold text-slate-600 hover:text-slate-900 px-1.5 py-0.5 rounded bg-slate-100">📋 BibTeX</button>` : "";
@@ -2554,7 +2664,7 @@
         tbody.innerHTML = list.map(item => {
           const d = item.lilaDims || {};
           const impBadge = d.handlesImperfect
-            ? `<span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-bold">✓ Yes</span>`
+            ? `<span class="px-2 py-0.5 rounded-full bg-slate-50 text-slate-800 font-bold">✓ Yes</span>`
             : `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-semibold">— Gap</span>`;
           const titleCell = item.url
             ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 hover:underline">${tVal(item.title)} ↗</a>`
@@ -2613,7 +2723,7 @@
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">${p.venue}</span>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${p.branch}</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800">${p.datasets}</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-50 text-slate-800">${p.datasets}</span>
               ${awardHtml}
             </div>
             <span class="text-[11px] font-bold text-slate-400">${p.year}</span>
@@ -2660,7 +2770,7 @@
         return `${a.name} ${tVal(a.note)} ${a.location} ${a.branch} ${a.owner}`.toLowerCase().includes(aq);
       });
       box.innerHTML = list.map(a => {
-        const badgeCls = a.category === "Dataset" ? "bg-blue-100 text-blue-800" : (a.category === "Hardware" ? "bg-amber-100 text-amber-800" : "bg-teal-100 text-teal-800");
+        const badgeCls = a.category === "Dataset" ? "bg-blue-100 text-blue-800" : (a.category === "Hardware" ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-800");
         return `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-2">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
@@ -2724,9 +2834,9 @@
     document.querySelectorAll(".sub-build-btn").forEach(b => b.addEventListener("click", () => { state.subBuild = b.getAttribute("data-sub-build"); renderSubBuild(); }));
 
     const QUERY_INDEX = [
-      { kw: "sleep s1 watch polar cloud open wearables", title: "S1 · Sleep at Home (Cloud Dataset & Path)", desc: "Smartwatch sleep data via Open Wearables / Polar AccessLink.", action: () => { state.path = "cloud"; state.subBuild = "plat"; renderSubBuild(); renderPathFilter(); switchTab("build"); } },
-      { kw: "lab s2 polar h10 arduino gsr lsl edge camera", title: "S2 · Lab Sessions (Edge Hardware & LSL)", desc: "Polar H10, Arduino GSR/HR & cameras synchronized via LSL/NTP.", action: () => { state.path = "edge"; state.subBuild = "plat"; renderSubBuild(); renderPathFilter(); switchTab("build"); } },
-      { kw: "nas server gpu 24gb timescaledb pgvector keys video privacy", title: "Desktop Server (24GB GPU) & Synology NAS (12TB)", desc: "TimescaleDB, local open-weight LLM, restricted /video & encrypted /lila-keys.", action: () => { state.hw = "nas"; state.subBuild = "plat"; renderSubBuild(); renderHwDetail(); switchTab("build"); } },
+      { kw: "sleep s1 watch polar cloud open wearables", title: "S1 · Sleep at Home (Cloud Dataset & Path)", desc: "Smartwatch sleep data via Open Wearables / Polar AccessLink.", action: () => { state.path = "cloud"; state.subBuild = "plat"; renderSubBuild(); document.getElementById("tech-details").open = true; renderPathFilter(); switchTab("build"); } },
+      { kw: "lab s2 polar h10 arduino gsr lsl edge camera", title: "S2 · Lab Sessions (Edge Hardware & LSL)", desc: "Polar H10, Arduino GSR/HR & cameras synchronized via LSL/NTP.", action: () => { state.path = "edge"; state.subBuild = "plat"; renderSubBuild(); document.getElementById("tech-details").open = true; renderPathFilter(); switchTab("build"); } },
+      { kw: "nas server gpu 24gb timescaledb pgvector keys video privacy", title: "Desktop Server (24GB GPU) & Synology NAS (12TB)", desc: "TimescaleDB, local open-weight LLM, restricted /video & encrypted /lila-keys.", action: () => { state.hw = "nas"; state.subBuild = "plat"; renderSubBuild(); document.getElementById("tech-details").open = true; renderHwDetail(); switchTab("build"); } },
       { kw: "sam night 23 ci missing baseline l0 l1 l2", title: "Sam's Night 23 (Interactive CI & Policy Gate)", desc: "7-night bar chart + L0/L1/L2 simulation + morning check-in.", action: () => { state.subHow = "sam"; renderSubHow(); switchTab("how"); } },
       { kw: "eeg brain brainwave lila-b", title: "LILA-B · Brainwave Branch", desc: "View or add brainwave (EEG) projects in Team & Papers.", action: () => { state.branchFilter = "LILA-B"; state.t7Sub = "projects"; renderT7Subtab(); renderProgressBoard(); } },
       { kw: "robot embodied lila-r", title: "LILA-R · Robot Branch", desc: "View or add robot projects in Team & Papers.", action: () => { state.branchFilter = "LILA-R"; state.t7Sub = "projects"; renderT7Subtab(); renderProgressBoard(); } },
@@ -2775,7 +2885,7 @@
         card.className = "rounded-xl bg-slate-50 border border-slate-200 p-2.5 flex items-center justify-between gap-2";
         const jumpBtn = h.url
           ? `<a href="${h.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold shrink-0">Open ↗</a>`
-          : `<button type="button" data-qidx="${i}" class="q-jump-btn px-2.5 py-1 rounded-lg bg-teal-600 text-white font-bold shrink-0">Jump →</button>`;
+          : `<button type="button" data-qidx="${i}" class="q-jump-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold shrink-0">Jump →</button>`;
         card.innerHTML = `<div class="min-w-0"><div class="font-bold text-slate-900 truncate">[${h.type}] ${h.title}</div><div class="text-[11px] text-slate-600 truncate">${h.desc}</div></div>${jumpBtn}`;
         box.appendChild(card);
         const btn = card.querySelector(".q-jump-btn");
@@ -2819,7 +2929,7 @@
       });
       document.querySelectorAll(".lang-btn").forEach(btn => {
         const active = btn.getAttribute("data-lang") === state.lang;
-        btn.className = active ? "lang-btn px-2 py-1 rounded-md text-xs font-bold bg-blue-600 text-white" : "lang-btn px-2 py-1 rounded-md text-xs font-bold text-slate-600";
+        btn.className = active ? "lang-btn px-2 py-1 rounded-md text-xs font-bold bg-slate-900 text-white" : "lang-btn px-2 py-1 rounded-md text-xs font-bold text-slate-600";
       });
       renderPillar(); renderProgressBoard(); renderPublications(); renderFeed(); renderSubOv(); renderSubHow(); renderSubBuild(); renderT7Subtab(); renderAutonomy(); renderReply(); renderLayerDetail(); renderHwDetail(); renderRmDetail(); renderFigureViewer(); renderSimulator();
       renderOvStep();
@@ -2857,7 +2967,7 @@
       document.getElementById("gate-result-pill").textContent = info.pill;
       document.querySelectorAll(".auto-btn").forEach(btn => {
         const active = btn.getAttribute("data-level") === state.autonomy;
-        btn.className = active ? "auto-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white" : "auto-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700";
+        btn.className = active ? "auto-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white" : "auto-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700";
       });
     }
 
@@ -2872,12 +2982,12 @@
         zh: { m: "缺失", mp: "已解释：数据缺失（非失眠）", s: "睡眠偏短", sp: "已确认：睡眠不足 (5.4h)" }
       }[state.lang];
       if (state.reply === "off") {
-        gapBox.setAttribute("fill", "#f0fdf4");
-        gapBox.setAttribute("stroke", "#0d9488");
-        gapLbl.setAttribute("fill", "#0f766e");
+        gapBox.setAttribute("fill", "#fffbeb");
+        gapBox.setAttribute("stroke", "#d97706");
+        gapLbl.setAttribute("fill", "#b45309");
         gapLbl.textContent = rLabels.m;
         statusPill.textContent = rLabels.mp;
-        statusPill.className = "text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200";
+        statusPill.className = "text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200";
       } else {
         gapBox.setAttribute("fill", "#fef2f2");
         gapBox.setAttribute("stroke", "#dc2626");
@@ -2889,7 +2999,7 @@
       document.querySelectorAll(".reply-btn").forEach(btn => {
         const active = btn.getAttribute("data-reply") === state.reply;
         btn.className = active
-          ? "reply-btn text-left px-3 py-2 rounded-xl text-xs font-bold border-2 border-emerald-500 bg-emerald-50 text-emerald-900"
+          ? "reply-btn text-left px-3 py-2 rounded-xl text-xs font-bold border-2 border-slate-900 bg-white text-slate-900"
           : "reply-btn text-left px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100";
       });
     }
@@ -3202,7 +3312,7 @@
     document.querySelectorAll(".path-btn").forEach(b => b.addEventListener("click", () => { state.path = b.getAttribute("data-path"); renderPathFilter(); }));
     document.querySelectorAll(".jump-platform-btn").forEach(b => b.addEventListener("click", () => {
       state.path = b.getAttribute("data-jump-path");
-      state.subBuild = "plat"; renderSubBuild(); switchTab("build");
+      state.subBuild = "plat"; renderSubBuild(); document.getElementById("tech-details").open = true; switchTab("build");
       renderPathFilter();
     }));
     document.querySelectorAll(".video-picker").forEach(input => input.addEventListener("change", (e) => {
@@ -3538,7 +3648,7 @@
       } else {
         act = "Infer"; key = "Infer"; fired = [`all checks ≥ ${ASK}%`];
       }
-      const cls = { Infer: "bg-teal-100 text-teal-800", Ask: "bg-blue-100 text-blue-800", Abstain: "bg-amber-100 text-amber-800", Escalate: "bg-red-100 text-red-800" }[act];
+      const cls = { Infer: "bg-green-100 text-green-800", Ask: "bg-violet-100 text-violet-800", Abstain: "bg-slate-200 text-slate-700", Escalate: "bg-red-100 text-red-800" }[act];
       const badge = document.getElementById("sim-action-badge");
       badge.textContent = act;
       badge.className = "px-2.5 py-0.5 rounded-full text-xs font-extrabold " + cls;
