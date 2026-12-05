@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LILA — Longitudinal · Imperfect data · LLM–Agent enabler</title>
+  <title>LILA — Longitudinal · Imperfect · LLM · Agent</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     body {
@@ -17,6 +17,13 @@
     .diagram-node { cursor: pointer; }
     .diagram-node:hover { filter: brightness(0.96); }
     .fade-in { animation: fadeIn 0.18s ease-out; }
+    .kw-line { font-size: clamp(12px, 3.6vw, 24px); }
+    @media (min-width: 640px) { .kw-line { font-size: 1.5rem; } }
+    /* Sam's chart scales to the phone width; enlarge its text so it stays readable */
+    @media (max-width: 639px) {
+      .sam-chart text { font-size: 17px; }
+      .sam-chart .sc-sm { font-size: 12px; }
+    }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(3px); }
       to { opacity: 1; transform: translateY(0); }
@@ -33,11 +40,11 @@
         <span class="hidden xl:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 border border-slate-200" data-i18n="draftBadge">v1 Proposal</span>
       </div>
 
-      <nav class="w-full lg:w-auto order-3 lg:order-2 flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto" role="tablist">
-        <button type="button" data-tab="overview" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-900 shadow-sm" data-i18n="tabOverview">1. Overview</button>
-        <button type="button" data-tab="how" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabHow">2. How It Works</button>
-        <button type="button" data-tab="build" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabBuild">3. Platform &amp; Pilots</button>
-        <button type="button" data-tab="progress" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabProgress">4. Team &amp; Papers</button>
+      <nav class="w-full lg:w-auto order-3 lg:order-2 flex items-center gap-0.5 sm:gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto" role="tablist">
+        <button type="button" data-tab="overview" class="tab-btn flex-1 lg:flex-none px-1.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-900 shadow-sm" data-i18n="tabOverview">Overview</button>
+        <button type="button" data-tab="how" class="tab-btn flex-1 lg:flex-none px-1.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabHow">How It Works</button>
+        <button type="button" data-tab="build" class="tab-btn flex-1 lg:flex-none px-1.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabBuild">Platform</button>
+        <button type="button" data-tab="progress" class="tab-btn flex-1 lg:flex-none px-1.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabProgress">Team &amp; Papers</button>
       </nav>
 
       <div class="flex items-center gap-1.5 shrink-0 order-2 lg:order-3">
@@ -57,9 +64,9 @@
     <!-- ==================== TAB 1: OVERVIEW ==================== -->
     <section id="view-overview" class="tab-view fade-in space-y-3.5">
       <div class="flex items-center justify-between flex-wrap gap-2">
-        <div class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200/80 p-1 rounded-xl">
-          <button type="button" data-sub-ov="loop" class="sub-ov-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm" data-i18n="subOvLoop">Interactive Concept &amp; Loop</button>
-          <button type="button" data-sub-ov="figs" class="sub-ov-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900" data-i18n="subOvFigs">5 Reference Figures (Tour)</button>
+        <div class="inline-flex max-w-full overflow-x-auto items-center gap-1 bg-slate-100 border border-slate-200/80 p-1 rounded-xl">
+          <button type="button" data-sub-ov="loop" class="sub-ov-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 bg-white text-slate-900 shadow-sm" data-i18n="subOvLoop">Interactive Concept &amp; Loop</button>
+          <button type="button" data-sub-ov="figs" class="sub-ov-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900" data-i18n="subOvFigs">5 Reference Figures (Tour)</button>
         </div>
       </div>
       <div id="ov-panel-loop" class="space-y-3.5">
@@ -70,13 +77,13 @@
               <span class="w-2 h-2 rounded-full bg-teal-500"></span>
               <span data-i18n="labKicker">Hosei University · Research Concept &amp; Core Platform Proposal</span>
             </div>
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
-              LILA — <span class="text-blue-600">Longitudinal</span> · <span class="text-amber-600">Imperfect data</span> · <span class="text-teal-600">LLM–Agent</span> enabler
+            <h1 class="font-extrabold tracking-tight text-slate-900 leading-tight">
+              <span class="text-2xl">LILA</span><span class="hidden sm:inline text-2xl"> — </span><span class="kw-line block sm:inline whitespace-nowrap"><span class="text-blue-600">Longitudinal</span> · <span class="text-amber-600">Imperfect</span> · <span class="text-teal-600">LLM · Agent</span></span>
             </h1>
             <div class="flex flex-wrap items-center gap-2 pt-0.5">
               <button type="button" data-quick-tab="how" data-quick-sub="sam" class="quick-jump-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition" data-i18n="qjSam">Try Sam's Night Demo →</button>
               <button type="button" data-quick-tab="how" data-quick-sub="vids" class="quick-jump-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition" data-i18n="qjVids">Watch 4 Videos →</button>
-              <button type="button" data-quick-tab="progress" data-quick-sub="feed" class="quick-jump-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition" data-i18n="qjPapers">Latest Papers &amp; Feed →</button>
+              <button type="button" data-quick-tab="progress" data-quick-sub="feed" class="quick-jump-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition" data-i18n="qjPapers">Papers &amp; News →</button>
             </div>
           </div>
           <div class="inline-flex flex-wrap items-center gap-1.5 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-1.5 text-xs font-bold text-indigo-900">
@@ -169,12 +176,13 @@
             Shared Core Platform: Data · CI · Memory · MCP/LLM · Agents · Oversight
           </div>
           <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold text-center">
-            <div class="rounded-lg bg-blue-50 border border-blue-200 py-1.5 text-blue-800">LILA-S · Sleep (v1)</div>
-            <div class="rounded-lg bg-red-50 border border-red-200 py-1.5 text-red-800">LILA-H · Health</div>
-            <div class="rounded-lg bg-amber-50 border border-amber-200 py-1.5 text-amber-800">LILA-E · Emotion</div>
-            <div class="rounded-lg bg-green-50 border border-green-200 py-1.5 text-green-800">LILA-A · Activity</div>
-            <div class="rounded-lg bg-purple-50 border border-purple-200 py-1.5 text-purple-800">LILA-C · Cognition</div>
-            <div class="rounded-lg bg-pink-50 border border-pink-200 py-1.5 text-pink-800">LILA-B · Brain / EEG</div>
+            <button type="button" data-ov-step="LILA-S" class="rounded-lg bg-blue-50 border border-blue-200 py-1.5 text-blue-800">LILA-S · Sleep (v1)</button>
+            <button type="button" data-ov-step="LILA-H" class="rounded-lg bg-red-50 border border-red-200 py-1.5 text-red-800">LILA-H · Health</button>
+            <button type="button" data-ov-step="LILA-E" class="rounded-lg bg-amber-50 border border-amber-200 py-1.5 text-amber-800">LILA-E · Emotion</button>
+            <button type="button" data-ov-step="LILA-A" class="rounded-lg bg-green-50 border border-green-200 py-1.5 text-green-800">LILA-A · Activity</button>
+            <button type="button" data-ov-step="LILA-C" class="rounded-lg bg-purple-50 border border-purple-200 py-1.5 text-purple-800">LILA-C · Cognition</button>
+            <button type="button" data-ov-step="LILA-B" class="rounded-lg bg-pink-50 border border-pink-200 py-1.5 text-pink-800">LILA-B · Brainwave</button>
+            <button type="button" data-ov-step="LILA-R" class="rounded-lg bg-cyan-50 border border-cyan-200 py-1.5 text-cyan-800 col-span-2">LILA-R · Robot</button>
           </div>
         </div>
 
@@ -274,12 +282,13 @@
 
             <rect x="10" y="274" width="1080" height="42" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
             <text x="26" y="299" fill="#0f172a" font-size="11.5" font-weight="800">Directions:</text>
-            <rect x="120" y="282" width="152" height="26" rx="6" fill="#eff6ff" stroke="#93c5fd"/><text x="196" y="299" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800" class="diagram-node" data-ov-step="S">LILA-S · Sleep (v1)</text>
-            <rect x="282" y="282" width="146" height="26" rx="6" fill="#fef2f2" stroke="#fecaca"/><text x="355" y="299" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="800" class="diagram-node" data-ov-step="H">LILA-H · Health</text>
-            <rect x="438" y="282" width="146" height="26" rx="6" fill="#fffbeb" stroke="#fcd34d"/><text x="511" y="299" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="800" class="diagram-node" data-ov-step="A">LILA-E · Emotion</text>
-            <rect x="594" y="282" width="152" height="26" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/><text x="670" y="299" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="800" class="diagram-node" data-ov-step="B">LILA-A · Activity</text>
-            <rect x="756" y="282" width="168" height="26" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/><text x="840" y="299" text-anchor="middle" fill="#6d28d9" font-size="10.5" font-weight="800" class="diagram-node" data-ov-step="C">LILA-C · Cognition (Exp)</text>
-            <rect x="934" y="282" width="144" height="26" rx="6" fill="#fdf2f8" stroke="#fbcfe8"/><text x="1006" y="299" text-anchor="middle" fill="#be185d" font-size="10.5" font-weight="800" class="diagram-node" data-ov-step="W">LILA-B · Brain / EEG</text>
+            <g class="diagram-node" data-ov-step="LILA-S"><rect x="120" y="282" width="128" height="26" rx="6" fill="#eff6ff" stroke="#93c5fd"/><text x="184" y="299" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800">LILA-S · Sleep (v1)</text></g>
+            <g class="diagram-node" data-ov-step="LILA-H"><rect x="257" y="282" width="128" height="26" rx="6" fill="#fef2f2" stroke="#fecaca"/><text x="321" y="299" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="800">LILA-H · Health</text></g>
+            <g class="diagram-node" data-ov-step="LILA-E"><rect x="394" y="282" width="128" height="26" rx="6" fill="#fffbeb" stroke="#fcd34d"/><text x="458" y="299" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="800">LILA-E · Emotion</text></g>
+            <g class="diagram-node" data-ov-step="LILA-A"><rect x="531" y="282" width="128" height="26" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/><text x="595" y="299" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="800">LILA-A · Activity</text></g>
+            <g class="diagram-node" data-ov-step="LILA-C"><rect x="668" y="282" width="128" height="26" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/><text x="732" y="299" text-anchor="middle" fill="#6d28d9" font-size="10.5" font-weight="800">LILA-C · Cognition</text></g>
+            <g class="diagram-node" data-ov-step="LILA-B"><rect x="805" y="282" width="128" height="26" rx="6" fill="#fdf2f8" stroke="#fbcfe8"/><text x="869" y="299" text-anchor="middle" fill="#be185d" font-size="10.5" font-weight="800">LILA-B · Brainwave</text></g>
+            <g class="diagram-node" data-ov-step="LILA-R"><rect x="942" y="282" width="128" height="26" rx="6" fill="#ecfeff" stroke="#a5f3fc"/><text x="1006" y="299" text-anchor="middle" fill="#0e7490" font-size="10.5" font-weight="800">LILA-R · Robot</text></g>
           </svg>
         </div>
         <div id="panorama-detail" class="mt-2.5 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2 text-xs text-slate-700 hidden"></div>
@@ -338,16 +347,16 @@
 
     <!-- ==================== TAB 2: HOW IT WORKS (SAM + VIDEOS) ==================== -->
     <section id="view-how" class="tab-view hidden fade-in space-y-3.5">
-      <div class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200/80 p-1 rounded-xl">
-        <button type="button" data-sub-how="sam" class="sub-how-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm" data-i18n="subHowSam">Sam's Night (Interactive Demo)</button>
-        <button type="button" data-sub-how="vids" class="sub-how-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900" data-i18n="subHowVids">4 Explainer Videos</button>
+      <div class="inline-flex max-w-full overflow-x-auto items-center gap-1 bg-slate-100 border border-slate-200/80 p-1 rounded-xl">
+        <button type="button" data-sub-how="sam" class="sub-how-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 bg-white text-slate-900 shadow-sm" data-i18n="subHowSam">Sam's Night (Interactive Demo)</button>
+        <button type="button" data-sub-how="vids" class="sub-how-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900" data-i18n="subHowVids">4 Explainer Videos</button>
       </div>
       <div id="how-panel-sam" class="space-y-4">
       <!-- Top Bar: Scenario + Autonomy Switch -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200" data-i18n="exBadge">Interactive Example · Sam's Night 23</span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1" data-i18n="exTitle">Watch lost signal 03:10–05:00 → Don't guess "poor sleep", check &amp; ask 1 question</h2>
+          <h2 class="text-base sm:text-xl font-extrabold text-slate-900 mt-1" data-i18n="exTitle">Watch lost signal 03:10–05:00 → Don't guess "poor sleep", check &amp; ask 1 question</h2>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl shrink-0" id="autonomy-btns">
           <button type="button" data-level="L0" class="auto-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700">L0 · Rules</button>
@@ -362,12 +371,12 @@
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-600" data-i18n="chartTitle">Steps 1–3 · Compare Night 23 to Sam's 7h Normal</span>
-            <span id="n23-status-pill" class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">CI: LOW (60% coverage)</span>
+            <span id="n23-status-pill" class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">Coverage 60% (low)</span>
           </div>
 
-          <div class="overflow-x-auto"><svg viewBox="0 0 600 220" class="w-full min-w-[440px] sm:min-w-0 h-auto select-none">
+          <div><svg viewBox="0 0 600 220" class="sam-chart w-full h-auto select-none">
             <rect x="45" y="40" width="530" height="36" fill="#dbeafe" opacity="0.65" rx="4"/>
-            <rect x="52" y="4" width="14" height="10" rx="2" fill="#bfdbfe"/><text x="72" y="13" text-anchor="start" fill="#1d4ed8" font-size="10.5" font-weight="800">Sam's Normal: 7.0 h ± 0.4 h</text><circle cx="430" cy="9" r="4.5" fill="#0d9488"/><text x="440" y="13" fill="#475569" font-size="9.5" font-weight="600">High CI</text><circle cx="496" cy="9" r="4.5" fill="#d97706"/><text x="506" y="13" fill="#b45309" font-size="9.5" font-weight="700">Low CI</text>
+            <rect x="52" y="4" width="14" height="10" rx="2" fill="#bfdbfe"/><text x="72" y="13" text-anchor="start" fill="#1d4ed8" font-size="10.5" font-weight="800">Sam's Normal: 7.0 h ± 0.4 h</text><circle cx="430" cy="9" r="4.5" fill="#0d9488"/><text x="440" y="13" fill="#475569" font-size="9.5" font-weight="600">High CI</text><circle cx="512" cy="9" r="4.5" fill="#d97706"/><text x="522" y="13" fill="#b45309" font-size="9.5" font-weight="700">Low CI</text>
             <line x1="45" y1="15" x2="45" y2="188" stroke="#94a3b8" stroke-width="1.2"/>
             <line x1="45" y1="188" x2="575" y2="188" stroke="#94a3b8" stroke-width="1.2"/>
             <text x="36" y="38" text-anchor="end" fill="#64748b" font-size="10">8h</text>
@@ -384,7 +393,7 @@
             <!-- Night 23 Dynamic Bar -->
             <rect x="480" y="90" width="52" height="98" rx="6" fill="#2563eb"/>
             <rect id="n23-gap-box" x="480" y="45" width="52" height="43" rx="6" fill="#f0fdf4" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 3"/>
-            <text id="n23-gap-label" x="506" y="70" text-anchor="middle" fill="#0f766e" font-size="9.5" font-weight="800">Missing</text>
+            <text id="n23-gap-label" class="sc-sm" x="506" y="70" text-anchor="middle" fill="#0f766e" font-size="9.5" font-weight="800">Missing</text>
             <text x="506" y="142" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">5.4h</text>
             <text x="506" y="205" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="800">Night 23</text>
             <circle cx="506" cy="33" r="5.5" fill="#d97706"/>
@@ -398,11 +407,11 @@
               <span id="autonomy-foot" class="text-[11px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200"></span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold mb-2">
-              <span class="px-2 py-1 rounded-md bg-amber-100 text-amber-900">✓ CI &lt; 0.7</span>
+              <span class="px-2 py-1 rounded-md bg-amber-100 text-amber-900" data-i18n="pillCov">⚑ Coverage 60% &lt; 70%</span>
               <span>→</span>
-              <span class="px-2 py-1 rounded-md bg-emerald-100 text-emerald-900" data-i18n="pillQuiet">✓ Quiet Hours OK</span>
+              <span class="px-2 py-1 rounded-md bg-emerald-100 text-emerald-900" data-i18n="pillQuiet">✓ 08:05 · not quiet hours</span>
               <span>→</span>
-              <span class="px-2 py-1 rounded-md bg-blue-100 text-blue-900" data-i18n="pillBudget">✓ Budget 4/5</span>
+              <span class="px-2 py-1 rounded-md bg-blue-100 text-blue-900" data-i18n="pillBudget">✓ Questions today 0/2</span>
               <span>→</span>
               <span id="gate-result-pill" class="px-2 py-1 rounded-md bg-teal-600 text-white">Ask 1 Question</span>
             </div>
@@ -444,41 +453,51 @@
       </div>
 
 
-      <!-- Interactive Imperfect-Data & Policy Gate Simulator -->
+      <!-- Policy Gate Simulator: four quality checks + plain-code rules (Core Platform draft §7.5) -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
           <div>
-            <h3 class="text-sm font-extrabold text-slate-900" data-i18n="simTitle">🎛️ Interactive Uncertainty &amp; Policy Gate Simulator (L · I → LA)</h3>
-            <p class="text-[11px] text-slate-500" data-i18n="simSub">Drag sliders or click a preset to see how missingness (m_t), signal quality (r_t), and urgency drive Infer / Ask / Abstain / Escalate.</p>
+            <h3 class="text-sm font-extrabold text-slate-900" data-i18n="simTitle">Policy Gate Simulator</h3>
+            <p class="text-[11px] text-slate-500" data-i18n="simSub">Set the four quality checks for one night. Plain rules, not the LLM, decide what the agent may do.</p>
           </div>
           <div class="flex flex-wrap gap-1.5">
             <button type="button" data-sim-preset="clean" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100" data-i18n="simP1">Clean Night</button>
-            <button type="button" data-sim-preset="gap" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100" data-i18n="simP2">Watch Removed</button>
+            <button type="button" data-sim-preset="gap" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100" data-i18n="simP2">Sam's Night 23</button>
             <button type="button" data-sim-preset="abstain" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100" data-i18n="simP3">Noisy + Sparse</button>
-            <button type="button" data-sim-preset="risk" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-red-50 text-red-800 border border-red-200 hover:bg-red-100" data-i18n="simP4">High Risk</button>
+            <button type="button" data-sim-preset="noreply" class="sim-preset px-2.5 py-1 rounded-lg text-[11px] font-bold bg-red-50 text-red-800 border border-red-200 hover:bg-red-100" data-i18n="simP4">No Reply 48 h</button>
           </div>
         </div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <label class="block space-y-1 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
-              <div class="flex justify-between text-[11px] font-bold text-slate-700"><span data-i18n="simComp">Completeness</span><span id="sim-comp-val">65%</span></div>
-              <input id="sim-comp" type="range" min="0" max="100" value="65" class="w-full accent-blue-600 cursor-pointer" />
-            </label>
-            <label class="block space-y-1 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
-              <div class="flex justify-between text-[11px] font-bold text-slate-700"><span data-i18n="simQual">Signal Quality</span><span id="sim-qual-val">70%</span></div>
-              <input id="sim-qual" type="range" min="0" max="100" value="70" class="w-full accent-teal-600 cursor-pointer" />
-            </label>
-            <label class="block space-y-1 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
-              <div class="flex justify-between text-[11px] font-bold text-slate-700"><span data-i18n="simUrg">Clinical Urgency</span><span id="sim-urg-val">25%</span></div>
-              <input id="sim-urg" type="range" min="0" max="100" value="25" class="w-full accent-rose-600 cursor-pointer" />
-            </label>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div class="lg:col-span-7 space-y-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <label class="block space-y-1 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+                <div class="flex justify-between text-[11px] font-bold text-slate-700"><span data-i18n="simCov">Coverage</span><span id="sim-cov-val"></span></div>
+                <input id="sim-cov" type="range" min="0" max="100" value="60" class="w-full accent-blue-600 cursor-pointer" />
+              </label>
+              <label class="block space-y-1 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+                <div class="flex justify-between text-[11px] font-bold text-slate-700"><span data-i18n="simVal">Validity</span><span id="sim-val-val"></span></div>
+                <input id="sim-val" type="range" min="0" max="100" value="85" class="w-full accent-teal-600 cursor-pointer" />
+              </label>
+              <label class="block space-y-1 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+                <div class="flex justify-between text-[11px] font-bold text-slate-700"><span data-i18n="simCon">Consistency</span><span id="sim-con-val"></span></div>
+                <input id="sim-con" type="range" min="0" max="100" value="80" class="w-full accent-amber-600 cursor-pointer" />
+              </label>
+              <label class="block space-y-1 bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+                <div class="flex justify-between text-[11px] font-bold text-slate-700"><span data-i18n="simBase">Baseline Ready</span><span id="sim-base-val"></span></div>
+                <input id="sim-base" type="range" min="0" max="100" value="95" class="w-full accent-indigo-600 cursor-pointer" />
+              </label>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2 text-[11px] font-bold text-slate-700">
+              <label class="flex items-center gap-2 bg-slate-50 rounded-xl px-2.5 py-2 border border-slate-200 cursor-pointer flex-1"><input id="sim-dev" type="checkbox" class="accent-blue-600" /><span data-i18n="simDev">Unexplained change vs. baseline</span></label>
+              <label class="flex items-center gap-2 bg-slate-50 rounded-xl px-2.5 py-2 border border-slate-200 cursor-pointer flex-1"><input id="sim-esc" type="checkbox" class="accent-rose-600" /><span data-i18n="simEsc">No reply in 48 h or worrying reply</span></label>
+            </div>
           </div>
           <div class="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold text-slate-600">CI = <span id="sim-ci-num" class="font-mono text-slate-900">0.68</span></span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600" data-i18n="simDecision">Decision</span>
               <span id="sim-action-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold">Ask</span>
             </div>
-            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden"><div id="sim-ci-bar" class="h-full bg-blue-600 transition-all duration-150" style="width:68%"></div></div>
+            <p id="sim-rule" class="font-mono text-[11px] text-slate-500"></p>
             <p id="sim-action-desc" class="text-xs text-slate-700"></p>
           </div>
         </div>
@@ -532,9 +551,9 @@
 
     <!-- ==================== TAB 3: PLATFORM & PILOTS ==================== -->
     <section id="view-build" class="tab-view hidden fade-in space-y-3.5">
-      <div class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200/80 p-1 rounded-xl">
-        <button type="button" data-sub-build="plat" class="sub-build-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm" data-i18n="subBuildPlat">Software &amp; Hardware</button>
-        <button type="button" data-sub-build="pilots" class="sub-build-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900" data-i18n="subBuildPilots">Pilots &amp; 9-Month Plan</button>
+      <div class="inline-flex max-w-full overflow-x-auto items-center gap-1 bg-slate-100 border border-slate-200/80 p-1 rounded-xl">
+        <button type="button" data-sub-build="plat" class="sub-build-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 bg-white text-slate-900 shadow-sm" data-i18n="subBuildPlat">Software &amp; Hardware</button>
+        <button type="button" data-sub-build="pilots" class="sub-build-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900" data-i18n="subBuildPilots">Pilots &amp; 9-Month Plan</button>
       </div>
       <div id="build-panel-plat" class="space-y-3.5">
         <!-- 6 Design Principles Strip (Draft 4 §7.1) -->
@@ -777,12 +796,12 @@
     <section id="view-progress" class="tab-view hidden fade-in space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div class="space-y-1.5">
-          <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl" id="t7-subtabs">
-            <button type="button" data-sub="projects" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm" data-i18n="subProj">Project Progress</button>
-            <button type="button" data-sub="pubs" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900" data-i18n="subPubs">📚 Our Publications (5)</button>
-            <button type="button" data-sub="feed" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900" data-i18n="subFeed">Papers &amp; News Feed</button>
-            <button type="button" data-sub="assets" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900" data-i18n="subAssets">📦 Lab Assets</button>
-            <button type="button" data-sub="agents" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900" data-i18n="subAgents">🤖 Portal Agents</button>
+          <div class="inline-flex max-w-full overflow-x-auto items-center gap-1 bg-slate-100 p-1 rounded-xl" id="t7-subtabs">
+            <button type="button" data-sub="projects" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 bg-white text-slate-900 shadow-sm" data-i18n="subProj">Project Progress</button>
+            <button type="button" data-sub="pubs" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900" data-i18n="subPubs">📚 Our Publications (5)</button>
+            <button type="button" data-sub="feed" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900" data-i18n="subFeed">Papers &amp; News Feed</button>
+            <button type="button" data-sub="assets" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900" data-i18n="subAssets">📦 Lab Assets</button>
+            <button type="button" data-sub="agents" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900" data-i18n="subAgents">🤖 Portal Agents</button>
           </div>
           <h2 id="t7-title" class="text-lg font-extrabold text-slate-900" data-i18n="progHead">Team Research &amp; Progress Board (by LILA-X Branch)</h2>
           <p id="t7-sub" class="text-xs text-slate-500" data-i18n="progSub">Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.</p>
@@ -798,18 +817,16 @@
 
       <div id="t7-panel-projects" class="space-y-4">
       <!-- Branch Filter Bar -->
-      <div class="flex flex-wrap items-center gap-1.5" id="branch-filter-bar">
-        <button type="button" data-branch="ALL" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white" data-i18n="branchAll">All Branches</button>
-        <button type="button" data-branch="LILA-S" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">LILA-S · Sleep</button>
-        <button type="button" data-branch="LILA-H" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-red-50 text-red-800 border border-red-200">LILA-H · Health</button>
-        <button type="button" data-branch="LILA-E" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">LILA-E · Emotion</button>
-        <button type="button" data-branch="LILA-A" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-green-50 text-green-800 border border-green-200">LILA-A · Activity</button>
-        <button type="button" data-branch="LILA-C" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-50 text-purple-800 border border-purple-200">LILA-C · Cognition</button>
-        <button type="button" data-branch="LILA-B" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-pink-50 text-pink-800 border border-pink-200">LILA-B · Brain / EEG</button>
+      <div class="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap pb-1" id="branch-filter-bar">
+        <button type="button" data-branch="ALL" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white" data-i18n="branchAll">All Branches</button>
+        <button type="button" data-branch="LILA-S" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">LILA-S · Sleep</button>
+        <button type="button" data-branch="LILA-H" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-red-50 text-red-800 border border-red-200">LILA-H · Health</button>
+        <button type="button" data-branch="LILA-E" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">LILA-E · Emotion</button>
+        <button type="button" data-branch="LILA-A" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-green-50 text-green-800 border border-green-200">LILA-A · Activity</button>
+        <button type="button" data-branch="LILA-C" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-50 text-purple-800 border border-purple-200">LILA-C · Cognition</button>
+        <button type="button" data-branch="LILA-B" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-pink-50 text-pink-800 border border-pink-200">LILA-B · Brainwave</button>
+        <button type="button" data-branch="LILA-R" class="branch-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-50 text-cyan-800 border border-cyan-200">LILA-R · Robot</button>
       </div>
-
-      <!-- 6-Branch Coverage Bar -->
-      <div id="branch-coverage-bar" class="bg-white rounded-xl border border-slate-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
 
       <!-- 6 Branch Cards Grid -->
       <div id="branch-board" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -883,7 +900,7 @@
               <p class="text-xs text-slate-600 mt-1" data-i18n="ag1d">Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.</p>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px]">
-              <span id="ops-status" class="font-semibold text-teal-700">✓ 0 broken links · 2/6 branches active</span>
+              <span id="ops-status" class="font-semibold text-teal-700">✓ 0 broken links · 2/7 branches active</span>
               <div class="flex items-center gap-1.5">
                 <a href="https://github.com/lifeiwang678-create/lila-portal/actions/workflows/ops-check.yml" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Actions ↗</a>
                 <button type="button" id="run-ops-btn" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold" data-i18n="runCheck">Run Check</button>
@@ -1009,7 +1026,8 @@
             <option value="LILA-E">LILA-E · Emotion</option>
             <option value="LILA-A">LILA-A · Activity</option>
             <option value="LILA-C">LILA-C · Cognition</option>
-            <option value="LILA-B">LILA-B · Brain / EEG</option>
+            <option value="LILA-B">LILA-B · Brainwave</option>
+            <option value="LILA-R">LILA-R · Robot</option>
           </select>
         </div>
         <div class="grid grid-cols-2 gap-2">
@@ -1079,7 +1097,8 @@
               <option value="LILA-E">LILA-E · Emotion</option>
               <option value="LILA-A">LILA-A · Activity</option>
               <option value="LILA-C">LILA-C · Cognition</option>
-              <option value="LILA-B">LILA-B · Brain / EEG</option>
+              <option value="LILA-B">LILA-B · Brainwave</option>
+            <option value="LILA-R">LILA-R · Robot</option>
             </select>
           </div>
         </div>
@@ -1165,30 +1184,38 @@
   <script>
     const I18N = {
       en: {
+        simDecision: "Decision",
+        simEsc: "No reply in 48 h or worrying reply",
+        simDev: "Unexplained change vs. baseline",
+        simBase: "Baseline Ready",
+        simCon: "Consistency",
+        simVal: "Validity",
+        simCov: "Coverage",
+        pillCov: "⚑ Coverage 60% < 70%",
         draftBadge: "v1 Proposal",
-        tabOverview: "1. Overview", labKicker: "Hosei University · Research Concept & Core Platform Proposal", qjSam: "Try Sam's Night Demo →", qjVids: "Watch 4 Videos →", qjPapers: "Latest Papers & Feed →", prinTitle: "Core Design Principles:", footLab: "Hosei University Lab Discussion Draft", backTop: "Back to Top ↑", tabHow: "2. How It Works", tabBuild: "3. Platform & Pilots", subOvLoop: "Interactive Concept & Loop", subOvFigs: "5 Reference Figures (Tour)", subHowSam: "Sam's Night (Demo)", subHowVids: "4 Explainer Videos", subBuildPlat: "Software & Hardware", subBuildPilots: "Pilots & 9-Month Plan",
+        tabOverview: "Overview", labKicker: "Hosei University · Research Concept & Core Platform Proposal", qjSam: "Sam's Night Demo →", qjVids: "Videos →", qjPapers: "Papers & News →", prinTitle: "Core Design Principles:", footLab: "Hosei University Lab Discussion Draft", backTop: "Back to Top ↑", tabHow: "How It Works", tabBuild: "Platform", subOvLoop: "Concept", subOvFigs: "Figures (5)", subHowSam: "Sam's Night", subHowVids: "Videos (4)", subBuildPlat: "Software & Hardware", subBuildPilots: "Pilots & Plan",
         tabExample: "2. Sam's Night",
         tabPlatform: "3. Platform & Hardware",
         tabPilots: "4. Pilots & Roadmap",
         tabVideos: "5. Videos (4)",
-        tabFigures: "6. Figures (5)", tabProgress: "4. Team & Papers", subProj: "Project Progress", subFeed: "Papers & News Feed", subPubs: "📚 Our Publications (5)", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "🎛️ Interactive Uncertainty & Policy Gate Simulator (L · I → LA)", simSub: "Drag sliders or click a preset to see how missingness (m_t), signal quality (r_t), and urgency drive Infer / Ask / Abstain / Escalate.", simP1: "Clean Night", simP2: "Watch Removed", simP3: "Noisy + Sparse", simP4: "High Risk", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "🤖 Portal Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Fetches new wearable-LLM, longitudinal & EEG papers weekly, summarizes LILA fit, and updates the Feed.", ag3s: "13 items indexed in Feed", viewFeedBtn: "Open Papers Feed →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "Team Research & Progress Board (by LILA-X Branch)", progSub: "Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All Branches", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
+        tabFigures: "6. Figures (5)", tabProgress: "Team & Papers", subProj: "Branches", subFeed: "Papers & News", subPubs: "Publications (5)", subAssets: "Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "Policy Gate Simulator", simSub: "Set the four quality checks for one night. Plain rules, not the LLM, decide what the agent may do.", simP1: "Clean Night", simP2: "Sam's Night 23", simP3: "Noisy + Sparse", simP4: "No Reply 48 h", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Searches arXiv weekly for wearable, longitudinal and EEG papers and proposes them for Papers & News.", ag3s: "Weekly arXiv search", viewFeedBtn: "Open Papers & News →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "LILA Research Branches", progSub: "One card per branch. Each team will refine its description and add projects.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
         rqLabel: "v1 RQ:",
         rqLeft: "CI-Gated Agent + Personal Model",
         rqMid: "Passive / Ungated",
         rqRight: "Better Calibration · Less Burden",
         lTitle: "L · Longitudinal", lSub: "Personal History · Drift vs Noise",
-        iTitle: "I · Imperfect data", iSub: "Missing ≠ Zero · 4-Component CI",
+        iTitle: "I · Imperfect data", iSub: "Missing ≠ Zero · 4 Quality Checks",
         laTitle: "LA · LLM–Agent", laSub: "Policy-Gated · Infer / Ask / Abstain",
-        panoramaTitle: "Closed-Loop Panorama (Click any step)",
-        panoramaHint: "Click any node for a 1-line summary",
-        exBadge: "Visual Simulation · Sam's Night 23",
-        exTitle: "Watch lost signal 03:10–05:00 → Don't guess \"poor sleep\", ask 1 short question",
-        chartTitle: "1–3. Observe → CI → Compare to Personal Baseline",
+        panoramaTitle: "The LILA Loop",
+        panoramaHint: "Tap a step for a short explanation",
+        exBadge: "Example · Sam, Night 23",
+        exTitle: "Signal lost 03:10–05:00 → ask, don't guess \"poor sleep\"",
+        chartTitle: "1–3 · Night 23 vs. Sam's usual sleep",
         ciBadge: "CI: LOW (60% coverage)",
-        gateTitle: "Step 4 · Policy Gate (Plain Code Check)",
+        gateTitle: "4 · Policy gate (plain code)",
         samQuestion: "\"Your watch lost signal around 3 am. What happened?\"",
-        memTitle: "Updated Personal Memory (5 → 3)",
-        s5Prompt: "5. Tap Sam's Reply:",
+        memTitle: "Personal memory updated",
+        s5Prompt: "5 · Sam replies (tap one):",
         platLeftTitle: "Software Architecture (Click any layer)",
         platRightTitle: "Lab Hardware & Privacy",
         s1Tag: "Cloud · Proposal", s2Tag: "Edge · Proposal",
@@ -1210,36 +1237,44 @@
         rm5t: "Ready for New Teams", rm5d: "External pilots; a new student starts a study in 1 day.",
         chalNote: "Challenges R1–R5 · Proposal",
         vidTitle: "LILA Concept & Core Platform Videos (1–4)",
-        vidSub: "Plays directly from the bundled videos/ folder; or click \"Load .mp4\" to preview a local file.",
+        vidSub: "Four short videos, about 1.5 minutes each.",
         figTitle: "LILA Concept & Mechanism Figures (Click to zoom)",
         figSub: "Reference diagrams covering Concept & Vision, L–I–LA Interrelationships, Operational Loop, Core Platform, and Math Summary.",
-        ft0: "1. Concept & Vision", ft1: "2. L–I–LA Relations", ft2: "3. Operational Loop", ft3: "4. Core Platform", ft4: "5. Research Domains", viewOriginal: "View Full Image", pillQuiet: "✓ Quiet Hours OK", pillBudget: "✓ Budget 4/5", btnOff: "⌚ I took the watch off (itchy)", btnBad: "😴 I slept badly", valid30: "Valid 30 days", pathAll: "All", modalClose: "✕ Close", guideBtn: "? Guide", guideModalTitle: "📖 LILA Research Portal — Quick Guide", teamBtn: "Team Share", teamModalTitle: "Team Sharing & Collaborative Editing", teamViewTitle: "1. Share with Lab Members (Read & Discuss)", teamViewDesc: "Anyone in the lab can open the live GitHub Pages link without logging in (including all figures & 4 videos).", copyUrl: "Copy Link", teamEditTitle: "2. Collaborative Editing & Feedback", teamEditDesc: "Add Walid & team members as Collaborators on the GitHub repository to co-edit figures, videos, or text, or submit feedback via GitHub Issues.", openRepo: "Open GitHub Repo →", openIssue: "Leave Feedback (Issue) →", v1t: "1/4 · What is LILA? (1:25)", v2t: "2/4 · Using LILA Core, step by step (1:50)", v3t: "3/4 · How LILA Core works (1:23)", v4t: "4/4 · How LILA improves itself (1:41)", v1d: "Introduces L, I, LA and walks through Sam's 6-week sleep example.", v2d: "Follows Yuki from creating a study pack to live alerts, analyst Q&A, and v2 release.", v3d: "Explains the 5-layer stack, hardware setup, MCP + Policy Engine, L0–L3, and NAS tiers.", v4d: "Shows the Inner/Outer improvement loops, 4 adaptation levels, and 5 safety guardrails."
+        ft0: "1. Concept & Vision", ft1: "2. L–I–LA Relations", ft2: "3. Operational Loop", ft3: "4. Core Platform", ft4: "5. Research Domains", viewOriginal: "View Full Image", pillQuiet: "✓ 08:05 · not quiet hours", pillBudget: "✓ Questions today 0/2", btnOff: "⌚ I took the watch off (itchy)", btnBad: "😴 I slept badly", valid30: "Valid 30 days", pathAll: "All", modalClose: "✕ Close", guideBtn: "? Guide", guideModalTitle: "📖 LILA Research Portal — Quick Guide", teamBtn: "Team Share", teamModalTitle: "Team Sharing & Collaborative Editing", teamViewTitle: "1. Share with Lab Members (Read & Discuss)", teamViewDesc: "Anyone in the lab can open the live GitHub Pages link without logging in (including all figures & 4 videos).", copyUrl: "Copy Link", teamEditTitle: "2. Collaborative Editing & Feedback", teamEditDesc: "Add Walid & team members as Collaborators on the GitHub repository to co-edit figures, videos, or text, or submit feedback via GitHub Issues.", openRepo: "Open GitHub Repo →", openIssue: "Leave Feedback (Issue) →", v1t: "1/4 · What is LILA? (1:25)", v2t: "2/4 · Using LILA Core, step by step (1:50)", v3t: "3/4 · How LILA Core works (1:23)", v4t: "4/4 · How LILA improves itself (1:41)", v1d: "Introduces L, I, LA and walks through Sam's 6-week sleep example.", v2d: "Follows Yuki from creating a study pack to live alerts, analyst Q&A, and v2 release.", v3d: "Explains the 5-layer stack, hardware setup, MCP + Policy Engine, L0–L3, and NAS tiers.", v4d: "Shows the Inner/Outer improvement loops, 4 adaptation levels, and 5 safety guardrails."
       },
       ja: {
+        simDecision: "判定",
+        simEsc: "48時間無応答・気になる返答",
+        simDev: "基準からの説明のない変化",
+        simBase: "基準準備度",
+        simCon: "一貫性",
+        simVal: "妥当性",
+        simCov: "カバー率",
+        pillCov: "⚑ カバー率 60% < 70%",
         draftBadge: "v1 提案",
-        tabOverview: "1. 全体像", labKicker: "法政大学 研究構想＆コア基盤ドラフト", qjSam: "Samの事例デモへ →", qjVids: "解説動画(4本)を見る →", qjPapers: "最新論文・ニュース →", prinTitle: "設計原則 (Draft 4):", footLab: "法政大学 研究室ディスカッション用ドラフト", backTop: "トップへ戻る ↑", tabHow: "2. 仕組み・動画", tabBuild: "3. 基盤・実証", subOvLoop: "概念とループ図", subOvFigs: "解説図版 (5枚)", subHowSam: "具体例 (Sam)", subHowVids: "解説動画 (4本)", subBuildPlat: "基盤・ハード構成", subBuildPilots: "実証と9ヶ月計画",
+        tabOverview: "概要", labKicker: "法政大学 研究構想＆コア基盤ドラフト", qjSam: "サムの夜デモ →", qjVids: "動画 →", qjPapers: "論文・ニュース →", prinTitle: "設計原則 (Draft 4):", footLab: "法政大学 研究室ディスカッション用ドラフト", backTop: "トップへ戻る ↑", tabHow: "仕組み", tabBuild: "基盤", subOvLoop: "コンセプト", subOvFigs: "図 (5)", subHowSam: "サムの夜", subHowVids: "動画 (4)", subBuildPlat: "ソフト・ハード", subBuildPilots: "パイロット・計画",
         tabExample: "2. 具体例 (Sam)",
         tabPlatform: "3. 基盤・ハード図",
         tabPilots: "4. 実証・計画",
         tabVideos: "5. 動画 (4本)",
-        tabFigures: "6. 図版集 (5枚)", tabProgress: "4. 進捗・論文", subProj: "研究進捗", subFeed: "最新論文・ニュース", subPubs: "📚 Our Publications (5)", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "🎛️ Interactive Uncertainty & Policy Gate Simulator (L · I → LA)", simSub: "Drag sliders or click a preset to see how missingness (m_t), signal quality (r_t), and urgency drive Infer / Ask / Abstain / Escalate.", simP1: "Clean Night", simP2: "Watch Removed", simP3: "Noisy + Sparse", simP4: "High Risk", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "🤖 Portal Agents", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "arXiv等からウェアラブルLLM・縦断・脳波論文を自動取得し、フィードを更新します。", ag3s: "6本の論文・API情報を登録済み", viewFeedBtn: "論文フィードへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
+        tabFigures: "6. 図版集 (5枚)", tabProgress: "チーム・論文", subProj: "研究分野", subFeed: "論文・ニュース", subPubs: "発表論文 (5)", subAssets: "研究室資産", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "ポリシーゲート・シミュレータ", simSub: "1晩分の4つの品質指標を設定します。エージェントの行動はLLMではなく明示的なルールで決まります。", simP1: "良好な夜", simP2: "サムの23日目", simP3: "ノイズ＋欠損", simP4: "48時間無応答", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "エージェント", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "毎週arXivからウェアラブル・縦断・脳波の論文を探し、「論文・ニュース」への追加を提案します。", ag3s: "毎週arXiv検索", viewFeedBtn: "論文・ニュースへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "LILAの研究分野", progSub: "分野ごとに1枚のカード。説明とプロジェクトは各チームが追記します。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "すべて", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
         rqLabel: "v1 問い:",
         rqLeft: "CIゲートAgent + 個人モデル",
         rqMid: "受動 / ゲートなし",
         rqRight: "高精度 · 負担軽減",
         lTitle: "L · 縦断 (Longitudinal)", lSub: "個人履歴 · 変化とノイズの分離",
-        iTitle: "I · 不完全データ", iSub: "欠損 ≠ ゼロ · 4要素のCI",
+        iTitle: "I · 不完全データ", iSub: "欠損 ≠ ゼロ · 4つの品質指標",
         laTitle: "LA · LLM–Agent", laSub: "ポリシー制御 · 推論 / 質問 / 保留",
-        panoramaTitle: "閉ループ全体図（ノードをクリック）",
-        panoramaHint: "ノードをクリックすると1行説明が出ます",
-        exBadge: "動作デモ · Samの23日目",
-        exTitle: "03:10〜05:00 信号欠損 → 「睡眠不足」と決めつけず1問だけ確認",
-        chartTitle: "1–3. 観測 → CI → 個人ベースラインとの比較",
+        panoramaTitle: "LILAのループ",
+        panoramaHint: "各ステップをタップで説明",
+        exBadge: "例 · サム、23日目の夜",
+        exTitle: "03:10–05:00 信号途絶 → 「睡眠不足」と決めつけず確認",
+        chartTitle: "1–3 · 23日目の夜とサムの普段の睡眠",
         ciBadge: "CI: LOW (カバー率 60%)",
-        gateTitle: "Step 4 · Policy Gate (ルール判定)",
+        gateTitle: "4 · ポリシーゲート（通常のコード）",
         samQuestion: "「午前3時頃に時計の信号が途切れました。何がありましたか？」",
-        memTitle: "更新された個人メモリ (5 → 3)",
-        s5Prompt: "5. Samの回答をタップ:",
+        memTitle: "個人メモリを更新",
+        s5Prompt: "5 · サムの返答（タップ）:",
         platLeftTitle: "ソフトウェア構造（各層をクリック）",
         platRightTitle: "研究室ハードウェアとプライバシー",
         s1Tag: "Cloud · 提案", s2Tag: "Edge · 提案",
@@ -1261,36 +1296,44 @@
         rm5t: "他テーマへ展開", rm5d: "外部パイロット開始。新学生が1日で実験を開始可能に。",
         chalNote: "課題 R1–R5 · 提案",
         vidTitle: "LILA コンセプト＆基盤解説動画 (1–4)",
-        vidSub: "ZIP内の videos/ フォルダから直接再生、または「Load .mp4」でローカル動画を選択できます。",
+        vidSub: "約1分半の短い動画4本。",
         figTitle: "LILA コンセプト＆仕組み図版集（クリックで拡大）",
         figSub: "ビジョン、L-I-LA相互関係、運用ループ、コア基盤、数式まとめの5枚の図版。",
-        ft0: "1. 概念とビジョン", ft1: "2. 三者の相互関係", ft2: "3. 運用と適応", ft3: "4. コア基盤", ft4: "5. 研究領域", viewOriginal: "原寸で見る", pillQuiet: "✓ 夜間ルールOK", pillBudget: "✓ 予算 4/5", btnOff: "⌚ 時計を外した（痒くて）", btnBad: "😴 よく眠れなかった", valid30: "30日間有効", pathAll: "すべて", modalClose: "✕ 閉じる", guideBtn: "? 使い方", guideModalTitle: "📖 LILA Research Portal — クイックガイド", teamBtn: "チーム共有", teamModalTitle: "チーム共有・共同編集の方法", teamViewTitle: "1. 研究室メンバーへの共有（閲覧・議論）", teamViewDesc: "GitHub PagesのURLを共有すれば、ログイン不要で図版と4本の動画をそのまま閲覧できます。", copyUrl: "URLをコピー", teamEditTitle: "2. 共同編集とフィードバック", teamEditDesc: "GitHubリポジトリにWalidやメンバーをCollaboratorとして招待すると直接編集でき、Issueで意見も残せます。", openRepo: "GitHubリポジトリを開く →", openIssue: "フィードバックを書く →", v1t: "1/4 · LILAとは？ (1:25)", v2t: "2/4 · LILA Coreの使い方 (1:50)", v3t: "3/4 · LILA Coreの仕組み (1:23)", v4t: "4/4 · 自己改善ループ (1:41)", v1d: "L・I・LAの3要素とSamの6週間睡眠の例をわかりやすく紹介します。", v2d: "研究パック作成からライブ警告、分析Q&A、v2公開までの流れを解説します。", v3d: "5層構造、機器構成、MCPとポリシーエンジン、L0–L3、NAS階層を説明します。", v4d: "内側/外側の改善ループ、4段階の適応、5つの安全ガードレールを紹介します。"
+        ft0: "1. 概念とビジョン", ft1: "2. 三者の相互関係", ft2: "3. 運用と適応", ft3: "4. コア基盤", ft4: "5. 研究領域", viewOriginal: "原寸で見る", pillQuiet: "✓ 08:05 · 静穏時間外", pillBudget: "✓ 本日の質問 0/2", btnOff: "⌚ 時計を外した（痒くて）", btnBad: "😴 よく眠れなかった", valid30: "30日間有効", pathAll: "すべて", modalClose: "✕ 閉じる", guideBtn: "? 使い方", guideModalTitle: "📖 LILA Research Portal — クイックガイド", teamBtn: "チーム共有", teamModalTitle: "チーム共有・共同編集の方法", teamViewTitle: "1. 研究室メンバーへの共有（閲覧・議論）", teamViewDesc: "GitHub PagesのURLを共有すれば、ログイン不要で図版と4本の動画をそのまま閲覧できます。", copyUrl: "URLをコピー", teamEditTitle: "2. 共同編集とフィードバック", teamEditDesc: "GitHubリポジトリにWalidやメンバーをCollaboratorとして招待すると直接編集でき、Issueで意見も残せます。", openRepo: "GitHubリポジトリを開く →", openIssue: "フィードバックを書く →", v1t: "1/4 · LILAとは？ (1:25)", v2t: "2/4 · LILA Coreの使い方 (1:50)", v3t: "3/4 · LILA Coreの仕組み (1:23)", v4t: "4/4 · 自己改善ループ (1:41)", v1d: "L・I・LAの3要素とSamの6週間睡眠の例をわかりやすく紹介します。", v2d: "研究パック作成からライブ警告、分析Q&A、v2公開までの流れを解説します。", v3d: "5層構造、機器構成、MCPとポリシーエンジン、L0–L3、NAS階層を説明します。", v4d: "内側/外側の改善ループ、4段階の適応、5つの安全ガードレールを紹介します。"
       },
       zh: {
+        simDecision: "决策",
+        simEsc: "48 小时未回复或回复令人担忧",
+        simDev: "相对基线出现无法解释的变化",
+        simBase: "基线就绪度",
+        simCon: "一致性",
+        simVal: "有效性",
+        simCov: "覆盖率",
+        pillCov: "⚑ 覆盖率 60% < 70%",
         draftBadge: "v1 提案",
-        tabOverview: "1. 整体全景", labKicker: "法政大学研究室 · 研究框架与核心平台草案", qjSam: "体验 Sam 示例演示 →", qjVids: "观看 4 个演示视频 →", qjPapers: "查看最新论文与资讯 →", prinTitle: "核心设计原则：", footLab: "法政大学实验室讨论草案", backTop: "返回顶部 ↑", tabHow: "2. 原理与视频", tabBuild: "3. 平台与试点", subOvLoop: "概念与闭环全景", subOvFigs: "5 张分解图 (讲解)", subHowSam: "Sam 示例演示", subHowVids: "4 个演示视频", subBuildPlat: "软件与硬件拓扑", subBuildPilots: "试点与 9 个月路线",
+        tabOverview: "概览", labKicker: "法政大学研究室 · 研究框架与核心平台草案", qjSam: "Sam 的一夜演示 →", qjVids: "视频 →", qjPapers: "论文与资讯 →", prinTitle: "核心设计原则：", footLab: "法政大学实验室讨论草案", backTop: "返回顶部 ↑", tabHow: "工作原理", tabBuild: "平台", subOvLoop: "概念与闭环", subOvFigs: "参考图 (5)", subHowSam: "Sam 的一夜", subHowVids: "视频 (4)", subBuildPlat: "软件与硬件", subBuildPilots: "试点与计划",
         tabExample: "2. 具体例子 (Sam)",
         tabPlatform: "3. 平台与硬件图",
         tabPilots: "4. 试点与路线",
         tabVideos: "5. 演示视频 (4)",
-        tabFigures: "6. 原图图库 (5)", tabProgress: "4. 团队与论文", subProj: "项目进展", subFeed: "论文与时事资讯", subPubs: "📦 课题组论文 (5)", subAssets: "📦 数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "🎛️ 交互式不完美数据与决策门控沙盒 (L · I → LA)", simSub: "拖动滑块或点击预设场景，实时观察数据完整度、信号质量与紧急度如何触发 推断 / 追问 / 弃权 / 上报。", simP1: "完整夜间", simP2: "摘表缺失", simP3: "高噪低质", simP4: "高风险告警", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "🤖 Portal Agents (运维中枢)", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周定时抓取 arXiv / ACL / CHI 的可穿戴、纵向建模与脑波论文，自动写入资讯流。", ag3s: "已收录 13 条文献与工具动态", viewFeedBtn: "进入论文资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
+        tabFigures: "6. 原图图库 (5)", tabProgress: "团队与论文", subProj: "研究分支", subFeed: "论文与资讯", subPubs: "课题组论文 (5)", subAssets: "数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "策略门控模拟器", simSub: "设置某一晚的四项质量指标；智能体能做什么由明确规则决定，而非 LLM。", simP1: "完整夜间", simP2: "Sam 第 23 晚", simP3: "高噪低质", simP4: "48 小时未回复", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "智能体", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周检索 arXiv 上的可穿戴、纵向与脑波论文，并提议加入“论文与资讯”。", ag3s: "每周 arXiv 检索", viewFeedBtn: "进入论文与资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 研究分支", progSub: "每个分支一张卡片，具体描述与课题由各团队后续补充。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
         rqLabel: "v1 问题:",
         rqLeft: "置信度门控 Agent + 个体模型",
         rqMid: "被动模型 / 无门控",
         rqRight: "校准更准 · 负担更低",
         lTitle: "L · 纵向建模 (Longitudinal)", lSub: "个体基线 · 区分长期变化与偶发波动",
-        iTitle: "I · 不完美数据 (Imperfect)", iSub: "缺失 ≠ 零 · 四维置信度指标 (CI)",
+        iTitle: "I · 不完美数据 (Imperfect)", iSub: "缺失 ≠ 零 · 四项质量指标",
         laTitle: "LA · LLM–Agent 赋能", laSub: "策略门控 · 推断 / 追问 / 暂缓判断",
-        panoramaTitle: "闭环全景图（点击任意节点）",
-        panoramaHint: "点击下方节点看一句话说明",
-        exBadge: "交互示例 · Sam 第 23 晚",
-        exTitle: "03:10–05:00 信号丢失 → 不误判“没睡好”，而是发 1 句确认",
-        chartTitle: "1–3. 观测 → 计算 CI → 对照个人基线",
+        panoramaTitle: "LILA 闭环",
+        panoramaHint: "点击任一步骤查看说明",
+        exBadge: "示例 · Sam 第 23 晚",
+        exTitle: "03:10–05:00 信号中断 → 不臆断“没睡好”，先问一句",
+        chartTitle: "1–3 · 第 23 晚 vs. Sam 的日常睡眠",
         ciBadge: "CI: 偏低 (覆盖率 60%)",
-        gateTitle: "第 4 步 · Policy Gate（代码规则门控）",
+        gateTitle: "4 · 策略门控（普通代码）",
         samQuestion: "“你的手表在凌晨 3 点左右信号断了，当时发生了什么？”",
-        memTitle: "更新后的个人记忆 (5 → 3)",
-        s5Prompt: "5. 点击模拟参与者回复:",
+        memTitle: "个人记忆已更新",
+        s5Prompt: "5 · Sam 的回复（点击选择）：",
         platLeftTitle: "软件四层架构（点击任意层）",
         platRightTitle: "实验室硬件与隐私红线",
         s1Tag: "Cloud · 提案", s2Tag: "Edge · 提案",
@@ -1312,10 +1355,10 @@
         rm5t: "对外开放复用", rm5d: "启动外部试点，新同学 1 天就能基于模板开启新研究。",
         chalNote: "挑战 R1–R5 · 提案",
         vidTitle: "LILA 概念与核心平台演示视频 (1–4)",
-        vidSub: "解压配套 ZIP 后即可直接播放；也可点击右上角 Load .mp4 选择本地视频预览。",
+        vidSub: "4 段约 1.5 分钟的短视频。",
         figTitle: "LILA 概念与机制高清图库（点击查看大图）",
         figSub: "包含 Fig. 1 愿景、Fig. 2 三维关系、Fig. 3 运行机制、Fig. 4 核心平台架构与 6 格汇总图。",
-        ft0: "1. 概念与愿景", ft1: "2. 三者关系", ft2: "3. 运行与适应", ft3: "4. 核心平台", ft4: "5. 研究领域", viewOriginal: "查看原图", pillQuiet: "✓ 非静默时段", pillBudget: "✓ 预算 4/5", btnOff: "⌚ 我把手表摘了（有点痒）", btnBad: "😴 我昨晚没睡好", valid30: "有效期 30 天", pathAll: "全部", modalClose: "✕ 关闭", teamBtn: "团队共享", teamModalTitle: "团队共享与协同编辑", teamViewTitle: "1. 组内直接查看（免登录）", teamViewDesc: "将 GitHub Pages 链接发给老师、Walid 和日本同学即可直接浏览全部图版与 4 个演示视频。", copyUrl: "复制链接", teamEditTitle: "2. 多人协同编辑与意见反馈", teamEditDesc: "在 GitHub 仓库中添加 Walid 和团队成员为 Collaborators 即可协同修改内容，或通过 Issues 提交修改建议。", openRepo: "打开 GitHub 仓库 →", openIssue: "提交修改建议 →", v1t: "1/4 · 什么是 LILA？ (1:25)", v2t: "2/4 · 逐步使用 LILA Core (1:50)", v3t: "3/4 · LILA Core 如何运行 (1:23)", v4t: "4/4 · LILA 如何持续自我优化 (1:41)", v1d: "用 Sam 的 6 周睡眠追踪案例，两分钟讲清 L、I、LA 与闭环概念。", v2d: "跟随 Yuki 演示从创建研究包、实时质控告警到问答分析与发布 v2 的全流程。", v3d: "拆解五层架构、实验室硬件、MCP 与代码门控、L0–L3 及 NAS 分层存储。", v4d: "介绍双环自进化机制、4 个改进层级以及 5 条不可逾越的安全护栏。"
+        ft0: "1. 概念与愿景", ft1: "2. 三者关系", ft2: "3. 运行与适应", ft3: "4. 核心平台", ft4: "5. 研究领域", viewOriginal: "查看原图", pillQuiet: "✓ 08:05 · 非免打扰时段", pillBudget: "✓ 今日提问 0/2", btnOff: "⌚ 我把手表摘了（有点痒）", btnBad: "😴 我昨晚没睡好", valid30: "有效期 30 天", pathAll: "全部", modalClose: "✕ 关闭", teamBtn: "团队共享", teamModalTitle: "团队共享与协同编辑", teamViewTitle: "1. 组内直接查看（免登录）", teamViewDesc: "将 GitHub Pages 链接发给老师、Walid 和日本同学即可直接浏览全部图版与 4 个演示视频。", copyUrl: "复制链接", teamEditTitle: "2. 多人协同编辑与意见反馈", teamEditDesc: "在 GitHub 仓库中添加 Walid 和团队成员为 Collaborators 即可协同修改内容，或通过 Issues 提交修改建议。", openRepo: "打开 GitHub 仓库 →", openIssue: "提交修改建议 →", v1t: "1/4 · 什么是 LILA？ (1:25)", v2t: "2/4 · 逐步使用 LILA Core (1:50)", v3t: "3/4 · LILA Core 如何运行 (1:23)", v4t: "4/4 · LILA 如何持续自我优化 (1:41)", v1d: "用 Sam 的 6 周睡眠追踪案例，两分钟讲清 L、I、LA 与闭环概念。", v2d: "跟随 Yuki 演示从创建研究包、实时质控告警到问答分析与发布 v2 的全流程。", v3d: "拆解五层架构、实验室硬件、MCP 与代码门控、L0–L3 及 NAS 分层存储。", v4d: "介绍双环自进化机制、4 个改进层级以及 5 条不可逾越的安全护栏。"
       }
     };
 
@@ -1411,11 +1454,7 @@
         LA: "<strong>LA · LLM–Agent 赋能：</strong>在置信度门控与策略约束下调用工具并自然交互。<em>示例：</em>遇到低置信度的异常短夜，不直接猜原因，而是发起 1 句简短确认。"
       }
     };
-    const DOMAIN_HINTS = {
-      en: { S: "LILA-S (Sleep): v1 Anchor (S1). Longitudinal sleep trajectories & clarification.", H: "LILA-H (Health): Decision support, risk indicators & confidence-aware escalation.", A: "LILA-E (Emotion): Personal mood baselines, weak labels & multimodal uncertainty.", B: "LILA-A (Activity): Routine deviations & context-aware activity understanding.", C: "LILA-C (Cognition): Exploratory cognitive-state indicators with strict safeguards.", W: "LILA-B (Brain / EEG): Longitudinal EEG signals, artifact/contact quality & personal baselines." },
-      ja: { S: "LILA-S (睡眠): v1 アンカー(S1)。縦断的な睡眠推移と確認対話。", H: "LILA-H (健康): 意思決定支援・リスク指標・信頼度に応じたエスカレーション。", A: "LILA-E (感情): 個人の気分ベースラインと弱いラベル・不確実性の扱い。", B: "LILA-A (活動・Activity): 日常ルーチンからの逸脱と文脈に即した活動理解。", C: "LILA-C (認知): 厳格な検証を要する探索的な認知状態指標。", W: "LILA-B (脳波 / EEG): 縦断的な脳波信号、アーチファクト・接触品質、個人ベースライン。" },
-      zh: { S: "LILA-S（睡眠）：v1 首选锚点（S1），研究纵向睡眠轨迹与低置信度澄清。", H: "LILA-H（健康）：纵向健康状态解读、风险提示与置信度分级上报（非诊断）。", A: "LILA-E（情感）：个体情绪基线、弱标签与多模态不确定性建模。", B: "LILA-A（活动 / Activity）：日常规律偏离检测与情境感知的活动理解。", C: "LILA-C（认知）：探索性方向，需严格构念定义与防误判保护。", W: "LILA-B（脑波 / EEG）：纵向脑波信号监测、伪迹与接触质量评估及个体基线建模。" }
-    };
+    const DOMAIN_HINTS = { en: {}, ja: {}, zh: {} }; // filled from BRANCH_META below
 
     const CORE_CHIP_HINTS = {
       en: {
@@ -1488,13 +1527,23 @@
     };
 
     const BRANCH_META = [
-      { id: "LILA-S", name: "LILA-S · Sleep", tag: { en: "v1 Anchor", ja: "v1 アンカー", zh: "v1 首选锚点" }, cls: "border-blue-200", hdr: "bg-blue-50 text-blue-900" },
-      { id: "LILA-H", name: "LILA-H · Health", tag: { en: "Decision Support", ja: "意思決定支援", zh: "健康决策支持" }, cls: "border-red-200", hdr: "bg-red-50 text-red-900" },
-      { id: "LILA-E", name: "LILA-E · Emotion", tag: { en: "Affect & Mood", ja: "感情・気分", zh: "情感与心境" }, cls: "border-amber-200", hdr: "bg-amber-50 text-amber-900" },
-      { id: "LILA-A", name: "LILA-A · Activity", tag: { en: "Activity & Routine", ja: "行動・ルーチン", zh: "行为与规律" }, cls: "border-green-200", hdr: "bg-green-50 text-green-900" },
-      { id: "LILA-C", name: "LILA-C · Cognition", tag: { en: "Exploratory", ja: "探索的", zh: "探索性方向" }, cls: "border-purple-200", hdr: "bg-purple-50 text-purple-900" },
-      { id: "LILA-B", name: "LILA-B · Brain / EEG", tag: { en: "EEG & Neural", ja: "脳波・EEG", zh: "脑波信号" }, cls: "border-pink-200", hdr: "bg-pink-50 text-pink-900" }
+      { id: "LILA-S", name: "LILA-S · Sleep", tag: { en: "v1 Anchor", ja: "v1 アンカー", zh: "v1 首选锚点" }, cls: "border-blue-200", hdr: "bg-blue-50 text-blue-900",
+        desc: { en: "Multi-week sleep tracking that asks instead of guessing when a night is missing or unclear.", ja: "数週間の睡眠を追跡し、欠損や不明な夜は推測せずに短く確認します。", zh: "跟踪数周睡眠轨迹，夜间数据缺失或异常时不靠猜测，而是简短询问确认。" } },
+      { id: "LILA-H", name: "LILA-H · Health", tag: { en: "Decision Support", ja: "意思決定支援", zh: "健康决策支持" }, cls: "border-red-200", hdr: "bg-red-50 text-red-900",
+        desc: { en: "Reads long-term health trends from wearables and flags changes with a stated confidence; no diagnosis.", ja: "ウェアラブルから長期的な健康傾向を読み取り、信頼度を添えて変化を知らせます（診断は行いません）。", zh: "从可穿戴数据解读长期健康趋势，并附带置信度提示变化（不做诊断）。" } },
+      { id: "LILA-E", name: "LILA-E · Emotion", tag: { en: "Affect & Mood", ja: "感情・気分", zh: "情感与心境" }, cls: "border-amber-200", hdr: "bg-amber-50 text-amber-900",
+        desc: { en: "Learns each person's mood and stress baseline from physiology and occasional self-reports.", ja: "生理信号とときどきの自己報告から、個人の気分・ストレスの基準を学習します。", zh: "基于生理信号与少量自我报告，学习个人的情绪与压力基线。" } },
+      { id: "LILA-A", name: "LILA-A · Activity", tag: { en: "Activity & Routine", ja: "行動・ルーチン", zh: "行为与规律" }, cls: "border-green-200", hdr: "bg-green-50 text-green-900",
+        desc: { en: "Learns daily routines and spots meaningful changes in activity, in context.", ja: "日常のルーチンを学習し、文脈に応じて意味のある活動の変化を捉えます。", zh: "学习日常作息规律，结合情境识别有意义的活动变化。" } },
+      { id: "LILA-C", name: "LILA-C · Cognition", tag: { en: "Exploratory", ja: "探索的", zh: "探索性方向" }, cls: "border-purple-200", hdr: "bg-purple-50 text-purple-900",
+        desc: { en: "Explores signs of attention, fatigue and cognitive load over time, with careful validation.", ja: "注意・疲労・認知負荷の長期的な兆候を、慎重な検証のもとで探索します。", zh: "在严格验证下，探索注意力、疲劳与认知负荷的长期变化迹象。" } },
+      { id: "LILA-B", name: "LILA-B · Brainwave", tag: { en: "Brainwave (EEG)", ja: "脳波 (EEG)", zh: "脑波 (EEG)" }, cls: "border-pink-200", hdr: "bg-pink-50 text-pink-900",
+        desc: { en: "Builds personal brainwave (EEG) baselines across repeated sessions while tracking signal quality.", ja: "繰り返し計測で個人の脳波（EEG）基準を作り、信号品質も併せて評価します。", zh: "通过多次采集建立个人脑波（EEG）基线，并同步评估信号质量。" } },
+      { id: "LILA-R", name: "LILA-R · Robot", tag: { en: "Embodied Agents", ja: "身体性エージェント", zh: "具身智能" }, cls: "border-cyan-200", hdr: "bg-cyan-50 text-cyan-900",
+        desc: { en: "Robots that use LILA's personal models and confidence gates to assist and interact with people over time.", ja: "LILAの個人モデルと信頼度ゲートを使い、人を長期的に支援・対話するロボット。", zh: "借助 LILA 的个人模型与置信度门控，长期感知、协助并与人交互的机器人。" } }
     ];
+    // Overview "Directions" chips show the same one-line description as the branch cards.
+    BRANCH_META.forEach(b => ["en", "ja", "zh"].forEach(l => { DOMAIN_HINTS[l][b.id] = `${b.name}: ${b.desc[l]}`; }));
     const DEFAULT_PROJECTS = [
       { id: "seed-s1", branch: "LILA-S", author: "v1 Pilot Pack (S1)", status: "Proposal", title: "S1 · Sleep at Home", summary: "Multi-week smartwatch sleep trajectories & confidence-gated check-ins (Draft 4).", locked: true },
       { id: "seed-s2", branch: "LILA-A", author: "v1 Pilot Pack (S2)", status: "Proposal", title: "S2 · Lab Sessions", summary: "Repeated weekly Polar H10, Arduino GSR/HR & camera sessions with live quality alerts.", locked: true }
@@ -1525,8 +1574,7 @@
 
         let itemsHtml = "";
         if (items.length === 0) {
-          const emptyTxt = state.lang === "zh" ? "暂无已登记课题，点击下方添加。" : (state.lang === "ja" ? "まだ登録がありません。下から追加できます。" : "No entries yet. Click below to add.");
-          itemsHtml = `<div class="rounded-xl border border-dashed border-slate-200 p-3 text-xs text-slate-400 text-center">${emptyTxt}</div>`;
+          itemsHtml = "";
         } else {
           itemsHtml = items.map(it => {
             const delBtn = it.locked ? "" : `<button type="button" data-del-id="${it.id}" class="del-prog-btn text-[10px] font-bold text-red-500 hover:underline ml-2">✕</button>`;
@@ -1550,7 +1598,8 @@
               <span class="text-sm font-extrabold">${b.name}</span>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/80">${b.tag[state.lang]}</span>
             </div>
-            <div class="space-y-2">${itemsHtml}</div>
+            <p class="text-xs text-slate-600 leading-snug">${b.desc[state.lang]}</p>
+            ${itemsHtml ? `<div class="space-y-2">${itemsHtml}</div>` : ""}
           </div>
           <button type="button" data-add-branch="${b.id}" class="quick-add-branch w-full py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px] font-bold text-slate-600 transition">${addLbl}</button>
         `;
@@ -1576,7 +1625,7 @@
           const txt = cnt > 0 ? `${b.id} (${cnt})` : `${b.id} · +`;
           return `<button type="button" data-cov-branch="${b.id}" class="cov-pill px-2 py-0.5 rounded-md border text-[11px] font-bold transition ${cls}">${txt}</button>`;
         }).join("");
-        const label = state.lang === "zh" ? `分支覆盖率 ${activeCount}/6：` : (state.lang === "ja" ? `分野カバー率 ${activeCount}/6：` : `Branch Coverage ${activeCount}/6:`);
+        const label = state.lang === "zh" ? `分支覆盖率 ${activeCount}/${BRANCH_META.length}：` : (state.lang === "ja" ? `分野カバー率 ${activeCount}/${BRANCH_META.length}：` : `Branch Coverage ${activeCount}/${BRANCH_META.length}:`);
         covBar.innerHTML = `<div class="flex flex-wrap items-center gap-1.5"><span class="font-bold text-slate-700">${label}</span>${pills}</div>`;
         covBar.querySelectorAll(".cov-pill").forEach(btn => btn.addEventListener("click", () => {
           const br = btn.getAttribute("data-cov-branch");
@@ -2352,7 +2401,7 @@
       if (isLoop) stopFigTour();
       document.querySelectorAll(".sub-ov-btn").forEach(b => {
         const a = b.getAttribute("data-sub-ov") === state.subOv;
-        b.className = a ? "sub-ov-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm" : "sub-ov-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900";
+        b.className = a ? "sub-ov-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 bg-white text-slate-900 shadow-sm" : "sub-ov-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900";
       });
     }
     function renderSubHow() {
@@ -2361,7 +2410,7 @@
       document.getElementById("how-panel-vids").classList.toggle("hidden", isSam);
       document.querySelectorAll(".sub-how-btn").forEach(b => {
         const a = b.getAttribute("data-sub-how") === state.subHow;
-        b.className = a ? "sub-how-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm" : "sub-how-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900";
+        b.className = a ? "sub-how-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 bg-white text-slate-900 shadow-sm" : "sub-how-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900";
       });
     }
     function renderSubBuild() {
@@ -2370,7 +2419,7 @@
       document.getElementById("build-panel-pilots").classList.toggle("hidden", isPlat);
       document.querySelectorAll(".sub-build-btn").forEach(b => {
         const a = b.getAttribute("data-sub-build") === state.subBuild;
-        b.className = a ? "sub-build-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm" : "sub-build-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900";
+        b.className = a ? "sub-build-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 bg-white text-slate-900 shadow-sm" : "sub-build-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900";
       });
     }
     document.querySelectorAll(".sub-ov-btn").forEach(b => b.addEventListener("click", () => { state.subOv = b.getAttribute("data-sub-ov"); renderSubOv(); }));
@@ -2382,7 +2431,8 @@
       { kw: "lab s2 polar h10 arduino gsr lsl edge camera", title: "S2 · Lab Sessions (Edge Hardware & LSL)", desc: "Polar H10, Arduino GSR/HR & cameras synchronized via LSL/NTP.", action: () => { state.path = "edge"; state.subBuild = "plat"; renderSubBuild(); renderPathFilter(); switchTab("build"); } },
       { kw: "nas server gpu 24gb timescaledb pgvector keys video privacy", title: "Desktop Server (24GB GPU) & Synology NAS (12TB)", desc: "TimescaleDB, local open-weight LLM, restricted /video & encrypted /lila-keys.", action: () => { state.hw = "nas"; state.subBuild = "plat"; renderSubBuild(); renderHwDetail(); switchTab("build"); } },
       { kw: "sam night 23 ci missing baseline l0 l1 l2", title: "Sam's Night 23 (Interactive CI & Policy Gate)", desc: "7-night bar chart + L0/L1/L2 simulation + morning check-in.", action: () => { state.subHow = "sam"; renderSubHow(); switchTab("how"); } },
-      { kw: "eeg brain brainwave lila-b", title: "LILA-B · Brain / EEG Branch", desc: "View or add Brain / EEG projects in Team & Papers.", action: () => { state.branchFilter = "LILA-B"; state.t7Sub = "projects"; renderT7Subtab(); renderProgressBoard(); } },
+      { kw: "eeg brain brainwave lila-b", title: "LILA-B · Brainwave Branch", desc: "View or add brainwave (EEG) projects in Team & Papers.", action: () => { state.branchFilter = "LILA-B"; state.t7Sub = "projects"; renderT7Subtab(); renderProgressBoard(); } },
+      { kw: "robot embodied lila-r", title: "LILA-R · Robot Branch", desc: "View or add robot projects in Team & Papers.", action: () => { state.branchFilter = "LILA-R"; state.t7Sub = "projects"; renderT7Subtab(); renderProgressBoard(); } },
       { kw: "video explainer yuki loop", title: "4 LILA Explainer Videos", desc: "Watch What is LILA, Using LILA Core, How Core Works & Self-Improvement.", action: () => { state.subHow = "vids"; renderSubHow(); switchTab("how"); } }
     ];
 
@@ -2456,8 +2506,8 @@
       document.querySelectorAll(".t7-sub-btn").forEach(btn => {
         const active = btn.getAttribute("data-sub") === state.t7Sub;
         btn.className = active
-          ? "t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm"
-          : "t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900";
+          ? "t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 bg-white text-slate-900 shadow-sm"
+          : "t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900";
       });
     }
     let state = { lang: "en", subOv: "loop", subHow: "sam", subBuild: "plat", t7Sub: "projects", feedFilter: "ALL", feedView: "cards", feed: loadFeed(), pubYear: "ALL", pubs: DEFAULT_PUBLICATIONS.slice(), assetFilter: "ALL", assets: DEFAULT_ASSETS.slice(), branchFilter: "ALL", projects: loadProjects(), hw: "desktop", rm: "F0", pillar: "L", tab: "overview", autonomy: "L2", reply: "off", layer: "agents", path: "all", ovStep: null, figIdx: 0, spotIdx: 0, tourTimer: null };
@@ -2496,8 +2546,8 @@
     document.querySelectorAll(".tab-btn").forEach(btn => {
         const active = btn.getAttribute("data-tab") === tabId;
         btn.className = active
-          ? "tab-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-900 shadow-sm"
-          : "tab-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900";
+          ? "tab-btn flex-1 lg:flex-none px-1.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-900 shadow-sm"
+          : "tab-btn flex-1 lg:flex-none px-1.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900";
       });
     }
 
@@ -2646,10 +2696,10 @@
       const today = new Date().toISOString().slice(0, 10);
       const isZh = state.lang === "zh", isJa = state.lang === "ja";
       const header = isZh
-        ? `# LILA 实验室周报汇总 (${today})\n> 提交条目：${state.projects.length} 条 | 覆盖分支：${new Set(state.projects.map(p => p.branch)).size}/6\n`
+        ? `# LILA 实验室周报汇总 (${today})\n> 提交条目：${state.projects.length} 条 | 覆盖分支：${new Set(state.projects.map(p => p.branch)).size}/${BRANCH_META.length}\n`
         : isJa
-        ? `# LILA 研究室 週次進捗レポート (${today})\n> 登録件数: ${state.projects.length} 件 | カバー分野: ${new Set(state.projects.map(p => p.branch)).size}/6\n`
-        : `# LILA Lab Weekly Progress Report (${today})\n> Total Entries: ${state.projects.length} | Active Branches: ${new Set(state.projects.map(p => p.branch)).size}/6\n`;
+        ? `# LILA 研究室 週次進捗レポート (${today})\n> 登録件数: ${state.projects.length} 件 | カバー分野: ${new Set(state.projects.map(p => p.branch)).size}/${BRANCH_META.length}\n`
+        : `# LILA Lab Weekly Progress Report (${today})\n> Total Entries: ${state.projects.length} | Active Branches: ${new Set(state.projects.map(p => p.branch)).size}/${BRANCH_META.length}\n`;
 
       const lines = [header];
       const blockers = [];
@@ -2676,7 +2726,7 @@
     
     document.getElementById("run-ops-btn").addEventListener("click", () => {
       const st = document.getElementById("ops-status");
-      const missing = 6 - new Set(state.projects.map(p => p.branch)).size;
+      const missing = BRANCH_META.length - new Set(state.projects.map(p => p.branch)).size;
       st.textContent = state.lang === "zh"
         ? `✓ 自检完成：${state.feed.filter(f => f.url).length} 条链接正常 · ${missing} 个分支待补充进展`
         : `✓ Checked: ${state.feed.filter(f => f.url).length} links OK · ${missing} branches awaiting updates`;
@@ -3040,8 +3090,8 @@
             const dateStr = (ops.last_checked || "").slice(0, 10);
             const ev = ops.eval_metrics ? ` · Replay ${ops.eval_metrics.passed}/${ops.eval_metrics.total} (${ops.eval_metrics.accuracy}%)` : "";
             st.textContent = state.lang === "zh"
-              ? `✓ 最近巡检 (${dateStr})：${ops.total_links} 条链接（${brokenCount} 失效）· ${activeCount}/6 分支活跃${ev}`
-              : `✓ Last check (${dateStr}): ${brokenCount} broken / ${ops.total_links} links · ${activeCount}/6 branches active${ev}`;
+              ? `✓ 最近巡检 (${dateStr})：${ops.total_links} 条链接（${brokenCount} 失效）· ${activeCount}/${BRANCH_META.length} 分支活跃${ev}`
+              : `✓ Last check (${dateStr}): ${brokenCount} broken / ${ops.total_links} links · ${activeCount}/${BRANCH_META.length} branches active${ev}`;
           }
         }
         if (astRes && astRes.ok) {
@@ -3135,69 +3185,84 @@
     }));
 
 
+    // Mirrors the study-pack policy in the Core Platform draft (§7.5):
+    //   ask_if: coverage < 0.7 or deviation unexplained; escalate_if: no reply 48h / worrying free text.
+    // Each quality check stays visible; there is no single hidden score.
     function renderSimulator() {
-      const cEl = document.getElementById("sim-comp");
-      const qEl = document.getElementById("sim-qual");
-      const uEl = document.getElementById("sim-urg");
-      if (!cEl || !qEl || !uEl) return;
-      const comp = Number(cEl.value), qual = Number(qEl.value), urg = Number(uEl.value);
-      document.getElementById("sim-comp-val").textContent = comp + "%";
-      document.getElementById("sim-qual-val").textContent = qual + "%";
-      document.getElementById("sim-urg-val").textContent = urg + "%";
-      const ci = Math.round(((0.55 * comp + 0.45 * qual) / 100) * 100) / 100;
-      document.getElementById("sim-ci-num").textContent = ci.toFixed(2);
-      const bar = document.getElementById("sim-ci-bar");
-      bar.style.width = Math.round(ci * 100) + "%";
+      const ids = ["cov", "val", "con", "base"];
+      const els = Object.fromEntries(ids.map(k => [k, document.getElementById("sim-" + k)]));
+      if (ids.some(k => !els[k])) return;
+      const v = Object.fromEntries(ids.map(k => [k, Number(els[k].value)]));
+      ids.forEach(k => { document.getElementById(`sim-${k}-val`).textContent = v[k] + "%"; });
+      const dev = document.getElementById("sim-dev").checked;
+      const esc = document.getElementById("sim-esc").checked;
+      const USABLE = 40, ASK = 70;
 
-      let act = "Infer", cls = "bg-teal-100 text-teal-800", barCls = "bg-teal-600";
       const msg = {
         en: {
-          Infer: "High confidence (CI ≥ 0.75): safely infer state and update personal baseline.",
-          Ask: "Moderate uncertainty: send 1 low-burden check-in question to confirm context.",
-          Abstain: "Too sparse/noisy (CI < 0.40): abstain from guessing; log missingness without polluting baseline.",
-          Escalate: "High urgency with uncertain/anomalous evidence: escalate for human or clinician review."
+          Infer: "All four checks pass: update the baseline and record the result.",
+          Ask: "Ask one short question (outside quiet hours, at most 2 per day).",
+          AbstainData: "Too little usable data: mark the night as missing and keep it out of the baseline.",
+          AbstainBase: "Not enough history yet: log the night and draw no conclusion.",
+          Escalate: "Hand over to a researcher. Escalations always go to a human; the agent gives no health advice."
         },
         ja: {
-          Infer: "高信頼度（CI ≥ 0.75）：安全に状態を推定し、個人ベースラインを更新します。",
-          Ask: "中程度の不確実性：1問だけ軽い確認質問を送り、文脈を補完します。",
-          Abstain: "欠損・ノイズ過多（CI < 0.40）：推測を保留し、ベースラインを汚さずに欠損として記録します。",
-          Escalate: "緊急度が高く不確実な兆候：人間または専門家へエスカレーションします。"
+          Infer: "4指標すべて合格：基準を更新し、結果を記録します。",
+          Ask: "短い質問を1つ送ります（静穏時間外・1日2問まで）。",
+          AbstainData: "使えるデータが少なすぎます：欠損として記録し、基準には含めません。",
+          AbstainBase: "履歴がまだ不足：記録のみ行い、結論は出しません。",
+          Escalate: "研究者に引き継ぎます。エスカレーションは常に人が対応し、エージェントは健康助言をしません。"
         },
         zh: {
-          Infer: "高置信度（CI ≥ 0.75）：可直接安全推断状态并更新个人基线模型。",
-          Ask: "中等不确定性：发起 1 条低打扰追问，确认是否是摘表或异常导致。",
-          Abstain: "数据过稀或噪声过大（CI < 0.40）：主动弃权不瞎猜，仅记录缺失而不污染基线。",
-          Escalate: "高风险紧迫度且证据异常/不足：触发上报机制，交由人工或专业人员介入。"
+          Infer: "四项指标均通过：更新基线并记录结果。",
+          Ask: "发送 1 个简短问题（避开免打扰时段，每天最多 2 个）。",
+          AbstainData: "可用数据太少：标记为缺失，不纳入基线。",
+          AbstainBase: "历史数据尚不足：仅记录，不下结论。",
+          Escalate: "转交研究人员处理。上报一律由人工处理，智能体不提供健康建议。"
         }
       }[state.lang];
 
-      if (urg >= 75) {
-        act = "Escalate"; cls = "bg-red-100 text-red-800"; barCls = "bg-red-600";
-      } else if (ci >= 0.75) {
-        act = "Infer"; cls = "bg-teal-100 text-teal-800"; barCls = "bg-teal-600";
-      } else if (ci >= 0.40) {
-        act = "Ask"; cls = "bg-blue-100 text-blue-800"; barCls = "bg-blue-600";
+      let act, key, fired = [];
+      if (esc) {
+        act = "Escalate"; key = "Escalate"; fired = ["escalate_if: no reply 48h / worrying reply"];
+      } else if (v.cov < USABLE || v.val < USABLE) {
+        act = "Abstain"; key = "AbstainData";
+        if (v.cov < USABLE) fired.push(`coverage ${v.cov}% < ${USABLE}%`);
+        if (v.val < USABLE) fired.push(`validity ${v.val}% < ${USABLE}%`);
+      } else if (v.base < USABLE) {
+        act = "Abstain"; key = "AbstainBase"; fired = [`baseline_ready ${v.base}% < ${USABLE}%`];
+      } else if (v.cov < ASK || v.con < ASK || dev) {
+        act = "Ask"; key = "Ask";
+        if (v.cov < ASK) fired.push(`coverage ${v.cov}% < ${ASK}%`);
+        if (v.con < ASK) fired.push(`consistency ${v.con}% < ${ASK}%`);
+        if (dev) fired.push("deviation unexplained");
       } else {
-        act = "Abstain"; cls = "bg-amber-100 text-amber-800"; barCls = "bg-amber-500";
+        act = "Infer"; key = "Infer"; fired = [`all checks ≥ ${ASK}%`];
       }
+      const cls = { Infer: "bg-teal-100 text-teal-800", Ask: "bg-blue-100 text-blue-800", Abstain: "bg-amber-100 text-amber-800", Escalate: "bg-red-100 text-red-800" }[act];
       const badge = document.getElementById("sim-action-badge");
       badge.textContent = act;
       badge.className = "px-2.5 py-0.5 rounded-full text-xs font-extrabold " + cls;
-      bar.className = "h-full transition-all duration-150 " + barCls;
-      document.getElementById("sim-action-desc").textContent = msg[act];
+      document.getElementById("sim-rule").textContent = "rule: " + fired.join(" · ");
+      document.getElementById("sim-action-desc").textContent = msg[key];
     }
 
-    ["sim-comp", "sim-qual", "sim-urg"].forEach(id => {
+    ["sim-cov", "sim-val", "sim-con", "sim-base", "sim-dev", "sim-esc"].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.addEventListener("input", renderSimulator);
+      if (el) el.addEventListener(el.type === "checkbox" ? "change" : "input", renderSimulator);
     });
     document.querySelectorAll(".sim-preset").forEach(btn => btn.addEventListener("click", () => {
       const p = btn.getAttribute("data-sim-preset");
-      const map = { clean: [92, 90, 15], gap: [52, 75, 20], abstain: [22, 30, 25], risk: [45, 50, 88] }[p];
+      const map = {
+        clean:   { cov: 92, val: 90, con: 88, base: 95, dev: false, esc: false },
+        gap:     { cov: 60, val: 85, con: 80, base: 95, dev: false, esc: false },
+        abstain: { cov: 30, val: 35, con: 50, base: 90, dev: false, esc: false },
+        noreply: { cov: 60, val: 85, con: 80, base: 95, dev: false, esc: true }
+      }[p];
       if (!map) return;
-      document.getElementById("sim-comp").value = map[0];
-      document.getElementById("sim-qual").value = map[1];
-      document.getElementById("sim-urg").value = map[2];
+      ["cov", "val", "con", "base"].forEach(k => { document.getElementById("sim-" + k).value = map[k]; });
+      document.getElementById("sim-dev").checked = map.dev;
+      document.getElementById("sim-esc").checked = map.esc;
       renderSimulator();
     }));
 
@@ -3239,9 +3304,9 @@
             <div class="font-extrabold text-slate-900">1. Four Core Tabs</div>
             <ul class="list-disc pl-4 space-y-1">
               <li><b>Overview</b>: Explore the LILA loop and click directly on any module inside the <b>5 Reference Figures</b> (or press Play Tour).</li>
-              <li><b>How It Works</b>: Test Autonomy levels (L0–L2), morning check-in replies, and drag the <b>Uncertainty &amp; Policy Gate Simulator</b> sliders.</li>
+              <li><b>How It Works</b>: Try autonomy levels (L0–L2) and Sam's replies, then move the <b>Policy Gate Simulator</b> sliders.</li>
               <li><b>Platform &amp; Pilots</b>: Review the 5-layer stack, hardware tiers, S1/S2 pilots, and 9-month roadmap.</li>
-              <li><b>Team &amp; Papers</b>: Track 6 LILA branches, search papers + ⭐ Must-Read + 📋 BibTeX + <b>LILA Matrix</b>, copy real <b>Ma-Lab-NAS</b> dataset paths, and run Portal Agents.</li>
+              <li><b>Team &amp; Papers</b>: The 7 LILA branches, our publications, papers &amp; news, lab assets and portal agents.</li>
             </ul>
           </div>
           <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3 space-y-1.5">
@@ -3255,7 +3320,7 @@
               <li><b>Overview</b>：LILAループや <b>5枚の参照図</b>（図内の各モジュールを直接クリックして拡大解説可能）を確認できます。</li>
               <li><b>How It Works</b>：自律レベル（L0–L2）や朝の応答例に加え、<b>不確実性・ポリシーゲート体験シミュレータ</b>でスライダー操作を試せます。</li>
               <li><b>Platform &amp; Pilots</b>：5層コア基盤・ハードウェア構成・S1/S2パイロット・9ヶ月計画を確認できます。</li>
-              <li><b>Team &amp; Papers</b>：6分野の進捗管理、論文検索・⭐必読・📋BibTeX・<b>LILA比較表</b>、<b>Ma-Lab-NAS</b>の実パスコピー、ポータルAgentsを利用できます。</li>
+              <li><b>Team &amp; Papers</b>：LILAの7分野、発表論文、論文・ニュース、研究室資産、ポータルAgentsを確認できます。</li>
             </ul>
           </div>
           <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3 space-y-1.5">
@@ -3269,7 +3334,7 @@
               <li><b>1. Overview</b>：查看 LILA 闭环架构，在 <b>5 Reference Figures</b> 中直接点击大图里的任意模块即可高亮讲解，或点 Play Tour 自动导览。</li>
               <li><b>2. How It Works</b>：切换 L0–L2 自主度与用户回复，或拖动底部<b>不完美数据与决策门控沙盒</b>滑块，实时演示 推断 / 追问 / 弃权 / 上报。</li>
               <li><b>3. Platform &amp; Pilots</b>：查看 5 层软件架构、硬件配置、S1/S2 试点对比及 9 个月推进计划。</li>
-              <li><b>4. Team &amp; Papers</b>：管理 6 大分支进展，检索文献并 ⭐收藏 / 📋复制 BibTeX / 导出 <b>LILA 定位矩阵</b>，一键复制 <b>Ma-Lab-NAS</b> 真实数据集路径，并查看 Portal Agents。</li>
+              <li><b>4. Team &amp; Papers</b>：LILA 七大分支、课题组论文、论文与资讯、数据集与硬件，以及 Portal Agents。</li>
             </ul>
           </div>
           <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3 space-y-1.5">

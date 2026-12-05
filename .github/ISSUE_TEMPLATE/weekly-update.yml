@@ -14,6 +14,7 @@ body:
         - LILA-A
         - LILA-C
         - LILA-B
+        - LILA-R
     validations:
       required: true
   - type: dropdown

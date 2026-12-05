@@ -1,6 +1,6 @@
 # LILA Research Portal
 
-**LILA — Longitudinal · Imperfect data · LLM–Agent enabler**
+**LILA — Longitudinal · Imperfect · LLM · Agent**
 
 Interactive research portal and zero-API-key automation hub for the Hosei University Ma Lab LILA initiative.
 
@@ -13,7 +13,7 @@ Interactive research portal and zero-API-key automation hub for the Hosei Univer
 - **2. How It Works**: Autonomy-level walkthrough (`L0–L2`), morning check-in simulator, live **Uncertainty & Policy Gate Simulator** (`Infer / Ask / Abstain / Escalate`), and 4 explainer videos.
 - **3. Platform & Pilots**: 5-layer core stack, hardware & NAS tiers, S1/S2 pilot comparison, and 9-month roadmap.
 - **4. Team & Papers**:
-  - **Project Progress**: 6-branch board (`LILA-S/H/E/A/C/B`) with coverage tracking and JSON/Markdown/WeChat weekly digest export.
+  - **Project Progress**: 7-branch board (`LILA-S/H/E/A/C/B/R`) with coverage tracking and JSON/Markdown/WeChat weekly digest export.
   - **Papers & News Feed**: Searchable feed, ⭐ Must-Read bookmarks, 1-click BibTeX copy, and **LILA Matrix** comparison view.
   - **Lab Assets (`data/assets.json`)**: Indexed `\\Ma-Lab-NAS\MaLab-Storage` (`Z:\`) datasets (`DREAMT`, `SEED`, `DEAP`, `AMIGOS`, `TUH EEG`, `DROZY`, `mmWaveECG`, `experimental_data`, `archive`), hardware, and code repos with 1-click path copy.
   - **Portal Agents**: Automated GitHub Actions (`ops-check`, `paper-scout`, `weekly-digest`, `eval-replay`) with PR-based human approval.
