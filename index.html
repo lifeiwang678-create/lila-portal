@@ -798,7 +798,7 @@
         <div class="space-y-1.5">
           <div class="inline-flex max-w-full overflow-x-auto items-center gap-1 bg-slate-100 p-1 rounded-xl" id="t7-subtabs">
             <button type="button" data-sub="projects" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 bg-white text-slate-900 shadow-sm" data-i18n="subProj">Project Progress</button>
-            <button type="button" data-sub="pubs" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900" data-i18n="subPubs">📚 Our Publications (5)</button>
+            <button type="button" data-sub="pubs" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900" data-i18n="subPubs">Publications</button>
             <button type="button" data-sub="feed" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900" data-i18n="subFeed">Papers &amp; News Feed</button>
             <button type="button" data-sub="assets" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900" data-i18n="subAssets">📦 Lab Assets</button>
             <button type="button" data-sub="agents" class="t7-sub-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 text-slate-600 hover:text-slate-900" data-i18n="subAgents">🤖 Portal Agents</button>
@@ -867,11 +867,7 @@
 
       <!-- Lab Publications Panel -->
       <div id="t7-panel-pubs" class="hidden space-y-3">
-        <div class="flex flex-wrap items-center gap-1.5" id="pub-filter-bar">
-          <button type="button" data-pyear="ALL" class="pub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">All (5)</button>
-          <button type="button" data-pyear="2026" class="pub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">2026 (4)</button>
-          <button type="button" data-pyear="2025" class="pub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">2025 (1)</button>
-        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap pb-1" id="pub-filter-bar"></div>
         <div id="pubs-list" class="space-y-3"></div>
       </div>
 
@@ -1170,8 +1166,7 @@
   <footer class="border-t border-slate-200 bg-white py-3.5 mt-4">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <div>
-        <span class="font-bold text-slate-800">LILA Research Portal</span> · <span data-i18n="footLab">Hosei University Lab Discussion Draft</span> ·
-        <span class="text-slate-600">Overview v0.2 (J. Ma) &amp; Core Platform Draft 4 (Nov 2026)</span>
+        <span class="font-bold text-slate-800">LILA Research Portal</span> · <span data-i18n="footLab">Hosei University Lab Discussion Draft</span>
       </div>
       <div class="flex items-center gap-3 font-semibold">
         <a href="https://github.com/lifeiwang678-create/lila-portal" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition">GitHub Repo</a>
@@ -1198,7 +1193,7 @@
         tabPlatform: "3. Platform & Hardware",
         tabPilots: "4. Pilots & Roadmap",
         tabVideos: "5. Videos (4)",
-        tabFigures: "6. Figures (5)", tabProgress: "Team & Papers", subProj: "Branches", subFeed: "Papers & News", subPubs: "Publications (5)", subAssets: "Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "Policy Gate Simulator", simSub: "Set the four quality checks for one night. Plain rules, not the LLM, decide what the agent may do.", simP1: "Clean Night", simP2: "Sam's Night 23", simP3: "Noisy + Sparse", simP4: "No Reply 48 h", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Searches arXiv weekly for wearable, longitudinal and EEG papers and proposes them for Papers & News.", ag3s: "Weekly arXiv search", viewFeedBtn: "Open Papers & News →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "LILA Research Branches", progSub: "One card per branch. Each team will refine its description and add projects.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
+        tabFigures: "6. Figures (5)", tabProgress: "Team & Papers", subProj: "Branches", subFeed: "Papers & News", subPubs: "Publications", subAssets: "Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "Policy Gate Simulator", simSub: "Set the four quality checks for one night. Plain rules, not the LLM, decide what the agent may do.", simP1: "Clean Night", simP2: "Sam's Night 23", simP3: "Noisy + Sparse", simP4: "No Reply 48 h", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Searches arXiv weekly for wearable, longitudinal and EEG papers and proposes them for Papers & News.", ag3s: "Weekly arXiv search", viewFeedBtn: "Open Papers & News →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "LILA Research Branches", progSub: "One card per branch. Each team will refine its description and add projects.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
         rqLabel: "v1 RQ:",
         rqLeft: "CI-Gated Agent + Personal Model",
         rqMid: "Passive / Ungated",
@@ -1257,7 +1252,7 @@
         tabPlatform: "3. 基盤・ハード図",
         tabPilots: "4. 実証・計画",
         tabVideos: "5. 動画 (4本)",
-        tabFigures: "6. 図版集 (5枚)", tabProgress: "チーム・論文", subProj: "研究分野", subFeed: "論文・ニュース", subPubs: "発表論文 (5)", subAssets: "研究室資産", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "ポリシーゲート・シミュレータ", simSub: "1晩分の4つの品質指標を設定します。エージェントの行動はLLMではなく明示的なルールで決まります。", simP1: "良好な夜", simP2: "サムの23日目", simP3: "ノイズ＋欠損", simP4: "48時間無応答", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "エージェント", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "毎週arXivからウェアラブル・縦断・脳波の論文を探し、「論文・ニュース」への追加を提案します。", ag3s: "毎週arXiv検索", viewFeedBtn: "論文・ニュースへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "LILAの研究分野", progSub: "分野ごとに1枚のカード。説明とプロジェクトは各チームが追記します。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "すべて", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
+        tabFigures: "6. 図版集 (5枚)", tabProgress: "チーム・論文", subProj: "研究分野", subFeed: "論文・ニュース", subPubs: "発表論文", subAssets: "研究室資産", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "ポリシーゲート・シミュレータ", simSub: "1晩分の4つの品質指標を設定します。エージェントの行動はLLMではなく明示的なルールで決まります。", simP1: "良好な夜", simP2: "サムの23日目", simP3: "ノイズ＋欠損", simP4: "48時間無応答", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "エージェント", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "毎週arXivからウェアラブル・縦断・脳波の論文を探し、「論文・ニュース」への追加を提案します。", ag3s: "毎週arXiv検索", viewFeedBtn: "論文・ニュースへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "LILAの研究分野", progSub: "分野ごとに1枚のカード。説明とプロジェクトは各チームが追記します。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "すべて", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
         rqLabel: "v1 問い:",
         rqLeft: "CIゲートAgent + 個人モデル",
         rqMid: "受動 / ゲートなし",
@@ -1316,7 +1311,7 @@
         tabPlatform: "3. 平台与硬件图",
         tabPilots: "4. 试点与路线",
         tabVideos: "5. 演示视频 (4)",
-        tabFigures: "6. 原图图库 (5)", tabProgress: "团队与论文", subProj: "研究分支", subFeed: "论文与资讯", subPubs: "课题组论文 (5)", subAssets: "数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "策略门控模拟器", simSub: "设置某一晚的四项质量指标；智能体能做什么由明确规则决定，而非 LLM。", simP1: "完整夜间", simP2: "Sam 第 23 晚", simP3: "高噪低质", simP4: "48 小时未回复", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "智能体", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周检索 arXiv 上的可穿戴、纵向与脑波论文，并提议加入“论文与资讯”。", ag3s: "每周 arXiv 检索", viewFeedBtn: "进入论文与资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 研究分支", progSub: "每个分支一张卡片，具体描述与课题由各团队后续补充。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
+        tabFigures: "6. 原图图库 (5)", tabProgress: "团队与论文", subProj: "研究分支", subFeed: "论文与资讯", subPubs: "课题组论文", subAssets: "数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "策略门控模拟器", simSub: "设置某一晚的四项质量指标；智能体能做什么由明确规则决定，而非 LLM。", simP1: "完整夜间", simP2: "Sam 第 23 晚", simP3: "高噪低质", simP4: "48 小时未回复", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "智能体", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周检索 arXiv 上的可穿戴、纵向与脑波论文，并提议加入“论文与资讯”。", ag3s: "每周 arXiv 检索", viewFeedBtn: "进入论文与资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 研究分支", progSub: "每个分支一张卡片，具体描述与课题由各团队后续补充。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
         rqLabel: "v1 问题:",
         rqLeft: "置信度门控 Agent + 个体模型",
         rqMid: "被动模型 / 无门控",
@@ -1545,8 +1540,13 @@
     // Overview "Directions" chips show the same one-line description as the branch cards.
     BRANCH_META.forEach(b => ["en", "ja", "zh"].forEach(l => { DOMAIN_HINTS[l][b.id] = `${b.name}: ${b.desc[l]}`; }));
     const DEFAULT_PROJECTS = [
-      { id: "seed-s1", branch: "LILA-S", author: "v1 Pilot Pack (S1)", status: "Proposal", title: "S1 · Sleep at Home", summary: "Multi-week smartwatch sleep trajectories & confidence-gated check-ins (Draft 4).", locked: true },
-      { id: "seed-s2", branch: "LILA-A", author: "v1 Pilot Pack (S2)", status: "Proposal", title: "S2 · Lab Sessions", summary: "Repeated weekly Polar H10, Arduino GSR/HR & camera sessions with live quality alerts.", locked: true }
+      {"id": "seed-s1", "branch": "LILA-S", "author": "v1 Pilot Pack (S1)", "status": "Proposal", "title": "S1 · Sleep at Home", "summary": "Multi-week smartwatch sleep trajectories & confidence-gated check-ins.", "locked": true},
+      {"id": "seed-h1", "branch": "LILA-H", "author": "Proposal (H1) · W. Brahim", "status": "Proposal", "title": "H1 · Contactless Vital Signs in Bed", "summary": "Weeks of bedside 60 GHz radar monitoring of breathing and heartbeat (IBI). A stillness gate marks movement as missing, not abnormal; the agent asks when a night is unclear.", "locked": true},
+      {"id": "seed-e1", "branch": "LILA-E", "author": "Proposal (E1)", "status": "Proposal", "title": "E1 · Personal Stress Baselines", "summary": "Repeated Polar H10 + GSR sessions with short self-reports to learn each person's stress baseline; ask when body signals and self-report disagree.", "locked": true},
+      {"id": "seed-s2", "branch": "LILA-A", "author": "v1 Pilot Pack (S2)", "status": "Proposal", "title": "S2 · Lab Sessions", "summary": "Repeated weekly Polar H10, Arduino GSR/HR & camera sessions with live quality alerts.", "locked": true},
+      {"id": "seed-c1", "branch": "LILA-C", "author": "Proposal (C1)", "status": "Proposal", "title": "C1 · Fatigue from Eyeblinks", "summary": "Contactless radar eyeblink rate plus a one-minute reaction test, repeated over weeks; abstain when head movement corrupts the blink signal.", "locked": true},
+      {"id": "seed-b1", "branch": "LILA-B", "author": "Proposal (B1)", "status": "Proposal", "title": "B1 · Repeated EEG Sessions", "summary": "Short EEG sessions repeated over weeks to build personal brainwave baselines; sessions with poor electrode contact are flagged, not used.", "locked": true},
+      {"id": "seed-r1", "branch": "LILA-R", "author": "Proposal (R1) · W. Brahim", "status": "Proposal", "title": "R1 · Robot That Moves to Measure", "summary": "Based on Wi²Robot: a mobile robot (ROS 2) picks a viewpoint, drives there and takes a radar reading; when the quality checks fail, LILA schedules a new position and re-measures.", "locked": true}
     ];
     function loadProjects() {
       try {
@@ -1940,94 +1940,385 @@
 
     const DEFAULT_PUBLICATIONS = [
       {
-            "id": "pub-cyberscitech-2026",
-            "year": "2026",
-            "venue": "IEEE CyberSciTech 2026",
-            "branch": "Core",
-            "statusLabel": "Accepted · Indexing Pending",
-            "title": "Toward Human-State Inferability in LLM-Based Classification Using Multimodal Wearable Data",
-            "authors": "Lifei Wang, Ao Guo, Jianhua Ma",
-            "datasets": "WESAD · HHAR · DREAMT",
-            "url": "",
-            "doi": "10.1109/CyberSciTech71895.2026.00082",
-            "pages": "523–528",
-            "summary": {
-                  "en": "Introduces IRT-based human-state inferability (0–1) across six LLMs on WESAD, HHAR, and DREAMT, validating sample-level difficulty via permutation tests, split-half stability, and high-agreement error analysis.",
-                  "ja": "WESAD・HHAR・DREAMT上の6つのLLMの正誤応答から項目反応理論（IRT）に基づき人間状態推論可能性（0–1）を提案し、置換検定・折半安定性・高一致誤り分析によりサンプル難易度を検証。",
-                  "zh": "基于项目反应理论（IRT）与 6 个大模型在 WESAD、HHAR 和 DREAMT 上的分类结果提出“人体状态可推断度（0–1）”，并通过置换检验、折半稳定性与高一致错误分析验证样本级难度差异。"
-            }
+        "id": "pub-cyberscitech-2026",
+        "year": "2026",
+        "venue": "IEEE CyberSciTech 2026",
+        "branch": "Core",
+        "statusLabel": "Accepted · Indexing Pending",
+        "title": "Toward Human-State Inferability in LLM-Based Classification Using Multimodal Wearable Data",
+        "authors": "Lifei Wang, Ao Guo, Jianhua Ma",
+        "datasets": "WESAD · HHAR · DREAMT",
+        "url": "",
+        "doi": "10.1109/CyberSciTech71895.2026.00082",
+        "pages": "523–528",
+        "summary": {
+          "en": "Introduces IRT-based human-state inferability (0–1) across six LLMs on WESAD, HHAR, and DREAMT, validating sample-level difficulty via permutation tests, split-half stability, and high-agreement error analysis.",
+          "ja": "WESAD・HHAR・DREAMT上の6つのLLMの正誤応答から項目反応理論（IRT）に基づき人間状態推論可能性（0–1）を提案し、置換検定・折半安定性・高一致誤り分析によりサンプル難易度を検証。",
+          "zh": "基于项目反应理论（IRT）与 6 个大模型在 WESAD、HHAR 和 DREAMT 上的分类结果提出“人体状态可推断度（0–1）”，并通过置换检验、折半稳定性与高一致错误分析验证样本级难度差异。"
+        }
       },
       {
-            "id": "pub-swc-2026",
-            "year": "2026",
-            "venue": "IEEE SWC 2026",
-            "branch": "LILA-B",
-            "title": "Evaluating Cross-Video Emotion Recognition from EEG: A Comparative Study and Factor Exploration",
-            "authors": "Zhiying Huang, Lifei Wang, Ao Guo, Jianhua Ma",
-            "datasets": "DEAP · AMIGOS · DREAMER",
-            "url": "https://doi.org/10.1109/SWC69865.2026.11764100",
-            "doi": "10.1109/SWC69865.2026.11764100",
-            "pages": "35–40",
-            "summary": {
-                  "en": "Benchmarks 2D-CNN, CNN-Transformer, and EEGPT-LP under leave-one-video-out validation on DEAP, AMIGOS, and DREAMER, revealing single-band advantages and annotation noise bottlenecks.",
-                  "ja": "DEAP・AMIGOS・DREAMERのLOVO検証で2D-CNN、CNN-Transformer、EEGPT-LPを比較し、単一周波数帯の優位性とAMIGOS/DREAMERのラベルノイズ課題を解明。",
-                  "zh": "在 DEAP、AMIGOS 和 DREAMER 上采用留一视频验证（LOVO）对比 2D-CNN、CNN-Transformer 与 EEGPT-LP，揭示单频段输入优势及 AMIGOS/DREAMER 的标注噪声瓶颈。"
-            }
+        "id": "pub-swc-2026",
+        "year": "2026",
+        "venue": "IEEE SWC 2026",
+        "branch": "LILA-B",
+        "title": "Evaluating Cross-Video Emotion Recognition from EEG: A Comparative Study and Factor Exploration",
+        "authors": "Zhiying Huang, Lifei Wang, Ao Guo, Jianhua Ma",
+        "datasets": "DEAP · AMIGOS · DREAMER",
+        "url": "https://doi.org/10.1109/SWC69865.2026.11764100",
+        "doi": "10.1109/SWC69865.2026.11764100",
+        "pages": "35–40",
+        "summary": {
+          "en": "Benchmarks 2D-CNN, CNN-Transformer, and EEGPT-LP under leave-one-video-out validation on DEAP, AMIGOS, and DREAMER, revealing single-band advantages and annotation noise bottlenecks.",
+          "ja": "DEAP・AMIGOS・DREAMERのLOVO検証で2D-CNN、CNN-Transformer、EEGPT-LPを比較し、単一周波数帯の優位性とAMIGOS/DREAMERのラベルノイズ課題を解明。",
+          "zh": "在 DEAP、AMIGOS 和 DREAMER 上采用留一视频验证（LOVO）对比 2D-CNN、CNN-Transformer 与 EEGPT-LP，揭示单频段输入优势及 AMIGOS/DREAMER 的标注噪声瓶颈。"
+        }
       },
       {
-            "id": "pub-aciiw-2026",
-            "year": "2026",
-            "venue": "IEEE ACIIW 2026",
-            "branch": "LILA-H",
-            "title": "An Empirical Study for Effective LLM-Based Human-State Prediction from Physiological Data",
-            "authors": "Lifei Wang, Ao Guo, Jianhua Ma",
-            "datasets": "WESAD · HHAR · DREAMT",
-            "url": "https://www.computer.org/csdl/proceedings-article/aciiw/2026/11712086/2kegyXzjbl6",
-            "doi": "",
-            "pages": "1–5",
-            "summary": {
-                  "en": "Organizes LLM physiological prediction into Input Representation, LLM Usage, and Output Form; shows Feature + Few-shot + Label-with-explanation excels and subject-specific prompts lift WESAD to 90.72%.",
-                  "ja": "入力表現・LLM活用・出力形式の3層で生理データ予測を体系評価。特徴量＋Few-shot＋理由付き出力の有効性と、個人別プロンプトによる大幅な精度向上（WESAD 90.72%）を実証。",
-                  "zh": "将 LLM 生理状态预测拆解为输入表示、LLM 使用方式与输出形式三层框架，验证“特征输入 + Few-shot + 带解释输出”最优，且加入个体示例可将 WESAD 准确率提升至 90.72%。"
-            }
+        "id": "pub-aciiw-2026",
+        "year": "2026",
+        "venue": "IEEE ACIIW 2026",
+        "branch": "LILA-H",
+        "title": "An Empirical Study for Effective LLM-Based Human-State Prediction from Physiological Data",
+        "authors": "Lifei Wang, Ao Guo, Jianhua Ma",
+        "datasets": "WESAD · HHAR · DREAMT",
+        "url": "https://www.computer.org/csdl/proceedings-article/aciiw/2026/11712086/2kegyXzjbl6",
+        "doi": "",
+        "pages": "1–5",
+        "summary": {
+          "en": "Organizes LLM physiological prediction into Input Representation, LLM Usage, and Output Form; shows Feature + Few-shot + Label-with-explanation excels and subject-specific prompts lift WESAD to 90.72%.",
+          "ja": "入力表現・LLM活用・出力形式の3層で生理データ予測を体系評価。特徴量＋Few-shot＋理由付き出力の有効性と、個人別プロンプトによる大幅な精度向上（WESAD 90.72%）を実証。",
+          "zh": "将 LLM 生理状态预测拆解为输入表示、LLM 使用方式与输出形式三层框架，验证“特征输入 + Few-shot + 带解释输出”最优，且加入个体示例可将 WESAD 准确率提升至 90.72%。"
+        }
       },
       {
-            "id": "pub-isase-2026",
-            "year": "2026",
-            "venue": "ISASE 2026",
-            "branch": "LILA-E",
-            "award": "🏆 Presentation Encouragement Award",
-            "awardUrl": "https://iist.hosei.ac.jp/2026/08/09/iist-student-lifei-wang-wins-certificate-of-excellence-presentation-encouragement-award-at-isase2026/",
-            "title": "Subject-independent Bio-signal Fear Estimation in VR Horror Scenarios: Cross-game Evaluation and Individual Difference Analysis",
-            "authors": "Nozomi Tsunoda, Lifei Wang, Maho Sato, Ao Guo, Jianhua Ma",
-            "datasets": "VRMN-bD (HRV + Resp)",
-            "url": "https://www.jstage.jst.go.jp/article/isase/ISASE2026/0/ISASE2026_1_31/_article/-char/en",
-            "doi": "10.5057/isase.2026-C000054",
-            "pages": "1–4",
-            "summary": {
-                  "en": "Evaluates Transformer-based fear estimation across unseen users and 3 VR horror games using HRV and respiration; demonstrates cross-game transfer (F1 > 0.60) and High/Low-Sensitivity individual differences.",
-                  "ja": "HRVと呼吸信号を用いたTransformerベースの恐怖推定を未知ユーザ・3種のVRホラーゲーム間で検証し、ゲーム横断転移と高/低感受性群の個人差を解明（発表奨励賞受賞）。",
-                  "zh": "基于 HRV 与呼吸信号提出跨用户、跨三款 VR 恐怖游戏的 Transformer 恐惧估计方法，验证跨游戏泛化（F1 > 0.60）并揭示高低敏感群体的个体生理反应差异（获 ISASE 2026 优秀发表鼓励奖）。"
-            }
+        "id": "pub-isase-2026",
+        "year": "2026",
+        "venue": "ISASE 2026",
+        "branch": "LILA-E",
+        "award": "🏆 Presentation Encouragement Award",
+        "awardUrl": "https://iist.hosei.ac.jp/2026/08/09/iist-student-lifei-wang-wins-certificate-of-excellence-presentation-encouragement-award-at-isase2026/",
+        "title": "Subject-independent Bio-signal Fear Estimation in VR Horror Scenarios: Cross-game Evaluation and Individual Difference Analysis",
+        "authors": "Nozomi Tsunoda, Lifei Wang, Maho Sato, Ao Guo, Jianhua Ma",
+        "datasets": "VRMN-bD (HRV + Resp)",
+        "url": "https://www.jstage.jst.go.jp/article/isase/ISASE2026/0/ISASE2026_1_31/_article/-char/en",
+        "doi": "10.5057/isase.2026-C000054",
+        "pages": "1–4",
+        "summary": {
+          "en": "Evaluates Transformer-based fear estimation across unseen users and 3 VR horror games using HRV and respiration; demonstrates cross-game transfer (F1 > 0.60) and High/Low-Sensitivity individual differences.",
+          "ja": "HRVと呼吸信号を用いたTransformerベースの恐怖推定を未知ユーザ・3種のVRホラーゲーム間で検証し、ゲーム横断転移と高/低感受性群の個人差を解明（発表奨励賞受賞）。",
+          "zh": "基于 HRV 与呼吸信号提出跨用户、跨三款 VR 恐怖游戏的 Transformer 恐惧估计方法，验证跨游戏泛化（F1 > 0.60）并揭示高低敏感群体的个体生理反应差异（获 ISASE 2026 优秀发表鼓励奖）。"
+        }
       },
       {
-            "id": "pub-cyberscitech-2025",
-            "year": "2025",
-            "venue": "IEEE CyberSciTech 2025",
-            "branch": "Core",
-            "title": "Towards Health-I: Personalized Healthcare Intelligence Based on Generative AI with Cross-modal Learning and Long-term Adaptation",
-            "authors": "Lifei Wang, Ao Guo, Zhiying Huang, Walid Brahim, Jianhua Ma",
-            "datasets": "Polar H10 ECG (10 subj × 9 min)",
-            "url": "https://doi.org/10.1109/CyberSciTech68397.2025.00112",
-            "doi": "10.1109/CyberSciTech68397.2025.00112",
-            "pages": "728–735",
-            "summary": {
-                  "en": "Proposes the three-layer Health-I GenAI framework (multimodal data, GenAI reasoning, user-aware response) and benchmarks GPT-4o, DeepSeek-V3, and Gemini-2.5-Pro on Polar H10 ECG individual identification (up to 77.5%) and emotion recognition.",
-                  "ja": "3層Health-Iフレームワーク（マルチモーダルデータ・GenAI推論・ユーザ適応応答）を提案し、Polar H10心電図を用いた個人識別（最大77.5%）と感情認識でGPT-4o・DeepSeek-V3・Gemini-2.5-Proを検証。",
-                  "zh": "提出三层 Health-I 生成式健康智能框架（多模态数据层、GenAI 推理层与用户感知响应层），并在自采 Polar H10 心电数据集上对比 GPT-4o、DeepSeek-V3 与 Gemini-2.5-Pro 的个体识别（最高 77.5%）与情绪识别表现。"
-            }
+        "id": "pub-cyberscitech-2025",
+        "year": "2025",
+        "venue": "IEEE CyberSciTech 2025",
+        "branch": "Core",
+        "title": "Towards Health-I: Personalized Healthcare Intelligence Based on Generative AI with Cross-modal Learning and Long-term Adaptation",
+        "authors": "Lifei Wang, Ao Guo, Zhiying Huang, Walid Brahim, Jianhua Ma",
+        "datasets": "Polar H10 ECG (10 subj × 9 min)",
+        "url": "https://doi.org/10.1109/CyberSciTech68397.2025.00112",
+        "doi": "10.1109/CyberSciTech68397.2025.00112",
+        "pages": "728–735",
+        "summary": {
+          "en": "Proposes the three-layer Health-I GenAI framework (multimodal data, GenAI reasoning, user-aware response) and benchmarks GPT-4o, DeepSeek-V3, and Gemini-2.5-Pro on Polar H10 ECG individual identification (up to 77.5%) and emotion recognition.",
+          "ja": "3層Health-Iフレームワーク（マルチモーダルデータ・GenAI推論・ユーザ適応応答）を提案し、Polar H10心電図を用いた個人識別（最大77.5%）と感情認識でGPT-4o・DeepSeek-V3・Gemini-2.5-Proを検証。",
+          "zh": "提出三层 Health-I 生成式健康智能框架（多模态数据层、GenAI 推理层与用户感知响应层），并在自采 Polar H10 心电数据集上对比 GPT-4o、DeepSeek-V3 与 Gemini-2.5-Pro 的个体识别（最高 77.5%）与情绪识别表现。"
+        }
+      },
+      {
+        "id": "pub-cyberscitech68397-2025-00133",
+        "year": "2025",
+        "venue": "IEEE CyberSciTech 2025",
+        "branch": "LILA-H",
+        "title": "FMCW Radar Efficient IBI Estimation Using Guided VME: Design and Experimental Validation",
+        "authors": "Walid Brahim, Jianhua Ma, Muxin Ma, Alex Qi",
+        "datasets": "60 GHz FMCW radar · ECG reference (7 subj.)",
+        "url": "https://doi.org/10.1109/cyberscitech68397.2025.00133",
+        "doi": "10.1109/cyberscitech68397.2025.00133",
+        "pages": "1–8",
+        "summary": {
+          "en": "Phase-guided variational mode extraction isolates the heartbeat from 60 GHz radar; 99.26% beat-detection F1 and 33.94 ms IBI RMSE against ECG.",
+          "ja": "位相誘導型の変分モード抽出で60 GHzレーダから心拍を分離し、ECG比で心拍検出F1 99.26%、IBI RMSE 33.94 msを達成。",
+          "zh": "利用相位引导的变分模态提取从 60 GHz 雷达信号中分离心跳，以心电为参考，心搏检测 F1 达 99.26%，IBI 均方根误差 33.94 ms。"
+        }
+      },
+      {
+        "id": "pub-swc62898-2024-00052",
+        "year": "2024",
+        "venue": "IEEE SWC 2024",
+        "branch": "LILA-S",
+        "title": "FMCW Radar-Based Sleep Posture Recognition with Transfer Learning and Range-Aware Dataset",
+        "authors": "Chang Lu, Walid Brahim, Haotian Wang, Jianhua Ma",
+        "datasets": "FMCW radar · 4 postures",
+        "url": "https://doi.org/10.1109/swc62898.2024.00052",
+        "doi": "10.1109/swc62898.2024.00052",
+        "pages": "131–135",
+        "summary": {
+          "en": "A fine-tuned VGG16 classifies four sleep postures from radar range-time images with over 96% accuracy at 1.5–1.9 m; generalising to new subjects remains open.",
+          "ja": "レーダのレンジ時間画像から微調整VGG16で4種の睡眠姿勢を分類し、1.5–1.9 mで96%超の精度。未知被験者への汎化は今後の課題。",
+          "zh": "基于雷达距离-时间图，微调 VGG16 识别四种睡姿，在 1.5–1.9 m 距离下准确率超过 96%；对新受试者的泛化仍待研究。"
+        }
+      },
+      {
+        "id": "pub-swc62898-2024-00053",
+        "year": "2024",
+        "venue": "IEEE SWC 2024",
+        "branch": "LILA-A",
+        "title": "A Comparative Study of Deep Learning Models for Activity Recognition and Fall Detection Using FMCW Radar",
+        "authors": "Yibo Wang, Walid Brahim, Jianhua Ma",
+        "datasets": "TI IWR6843AoP radar",
+        "url": "https://doi.org/10.1109/swc62898.2024.00053",
+        "doi": "10.1109/swc62898.2024.00053",
+        "pages": "136–140",
+        "summary": {
+          "en": "Compares six deep models (VGG16, ResNet50, MobileNetV2, EfficientNetB0, DenseNet121, custom CNN) for privacy-preserving activity and fall recognition from radar.",
+          "ja": "レーダによるプライバシー配慮型の行動・転倒認識で、6種の深層モデル（VGG16、ResNet50ほか）を比較。",
+          "zh": "比较六种深度模型（VGG16、ResNet50、MobileNetV2 等）在雷达隐私友好型活动识别与跌倒检测中的表现。"
+        }
+      },
+      {
+        "id": "pub-cyberscitech64112-2024-00052",
+        "year": "2024",
+        "venue": "IEEE CyberSciTech 2024",
+        "branch": "LILA-H",
+        "title": "Detecting Characteristic Points in Breathing Cycles Using FMCW Radar with Spirometer as Reference",
+        "authors": "Haotian Wang, Walid Brahim, Jianhua Ma, Muxin Ma, Alex Qi",
+        "datasets": "FMCW radar · spirometer reference",
+        "url": "https://doi.org/10.1109/cyberscitech64112.2024.00052",
+        "doi": "10.1109/cyberscitech64112.2024.00052",
+        "pages": "288–293",
+        "summary": {
+          "en": "Detects inhalation and exhalation onsets, pauses and apnea from radar; 98.7% and 99.5% accuracy for the two onset types against a spirometer.",
+          "ja": "レーダから吸気・呼気の開始、呼吸停止、無呼吸を検出し、スパイロメータ比で開始点の検出精度98.7%と99.5%。",
+          "zh": "从雷达信号检测吸气/呼气起点、呼吸暂停与呼吸中止，以肺活量计为参考，两类起点检测准确率分别为 98.7% 和 99.5%。"
+        }
+      },
+      {
+        "id": "pub-picom64201-2024-00007",
+        "year": "2024",
+        "venue": "IEEE PICom 2024",
+        "branch": "LILA-H",
+        "title": "Seismocardiography-Inspired Heart Activity Monitoring Using FMCW Radar",
+        "authors": "Walid Brahim, Jianhua Ma, Muxin Ma, Yunlong Luo, Alex Qi, Yihong Qi",
+        "datasets": "FMCW radar",
+        "url": "https://doi.org/10.1109/picom64201.2024.00007",
+        "doi": "10.1109/picom64201.2024.00007",
+        "pages": "1–7",
+        "summary": {
+          "en": "A seismocardiography-inspired pipeline reconstructs heartbeats from chest acceleration measured by radar and detects aortic valve opening and closing.",
+          "ja": "心振図（SCG）に着想を得た処理でレーダの胸部加速度から心拍を再構成し、大動脈弁の開閉を検出。",
+          "zh": "受心震图（SCG）启发，从雷达测得的胸部加速度重建心跳，并检测主动脉瓣开闭等心脏事件。"
+        }
+      },
+      {
+        "id": "pub-cyberscitech64112-2024-00087",
+        "year": "2024",
+        "venue": "IEEE CyberSciTech 2024",
+        "branch": "LILA-E",
+        "title": "Leveraging ECG Signal for People Identification Under Different Emotion States",
+        "authors": "Zhiying Huang, Yuang Meng, Ao Guo, Walid Brahim, Jianhua Ma",
+        "datasets": "CASE dataset (ECG)",
+        "url": "https://doi.org/10.1109/cyberscitech64112.2024.00087",
+        "doi": "10.1109/cyberscitech64112.2024.00087",
+        "pages": "491–495",
+        "summary": {
+          "en": "A 1D-CNN identifies people from ECG on the CASE dataset and measures how amusing, boring, relaxed and scary emotional states change accuracy.",
+          "ja": "CASEデータセットのECGで1D-CNNによる個人識別を行い、娯楽・退屈・リラックス・恐怖の感情状態が精度に与える影響を分析。",
+          "zh": "在 CASE 数据集上用 1D-CNN 基于心电进行身份识别，并分析愉快、无聊、放松与恐惧等情绪状态对准确率的影响。"
+        }
+      },
+      {
+        "id": "pub-icpads60453-2023-00094",
+        "year": "2023",
+        "venue": "IEEE ICPADS 2023",
+        "branch": "LILA-A",
+        "title": "Range-Aware Hand Gesture Recognition Using FMCW Radar and Deep Learning",
+        "authors": "Yosuke Iida, Mingyang Fan, Walid Brahim, Jianhua Ma, Muxin Ma, Alex Qi",
+        "datasets": "FMCW radar",
+        "url": "https://doi.org/10.1109/icpads60453.2023.00094",
+        "doi": "10.1109/icpads60453.2023.00094",
+        "pages": "602–609",
+        "summary": {
+          "en": "Locates the hand's range bin automatically (three methods, using the chest or the Doppler signature) before CNN gesture classification.",
+          "ja": "胸部位置またはドップラー特徴を用いる3手法で手のレンジビンを自動特定し、CNNでジェスチャを分類。",
+          "zh": "提出三种方法（借助胸部位置或多普勒特征）自动定位手部距离单元，再用 CNN 进行手势分类。"
+        }
+      },
+      {
+        "id": "pub-ithings-greencom-cpscom-smartdata-cyberm",
+        "year": "2023",
+        "venue": "IEEE iThings 2023",
+        "branch": "LILA-H",
+        "title": "IMU-Based Reliable Vital Signs Monitoring From Human to Dog",
+        "authors": "Rina Amano, Walid Brahim, Jianhua Ma",
+        "datasets": "IMU · humans & dogs",
+        "url": "https://doi.org/10.1109/ithings-greencom-cpscom-smartdata-cybermatics60724.2023.00056",
+        "doi": "10.1109/ithings-greencom-cpscom-smartdata-cybermatics60724.2023.00056",
+        "pages": "211–218",
+        "summary": {
+          "en": "Movement-aware IMU pipeline with automatic axis selection; 0.27 bpm RR and 3.68 bpm HR error in supine humans, 0.3 and 1.8 bpm in sleeping dogs.",
+          "ja": "自動軸選択と体動考慮を備えたIMU処理で、仰臥位の人で呼吸数誤差0.27 bpm・心拍数3.68 bpm、睡眠中の犬で0.3・1.8 bpm。",
+          "zh": "具备自动轴选择与运动感知的 IMU 处理流程：仰卧人体呼吸率误差 0.27 bpm、心率 3.68 bpm，睡眠犬分别为 0.3 和 1.8 bpm。"
+        }
+      },
+      {
+        "id": "pub-cy59711-2023-10361426",
+        "year": "2023",
+        "venue": "IEEE DASC 2023",
+        "branch": "LILA-E",
+        "title": "Influences of Mental Stress Level on Individual Identification Using Wearable Biosensors",
+        "authors": "Ao Guo, Walid Brahim, Jianhua Ma",
+        "datasets": "RRI · GSR · respiration (12 subj.)",
+        "url": "https://doi.org/10.1109/dasc/picom/cbdcom/cy59711.2023.10361426",
+        "doi": "10.1109/dasc/picom/cbdcom/cy59711.2023.10361426",
+        "pages": "1058–1063",
+        "summary": {
+          "en": "CNN identification of 12 people under four stress levels from R-R interval, skin conductance and respiration; some stress levels make people easier to identify.",
+          "ja": "R-R間隔・皮膚電気反応・呼吸からCNNで12名を4段階のストレス下で識別し、特定のストレス水準で識別しやすくなることを示した。",
+          "zh": "基于 R-R 间期、皮电与呼吸信号，用 CNN 在四种压力水平下识别 12 名受试者，发现特定压力水平下更易识别个体。"
+        }
+      },
+      {
+        "id": "pub-swc57546-2023-10448750",
+        "year": "2023",
+        "venue": "IEEE SWC 2023",
+        "branch": "LILA-C",
+        "title": "FMCW Radar-Enabled Eyeblink Detection: An AVMD-Based Solution",
+        "authors": "Walid Brahim, Xinze Zhang, Jianhua Ma, Muxin Ma, Alex Qi",
+        "datasets": "FMCW radar (25–100 cm)",
+        "url": "https://doi.org/10.1109/swc57546.2023.10448750",
+        "doi": "10.1109/swc57546.2023.10448750",
+        "pages": "1–8",
+        "summary": {
+          "en": "Adaptive variational mode decomposition removes heartbeat, breathing and head-motion interference to detect eyeblinks by radar; 93.8% F1 at 25–100 cm.",
+          "ja": "適応型変分モード分解で心拍・呼吸・頭部動作の干渉を除去し、レーダで瞬目を検出。25–100 cmでF1 93.8%。",
+          "zh": "利用自适应变分模态分解去除心跳、呼吸与头部运动干扰，以雷达检测眨眼，在 25–100 cm 距离下 F1 达 93.8%。"
+        },
+        "award": "🏆 Best Student Paper Award",
+        "awardUrl": "https://doi.org/10.1109/swc57546.2023.10448750"
+      },
+      {
+        "id": "pub-swc57546-2023-10449193",
+        "year": "2023",
+        "venue": "IEEE SWC 2023",
+        "branch": "LILA-C",
+        "title": "Movement Impacts on Eyeblink Detection Using FMCW Radar",
+        "authors": "Xinze Zhang, Walid Brahim, Jianhua Ma, Bernady O. Apduhan",
+        "datasets": "FMCW radar",
+        "url": "https://doi.org/10.1109/swc57546.2023.10449193",
+        "doi": "10.1109/swc57546.2023.10449193",
+        "pages": "924–927",
+        "summary": {
+          "en": "Studies how body, head and mouth movements degrade radar blink detection, why, and how to mitigate it.",
+          "ja": "体・頭・口の動きがレーダ瞬目検出をどう劣化させるか、その原因と対策を分析。",
+          "zh": "分析身体、头部与口部运动如何影响雷达眨眼检测，探讨原因与缓解策略。"
+        }
+      },
+      {
+        "id": "pub-swc57546-2023-10448663",
+        "year": "2023",
+        "venue": "IEEE SWC 2023",
+        "branch": "LILA-S",
+        "title": "Leveraging FMCW Radar for Monitoring On-bed States of Human Presence, Posture, and Motion",
+        "authors": "Mingyang Fan, Walid Brahim, Xinze Zhang, Jianhua Ma, Muxin Ma, Alex Qi, Yunlong Luo, Yihong Qi",
+        "datasets": "FMCW radar",
+        "url": "https://doi.org/10.1109/swc57546.2023.10448663",
+        "doi": "10.1109/swc57546.2023.10448663",
+        "pages": "1–8",
+        "summary": {
+          "en": "Models the bed region from the radar's view and uses chest localisation to track on-bed presence, posture, motion and turning together.",
+          "ja": "レーダ視点でベッド領域をモデル化し、胸部位置推定により在床・姿勢・体動・寝返りを同時に監視。",
+          "zh": "从雷达视角建模床区域，借助胸部定位同时监测在床、姿势、运动与翻身。"
+        }
+      },
+      {
+        "id": "pub-3587828-3587855",
+        "year": "2023",
+        "venue": "ACM ICSCA 2023",
+        "branch": "LILA-C",
+        "title": "Radar-Based Eyeblink Detection Under Various Conditions",
+        "authors": "Xinze Zhang, Walid Brahim, Mingyang Fan, Jianhua Ma, Muxin Ma, Alex Qi",
+        "datasets": "TI 77 GHz FMCW radar",
+        "url": "https://doi.org/10.1145/3587828.3587855",
+        "doi": "10.1145/3587828.3587855",
+        "pages": "177–183",
+        "summary": {
+          "en": "Tests radar blink detection up to 1.2 m, at different angles, while chewing and across subjects, with a three-layer AVMD processing chain.",
+          "ja": "3層のAVMD処理で、最大1.2 m、異なる角度、咀嚼中、複数被験者の条件でレーダ瞬目検出を評価。",
+          "zh": "采用三层 AVMD 处理链，在最远 1.2 m、不同角度、咀嚼及不同受试者条件下评估雷达眨眼检测。"
+        }
+      },
+      {
+        "id": "pub-isase-2023-c000027",
+        "year": "2023",
+        "venue": "ISASE 2023",
+        "branch": "LILA-E",
+        "title": "Recognition of Psychological Stress Levels Using Wearable Biosensors",
+        "authors": "Miho Miyawaki, Walid Brahim, Yosuke Iida, Jianhua Ma",
+        "datasets": "HRV · GSR · breath force",
+        "url": "https://doi.org/10.5057/isase.2023-c000027",
+        "doi": "10.5057/isase.2023-c000027",
+        "pages": "1–4",
+        "summary": {
+          "en": "A CNN classifies four levels of work-induced stress from HRV, skin conductance and breathing force with 99.08% accuracy.",
+          "ja": "HRV・皮膚電気反応・呼吸力からCNNで作業由来の4段階ストレスを分類し、精度99.08%。",
+          "zh": "基于心率变异性、皮电与呼吸力信号，用 CNN 对工作引起的四级压力进行分类，准确率 99.08%。"
+        }
+      },
+      {
+        "id": "pub-smartworld-uic-atc-scalcom-digitaltwin-p",
+        "year": "2022",
+        "venue": "IEEE SmartWorld/UIC 2022",
+        "branch": "Core",
+        "title": "An Integrated Platform for Synchronous and Auto-Tagged Data Collection From Diverse Sensors",
+        "authors": "Walid Brahim, Jianhua Ma, Muxin Ma, Alex Qi, Yunlong Luo, Yihong Qi",
+        "datasets": "Multi-sensor platform",
+        "url": "https://doi.org/10.1109/smartworld-uic-atc-scalcom-digitaltwin-pricomp-metaverse56740.2022.00118",
+        "doi": "10.1109/smartworld-uic-atc-scalcom-digitaltwin-pricomp-metaverse56740.2022.00118",
+        "pages": "763–769",
+        "summary": {
+          "en": "A flexible platform that records many sensors in sync and tags the data automatically during lab experiments, shown in two use cases.",
+          "ja": "多様なセンサを同期記録し、実験中のデータを自動タグ付けする柔軟なプラットフォーム。2つの利用例で実証。",
+          "zh": "一个可同步采集多种传感器并在实验中自动打标签的灵活平台，并通过两个应用案例验证。"
+        }
+      },
+      {
+        "id": "pub-cy55231-2022-9927992",
+        "year": "2022",
+        "venue": "IEEE DASC 2022",
+        "branch": "LILA-H",
+        "title": "Accuracy Assessment and Improvement of FMCW Radar-Based Vital Signs Monitoring Under Practical Scenarios",
+        "authors": "Walid Brahim, Jianhua Ma",
+        "datasets": "FMCW radar",
+        "url": "https://doi.org/10.1109/dasc/picom/cbdcom/cy55231.2022.9927992",
+        "doi": "10.1109/dasc/picom/cbdcom/cy55231.2022.9927992",
+        "pages": "1–6",
+        "summary": {
+          "en": "Adaptive VMD for radar breathing and heart rate, assessed across distance, angle, posture, activity and nearby people or a fan.",
+          "ja": "適応型VMDによるレーダ呼吸数・心拍数推定を、距離・角度・姿勢・活動・近くの人や扇風機などの実環境条件で評価。",
+          "zh": "提出自适应 VMD 估计雷达呼吸率与心率，并在距离、角度、姿势、活动及旁人、风扇等实际场景下评估精度。"
+        }
+      },
+      {
+        "id": "pub-dasc-picom-cbdcom-cyberscitech52372-2021",
+        "year": "2021",
+        "venue": "IEEE DASC 2021",
+        "branch": "LILA-S",
+        "title": "Recent Advances in Radar-Based Sleep Monitoring—A Review",
+        "authors": "Walid Brahim, Jianhua Ma, Muxin Ma, Alex Qi, Yunlong Luo, Yihong Qi",
+        "datasets": "Literature review",
+        "url": "https://doi.org/10.1109/dasc-picom-cbdcom-cyberscitech52372.2021.00125",
+        "doi": "10.1109/dasc-picom-cbdcom-cyberscitech52372.2021.00125",
+        "pages": "759–766",
+        "summary": {
+          "en": "Reviews radar hardware providers and recent research on contactless sleep monitoring, including sleep apnea.",
+          "ja": "レーダ機器の提供企業と、睡眠時無呼吸を含む非接触睡眠モニタリングの最新研究をレビュー。",
+          "zh": "综述雷达硬件厂商与非接触睡眠监测（含睡眠呼吸暂停）的最新研究进展。"
+        }
       }
-];
+    ];
     const DEFAULT_ASSETS = [
       {
             "id": "ast-dreamt",
@@ -2315,7 +2606,7 @@
       if (!box) return;
       const list = state.pubYear === "ALL" ? state.pubs : state.pubs.filter(p => p.year === state.pubYear);
       box.innerHTML = list.map(p => {
-        const authorsHtml = p.authors.replace(/Lifei Wang/g, '<span class="font-extrabold text-slate-900 underline decoration-blue-400">Lifei Wang</span>');
+        const authorsHtml = p.authors.replace(/Lifei Wang|Walid Brahim/g, m => `<span class="font-extrabold text-slate-900 underline decoration-blue-400">${m}</span>`);
         const awardHtml = p.award ? `<a href="${p.awardUrl || p.url}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 hover:bg-amber-200">${p.award} ↗</a>` : "";
         return `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2346,11 +2637,17 @@
         btn.textContent = "✓ Copied";
         setTimeout(() => { btn.textContent = "📋 BibTeX"; }, 1400);
       }));
-      document.querySelectorAll(".pub-filter-btn").forEach(btn => {
-        const active = btn.getAttribute("data-pyear") === state.pubYear;
-        btn.classList.toggle("ring-2", active);
-        btn.classList.toggle("ring-slate-900", active);
-      });
+      const bar = document.getElementById("pub-filter-bar");
+      if (bar) {
+        const years = [...new Set(state.pubs.map(p => p.year))].sort().reverse();
+        const allLbl = { en: "All", ja: "すべて", zh: "全部" }[state.lang];
+        bar.innerHTML = [["ALL", `${allLbl} (${state.pubs.length})`], ...years.map(y => [y, `${y} (${state.pubs.filter(p => p.year === y).length})`])]
+          .map(([y, lbl]) => `<button type="button" data-pyear="${y}" class="pub-filter-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold ${y === state.pubYear ? "bg-slate-900 text-white" : "bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100"}">${lbl}</button>`).join("");
+        bar.querySelectorAll(".pub-filter-btn").forEach(btn => btn.addEventListener("click", () => {
+          state.pubYear = btn.getAttribute("data-pyear");
+          renderPublications();
+        }));
+      }
     }
     function renderAssets() {
       const box = document.getElementById("assets-list");
@@ -2493,6 +2790,8 @@
       const isAst = state.t7Sub === "assets";
       const isAg = state.t7Sub === "agents";
       document.getElementById("t7-panel-projects").classList.toggle("hidden", !isProj);
+      document.getElementById("t7-title").classList.toggle("hidden", !isProj);
+      document.getElementById("t7-sub").classList.toggle("hidden", !isProj);
       document.getElementById("t7-panel-pubs").classList.toggle("hidden", !isPubs);
       document.getElementById("t7-panel-feed").classList.toggle("hidden", !isFeed);
       document.getElementById("t7-panel-assets").classList.toggle("hidden", !isAst);
@@ -3357,10 +3656,6 @@
     if (assetSearchEl) assetSearchEl.addEventListener("input", renderAssets);
 
 
-    document.querySelectorAll(".pub-filter-btn").forEach(btn => btn.addEventListener("click", () => {
-      state.pubYear = btn.getAttribute("data-pyear");
-      renderPublications();
-    }));
 
     applyLanguage();
     renderPathFilter();

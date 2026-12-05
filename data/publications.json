@@ -86,5 +86,296 @@
       "ja": "3層Health-Iフレームワーク（マルチモーダルデータ・GenAI推論・ユーザ適応応答）を提案し、Polar H10心電図を用いた個人識別（最大77.5%）と感情認識でGPT-4o・DeepSeek-V3・Gemini-2.5-Proを検証。",
       "zh": "提出三层 Health-I 生成式健康智能框架（多模态数据层、GenAI 推理层与用户感知响应层），并在自采 Polar H10 心电数据集上对比 GPT-4o、DeepSeek-V3 与 Gemini-2.5-Pro 的个体识别（最高 77.5%）与情绪识别表现。"
     }
+  },
+  {
+    "id": "pub-cyberscitech68397-2025-00133",
+    "year": "2025",
+    "venue": "IEEE CyberSciTech 2025",
+    "branch": "LILA-H",
+    "title": "FMCW Radar Efficient IBI Estimation Using Guided VME: Design and Experimental Validation",
+    "authors": "Walid Brahim, Jianhua Ma, Muxin Ma, Alex Qi",
+    "datasets": "60 GHz FMCW radar · ECG reference (7 subj.)",
+    "url": "https://doi.org/10.1109/cyberscitech68397.2025.00133",
+    "doi": "10.1109/cyberscitech68397.2025.00133",
+    "pages": "1–8",
+    "summary": {
+      "en": "Phase-guided variational mode extraction isolates the heartbeat from 60 GHz radar; 99.26% beat-detection F1 and 33.94 ms IBI RMSE against ECG.",
+      "ja": "位相誘導型の変分モード抽出で60 GHzレーダから心拍を分離し、ECG比で心拍検出F1 99.26%、IBI RMSE 33.94 msを達成。",
+      "zh": "利用相位引导的变分模态提取从 60 GHz 雷达信号中分离心跳，以心电为参考，心搏检测 F1 达 99.26%，IBI 均方根误差 33.94 ms。"
+    }
+  },
+  {
+    "id": "pub-swc62898-2024-00052",
+    "year": "2024",
+    "venue": "IEEE SWC 2024",
+    "branch": "LILA-S",
+    "title": "FMCW Radar-Based Sleep Posture Recognition with Transfer Learning and Range-Aware Dataset",
+    "authors": "Chang Lu, Walid Brahim, Haotian Wang, Jianhua Ma",
+    "datasets": "FMCW radar · 4 postures",
+    "url": "https://doi.org/10.1109/swc62898.2024.00052",
+    "doi": "10.1109/swc62898.2024.00052",
+    "pages": "131–135",
+    "summary": {
+      "en": "A fine-tuned VGG16 classifies four sleep postures from radar range-time images with over 96% accuracy at 1.5–1.9 m; generalising to new subjects remains open.",
+      "ja": "レーダのレンジ時間画像から微調整VGG16で4種の睡眠姿勢を分類し、1.5–1.9 mで96%超の精度。未知被験者への汎化は今後の課題。",
+      "zh": "基于雷达距离-时间图，微调 VGG16 识别四种睡姿，在 1.5–1.9 m 距离下准确率超过 96%；对新受试者的泛化仍待研究。"
+    }
+  },
+  {
+    "id": "pub-swc62898-2024-00053",
+    "year": "2024",
+    "venue": "IEEE SWC 2024",
+    "branch": "LILA-A",
+    "title": "A Comparative Study of Deep Learning Models for Activity Recognition and Fall Detection Using FMCW Radar",
+    "authors": "Yibo Wang, Walid Brahim, Jianhua Ma",
+    "datasets": "TI IWR6843AoP radar",
+    "url": "https://doi.org/10.1109/swc62898.2024.00053",
+    "doi": "10.1109/swc62898.2024.00053",
+    "pages": "136–140",
+    "summary": {
+      "en": "Compares six deep models (VGG16, ResNet50, MobileNetV2, EfficientNetB0, DenseNet121, custom CNN) for privacy-preserving activity and fall recognition from radar.",
+      "ja": "レーダによるプライバシー配慮型の行動・転倒認識で、6種の深層モデル（VGG16、ResNet50ほか）を比較。",
+      "zh": "比较六种深度模型（VGG16、ResNet50、MobileNetV2 等）在雷达隐私友好型活动识别与跌倒检测中的表现。"
+    }
+  },
+  {
+    "id": "pub-cyberscitech64112-2024-00052",
+    "year": "2024",
+    "venue": "IEEE CyberSciTech 2024",
+    "branch": "LILA-H",
+    "title": "Detecting Characteristic Points in Breathing Cycles Using FMCW Radar with Spirometer as Reference",
+    "authors": "Haotian Wang, Walid Brahim, Jianhua Ma, Muxin Ma, Alex Qi",
+    "datasets": "FMCW radar · spirometer reference",
+    "url": "https://doi.org/10.1109/cyberscitech64112.2024.00052",
+    "doi": "10.1109/cyberscitech64112.2024.00052",
+    "pages": "288–293",
+    "summary": {
+      "en": "Detects inhalation and exhalation onsets, pauses and apnea from radar; 98.7% and 99.5% accuracy for the two onset types against a spirometer.",
+      "ja": "レーダから吸気・呼気の開始、呼吸停止、無呼吸を検出し、スパイロメータ比で開始点の検出精度98.7%と99.5%。",
+      "zh": "从雷达信号检测吸气/呼气起点、呼吸暂停与呼吸中止，以肺活量计为参考，两类起点检测准确率分别为 98.7% 和 99.5%。"
+    }
+  },
+  {
+    "id": "pub-picom64201-2024-00007",
+    "year": "2024",
+    "venue": "IEEE PICom 2024",
+    "branch": "LILA-H",
+    "title": "Seismocardiography-Inspired Heart Activity Monitoring Using FMCW Radar",
+    "authors": "Walid Brahim, Jianhua Ma, Muxin Ma, Yunlong Luo, Alex Qi, Yihong Qi",
+    "datasets": "FMCW radar",
+    "url": "https://doi.org/10.1109/picom64201.2024.00007",
+    "doi": "10.1109/picom64201.2024.00007",
+    "pages": "1–7",
+    "summary": {
+      "en": "A seismocardiography-inspired pipeline reconstructs heartbeats from chest acceleration measured by radar and detects aortic valve opening and closing.",
+      "ja": "心振図（SCG）に着想を得た処理でレーダの胸部加速度から心拍を再構成し、大動脈弁の開閉を検出。",
+      "zh": "受心震图（SCG）启发，从雷达测得的胸部加速度重建心跳，并检测主动脉瓣开闭等心脏事件。"
+    }
+  },
+  {
+    "id": "pub-cyberscitech64112-2024-00087",
+    "year": "2024",
+    "venue": "IEEE CyberSciTech 2024",
+    "branch": "LILA-E",
+    "title": "Leveraging ECG Signal for People Identification Under Different Emotion States",
+    "authors": "Zhiying Huang, Yuang Meng, Ao Guo, Walid Brahim, Jianhua Ma",
+    "datasets": "CASE dataset (ECG)",
+    "url": "https://doi.org/10.1109/cyberscitech64112.2024.00087",
+    "doi": "10.1109/cyberscitech64112.2024.00087",
+    "pages": "491–495",
+    "summary": {
+      "en": "A 1D-CNN identifies people from ECG on the CASE dataset and measures how amusing, boring, relaxed and scary emotional states change accuracy.",
+      "ja": "CASEデータセットのECGで1D-CNNによる個人識別を行い、娯楽・退屈・リラックス・恐怖の感情状態が精度に与える影響を分析。",
+      "zh": "在 CASE 数据集上用 1D-CNN 基于心电进行身份识别，并分析愉快、无聊、放松与恐惧等情绪状态对准确率的影响。"
+    }
+  },
+  {
+    "id": "pub-icpads60453-2023-00094",
+    "year": "2023",
+    "venue": "IEEE ICPADS 2023",
+    "branch": "LILA-A",
+    "title": "Range-Aware Hand Gesture Recognition Using FMCW Radar and Deep Learning",
+    "authors": "Yosuke Iida, Mingyang Fan, Walid Brahim, Jianhua Ma, Muxin Ma, Alex Qi",
+    "datasets": "FMCW radar",
+    "url": "https://doi.org/10.1109/icpads60453.2023.00094",
+    "doi": "10.1109/icpads60453.2023.00094",
+    "pages": "602–609",
+    "summary": {
+      "en": "Locates the hand's range bin automatically (three methods, using the chest or the Doppler signature) before CNN gesture classification.",
+      "ja": "胸部位置またはドップラー特徴を用いる3手法で手のレンジビンを自動特定し、CNNでジェスチャを分類。",
+      "zh": "提出三种方法（借助胸部位置或多普勒特征）自动定位手部距离单元，再用 CNN 进行手势分类。"
+    }
+  },
+  {
+    "id": "pub-ithings-greencom-cpscom-smartdata-cyberm",
+    "year": "2023",
+    "venue": "IEEE iThings 2023",
+    "branch": "LILA-H",
+    "title": "IMU-Based Reliable Vital Signs Monitoring From Human to Dog",
+    "authors": "Rina Amano, Walid Brahim, Jianhua Ma",
+    "datasets": "IMU · humans & dogs",
+    "url": "https://doi.org/10.1109/ithings-greencom-cpscom-smartdata-cybermatics60724.2023.00056",
+    "doi": "10.1109/ithings-greencom-cpscom-smartdata-cybermatics60724.2023.00056",
+    "pages": "211–218",
+    "summary": {
+      "en": "Movement-aware IMU pipeline with automatic axis selection; 0.27 bpm RR and 3.68 bpm HR error in supine humans, 0.3 and 1.8 bpm in sleeping dogs.",
+      "ja": "自動軸選択と体動考慮を備えたIMU処理で、仰臥位の人で呼吸数誤差0.27 bpm・心拍数3.68 bpm、睡眠中の犬で0.3・1.8 bpm。",
+      "zh": "具备自动轴选择与运动感知的 IMU 处理流程：仰卧人体呼吸率误差 0.27 bpm、心率 3.68 bpm，睡眠犬分别为 0.3 和 1.8 bpm。"
+    }
+  },
+  {
+    "id": "pub-cy59711-2023-10361426",
+    "year": "2023",
+    "venue": "IEEE DASC 2023",
+    "branch": "LILA-E",
+    "title": "Influences of Mental Stress Level on Individual Identification Using Wearable Biosensors",
+    "authors": "Ao Guo, Walid Brahim, Jianhua Ma",
+    "datasets": "RRI · GSR · respiration (12 subj.)",
+    "url": "https://doi.org/10.1109/dasc/picom/cbdcom/cy59711.2023.10361426",
+    "doi": "10.1109/dasc/picom/cbdcom/cy59711.2023.10361426",
+    "pages": "1058–1063",
+    "summary": {
+      "en": "CNN identification of 12 people under four stress levels from R-R interval, skin conductance and respiration; some stress levels make people easier to identify.",
+      "ja": "R-R間隔・皮膚電気反応・呼吸からCNNで12名を4段階のストレス下で識別し、特定のストレス水準で識別しやすくなることを示した。",
+      "zh": "基于 R-R 间期、皮电与呼吸信号，用 CNN 在四种压力水平下识别 12 名受试者，发现特定压力水平下更易识别个体。"
+    }
+  },
+  {
+    "id": "pub-swc57546-2023-10448750",
+    "year": "2023",
+    "venue": "IEEE SWC 2023",
+    "branch": "LILA-C",
+    "title": "FMCW Radar-Enabled Eyeblink Detection: An AVMD-Based Solution",
+    "authors": "Walid Brahim, Xinze Zhang, Jianhua Ma, Muxin Ma, Alex Qi",
+    "datasets": "FMCW radar (25–100 cm)",
+    "url": "https://doi.org/10.1109/swc57546.2023.10448750",
+    "doi": "10.1109/swc57546.2023.10448750",
+    "pages": "1–8",
+    "summary": {
+      "en": "Adaptive variational mode decomposition removes heartbeat, breathing and head-motion interference to detect eyeblinks by radar; 93.8% F1 at 25–100 cm.",
+      "ja": "適応型変分モード分解で心拍・呼吸・頭部動作の干渉を除去し、レーダで瞬目を検出。25–100 cmでF1 93.8%。",
+      "zh": "利用自适应变分模态分解去除心跳、呼吸与头部运动干扰，以雷达检测眨眼，在 25–100 cm 距离下 F1 达 93.8%。"
+    },
+    "award": "🏆 Best Student Paper Award",
+    "awardUrl": "https://doi.org/10.1109/swc57546.2023.10448750"
+  },
+  {
+    "id": "pub-swc57546-2023-10449193",
+    "year": "2023",
+    "venue": "IEEE SWC 2023",
+    "branch": "LILA-C",
+    "title": "Movement Impacts on Eyeblink Detection Using FMCW Radar",
+    "authors": "Xinze Zhang, Walid Brahim, Jianhua Ma, Bernady O. Apduhan",
+    "datasets": "FMCW radar",
+    "url": "https://doi.org/10.1109/swc57546.2023.10449193",
+    "doi": "10.1109/swc57546.2023.10449193",
+    "pages": "924–927",
+    "summary": {
+      "en": "Studies how body, head and mouth movements degrade radar blink detection, why, and how to mitigate it.",
+      "ja": "体・頭・口の動きがレーダ瞬目検出をどう劣化させるか、その原因と対策を分析。",
+      "zh": "分析身体、头部与口部运动如何影响雷达眨眼检测，探讨原因与缓解策略。"
+    }
+  },
+  {
+    "id": "pub-swc57546-2023-10448663",
+    "year": "2023",
+    "venue": "IEEE SWC 2023",
+    "branch": "LILA-S",
+    "title": "Leveraging FMCW Radar for Monitoring On-bed States of Human Presence, Posture, and Motion",
+    "authors": "Mingyang Fan, Walid Brahim, Xinze Zhang, Jianhua Ma, Muxin Ma, Alex Qi, Yunlong Luo, Yihong Qi",
+    "datasets": "FMCW radar",
+    "url": "https://doi.org/10.1109/swc57546.2023.10448663",
+    "doi": "10.1109/swc57546.2023.10448663",
+    "pages": "1–8",
+    "summary": {
+      "en": "Models the bed region from the radar's view and uses chest localisation to track on-bed presence, posture, motion and turning together.",
+      "ja": "レーダ視点でベッド領域をモデル化し、胸部位置推定により在床・姿勢・体動・寝返りを同時に監視。",
+      "zh": "从雷达视角建模床区域，借助胸部定位同时监测在床、姿势、运动与翻身。"
+    }
+  },
+  {
+    "id": "pub-3587828-3587855",
+    "year": "2023",
+    "venue": "ACM ICSCA 2023",
+    "branch": "LILA-C",
+    "title": "Radar-Based Eyeblink Detection Under Various Conditions",
+    "authors": "Xinze Zhang, Walid Brahim, Mingyang Fan, Jianhua Ma, Muxin Ma, Alex Qi",
+    "datasets": "TI 77 GHz FMCW radar",
+    "url": "https://doi.org/10.1145/3587828.3587855",
+    "doi": "10.1145/3587828.3587855",
+    "pages": "177–183",
+    "summary": {
+      "en": "Tests radar blink detection up to 1.2 m, at different angles, while chewing and across subjects, with a three-layer AVMD processing chain.",
+      "ja": "3層のAVMD処理で、最大1.2 m、異なる角度、咀嚼中、複数被験者の条件でレーダ瞬目検出を評価。",
+      "zh": "采用三层 AVMD 处理链，在最远 1.2 m、不同角度、咀嚼及不同受试者条件下评估雷达眨眼检测。"
+    }
+  },
+  {
+    "id": "pub-isase-2023-c000027",
+    "year": "2023",
+    "venue": "ISASE 2023",
+    "branch": "LILA-E",
+    "title": "Recognition of Psychological Stress Levels Using Wearable Biosensors",
+    "authors": "Miho Miyawaki, Walid Brahim, Yosuke Iida, Jianhua Ma",
+    "datasets": "HRV · GSR · breath force",
+    "url": "https://doi.org/10.5057/isase.2023-c000027",
+    "doi": "10.5057/isase.2023-c000027",
+    "pages": "1–4",
+    "summary": {
+      "en": "A CNN classifies four levels of work-induced stress from HRV, skin conductance and breathing force with 99.08% accuracy.",
+      "ja": "HRV・皮膚電気反応・呼吸力からCNNで作業由来の4段階ストレスを分類し、精度99.08%。",
+      "zh": "基于心率变异性、皮电与呼吸力信号，用 CNN 对工作引起的四级压力进行分类，准确率 99.08%。"
+    }
+  },
+  {
+    "id": "pub-smartworld-uic-atc-scalcom-digitaltwin-p",
+    "year": "2022",
+    "venue": "IEEE SmartWorld/UIC 2022",
+    "branch": "Core",
+    "title": "An Integrated Platform for Synchronous and Auto-Tagged Data Collection From Diverse Sensors",
+    "authors": "Walid Brahim, Jianhua Ma, Muxin Ma, Alex Qi, Yunlong Luo, Yihong Qi",
+    "datasets": "Multi-sensor platform",
+    "url": "https://doi.org/10.1109/smartworld-uic-atc-scalcom-digitaltwin-pricomp-metaverse56740.2022.00118",
+    "doi": "10.1109/smartworld-uic-atc-scalcom-digitaltwin-pricomp-metaverse56740.2022.00118",
+    "pages": "763–769",
+    "summary": {
+      "en": "A flexible platform that records many sensors in sync and tags the data automatically during lab experiments, shown in two use cases.",
+      "ja": "多様なセンサを同期記録し、実験中のデータを自動タグ付けする柔軟なプラットフォーム。2つの利用例で実証。",
+      "zh": "一个可同步采集多种传感器并在实验中自动打标签的灵活平台，并通过两个应用案例验证。"
+    }
+  },
+  {
+    "id": "pub-cy55231-2022-9927992",
+    "year": "2022",
+    "venue": "IEEE DASC 2022",
+    "branch": "LILA-H",
+    "title": "Accuracy Assessment and Improvement of FMCW Radar-Based Vital Signs Monitoring Under Practical Scenarios",
+    "authors": "Walid Brahim, Jianhua Ma",
+    "datasets": "FMCW radar",
+    "url": "https://doi.org/10.1109/dasc/picom/cbdcom/cy55231.2022.9927992",
+    "doi": "10.1109/dasc/picom/cbdcom/cy55231.2022.9927992",
+    "pages": "1–6",
+    "summary": {
+      "en": "Adaptive VMD for radar breathing and heart rate, assessed across distance, angle, posture, activity and nearby people or a fan.",
+      "ja": "適応型VMDによるレーダ呼吸数・心拍数推定を、距離・角度・姿勢・活動・近くの人や扇風機などの実環境条件で評価。",
+      "zh": "提出自适应 VMD 估计雷达呼吸率与心率，并在距离、角度、姿势、活动及旁人、风扇等实际场景下评估精度。"
+    }
+  },
+  {
+    "id": "pub-dasc-picom-cbdcom-cyberscitech52372-2021",
+    "year": "2021",
+    "venue": "IEEE DASC 2021",
+    "branch": "LILA-S",
+    "title": "Recent Advances in Radar-Based Sleep Monitoring—A Review",
+    "authors": "Walid Brahim, Jianhua Ma, Muxin Ma, Alex Qi, Yunlong Luo, Yihong Qi",
+    "datasets": "Literature review",
+    "url": "https://doi.org/10.1109/dasc-picom-cbdcom-cyberscitech52372.2021.00125",
+    "doi": "10.1109/dasc-picom-cbdcom-cyberscitech52372.2021.00125",
+    "pages": "759–766",
+    "summary": {
+      "en": "Reviews radar hardware providers and recent research on contactless sleep monitoring, including sleep apnea.",
+      "ja": "レーダ機器の提供企業と、睡眠時無呼吸を含む非接触睡眠モニタリングの最新研究をレビュー。",
+      "zh": "综述雷达硬件厂商与非接触睡眠监测（含睡眠呼吸暂停）的最新研究进展。"
+    }
   }
 ]
