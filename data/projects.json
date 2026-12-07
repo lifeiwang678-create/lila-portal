@@ -5,8 +5,28 @@
     "author": "v1 Pilot Pack (S1)",
     "status": "Proposal",
     "title": "S1 · Sleep at Home",
-    "summary": "Multi-week smartwatch sleep trajectories & confidence-gated check-ins (Draft 4).",
-    "updatedAt": "2026-12-04",
+    "summary": "Multi-week smartwatch sleep trajectories & confidence-gated check-ins.",
+    "updatedAt": "2026-12-05",
+    "locked": true
+  },
+  {
+    "id": "seed-h1",
+    "branch": "LILA-H",
+    "author": "Proposal (H1) · W. Brahim",
+    "status": "Proposal",
+    "title": "H1 · Contactless Vital Signs in Bed",
+    "summary": "Weeks of bedside 60 GHz radar monitoring of breathing and heartbeat (IBI). A stillness gate marks movement as missing, not abnormal; the agent asks when a night is unclear.",
+    "updatedAt": "2026-12-05",
+    "locked": true
+  },
+  {
+    "id": "seed-e1",
+    "branch": "LILA-E",
+    "author": "Proposal (E1)",
+    "status": "Proposal",
+    "title": "E1 · Personal Stress Baselines",
+    "summary": "Repeated Polar H10 + GSR sessions with short self-reports to learn each person's stress baseline; ask when body signals and self-report disagree.",
+    "updatedAt": "2026-12-05",
     "locked": true
   },
   {
@@ -16,7 +36,37 @@
     "status": "Proposal",
     "title": "S2 · Lab Sessions",
     "summary": "Repeated weekly Polar H10, Arduino GSR/HR & camera sessions with live quality alerts.",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-05",
+    "locked": true
+  },
+  {
+    "id": "seed-c1",
+    "branch": "LILA-C",
+    "author": "Proposal (C1)",
+    "status": "Proposal",
+    "title": "C1 · Fatigue from Eyeblinks",
+    "summary": "Contactless radar eyeblink rate plus a one-minute reaction test, repeated over weeks; abstain when head movement corrupts the blink signal.",
+    "updatedAt": "2026-12-05",
+    "locked": true
+  },
+  {
+    "id": "seed-b1",
+    "branch": "LILA-B",
+    "author": "Proposal (B1)",
+    "status": "Proposal",
+    "title": "B1 · Repeated EEG Sessions",
+    "summary": "Short EEG sessions repeated over weeks to build personal brainwave baselines; sessions with poor electrode contact are flagged, not used.",
+    "updatedAt": "2026-12-05",
+    "locked": true
+  },
+  {
+    "id": "seed-r1",
+    "branch": "LILA-R",
+    "author": "Proposal (R1) · W. Brahim",
+    "status": "Proposal",
+    "title": "R1 · Robot That Moves to Measure",
+    "summary": "Based on Wi²Robot: a mobile robot (ROS 2) picks a viewpoint, drives there and takes a radar reading; when the quality checks fail, LILA schedules a new position and re-measures.",
+    "updatedAt": "2026-12-05",
     "locked": true
   }
 ]

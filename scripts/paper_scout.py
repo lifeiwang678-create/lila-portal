@@ -30,6 +30,8 @@ def infer_tag(text: str) -> str:
         return "LILA-C"
     if "activity" in t or "behavior" in t or "gait" in t:
         return "LILA-A"
+    if "robot" in t or "embodied" in t:
+        return "LILA-R"
     if "health" in t or "clinical" in t:
         return "LILA-H"
     return "Core"

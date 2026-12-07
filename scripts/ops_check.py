@@ -4,7 +4,7 @@ import urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 
-ALL_BRANCHES = ["LILA-S", "LILA-H", "LILA-E", "LILA-A", "LILA-C", "LILA-B"]
+ALL_BRANCHES = ["LILA-S", "LILA-H", "LILA-E", "LILA-A", "LILA-C", "LILA-B", "LILA-R"]
 REQUIRED_IMAGES = [
     "LILA：不完美数据下的纵向智能.png",
     "LILA三角互联关系图-1.png",
@@ -58,7 +58,7 @@ def main():
     Path("data/ops_status.json").write_text(
         json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    print(f"Checked {len(urls)} links ({len(broken)} broken), {len(missing_images)} missing imgs, {len(active)}/6 branches active.")
+    print(f"Checked {len(urls)} links ({len(broken)} broken), {len(missing_images)} missing imgs, {len(active)}/{len(ALL_BRANCHES)} branches active.")
 
 if __name__ == "__main__":
     main()
