@@ -26,7 +26,7 @@ def infer_tag(text: str) -> str:
         return "LILA-B"
     if "affect" in t or "emotion" in t or "mood" in t or "stress" in t:
         return "LILA-E"
-    if "cognit" in t or "working memory" in t:
+    if "cognit" in t or "memory" in t:
         return "LILA-C"
     if "activity" in t or "behavior" in t or "gait" in t:
         return "LILA-A"

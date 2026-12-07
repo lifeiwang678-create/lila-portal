@@ -1,6 +1,6 @@
 {
   "last_checked": "2026-12-04T04:15:00Z",
-  "total_links": 12,
+  "total_links": 6,
   "broken_links": [],
   "missing_images": [],
   "active_branches": [
@@ -12,11 +12,5 @@
     "LILA-E",
     "LILA-C",
     "LILA-B"
-  ],
-  "eval_metrics": {
-    "last_replay": "2026-12-04T06:37:37Z",
-    "passed": 6,
-    "total": 6,
-    "accuracy": 100.0
-  }
+  ]
 }

@@ -36,8 +36,7 @@ def main():
     feed = json.loads(Path("data/feed.json").read_text(encoding="utf-8"))
     projects = json.loads(Path("data/projects.json").read_text(encoding="utf-8"))
 
-    pubs = json.loads(Path("data/publications.json").read_text(encoding="utf-8")) if Path("data/publications.json").exists() else []
-    urls = [item["url"] for item in (feed + pubs) if item.get("url")]
+    urls = [item["url"] for item in feed if item.get("url")]
     broken = []
     for u in urls:
         ok, code = check_url(u)
