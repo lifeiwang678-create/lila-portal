@@ -74,14 +74,9 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
           <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-500">
-              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200" data-i18n="acadAffil">Hosei University · Ma Lab</span>
-              <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200" data-i18n="acadStats">7 Branches · 22 Papers</span>
-            </div>
             <h1 class="font-extrabold tracking-tight text-slate-900 leading-tight">
               <span class="text-2xl">LILA</span><span class="hidden sm:inline text-2xl"> — </span><span class="kw-line block sm:inline whitespace-nowrap"><span class="text-blue-600">Longitudinal</span> · <span class="text-amber-600">Imperfect</span> · <span class="text-teal-600">LLM · Agent</span></span>
             </h1>
-            <p class="text-xs text-slate-600 max-w-2xl" data-i18n="acadTagline">Longitudinal personal modeling under missing and noisy real-world observations, with confidence-gated LLM–Agent decisions.</p>
             <div class="flex flex-wrap items-center gap-2 pt-0.5">
               <button type="button" data-quick-tab="how" data-quick-sub="sam" class="quick-jump-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition" data-i18n="qjSam">Try Sam's Night Demo →</button>
               <button type="button" data-quick-tab="how" data-quick-sub="vids" class="quick-jump-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition" data-i18n="qjVids">Watch 4 Videos →</button>
@@ -143,16 +138,7 @@
 
         <!-- Interactive Pillar Explanation Strip -->
         <div id="pillar-detail" class="mt-2.5 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2 text-xs text-slate-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"></div>
-        <div class="mt-2.5 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mr-1" data-i18n="mathLabel">Formalism:</span>
-            <button type="button" data-math="zt" class="math-chip px-2 py-0.5 rounded-md font-mono text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200">z_t</button>
-            <button type="button" data-math="mr" class="math-chip px-2 py-0.5 rounded-md font-mono text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">(m_t, r_t)</button>
-            <button type="button" data-math="pi" class="math-chip px-2 py-0.5 rounded-md font-mono text-[11px] font-bold bg-teal-50 text-teal-800 border border-teal-200">π(a_t | z_t, r_t)</button>
-            <button type="button" data-math="obj" class="math-chip px-2 py-0.5 rounded-md font-mono text-[11px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">θ → θ + Δθ</button>
-          </div>
-          <span id="math-detail" class="text-[11px] text-slate-600"></span>
-        </div>
+
       </div>
 
       <!-- Visual Panorama SVG -->
@@ -888,12 +874,12 @@
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
-                <th class="p-3 font-bold">Work / Resource</th>
-                <th class="p-3 font-bold">Branch</th>
-                <th class="p-3 font-bold">What Evolves</th>
-                <th class="p-3 font-bold">Layer</th>
-                <th class="p-3 font-bold">Imperfect (I)?</th>
-                <th class="p-3 font-bold">LILA Relevance</th>
+                <th class="p-3 font-bold" data-i18n="mxWork">Work / Resource</th>
+                <th class="p-3 font-bold" data-i18n="mxBranch">Branch</th>
+                <th class="p-3 font-bold" data-i18n="mxEvolve">What Evolves</th>
+                <th class="p-3 font-bold" data-i18n="mxLayer">Layer</th>
+                <th class="p-3 font-bold" data-i18n="mxImp">Imperfect (I)?</th>
+                <th class="p-3 font-bold" data-i18n="mxRel">LILA Relevance</th>
               </tr>
             </thead>
             <tbody id="feed-matrix-body" class="divide-y divide-slate-100"></tbody>
@@ -919,10 +905,10 @@
       <!-- Lab Assets Panel (Datasets & Hardware) -->
       <div id="t7-panel-assets" class="hidden space-y-3">
         <div class="flex flex-wrap items-center gap-1.5" id="asset-filter-bar">
-          <button type="button" data-atype="ALL" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">All Assets</button>
-          <button type="button" data-atype="Dataset" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">Datasets</button>
-          <button type="button" data-atype="Hardware" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Hardware</button>
-          <button type="button" data-atype="Code/Infra" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">Code / Infra</button>
+          <button type="button" data-atype="ALL" data-i18n="asAll" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">All Assets</button>
+          <button type="button" data-atype="Dataset" data-i18n="asData" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">Datasets</button>
+          <button type="button" data-atype="Hardware" data-i18n="asHw" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Hardware</button>
+          <button type="button" data-atype="Code/Infra" data-i18n="asCode" class="asset-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">Code / Infra</button>
           <input type="text" id="asset-search-input" placeholder="Search datasets, NAS paths, hardware..." class="ml-auto w-full sm:w-64 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
         </div>
         <div id="assets-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -1185,8 +1171,8 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-[11px] text-slate-500" data-i18n="repNote">Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.</span>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="load-gh-digest-btn" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold">Load GitHub Digest</button>
-          <button type="button" id="copy-wechat-btn" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Copy WeChat Summary</button>
+          <button type="button" id="load-gh-digest-btn" data-i18n="loadDigestBtn" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold">Load GitHub Digest</button>
+          <button type="button" id="copy-wechat-btn" data-i18n="copyWechatBtn" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Copy WeChat Summary</button>
           <button type="button" id="copy-report-btn" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold" data-i18n="copyRepBtn">Copy Report</button>
           <button type="button" id="dl-report-btn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold" data-i18n="dlRepBtn">Download .md</button>
         </div>
@@ -1223,7 +1209,7 @@
   <script>
     const I18N = {
       en: {
-        draftBadge: "v1 Proposal", acadAffil: "Hosei University · Ma Lab", acadStats: "7 Branches · 22 Papers", acadTagline: "Longitudinal personal modeling under missing and noisy real-world observations, with confidence-gated LLM–Agent decisions.", mathLabel: "Formalism:", orchTitle: "Agent Engineering & Orchestration Reference", orchSub: "RAG provides grounded knowledge; the Agent loop executes under Policy Gate, Memory & MCP tools.", exportBibBtn: "📥 Export All (.bib)",
+        draftBadge: "v1 Proposal", mxWork: "Work / Resource", mxBranch: "Branch", mxEvolve: "What Evolves", mxLayer: "Layer", mxImp: "Imperfect (I)?", mxRel: "LILA Relevance", asAll: "All Assets", asData: "Datasets", asHw: "Hardware", asCode: "Code / Infra", loadDigestBtn: "Load GitHub Digest", copyWechatBtn: "Copy WeChat Summary", orchTitle: "Agent Engineering & Orchestration Reference", orchSub: "RAG provides grounded knowledge; the Agent loop executes under Policy Gate, Memory & MCP tools.", exportBibBtn: "📥 Export All (.bib)",
         tabOverview: "1. Overview", labKicker: "Hosei University · Research Concept & Core Platform Proposal", qjSam: "Try Sam's Night Demo →", qjVids: "Watch 4 Videos →", qjPapers: "Latest Papers & Feed →", prinTitle: "Core Design Principles:", footLab: "Hosei University Lab Discussion Draft", backTop: "Back to Top ↑", tabHow: "2. How It Works", tabBuild: "3. Platform & Pilots", subOvLoop: "Interactive Concept & Loop", subOvFigs: "5 Reference Figures (Tour)", subHowSam: "Sam's Night (Demo)", subHowVids: "4 Explainer Videos", subBuildPlat: "Software & Hardware", subBuildPilots: "Pilots & 9-Month Plan",
         tabExample: "2. Sam's Night",
         tabPlatform: "3. Platform & Hardware",
@@ -1274,13 +1260,13 @@
         ft0: "1. Concept & Vision", ft1: "2. L–I–LA Relations", ft2: "3. Operational Loop", ft3: "4. Core Platform", ft4: "5. Research Domains", viewOriginal: "View Full Image", pillQuiet: "✓ Quiet Hours OK", pillBudget: "✓ Budget 4/5", btnOff: "⌚ I took the watch off (itchy)", btnBad: "😴 I slept badly", valid30: "Valid 30 days", pathAll: "All", modalClose: "✕ Close", guideBtn: "? Guide", guideModalTitle: "📖 LILA Research Portal — Quick Guide", teamBtn: "Team Share", teamModalTitle: "Team Sharing & Collaborative Editing", teamViewTitle: "1. Share with Lab Members (Read & Discuss)", teamViewDesc: "Anyone in the lab can open the live GitHub Pages link without logging in (including all figures & 4 videos).", copyUrl: "Copy Link", teamEditTitle: "2. Collaborative Editing & Feedback", teamEditDesc: "Add Walid & team members as Collaborators on the GitHub repository to co-edit figures, videos, or text, or submit feedback via GitHub Issues.", openRepo: "Open GitHub Repo →", openIssue: "Leave Feedback (Issue) →", v1t: "1/4 · What is LILA? (1:25)", v2t: "2/4 · Using LILA Core, step by step (1:50)", v3t: "3/4 · How LILA Core works (1:23)", v4t: "4/4 · How LILA improves itself (1:41)", v1d: "Introduces L, I, LA and walks through Sam's 6-week sleep example.", v2d: "Follows Yuki from creating a study pack to live alerts, analyst Q&A, and v2 release.", v3d: "Explains the 5-layer stack, hardware setup, MCP + Policy Engine, L0–L3, and NAS tiers.", v4d: "Shows the Inner/Outer improvement loops, 4 adaptation levels, and 5 safety guardrails."
       },
       ja: {
-        draftBadge: "v1 提案", acadAffil: "法政大学 · 馬研究室", acadStats: "7分野 · 22編の論文", acadTagline: "欠損やノイズを含む現実の縦断データに対し、信頼度ゲート付きLLM–Agentで個人モデルと意思決定を支える研究基盤。", mathLabel: "数式モデル:", orchTitle: "Agent 工学・オーケストレーション設計参照", orchSub: "RAGが知識を支え、AgentループがPolicy Gate・記憶・MCPツールのもとで実行します。", exportBibBtn: "📥 全論文 .bib 出力",
+        draftBadge: "v1 提案", mxWork: "文献・リソース", mxBranch: "分野", mxEvolve: "進化対象", mxLayer: "階層", mxImp: "不完全データ対応", mxRel: "LILAとの関連", asAll: "すべて", asData: "データセット", asHw: "ハードウェア", asCode: "コード・基盤", loadDigestBtn: "GitHub週報を読込", copyWechatBtn: "チャット要約コピー", orchTitle: "Agent 工学・オーケストレーション設計参照", orchSub: "RAGが知識を支え、AgentループがPolicy Gate・記憶・MCPツールのもとで実行します。", exportBibBtn: "📥 全論文 .bib 出力",
         tabOverview: "1. 全体像", labKicker: "法政大学 研究構想＆コア基盤ドラフト", qjSam: "Samの事例デモへ →", qjVids: "解説動画(4本)を見る →", qjPapers: "最新論文・ニュース →", prinTitle: "設計原則 (Draft 4):", footLab: "法政大学 研究室ディスカッション用ドラフト", backTop: "トップへ戻る ↑", tabHow: "2. 仕組み・動画", tabBuild: "3. 基盤・実証", subOvLoop: "概念とループ図", subOvFigs: "解説図版 (5枚)", subHowSam: "具体例 (Sam)", subHowVids: "解説動画 (4本)", subBuildPlat: "基盤・ハード構成", subBuildPilots: "実証と9ヶ月計画",
         tabExample: "2. 具体例 (Sam)",
         tabPlatform: "3. 基盤・ハード図",
         tabPilots: "4. 実証・計画",
         tabVideos: "5. 動画 (4本)",
-        tabFigures: "6. 図版集 (5枚)", tabProgress: "4. 進捗・論文", subProj: "研究進捗", subFeed: "最新論文・ニュース", subPubs: "📚 Our Publications (5)", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "🎛️ Interactive Uncertainty & Policy Gate Simulator (L · I → LA)", simSub: "Drag sliders or click a preset to see how missingness (m_t), signal quality (r_t), and urgency drive Infer / Ask / Abstain / Escalate.", simP1: "Clean Night", simP2: "Watch Removed", simP3: "Noisy + Sparse", simP4: "High Risk", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "🤖 Portal Agents", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "arXiv等からウェアラブルLLM・縦断・脳波論文を自動取得し、フィードを更新します。", ag3s: "6本の論文・API情報を登録済み", viewFeedBtn: "論文フィードへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
+        tabFigures: "6. 図版集 (5枚)", tabProgress: "4. 進捗・論文", subProj: "研究進捗", subFeed: "最新論文・ニュース", subPubs: "📚 発表論文", subAssets: "📦 研究室資産", ghIssueBtn: "📝 GitHub 週報提出 ↗", fvCards: "カード", fvMatrix: "📊 LILA 比較表", expMat: "比較表コピー (.md)", fStar: "⭐ 必読リスト", simTitle: "🎛️ 不確実性・ポリシーゲート体験シミュレータ (L · I → LA)", simSub: "スライダーを動かして、データ完全性・信号品質・緊急度が 推論 / 質問 / 保留 / エスカレーション をどう切り替えるか試せます。", simP1: "良好な夜間", simP2: "時計外し", simP3: "高ノイズ・欠損", simP4: "高リスク警告", simComp: "データ完全性", simQual: "信号品質", simUrg: "緊急度", subAgents: "🤖 ポータルAgents", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "arXiv等からウェアラブルLLM・縦断・脳波論文を自動取得し、フィードを更新します。", ag3s: "6本の論文・API情報を登録済み", viewFeedBtn: "論文フィードへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
         rqLabel: "v1 問い:",
         rqLeft: "CIゲートAgent + 個人モデル",
         rqMid: "受動 / ゲートなし",
@@ -1325,7 +1311,7 @@
         ft0: "1. 概念とビジョン", ft1: "2. 三者の相互関係", ft2: "3. 運用と適応", ft3: "4. コア基盤", ft4: "5. 研究領域", viewOriginal: "原寸で見る", pillQuiet: "✓ 夜間ルールOK", pillBudget: "✓ 予算 4/5", btnOff: "⌚ 時計を外した（痒くて）", btnBad: "😴 よく眠れなかった", valid30: "30日間有効", pathAll: "すべて", modalClose: "✕ 閉じる", guideBtn: "? 使い方", guideModalTitle: "📖 LILA Research Portal — クイックガイド", teamBtn: "チーム共有", teamModalTitle: "チーム共有・共同編集の方法", teamViewTitle: "1. 研究室メンバーへの共有（閲覧・議論）", teamViewDesc: "GitHub PagesのURLを共有すれば、ログイン不要で図版と4本の動画をそのまま閲覧できます。", copyUrl: "URLをコピー", teamEditTitle: "2. 共同編集とフィードバック", teamEditDesc: "GitHubリポジトリにWalidやメンバーをCollaboratorとして招待すると直接編集でき、Issueで意見も残せます。", openRepo: "GitHubリポジトリを開く →", openIssue: "フィードバックを書く →", v1t: "1/4 · LILAとは？ (1:25)", v2t: "2/4 · LILA Coreの使い方 (1:50)", v3t: "3/4 · LILA Coreの仕組み (1:23)", v4t: "4/4 · 自己改善ループ (1:41)", v1d: "L・I・LAの3要素とSamの6週間睡眠の例をわかりやすく紹介します。", v2d: "研究パック作成からライブ警告、分析Q&A、v2公開までの流れを解説します。", v3d: "5層構造、機器構成、MCPとポリシーエンジン、L0–L3、NAS階層を説明します。", v4d: "内側/外側の改善ループ、4段階の適応、5つの安全ガードレールを紹介します。"
       },
       zh: {
-        draftBadge: "v1 提案", acadAffil: "法政大学 · 马建华研究室", acadStats: "7 大分支 · 22 篇论文", acadTagline: "面向现实缺失与噪声观测的个人纵向建模，结合置信度门控实现可靠的 LLM–Agent 决策。", mathLabel: "形式化:", orchTitle: "Agent 工程与编排架构参考", orchSub: "RAG 负责提供可信知识，Agent 循环在 Policy Gate、个人记忆与 MCP 工具约束下执行。", exportBibBtn: "📥 导出全部 (.bib)", acadAffil: "法政大学 · 馬研究室", acadStats: "7分野 · 22編の論文", acadTagline: "欠損やノイズを含む現実の縦断データに対し、信頼度ゲート付きLLM–Agentで個人モデルと意思決定を支える研究基盤。", mathLabel: "数式モデル:", orchTitle: "Agent 工学・オーケストレーション設計参照", orchSub: "RAGが知識を支え、AgentループがPolicy Gate・記憶・MCPツールのもとで実行します。", exportBibBtn: "📥 全論文 .bib 出力",
+        draftBadge: "v1 提案", mxWork: "文献 / 资源", mxBranch: "所属分支", mxEvolve: "进化对象", mxLayer: "作用层级", mxImp: "处理不完美数据(I)?", mxRel: "与 LILA 关联", asAll: "全部资产", asData: "数据集", asHw: "硬件设备", asCode: "代码与平台", loadDigestBtn: "加载仓库最新周报", copyWechatBtn: "复制微信摘要", orchTitle: "Agent 工程与编排架构参考", orchSub: "RAG 负责提供可信知识，Agent 循环在 Policy Gate、个人记忆与 MCP 工具约束下执行。", exportBibBtn: "📥 导出全部 (.bib)", orchTitle: "Agent 工学・オーケストレーション設計参照", orchSub: "RAGが知識を支え、AgentループがPolicy Gate・記憶・MCPツールのもとで実行します。", exportBibBtn: "📥 全論文 .bib 出力",
         tabOverview: "1. 整体全景", labKicker: "法政大学研究室 · 研究框架与核心平台草案", qjSam: "体验 Sam 示例演示 →", qjVids: "观看 4 个演示视频 →", qjPapers: "查看最新论文与资讯 →", prinTitle: "核心设计原则：", footLab: "法政大学实验室讨论草案", backTop: "返回顶部 ↑", tabHow: "2. 原理与视频", tabBuild: "3. 平台与试点", subOvLoop: "概念与闭环全景", subOvFigs: "5 张分解图 (讲解)", subHowSam: "Sam 示例演示", subHowVids: "4 个演示视频", subBuildPlat: "软件与硬件拓扑", subBuildPilots: "试点与 9 个月路线",
         tabExample: "2. 具体例子 (Sam)",
         tabPlatform: "3. 平台与硬件图",
@@ -2664,7 +2650,8 @@
         const isStar = stars.has(item.id);
         const starBtn = `<button type="button" data-star-id="${item.id}" class="star-feed-btn text-[11px] font-bold px-1.5 py-0.5 rounded ${isStar ? "bg-yellow-100 text-yellow-800" : "bg-slate-100 text-slate-500 hover:text-slate-800"}">${isStar ? "⭐" : "☆"}</button>`;
         const bibBtn = item.type === "Paper" ? `<button type="button" data-bib-id="${item.id}" class="copy-bib-btn text-[11px] font-bold text-slate-600 hover:text-slate-900 px-1.5 py-0.5 rounded bg-slate-100">📋 BibTeX</button>` : "";
-        const linkHtml = item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-blue-600 hover:underline">Open Link →</a>` : "";
+        const openLbl = { en: "Open Link →", ja: "リンクを開く →", zh: "打开链接 →" }[state.lang];
+        const linkHtml = item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-blue-600 hover:underline">${openLbl}</a>` : "";
         const delBtn = item.locked ? "" : `<button type="button" data-del-feed="${item.id}" class="del-feed-btn text-[10px] font-bold text-red-500 hover:underline ml-2">✕</button>`;
         const el = document.createElement("div");
         el.className = "card-lift bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-2";
@@ -2777,7 +2764,7 @@
             <span class="font-mono text-[10px] text-slate-500">${p.doi ? "DOI: " + p.doi : "IEEE CSDL Proceedings"}</span>
             <div class="flex items-center gap-2">
               <button type="button" data-pub-bib="${p.id}" class="copy-pub-bib px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">📋 BibTeX</button>
-              ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-600 hover:underline">Official Paper ↗</a>` : `<span class="text-[10px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">📄 ${p.statusLabel || "Pending Online Indexing"}</span>`}
+              ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-600 hover:underline">${({ en: "Official Paper ↗", ja: "公式論文 ↗", zh: "官方论文 ↗" })[state.lang]}</a>` : `<span class="text-[10px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">📄 ${({ en: "Accepted · Indexing Pending", ja: "採択済・オンライン登録待ち", zh: "已接收 · 待线上检索" })[state.lang]}</span>`}
             </div>
           </div>
         </div>`;
@@ -2964,7 +2951,16 @@
         const active = btn.getAttribute("data-lang") === state.lang;
         btn.className = active ? "lang-btn px-2 py-1 rounded-md text-xs font-bold bg-blue-600 text-white" : "lang-btn px-2 py-1 rounded-md text-xs font-bold text-slate-600";
       });
-      renderPillar(); renderProgressBoard(); renderPublications(); renderFeed(); renderSubOv(); renderSubHow(); renderSubBuild(); renderT7Subtab(); renderAutonomy(); renderReply(); renderLayerDetail(); renderHwDetail(); renderRmDetail(); renderFigureViewer(); renderMath(); renderOrch(); renderSimulator();
+
+      const phMap = {
+        en: { f: "Search papers, tools, tags...", a: "Search datasets, NAS paths, hardware...", q: "Try: sleep, Polar, NAS, EEG, AskWearables, S2..." },
+        ja: { f: "論文・ツール・タグを検索...", a: "データセット・NASパス・機材を検索...", q: "例: sleep, Polar, NAS, EEG, AskWearables..." },
+        zh: { f: "搜索论文、工具、标签...", a: "搜索数据集、NAS 路径、硬件...", q: "试试：sleep, Polar, NAS, EEG, AskWearables..." }
+      }[state.lang];
+      const fs = document.getElementById("feed-search-input"); if (fs) fs.placeholder = phMap.f;
+      const as = document.getElementById("asset-search-input"); if (as) as.placeholder = phMap.a;
+      const qs = document.getElementById("agent-query-input"); if (qs) qs.placeholder = phMap.q;
+      renderPillar(); renderProgressBoard(); renderPublications(); renderFeed(); renderSubOv(); renderSubHow(); renderSubBuild(); renderT7Subtab(); renderAutonomy(); renderReply(); renderLayerDetail(); renderHwDetail(); renderRmDetail(); renderFigureViewer(); renderOrch(); renderSimulator();
       renderOvStep();
     }
 
@@ -3534,7 +3530,9 @@
             const ev = ops.eval_metrics ? ` · Replay ${ops.eval_metrics.passed}/${ops.eval_metrics.total} (${ops.eval_metrics.accuracy}%)` : "";
             st.textContent = state.lang === "zh"
               ? `✓ 最近巡检 (${dateStr})：${ops.total_links} 条链接（${brokenCount} 失效）· ${activeCount}/${BRANCH_META.length} 分支活跃${ev}`
-              : `✓ Last check (${dateStr}): ${brokenCount} broken / ${ops.total_links} links · ${activeCount}/${BRANCH_META.length} branches active${ev}`;
+              : (state.lang === "ja"
+                ? `✓ 最終点検 (${dateStr})：リンク ${ops.total_links}件（切れ ${brokenCount}件）· ${activeCount}/${BRANCH_META.length} 分野稼働${ev}`
+                : `✓ Last check (${dateStr}): ${brokenCount} broken / ${ops.total_links} links · ${activeCount}/${BRANCH_META.length} branches active${ev}`);
           }
         }
         if (astRes && astRes.ok) {
