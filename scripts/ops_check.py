@@ -36,7 +36,8 @@ def main():
     feed = json.loads(Path("data/feed.json").read_text(encoding="utf-8"))
     projects = json.loads(Path("data/projects.json").read_text(encoding="utf-8"))
 
-    urls = [item["url"] for item in feed if item.get("url")]
+    pubs = json.loads(Path("data/publications.json").read_text(encoding="utf-8")) if Path("data/publications.json").exists() else []
+    urls = [item["url"] for item in (feed + pubs) if item.get("url")]
     broken = []
     for u in urls:
         ok, code = check_url(u)
@@ -58,7 +59,7 @@ def main():
     Path("data/ops_status.json").write_text(
         json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    print(f"Checked {len(urls)} links ({len(broken)} broken), {len(missing_images)} missing imgs, {len(active)}/{len(ALL_BRANCHES)} branches active.")
+    print(f"Checked {len(urls)} links ({len(broken)} broken), {len(missing_images)} missing imgs, {len(active)}/7 branches active.")
 
 if __name__ == "__main__":
     main()

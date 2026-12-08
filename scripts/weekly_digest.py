@@ -74,7 +74,7 @@ def main():
     missing = [b for b in ALL_BRANCHES if not any(p.get("branch") == b for p in merged)]
     lines = [f"# LILA Weekly Digest ({now_str})", ""]
     if missing:
-        lines.append(f"> ⚠️ Pending Branches ({len(missing)}/{len(ALL_BRANCHES)}): {', '.join(missing)}")
+        lines.append(f"> ⚠️ Pending Branches ({len(missing)}/7): {', '.join(missing)}")
         lines.append("")
 
     wechat = [f"【LILA 实验室周报 {now_str}】"]
