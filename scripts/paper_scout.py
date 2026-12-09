@@ -84,8 +84,16 @@ def fetch_arxiv(query: str, max_results: int = 10):
 def main():
     feed_path = Path("data/feed.json")
     existing = json.loads(feed_path.read_text(encoding="utf-8"))
-    seen_urls = {x.get("url", "").rstrip("/") for x in existing}
-    seen_titles = {x.get("title", "").strip().lower() for x in existing}
+    seen_urls = {(x.get("url") or "").rstrip("/") for x in existing}
+    seen_titles = set()
+    for x in existing:
+        raw_t = x.get("title", "")
+        if isinstance(raw_t, dict):
+            for v in raw_t.values():
+                if isinstance(v, str) and v.strip():
+                    seen_titles.add(v.strip().lower())
+        elif isinstance(raw_t, str) and raw_t.strip():
+            seen_titles.add(raw_t.strip().lower())
 
     candidates = []
     for q in QUERIES:
