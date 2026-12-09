@@ -1,5 +1,31 @@
 [
   {
+    "id": "fd-scientisttwo",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2026-09-17",
+    "by": {
+      "en": "Recommended by Prof. Ma · Google Cloud AI Research",
+      "ja": "馬先生推薦 · Google Cloud AI Research",
+      "zh": "马建华老师推荐 · Google Cloud AI Research"
+    },
+    "authors": "Jaehyun Nam, Jinsung Yoon, Yanzhou Pan, Yubo Wang, Rui Meng, Parthasarathy Ranganathan, Tomas Pfister (Google Cloud AI Research)",
+    "arxivId": "2609.19644",
+    "title": "ScientistTwo: Pioneering the Human Knowledge Frontier with Autonomous AI",
+    "url": "https://scientist-two.github.io/",
+    "note": {
+      "en": "End-to-end autonomous research agent that beats human SOTA on 86/107 problems (+25.2% avg gain) via subset-to-full screening, automated ablation, experiment-backed peer-review rebuttal, and CoE Integrity Audits (0/1,814 hallucinated refs)—offering strict gating patterns for LILA's outer loop.",
+      "ja": "ベンチマーク部分集合での事前選別・自動アブレーション・実験を伴う査読反論ループ・CoE整合性監査（1,814件の引用でハルシネーション0件）により107課題中86件で人間SOTAを上回る（平均+25.2%）完全自律研究エージェント。LILA外ループの厳格なゲート設計に直結。",
+      "zh": "全自主多智能体科研框架：通过子集初筛再全量验证、自动消融剪枝、补实验式审稿反驳闭环及 CoE 完整性审计（1,814 条引用 0 幻觉），在 107 项顶会难题中 86 项超越人类 SOTA（平均 +25.2%），为 LILA 外循环提供严格门控与可复现审计范式。"
+    },
+    "lilaDims": {
+      "evolve": "Ablation + Integrity Audit Gate",
+      "layer": "Both",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
     "id": "fd-discoveryagent",
     "type": "Paper",
     "tag": "Core",
