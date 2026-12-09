@@ -1,5 +1,61 @@
 [
   {
+    "id": "fd-pichai-personal-agent",
+    "type": "News",
+    "tag": "Core",
+    "date": "2026-10-20",
+    "by": {
+      "en": "Recommended by Prof. Ma · Google CEO Interview",
+      "ja": "馬先生推薦 · Google CEO インタビュー",
+      "zh": "马建华老师推荐 · Google CEO 访谈"
+    },
+    "title": {
+      "en": "Sundar Pichai on Cross-Product Persistent Personal Agents",
+      "ja": "Sundar Pichai 氏インタビュー：製品横断・常駐型 Personal Agent の構想",
+      "zh": "谷歌 CEO 万字访谈：自带记忆、跨产品常驻的 Personal Agent"
+    },
+    "url": "https://www.bigtechnology.com/p/sundar-pichai-googles-frontier-imperative",
+    "note": {
+      "en": "Describes 24/7 cloud-persistent personal agents carrying user context across Search, Gmail, and Workspace—mirroring LILA's vision of a unified longitudinal personal model across sensors and life contexts.",
+      "ja": "Search・Gmail・Workspaceを横断しユーザーの文脈を保持したまま24時間稼働するパーソナルエージェント像を解説。複数センサと生活文脈を統合するLILAの縦断的パーソナルモデル構想と共鳴。",
+      "zh": "阐述 24/7 云端常驻、随身携带个人上下文并打通 Search/Gmail/Workspace 的个人智能体愿景，与 LILA 跨传感与跨场景维护统一纵向个人模型的方向高度呼应。"
+    },
+    "lilaDims": {
+      "evolve": "Persistent Personal Context",
+      "layer": "Both",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-12-agent-patterns",
+    "type": "Tool",
+    "tag": "Core",
+    "date": "2026-12-09",
+    "by": {
+      "en": "Recommended by Prof. Ma · Agent Design Patterns",
+      "ja": "馬先生推薦 · Agent 設計パターン",
+      "zh": "马建华老师推荐 · Agent 12种设计模式"
+    },
+    "title": {
+      "en": "12 Core AI Agent Design Patterns (Tool Use, ReAct, Routing, Evaluator-Optimizer & HITL)",
+      "ja": "AI Agent 12の設計パターン（Tool Use・ReAct・Routing・評価最適化・HITL）",
+      "zh": "12 种 AI Agent 设计模式（Tool Use、ReAct、路由、评估优化与人机协同）"
+    },
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "note": {
+      "en": "Canonical taxonomy of agentic patterns—Prompt Chaining, Routing, Parallelization, ReAct, Planning, Reflection, Evaluator-Optimizer, Orchestrator-Workers, and Human-in-the-Loop—serving as a shared menu for lab-wide LILA trials.",
+      "ja": "Prompt Chaining・Routing・並列化・ReAct・計画・内省・評価最適化・Orchestrator-Workers・HITLなど12パターンの体系的整理。研究室メンバーが各ブランチで小規模実験を選ぶ共通メニューとして活用。",
+      "zh": "系统梳理 Tool Use、ReAct、Planning、Prompt Chaining、Routing、并行、反思、评估-优化、编排者-工作者、多 Agent、记忆与 Human-in-the-Loop 等 12 种模式，作为组内各分支认领试水的参考菜单。"
+    },
+    "lilaDims": {
+      "evolve": "Workflow vs. Agentic Patterns",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
     "id": "fd-scientisttwo",
     "type": "Paper",
     "tag": "Core",
