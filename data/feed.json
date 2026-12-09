@@ -1,5 +1,31 @@
 [
   {
+    "id": "fd-epicoach",
+    "type": "Paper",
+    "tag": "LILA-H",
+    "date": "2026-10-29",
+    "by": {
+      "en": "arXiv · Behnam Moradi (N-of-1 Wearable Agent)",
+      "ja": "arXiv · Behnam Moradi（N-of-1 ウェアラブルエージェント）",
+      "zh": "arXiv · Behnam Moradi（N-of-1 可穿戴智能体）"
+    },
+    "authors": "Behnam Moradi",
+    "arxivId": "2610.40370",
+    "title": "EpiCoach: The Athlete as a Scientist of One — Agentic Bayesian Experimental Design for Individualized Physiology from Consumer Wearables",
+    "url": "https://arxiv.org/abs/2610.40370",
+    "note": {
+      "en": "Addresses LLM wearable agents that cannot learn in an auditable, falsifiable way: maintains an evidence-gated hypothesis registry over 18 months of HR/GPS/altitude data where beliefs update only via logged statistical fits and safety constraints.",
+      "ja": "監査可能かつ反証可能な個別学習ができないウェアラブルLLMエージェントの課題に対し、18か月の心拍・GPS・高度データ上で統計適合ログと安全制約に基づく証拠ゲート付き仮説台帳を運用。",
+      "zh": "针对可穿戴健康 Agent 无法以可审计、可证伪方式做个体化学习的痛点，在 18 个月心率/GPS/气压纵向数据上构建“证据门控假设注册表”，仅凭统计拟合日志与安全约束更新个体信念。"
+    },
+    "lilaDims": {
+      "evolve": "Evidence-Gated N-of-1 Registry",
+      "layer": "Both",
+      "handlesImperfect": true
+    },
+    "locked": true
+  },
+  {
     "id": "fd-pichai-personal-agent",
     "type": "News",
     "tag": "Core",
