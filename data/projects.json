@@ -18,6 +18,15 @@
     "locked": true
   },
   {
+    "id": "proto-h0",
+    "branch": "LILA-H",
+    "author": "Prototype (F1) · L. Wang",
+    "status": "Prototype",
+    "title": "H0 · Quality-Aware Single-Agent Prototype (WESAD / HHAR)",
+    "summary": "Offline F1 prototype on public datasets (no IRB needed): 200-tree RF + calibrated CI + modality-repair + 36/36 zero-leak numerical audit + local Gemma 4 26B (15-fold LOSO). Next: offline System Improvement loop.",
+    "locked": true
+  },
+  {
     "id": "seed-e1",
     "branch": "LILA-E",
     "author": "Proposal (E1)",
@@ -55,7 +64,7 @@
   },
   {
     "id": "seed-r1",
-    "branch": "LILA-R",
+    "branch": "LILA-Rob",
     "author": "Proposal (R1) · W. Brahim",
     "status": "Proposal",
     "title": "R1 · Robot That Moves to Measure",

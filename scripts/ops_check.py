@@ -4,7 +4,7 @@ import urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 
-ALL_BRANCHES = ["LILA-S", "LILA-H", "LILA-E", "LILA-A", "LILA-C", "LILA-B", "LILA-R"]
+ALL_BRANCHES = ["LILA-S", "LILA-H", "LILA-E", "LILA-A", "LILA-C", "LILA-B", "LILA-Rob"]
 REQUIRED_IMAGES = [
     "LILA：不完美数据下的纵向智能.png",
     "LILA三角互联关系图-1.png",
