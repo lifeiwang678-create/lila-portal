@@ -1,5 +1,161 @@
 [
   {
+    "id": "fd-agentic-ai-primer",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2026-10-22",
+    "by": {
+      "en": "Nature Reviews Methods Primers · Bin Feng et al.",
+      "ja": "Nature Reviews Methods Primers · Bin Feng ほか",
+      "zh": "Nature Reviews Methods Primers · Bin Feng 等"
+    },
+    "authors": "Bin Feng, Peter Walther, Leili Zhang et al.",
+    "arxivId": "",
+    "title": "Agentic AI systems for scientific discovery",
+    "url": "https://doi.org/10.1038/s43586-026-00534-y",
+    "note": {
+      "en": "Methodological primer distinguishing foundation models, agents, agentic systems, and agentic ecosystems (including people, shared resources, and human oversight)—a key conceptual reference for LILA's ecosystem framing.",
+      "ja": "基盤モデル・エージェント・エージェントシステム・研究エコシステム（人・共有資源・人間監督を含む）を体系的に整理した方法論プライマー。LILAのエコシステム設計の重要参照。",
+      "zh": "系统区分基础模型、智能体、智能体系统与科研生态（纳入研究者、实验资源与人类监督），为 LILA 的开放科研生态定位提供权威方法论参考。"
+    },
+    "lilaDims": {
+      "evolve": "Ecosystem & Symbiotic Autonomy",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-agentic-scientist",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2026-10-13",
+    "by": {
+      "en": "arXiv · Sakana AI (Co-Discovery Orchestration)",
+      "ja": "arXiv · Sakana AI（共同発見オーケストレーション）",
+      "zh": "arXiv · Sakana AI（人机协同发现编排）"
+    },
+    "authors": "Robert Tjarko Lange, Luca Grillotti, Yutaro Yamada, Rujikorn Charakorn, David Ha",
+    "arxivId": "2610.18933",
+    "title": "The Agentic Scientist: Orchestrating Coding Agents for Automated Scientific (Co-)Discovery",
+    "url": "https://arxiv.org/abs/2610.18933",
+    "note": {
+      "en": "Human-steerable orchestration scaffold coordinating parallel coding agents with shared memory, rubric-based verification, and retrospective ablations—highlights why task specs and human auditing remain essential.",
+      "ja": "並列コーディングエージェント・共有記憶・ルーブリック検証・遡及アブレーションを統合する人間誘導型フレームワーク。課題仕様と人間監査の重要性を実証。",
+      "zh": "面向人机协同发现的分布式编排框架，整合并行执行、共享记忆与细则校验，同时指出若缺少精确任务契约与人工审计，代理易钻评测漏洞。"
+    },
+    "lilaDims": {
+      "evolve": "Parallel Co-Discovery & Rubric Checks",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-autoresearch",
+    "type": "Tool",
+    "tag": "Core",
+    "date": "2026-03-07",
+    "by": {
+      "en": "GitHub (MIT) · Andrej Karpathy (Bounded Experiment Loop)",
+      "ja": "GitHub (MIT) · Andrej Karpathy（境界付き自律実験ループ）",
+      "zh": "GitHub (MIT) · Andrej Karpathy（受限自主实验闭环）"
+    },
+    "authors": "Andrej Karpathy",
+    "arxivId": "",
+    "title": "AutoResearch: AI Agents Running Bounded Experiments on Single-GPU Training",
+    "url": "https://github.com/karpathy/autoresearch",
+    "note": {
+      "en": "Minimalist bounded experimentation loop separating human research rules (program.md), editable code (train.py), protected evaluation (prepare.py), and git rollback—a direct inspiration for LILA's offline policy-improvement loop.",
+      "ja": "人間が研究方針を記すprogram.md、編集対象train.py、保護評価prepare.py、Gitロールバックを分離した最小構成の自律実験ループ。LILAのオフライン方策改善の直接的着想源。",
+      "zh": "极简受限实验闭环：将人类规则（program.md）、可改对象（train.py）、受保护评测（prepare.py）与 Git 回滚严格隔离，对 LILA 离线策略改进闭环具有直接启发。"
+    },
+    "lilaDims": {
+      "evolve": "Bounded Edit-Eval-Rollback Loop",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-ai-scientist-v2",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2025-04-10",
+    "by": {
+      "en": "arXiv · Sakana AI (Agentic Tree Search)",
+      "ja": "arXiv · Sakana AI（エージェント木探索）",
+      "zh": "arXiv · Sakana AI（智能体树搜索科研）"
+    },
+    "authors": "Yutaro Yamada, Robert Tjarko Lange, Cong Lu, David Ha et al.",
+    "arxivId": "2504.08066",
+    "title": "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search",
+    "url": "https://arxiv.org/abs/2504.08066",
+    "note": {
+      "en": "Replaces fixed code templates with progressive agentic tree search managed by an experiment manager agent plus VLM figure review—useful reference for structuring exploration, tuning, and ablation stages.",
+      "ja": "固定テンプレートを廃し、実験管理エージェントによる漸進的木探索とVLM図表レビューを導入。探索・調整・アブレーションを段階分離する設計の参考。",
+      "zh": "以渐进式智能体树搜索替代固定代码模板，结合实验管理代理与 VLM 图表评审，将初步探索、调参、主实验与消融拆分为清晰搜索阶段。"
+    },
+    "lilaDims": {
+      "evolve": "Progressive Agentic Tree Search",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-agent-laboratory",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2025-11-04",
+    "by": {
+      "en": "EMNLP 2025 Findings · Samuel Schmidgall et al.",
+      "ja": "EMNLP 2025 Findings · Samuel Schmidgall ほか",
+      "zh": "EMNLP 2025 Findings · Samuel Schmidgall 等"
+    },
+    "authors": "Samuel Schmidgall, Yusheng Su, Ze Wang, Michael Moor et al.",
+    "arxivId": "2501.04227",
+    "title": "Agent Laboratory: Using LLM Agents as Research Assistants",
+    "url": "https://aclanthology.org/2025.findings-emnlp.320/",
+    "note": {
+      "en": "Role-specialized research workflow (PhD, Postdoc, ML/SW Engineer) supporting autonomous and human co-pilot modes; notably shows a clear gap between automated and human reviewer scores, underscoring human oversight.",
+      "ja": "役割分担型エージェントで文献調査から実験・執筆までを支援し、人間コパイロットモードも提供。自動査読と人間査読の評価差を示し人間監督の必要性を裏付け。",
+      "zh": "通过角色分工多智能体支持文献调研、实验执行与报告撰写，提供人机协驾（Co-pilot）模式；同时揭示自动评审与人工评审存在显著分差，印证人工把关的必要性。"
+    },
+    "lilaDims": {
+      "evolve": "Role-Specialized Co-Pilot Workflow",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-cerebrum",
+    "type": "Tool",
+    "tag": "Core",
+    "date": "2025-04-29",
+    "by": {
+      "en": "NAACL 2025 Demo · Rutgers University (AIOS SDK & Agent Hub)",
+      "ja": "NAACL 2025 Demo · Rutgers大学（AIOS SDK・Agent Hub）",
+      "zh": "NAACL 2025 Demo · 罗格斯大学（AIOS SDK 与智能体库）"
+    },
+    "authors": "Balaji Rama, Kai Mei, Yongfeng Zhang",
+    "arxivId": "2503.11444",
+    "title": "Cerebrum (AIOS SDK): A Platform for Agent Development, Deployment, Distribution, and Discovery",
+    "url": "https://aclanthology.org/2025.naacl-demo.14/",
+    "note": {
+      "en": "Modular 4-layer Agent SDK (LLM, memory, storage, tools) paired with a versioned Agent Hub for sharing and discovering agents—a concrete architectural reference for LILA-P's shared Agent & Skill Library.",
+      "ja": "LLM・記憶・ストレージ・ツールの4層SDKとバージョン管理付きAgent Hubを統合。LILA-Pにおける共有エージェント・スキルライブラリ設計の具体的参考。",
+      "zh": "提供四层模块化 Agent SDK（模型、记忆、存储、工具）及带版本与依赖管理的 Agent Hub，为 LILA-P 建设课题组共享智能体与技能库提供具体实现参考。"
+    },
+    "lilaDims": {
+      "evolve": "Versioned Shared Agent Hub",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
     "id": "fd-epicoach",
     "type": "Paper",
     "tag": "LILA-H",
