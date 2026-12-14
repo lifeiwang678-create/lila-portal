@@ -150,6 +150,12 @@
           <span class="px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-[11px] font-extrabold" data-i18n="v03Motto">Human × AI · “Think, do it, think &amp; do again.”</span>
         </div>
 
+        <details id="ov-v03-details" class="group rounded-xl border border-slate-200 bg-slate-50/60">
+          <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs font-bold text-slate-700 hover:text-slate-900 select-none">
+            <span data-i18n="ovV03Drawer">▸ View Report Series (I–III) &amp; 4 AI-Era Thinking Modes</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-500" data-i18n="clickExpand">Click to expand</span>
+          </summary>
+          <div class="px-3 pb-3 pt-1 space-y-2.5 border-t border-slate-200/70">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
           <div class="rounded-xl bg-blue-50/60 border border-blue-200 p-2.5 space-y-1">
             <div class="flex items-center justify-between gap-1">
@@ -192,6 +198,8 @@
             <div class="text-slate-600" data-i18n="th4D">Imagine · Discover · Create</div>
           </div>
         </div>
+          </div>
+        </details>
 
         <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 text-[11px]">
           <span class="font-bold text-slate-500" data-i18n="statusLegend">Status Distinction (Blueprint §8):</span>
@@ -767,6 +775,16 @@
       </div>
 
 
+        <!-- Collapsible Technical Reference & Exploration Catalog -->
+        <details id="plat-ref-details" class="group bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-50/80 hover:bg-slate-100/70 transition select-none">
+            <div>
+              <div class="text-xs font-extrabold text-slate-800" data-i18n="platRefDrawerT">▸ Technical Reference &amp; Exploration Catalog (Agent Frameworks · Build Strategy · Non-LLM Models)</div>
+              <div class="text-[11px] text-slate-500 mt-0.5" data-i18n="platRefDrawerS">Optional engineering notes collapsed by default so the main architecture stays clear at a glance.</div>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 shrink-0" data-i18n="platRefBadge">Click to expand · 3 sections</span>
+          </summary>
+          <div class="p-4 space-y-4 border-t border-slate-200 bg-slate-50/30">
         <!-- Agent Engineering & Orchestration Reference (RAG + Agent Loop + 6 Frameworks) -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -815,6 +833,57 @@
           </div>
         </div>
 
+        <!-- LILA-P Capability Growth (FTG) & Acquisition Strategy -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800" data-i18n="ftgTitle">Capability Growth (FTG) &amp; 4-Path Acquisition Strategy</h3>
+              <p class="text-[11px] text-slate-500" data-i18n="ftgSub">How lab components mature from atomic scripts into reusable agents without reinventing mature open ecosystems.</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-[10px] font-bold" data-i18n="ftgBadge">LILA-P Design Principle</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-[11px]">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+              <div class="font-extrabold text-slate-900" data-i18n="ftgLeftT">FTG Progression: Tool → Skill → Agent</div>
+              <div class="grid grid-cols-3 gap-1.5 text-center">
+                <div class="rounded-lg bg-white border border-slate-200 p-2">
+                  <div class="font-extrabold text-slate-900" data-i18n="ftgS1T">1. Tool</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5" data-i18n="ftgS1D">Deterministic script, API, or MCP call</div>
+                </div>
+                <div class="rounded-lg bg-white border border-teal-200 p-2">
+                  <div class="font-extrabold text-teal-900" data-i18n="ftgS2T">2. Skill</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5" data-i18n="ftgS2D">Reusable workflow + schema + verification</div>
+                </div>
+                <div class="rounded-lg bg-white border border-indigo-200 p-2">
+                  <div class="font-extrabold text-indigo-900" data-i18n="ftgS3T">3. Agent</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5" data-i18n="ftgS3D">Policy-gated reasoning over skills &amp; memory</div>
+                </div>
+              </div>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+              <div class="font-extrabold text-slate-900" data-i18n="ftgRightT">4-Path Build Strategy: Adopt · Integrate · Adapt · Create</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                <div class="rounded-lg bg-white border border-slate-200 p-2">
+                  <div class="font-extrabold text-slate-800">Adopt</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5" data-i18n="acq1D">Reuse mature open FMs &amp; DBs directly</div>
+                </div>
+                <div class="rounded-lg bg-white border border-blue-200 p-2">
+                  <div class="font-extrabold text-blue-900">Integrate</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5" data-i18n="acq2D">Connect MCP tools, sandboxes &amp; SDKs</div>
+                </div>
+                <div class="rounded-lg bg-white border border-teal-200 p-2">
+                  <div class="font-extrabold text-teal-900">Adapt</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5" data-i18n="acq3D">Wrap with CI, privacy &amp; Policy Gate</div>
+                </div>
+                <div class="rounded-lg bg-white border border-amber-200 p-2">
+                  <div class="font-extrabold text-amber-900">Create</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5" data-i18n="acq4D">Build original LILA imperfection &amp; replay modules</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- V0.3 Foundation Models & Other FMs Exploration (Report I Tables 2-3) -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -843,6 +912,8 @@
             </div>
           </div>
         </div>
+          </div>
+        </details>
       </div>
       <div id="build-panel-pilots" class="hidden space-y-4">
       <!-- Top Header -->
@@ -901,6 +972,16 @@
         </div>
       </div>
 
+      <!-- Collapsible Draft 9-Month Build Plan -->
+      <details id="pilot-rm-details" class="group bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-50/80 hover:bg-slate-100/70 transition select-none">
+          <div>
+            <div class="text-xs font-extrabold text-slate-800" data-i18n="pilotRmDrawerT">▸ Draft 9-Month Build Schedule (Optional Reference · Timeline TBD)</div>
+            <div class="text-[11px] text-slate-500 mt-0.5" data-i18n="pilotRmDrawerS">Step-by-step milestone draft for S2 Lab &amp; S1 Home pilots once ethics review is approved.</div>
+          </div>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 shrink-0" data-i18n="clickExpand">Click to expand</span>
+        </summary>
+        <div class="p-3 border-t border-slate-200 bg-slate-50/30">
       <!-- 5-Step Plain-Language Build Roadmap -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -937,6 +1018,8 @@
         </div>
         <div id="rm-detail" class="mt-3 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2 text-xs text-slate-700"></div>
       </div>
+        </div>
+      </details>
     </div>
     </section>
     
@@ -1109,7 +1192,7 @@
               <p class="text-xs text-slate-600 mt-1" data-i18n="ag3d">Fetches new wearable-LLM, longitudinal &amp; EEG papers weekly, summarizes LILA fit, and updates the Feed.</p>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px]">
-              <span class="text-slate-500" data-i18n="ag3s">20 items indexed in Feed</span>
+              <span class="text-slate-500" data-i18n="ag3s">28 items indexed in Feed</span>
               <div class="flex items-center gap-1.5">
                 <a href="https://github.com/lifeiwang678-create/lila-portal/pulls" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">PRs ↗</a>
                 <a href="https://github.com/lifeiwang678-create/lila-portal/actions/workflows/paper-scout.yml" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Actions ↗</a>
@@ -1358,13 +1441,13 @@
   <script>
     const I18N = {
       en: {
-        draftBadge: "V0.3 Draft", v03EcoTitle: "LILA V0.3 Research Ecosystem & Report Series", v03EcoSub: "Open, evolving Human × AI ecosystem linking LILA evolution, Research evolution, and Researcher development.", v03Motto: "Human × AI · \"Think, do it, think & do again.\"", rep1T: "Report I · Vision & Principles", rep1D: "Mindset · Why — Motivation, 4 AI-era thinking modes, I/P/R ecosystem & researcher development.", rep2T: "Report II · Framework & Design", rep2D: "Framework · What / How — LILA-I/P/R interfaces, D1–D7 dimensions, agents, sharing & management.", rep3T: "Report III · Initial R&D Guidelines", rep3D: "Action · What now — 1–2 month parallel trials, personal/team agents & stage review criteria.", stPlan: "Planned", th1T: "Computing Thinking", th1D: "Observe · Abstract · Model · Test", th2T: "LLM Thinking", th2D: "Understand · Reason · Inspire", th3T: "Agentic Thinking", th3D: "Organize · Act · Collaborate", th4T: "Creative Thinking", th4D: "Imagine · Discover · Create", statusLegend: "Status Distinction (Blueprint §8):", stConc: "Conceptual (V0.3 Draft)", stProto: "Prototype (LILA-H F1 on WESAD/HHAR)", stLive: "Live (Portal & GitHub Ops Scripts)", iprTitle: "V0.3 Structural Components (Parallel R&D · Mutual Enhancement)", iprFlow: "Bottom-Up Cycle: Discover → Evaluate & enhance → Share & reuse", stPartial: "Active Base", stConcShort: "Conceptual / Evolving", stProtoShort: "7 Domains · F1 Active", iprID: "Physical & digital resources: 24 GB GPU desktop server, 12 TB NAS, wearable/radar/EEG devices, access & security.", iprPD: "Shared LLMs, Other FMs, agents, tools/MCP, skills, memory, workflows & evaluation—open to local and external services.", iprRD: "Umbrella for independent projects (Sleep, Health, Emotion, Activity, Cognition, Brain/EEG, Robot); research proceeds without waiting for platform readiness.", fmTitle: "Foundation Models Beyond LLMs (Report I · Candidate Exploration)", fmSub: "Starting points for lab exploration—not a ranking or claim of verified suitability on our sensor data.", fmBadge: "Exploratory Catalog", fm1T: "LLM Families", fm2T: "Time-Series FMs", fm3T: "Physiological & Wearable FMs", fm4T: "Vision & Audio FMs", rolesTitle: "LILA-R Research Domains & Roles:", role1: "User", role2: "Contributor", role3: "Co-developer", role4: "Co-explorer", rolesNote: "Well-documented limitations or failed experiments are valid contributions, not only working modules.", agP1t: "Workflow vs. Agent Loop", agP1d: "Use plain rules for fixed checks (CI & Policy Gate); use dynamic Agent Loop only when steps depend on context.", agP2t: "Start Single-Agent (F1)", agP2d: "Begin with 1 scoped agent + tools + test cases on S1/DREAMT before adding multi-agent orchestration.", agP3t: "Measure on Lab Benchmarks", agP3d: "Evaluate task completion, latency/question burden, and reliability (retries, abstentions & human handoffs).",  mxWork: "Work / Resource", mxBranch: "Branch", mxEvolve: "What Evolves", mxLayer: "Layer", mxImp: "Imperfect (I)?", mxRel: "LILA Relevance", asAll: "All Assets", asData: "Datasets", asHw: "Hardware", asCode: "Code / Infra", loadDigestBtn: "Load GitHub Digest", copyWechatBtn: "Copy WeChat Summary", orchTitle: "Agent Engineering & Orchestration Reference", orchSub: "RAG provides grounded knowledge; the Agent loop executes under Policy Gate, Memory & MCP tools.", exportBibBtn: "📥 Export All (.bib)",
+        draftBadge: "V0.3 Draft", v03EcoTitle: "LILA V0.3 Research Ecosystem & Report Series", v03EcoSub: "Open, evolving Human × AI ecosystem linking LILA evolution, Research evolution, and Researcher development.", v03Motto: "Human × AI · \"Think, do it, think & do again.\"", rep1T: "Report I · Vision & Principles", rep1D: "Mindset · Why — Motivation, 4 AI-era thinking modes, I/P/R ecosystem & researcher development.", rep2T: "Report II · Framework & Design", rep2D: "Framework · What / How — LILA-I/P/R interfaces, D1–D7 dimensions, agents, sharing & management.", rep3T: "Report III · Initial R&D Guidelines", rep3D: "Action · What now — 1–2 month parallel trials, personal/team agents & stage review criteria.", stPlan: "Planned", th1T: "Computing Thinking", th1D: "Observe · Abstract · Model · Test", th2T: "LLM Thinking", th2D: "Understand · Reason · Inspire", th3T: "Agentic Thinking", th3D: "Organize · Act · Collaborate", th4T: "Creative Thinking", th4D: "Imagine · Discover · Create", statusLegend: "Status Distinction (Blueprint §8):", stConc: "Conceptual (V0.3 Draft)", stProto: "Prototype (LILA-H F1 on WESAD/HHAR)", stLive: "Live (Portal & GitHub Ops Scripts)", iprTitle: "Three Core Pillars: Infrastructure, Platform & Research (LILA-I / P / R)", iprFlow: "Bottom-Up Cycle: Discover → Evaluate & enhance → Share & reuse", stPartial: "Active Base", stConcShort: "Conceptual / Evolving", stProtoShort: "7 Domains · F1 Active", iprID: "Physical & digital resources: 24 GB GPU desktop server, 12 TB NAS, wearable/radar/EEG devices, access & security.", iprPD: "Shared LLMs, Other FMs, agents, tools/MCP, skills, memory, workflows & evaluation—open to local and external services.", iprRD: "Umbrella for independent projects (Sleep, Health, Emotion, Activity, Cognition, Brain/EEG, Robot); research proceeds without waiting for platform readiness.", fmTitle: "Non-LLM Foundation Model Candidates (Other FMs)", fmSub: "Starting points for lab exploration—not a ranking or claim of verified suitability on our sensor data.", fmBadge: "Exploratory Catalog", ovV03Drawer: "▸ View Report Series (I–III) & 4 AI-Era Thinking Modes", clickExpand: "Click to expand", platRefDrawerT: "▸ Technical Reference & Exploration Catalog (Agent Frameworks · Build Strategy · Non-LLM Models)", platRefDrawerS: "Optional engineering notes collapsed by default so the main architecture stays clear at a glance.", platRefBadge: "Click to expand · 3 sections", pilotRmDrawerT: "▸ Draft 9-Month Build Schedule (Optional Reference · Timeline TBD)", pilotRmDrawerS: "Step-by-step milestone draft for S2 Lab & S1 Home pilots once ethics review is approved.",  ftgTitle: "From Tools to Agents & 4-Path Build Strategy (FTG)", ftgSub: "How lab components mature from atomic scripts into reusable agents without reinventing mature open ecosystems.", ftgBadge: "LILA-P Design Principle", ftgLeftT: "FTG Progression: Tool → Skill → Agent", ftgS1T: "1. Tool", ftgS1D: "Deterministic script, API, or MCP call", ftgS2T: "2. Skill", ftgS2D: "Reusable workflow + schema + verification", ftgS3T: "3. Agent", ftgS3D: "Policy-gated reasoning over skills & memory", ftgRightT: "4-Path Build Strategy: Adopt · Integrate · Adapt · Create", acq1D: "Reuse mature open FMs & DBs directly", acq2D: "Connect MCP tools, sandboxes & SDKs", acq3D: "Wrap with CI, privacy & Policy Gate", acq4D: "Build original LILA imperfection & replay modules",  fm1T: "LLM Families", fm2T: "Time-Series FMs", fm3T: "Physiological & Wearable FMs", fm4T: "Vision & Audio FMs", rolesTitle: "LILA-R Research Domains & Roles:", role1: "User", role2: "Contributor", role3: "Co-developer", role4: "Co-explorer", rolesNote: "Well-documented limitations or failed experiments are valid contributions, not only working modules.", agP1t: "Workflow vs. Agent Loop", agP1d: "Use plain rules for fixed checks (CI & Policy Gate); use dynamic Agent Loop only when steps depend on context.", agP2t: "Start Single-Agent (F1)", agP2d: "Begin with 1 scoped agent + tools + test cases on S1/DREAMT before adding multi-agent orchestration.", agP3t: "Measure on Lab Benchmarks", agP3d: "Evaluate task completion, latency/question burden, and reliability (retries, abstentions & human handoffs).",  mxWork: "Work / Resource", mxBranch: "Branch", mxEvolve: "What Evolves", mxLayer: "Layer", mxImp: "Imperfect (I)?", mxRel: "LILA Relevance", asAll: "All Assets", asData: "Datasets", asHw: "Hardware", asCode: "Code / Infra", loadDigestBtn: "Load GitHub Digest", copyWechatBtn: "Copy WeChat Summary", orchTitle: "Agent Engineering & Orchestration Reference", orchSub: "RAG provides grounded knowledge; the Agent loop executes under Policy Gate, Memory & MCP tools.", exportBibBtn: "📥 Export All (.bib)",
         tabOverview: "1. Overview", labKicker: "Hosei University · Research Concept & Core Platform Proposal", qjSam: "Try Sam's Night Demo →", qjVids: "Watch 4 Videos →", qjPapers: "Latest Papers & Feed →", prinTitle: "Core Design Principles:", footLab: "Hosei University Lab Discussion Draft", backTop: "Back to Top ↑", tabHow: "2. How It Works", tabBuild: "3. Platform & Pilots", subOvLoop: "Interactive Concept & Loop", subOvFigs: "5 Reference Figures (Tour)", subHowSam: "Sam's Night (Demo)", subHowVids: "4 Explainer Videos", subBuildPlat: "Software & Hardware", subBuildPilots: "Pilots & 9-Month Plan",
         tabExample: "2. Sam's Night",
         tabPlatform: "3. Platform & Hardware",
         tabPilots: "4. Pilots & Roadmap",
         tabVideos: "5. Videos (4)",
-        tabFigures: "6. Figures (5)", tabProgress: "4. Team & Papers", subProj: "Project Progress", subFeed: "Papers & News Feed", subPubs: "📚 Our Publications (22)", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "🎛️ Interactive Uncertainty & Policy Gate Simulator (L · I → LA)", simSub: "Drag sliders or click a preset to see how missingness (m_t), signal quality (r_t), and urgency drive Infer / Ask / Abstain / Escalate.", simP1: "Clean Night", simP2: "Watch Removed", simP3: "Noisy + Sparse", simP4: "High Risk", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "🤖 Portal Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Fetches new wearable-LLM, longitudinal & EEG papers weekly, summarizes LILA fit, and updates the Feed.", ag3s: "20 items indexed in Feed", viewFeedBtn: "Open Papers Feed →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "Team Research & Progress Board (by LILA-X Branch)", progSub: "Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All Branches", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
+        tabFigures: "6. Figures (5)", tabProgress: "4. Team & Papers", subProj: "Project Progress", subFeed: "Papers & News Feed", subPubs: "📚 Our Publications (22)", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "🎛️ Interactive Uncertainty & Policy Gate Simulator (L · I → LA)", simSub: "Drag sliders or click a preset to see how missingness (m_t), signal quality (r_t), and urgency drive Infer / Ask / Abstain / Escalate.", simP1: "Clean Night", simP2: "Watch Removed", simP3: "Noisy + Sparse", simP4: "High Risk", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "🤖 Portal Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Fetches new wearable-LLM, longitudinal & EEG papers weekly, summarizes LILA fit, and updates the Feed.", ag3s: "28 items indexed in Feed", viewFeedBtn: "Open Papers Feed →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "Team Research & Progress Board (by LILA-X Branch)", progSub: "Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All Branches", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
         rqLabel: "v1 RQ:",
         rqLeft: "CI-Gated Agent + Personal Model",
         rqMid: "Passive / Ungated",
@@ -1409,13 +1492,13 @@
         ft0: "1. Concept & Vision", ft1: "2. L–I–LA Relations", ft2: "3. Operational Loop", ft3: "4. Core Platform", ft4: "5. Research Domains", viewOriginal: "View Full Image", pillQuiet: "✓ Quiet Hours OK", pillBudget: "✓ Budget 4/5", btnOff: "⌚ I took the watch off (itchy)", btnBad: "😴 I slept badly", valid30: "Valid 30 days", pathAll: "All", modalClose: "✕ Close", guideBtn: "? Guide", guideModalTitle: "📖 LILA Research Portal — Quick Guide", teamBtn: "Team Share", teamModalTitle: "Team Sharing & Collaborative Editing", teamViewTitle: "1. Share with Lab Members (Read & Discuss)", teamViewDesc: "Anyone in the lab can open the live GitHub Pages link without logging in (including all figures & 4 videos).", copyUrl: "Copy Link", teamEditTitle: "2. Collaborative Editing & Feedback", teamEditDesc: "Add Walid & team members as Collaborators on the GitHub repository to co-edit figures, videos, or text, or submit feedback via GitHub Issues.", openRepo: "Open GitHub Repo →", openIssue: "Leave Feedback (Issue) →", v1t: "1/4 · What is LILA? (1:25)", v2t: "2/4 · Using LILA Core, step by step (1:50)", v3t: "3/4 · How LILA Core works (1:23)", v4t: "4/4 · How LILA improves itself (1:41)", v1d: "Introduces L, I, LA and walks through Sam's 6-week sleep example.", v2d: "Follows Yuki from creating a study pack to live alerts, analyst Q&A, and v2 release.", v3d: "Explains the 5-layer stack, hardware setup, MCP + Policy Engine, L0–L3, and NAS tiers.", v4d: "Shows the Inner/Outer improvement loops, 4 adaptation levels, and 5 safety guardrails."
       },
       ja: {
-        draftBadge: "V0.3 ドラフト", v03EcoTitle: "LILA V0.3 研究エコシステム & 3部作レポート体系", v03EcoSub: "LILAの進化・研究の進化・研究者の成長をつなぐ、オープンで拡張可能な Human × AI 研究エコシステム。", v03Motto: "Human × AI · 「Think, do it, think & do again.」", rep1T: "Report I · ビジョンと原則", rep1D: "Mindset・Why — 背景、AI時代の4つの思考法、I/P/Rエコシステム、研究者育成。", rep2T: "Report II · フレームワーク設計", rep2D: "Framework・What/How — LILA-I/P/R連携、D1–D7設計軸、Agent共有と管理。", rep3T: "Report III · 初期研究開発ガイド", rep3D: "Action・What now — 1〜2か月の並行試行、個人/チームAgentと段階レビュー。", stPlan: "策定予定", th1T: "Computing Thinking", th1D: "観察・抽象化・モデル化・検証", th2T: "LLM Thinking", th2D: "理解・推論・着想", th3T: "Agentic Thinking", th3D: "組織化・行動・協働", th4T: "Creative Thinking", th4D: "想像・発見・創造", statusLegend: "実装ステータス区分（Blueprint §8）：", stConc: "構想段階（V0.3 ドラフト）", stProto: "プロトタイプ（LILA-H F1 / WESAD・HHAR）", stLive: "稼働中（ポータル・GitHub自動化）", iprTitle: "V0.3 3大構造コンポーネント（並行開発・相互強化）", iprFlow: "ボトムアップ循環：発見 → 評価・改善 → 共有・再利用", stPartial: "基盤稼働中", stConcShort: "構想・段階整備", stProtoShort: "7領域・F1検証中", iprID: "物理・デジタル資源：24GB GPUサーバー、12TB NAS、ウェアラブル/レーダー/EEG機器、アクセスと安全管理。", iprPD: "共有LLM・その他基盤モデル(FM)・Agent・MCPツール・記憶・評価環境（ローカルおよび外部サービス併用）。", iprRD: "独立研究プロジェクト群（睡眠・健康・感情・行動・認知・脳波・ロボット）の総称。プラットフォーム完成を待たずに推進。", fmTitle: "LLM以外の基盤モデル探索候補（Report I 表2–3）", fmSub: "研究室での検証出発点であり、順位付けや当研究室データでの適合保証ではありません。", fmBadge: "探索カタログ", fm1T: "LLMファミリー", fm2T: "時系列FM", fm3T: "生体・ウェアラブルFM", fm4T: "視覚・音声FM", rolesTitle: "LILA-R 研究領域とメンバーの役割：", role1: "利用者 (User)", role2: "貢献者 (Contributor)", role3: "共同開発者 (Co-developer)", role4: "共同探索者 (Co-explorer)", rolesNote: "動作モジュールだけでなく、限界の発見や記録された失敗実験も重要な貢献とみなします。", agP1t: "固定フロー vs. Agentループ", agP1d: "定型判定（CI・Policy Gate）は明示ルールで処理し、文脈依存の判断のみ動的Agentループを用います。", agP2t: "単一Agentから構築 (F1)", agP2d: "最初から多Agentにせず、S1/DREAMT上で1つのAgent＋ツール＋テストケースから始めます。", agP3t: "独自ベンチマークで評価", agP3d: "タスク達成率・コスト/質問負担・信頼性（再試行・保留・人手引継ぎ）を研究室データで計測します。",  mxWork: "文献・リソース", mxBranch: "分野", mxEvolve: "進化対象", mxLayer: "階層", mxImp: "不完全データ対応", mxRel: "LILAとの関連", asAll: "すべて", asData: "データセット", asHw: "ハードウェア", asCode: "コード・基盤", loadDigestBtn: "GitHub週報を読込", copyWechatBtn: "チャット要約コピー", orchTitle: "Agent 工学・オーケストレーション設計参照", orchSub: "RAGが知識を支え、AgentループがPolicy Gate・記憶・MCPツールのもとで実行します。", exportBibBtn: "📥 全論文 .bib 出力",
+        draftBadge: "V0.3 ドラフト", v03EcoTitle: "LILA V0.3 研究エコシステム & 3部作レポート体系", v03EcoSub: "LILAの進化・研究の進化・研究者の成長をつなぐ、オープンで拡張可能な Human × AI 研究エコシステム。", v03Motto: "Human × AI · 「Think, do it, think & do again.」", rep1T: "Report I · ビジョンと原則", rep1D: "Mindset・Why — 背景、AI時代の4つの思考法、I/P/Rエコシステム、研究者育成。", rep2T: "Report II · フレームワーク設計", rep2D: "Framework・What/How — LILA-I/P/R連携、D1–D7設計軸、Agent共有と管理。", rep3T: "Report III · 初期研究開発ガイド", rep3D: "Action・What now — 1〜2か月の並行試行、個人/チームAgentと段階レビュー。", stPlan: "策定予定", th1T: "Computing Thinking", th1D: "観察・抽象化・モデル化・検証", th2T: "LLM Thinking", th2D: "理解・推論・着想", th3T: "Agentic Thinking", th3D: "組織化・行動・協働", th4T: "Creative Thinking", th4D: "想像・発見・創造", statusLegend: "実装ステータス区分（Blueprint §8）：", stConc: "構想段階（V0.3 ドラフト）", stProto: "プロトタイプ（LILA-H F1 / WESAD・HHAR）", stLive: "稼働中（ポータル・GitHub自動化）", iprTitle: "V0.3 3大構造コンポーネント（並行開発・相互強化）", iprFlow: "ボトムアップ循環：発見 → 評価・改善 → 共有・再利用", stPartial: "基盤稼働中", stConcShort: "構想・段階整備", stProtoShort: "7領域・F1検証中", iprID: "物理・デジタル資源：24GB GPUサーバー、12TB NAS、ウェアラブル/レーダー/EEG機器、アクセスと安全管理。", iprPD: "共有LLM・その他基盤モデル(FM)・Agent・MCPツール・記憶・評価環境（ローカルおよび外部サービス併用）。", iprRD: "独立研究プロジェクト群（睡眠・健康・感情・行動・認知・脳波・ロボット）の総称。プラットフォーム完成を待たずに推進。", fmTitle: "LLM以外の基盤モデル探索候補（Report I 表2–3）", fmSub: "研究室での検証出発点であり、順位付けや当研究室データでの適合保証ではありません。", fmBadge: "探索カタログ", ovV03Drawer: "▸ 3部作レポート（I–III）と 4つの思考モードを見る", clickExpand: "クリックして展開", platRefDrawerT: "▸ 技術リファレンス・探索カタログ（エージェント基盤・構築戦略・非LLMモデル）", platRefDrawerS: "主架構を見やすく保つため、補足的な技術資料は初期状態で折りたたんでいます。", platRefBadge: "クリックして展開 · 3項目", pilotRmDrawerT: "▸ 9か月構築スケジュール草案（参考・時期未定）", pilotRmDrawerS: "倫理審査承認後に進める S2（研究室）および S1（自宅）パイロットの段階案。",  ftgTitle: "ツールからエージェントへの発展と 4経路の構築戦略（FTG）", ftgSub: "成熟したオープン資産を再発明せず、単発スクリプトから再利用可能なエージェントへ段階的に発展させる設計方針。", ftgBadge: "LILA-P 設計原則", ftgLeftT: "FTG 発展段階：Tool → Skill → Agent", ftgS1T: "1. Tool", ftgS1D: "決定論的スクリプト・API・MCP 呼び出し", ftgS2T: "2. Skill", ftgS2D: "再利用ワークフロー・スキーマ・検証付き", ftgS3T: "3. Agent", ftgS3D: "スキルと記憶を扱うポリシーゲート推論", ftgRightT: "4経路の構築戦略：Adopt · Integrate · Adapt · Create", acq1D: "成熟した公開FM・DBを直接採用", acq2D: "MCPツール・サンドボックス・SDKを統合", acq3D: "CI・プライバシー・ポリシーゲートで適合", acq4D: "LILA固有の不完全性対処・再現層を開発",  fm1T: "LLMファミリー", fm2T: "時系列FM", fm3T: "生体・ウェアラブルFM", fm4T: "視覚・音声FM", rolesTitle: "LILA-R 研究領域とメンバーの役割：", role1: "利用者 (User)", role2: "貢献者 (Contributor)", role3: "共同開発者 (Co-developer)", role4: "共同探索者 (Co-explorer)", rolesNote: "動作モジュールだけでなく、限界の発見や記録された失敗実験も重要な貢献とみなします。", agP1t: "固定フロー vs. Agentループ", agP1d: "定型判定（CI・Policy Gate）は明示ルールで処理し、文脈依存の判断のみ動的Agentループを用います。", agP2t: "単一Agentから構築 (F1)", agP2d: "最初から多Agentにせず、S1/DREAMT上で1つのAgent＋ツール＋テストケースから始めます。", agP3t: "独自ベンチマークで評価", agP3d: "タスク達成率・コスト/質問負担・信頼性（再試行・保留・人手引継ぎ）を研究室データで計測します。",  mxWork: "文献・リソース", mxBranch: "分野", mxEvolve: "進化対象", mxLayer: "階層", mxImp: "不完全データ対応", mxRel: "LILAとの関連", asAll: "すべて", asData: "データセット", asHw: "ハードウェア", asCode: "コード・基盤", loadDigestBtn: "GitHub週報を読込", copyWechatBtn: "チャット要約コピー", orchTitle: "Agent 工学・オーケストレーション設計参照", orchSub: "RAGが知識を支え、AgentループがPolicy Gate・記憶・MCPツールのもとで実行します。", exportBibBtn: "📥 全論文 .bib 出力",
         tabOverview: "1. 全体像", labKicker: "法政大学 研究構想＆コア基盤ドラフト", qjSam: "Samの事例デモへ →", qjVids: "解説動画(4本)を見る →", qjPapers: "最新論文・ニュース →", prinTitle: "設計原則 (Draft 4):", footLab: "法政大学 研究室ディスカッション用ドラフト", backTop: "トップへ戻る ↑", tabHow: "2. 仕組み・動画", tabBuild: "3. 基盤・実証", subOvLoop: "概念とループ図", subOvFigs: "解説図版 (5枚)", subHowSam: "具体例 (Sam)", subHowVids: "解説動画 (4本)", subBuildPlat: "基盤・ハード構成", subBuildPilots: "実証と9ヶ月計画",
         tabExample: "2. 具体例 (Sam)",
         tabPlatform: "3. 基盤・ハード図",
         tabPilots: "4. 実証・計画",
         tabVideos: "5. 動画 (4本)",
-        tabFigures: "6. 図版集 (5枚)", tabProgress: "4. 進捗・論文", subProj: "研究進捗", subFeed: "最新論文・ニュース", subPubs: "📚 発表論文 (22)", subAssets: "📦 研究室資産", ghIssueBtn: "📝 GitHub 週報提出 ↗", fvCards: "カード", fvMatrix: "📊 LILA 比較表", expMat: "比較表コピー (.md)", fStar: "⭐ 必読リスト", simTitle: "🎛️ 不確実性・ポリシーゲート体験シミュレータ (L · I → LA)", simSub: "スライダーを動かして、データ完全性・信号品質・緊急度が 推論 / 質問 / 保留 / エスカレーション をどう切り替えるか試せます。", simP1: "良好な夜間", simP2: "時計外し", simP3: "高ノイズ・欠損", simP4: "高リスク警告", simComp: "データ完全性", simQual: "信号品質", simUrg: "緊急度", subAgents: "🤖 ポータルAgents", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "arXiv等からウェアラブルLLM・縦断・脳波論文を自動取得し、フィードを更新します。", ag3s: "20本の論文・ツール情報を登録済み", viewFeedBtn: "論文フィードへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
+        tabFigures: "6. 図版集 (5枚)", tabProgress: "4. 進捗・論文", subProj: "研究進捗", subFeed: "最新論文・ニュース", subPubs: "📚 発表論文 (22)", subAssets: "📦 研究室資産", ghIssueBtn: "📝 GitHub 週報提出 ↗", fvCards: "カード", fvMatrix: "📊 LILA 比較表", expMat: "比較表コピー (.md)", fStar: "⭐ 必読リスト", simTitle: "🎛️ 不確実性・ポリシーゲート体験シミュレータ (L · I → LA)", simSub: "スライダーを動かして、データ完全性・信号品質・緊急度が 推論 / 質問 / 保留 / エスカレーション をどう切り替えるか試せます。", simP1: "良好な夜間", simP2: "時計外し", simP3: "高ノイズ・欠損", simP4: "高リスク警告", simComp: "データ完全性", simQual: "信号品質", simUrg: "緊急度", subAgents: "🤖 ポータルAgents", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "arXiv等からウェアラブルLLM・縦断・脳波論文を自動取得し、フィードを更新します。", ag3s: "28本の論文・ツール情報を登録済み", viewFeedBtn: "論文フィードへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
         rqLabel: "v1 問い:",
         rqLeft: "CIゲートAgent + 個人モデル",
         rqMid: "受動 / ゲートなし",
@@ -1460,13 +1543,13 @@
         ft0: "1. 概念とビジョン", ft1: "2. 三者の相互関係", ft2: "3. 運用と適応", ft3: "4. コア基盤", ft4: "5. 研究領域", viewOriginal: "原寸で見る", pillQuiet: "✓ 夜間ルールOK", pillBudget: "✓ 予算 4/5", btnOff: "⌚ 時計を外した（痒くて）", btnBad: "😴 よく眠れなかった", valid30: "30日間有効", pathAll: "すべて", modalClose: "✕ 閉じる", guideBtn: "? 使い方", guideModalTitle: "📖 LILA Research Portal — クイックガイド", teamBtn: "チーム共有", teamModalTitle: "チーム共有・共同編集の方法", teamViewTitle: "1. 研究室メンバーへの共有（閲覧・議論）", teamViewDesc: "GitHub PagesのURLを共有すれば、ログイン不要で図版と4本の動画をそのまま閲覧できます。", copyUrl: "URLをコピー", teamEditTitle: "2. 共同編集とフィードバック", teamEditDesc: "GitHubリポジトリにWalidやメンバーをCollaboratorとして招待すると直接編集でき、Issueで意見も残せます。", openRepo: "GitHubリポジトリを開く →", openIssue: "フィードバックを書く →", v1t: "1/4 · LILAとは？ (1:25)", v2t: "2/4 · LILA Coreの使い方 (1:50)", v3t: "3/4 · LILA Coreの仕組み (1:23)", v4t: "4/4 · 自己改善ループ (1:41)", v1d: "L・I・LAの3要素とSamの6週間睡眠の例をわかりやすく紹介します。", v2d: "研究パック作成からライブ警告、分析Q&A、v2公開までの流れを解説します。", v3d: "5層構造、機器構成、MCPとポリシーエンジン、L0–L3、NAS階層を説明します。", v4d: "内側/外側の改善ループ、4段階の適応、5つの安全ガードレールを紹介します。"
       },
       zh: {
-        draftBadge: "V0.3 草稿", v03EcoTitle: "LILA V0.3 科研生态系统与三份报告体系", v03EcoSub: "开放演化的 Human × AI 科研生态系统，贯通 LILA 能力演化、研究范式演化与研究者成长。", v03Motto: "Human × AI · “Think, do it, think & do again.”", rep1T: "Report I · 愿景、概念与原则", rep1D: "思维与动机（Why）——研究背景、AI 时代四种互补思维、I/P/R 生态与研究者成长。", rep2T: "Report II · 框架与设计考量", rep2D: "架构与方法（What/How）——LILA-I/P/R 接口、D1–D7 设计维度、智能体共享与管理。", rep3T: "Report III · 初期研发指南", rep3D: "近期行动（What now）——未来 1–2 个月并行试水、个人/团队智能体与阶段复盘。", stPlan: "规划中", th1T: "计算思维 (Computing)", th1D: "观察 · 抽象 · 建模 · 验证", th2T: "大模型思维 (LLM)", th2D: "理解 · 推理 · 启发", th3T: "智能体思维 (Agentic)", th3D: "组织 · 行动 · 协同", th4T: "创造性思维 (Creative)", th4D: "想象 · 发现 · 创造", statusLegend: "状态区分（Blueprint §8）：", stConc: "概念规划（V0.3 草稿）", stProto: "实验原型（LILA-H F1 · WESAD/HHAR）", stLive: "已上线（门户与 GitHub 运维脚本）", iprTitle: "V0.3 三大结构组件（并行研发 · 相互增强）", iprFlow: "自下而上贡献闭环：发现能力 → 评估增强 → 共享复用", stPartial: "基础设施就绪", stConcShort: "规划与演进中", stProtoShort: "7 个课题方向 · F1 进行中", iprID: "物理与数字资源：24GB 显存服务器、12TB NAS、穿戴/雷达/EEG 设备、权限安全与运行环境。", iprPD: "共享大模型、其他基础模型（FM）、智能体、MCP 工具、技能、记忆与评测体系（兼容本地与外部服务）。", iprRD: "各独立科研项目的总称（睡眠、健康、情感、行为、认知、脑波、机器人）；各课题独立推进，无需等待平台完工。", fmTitle: "多类基础模型探索清单（Report I 表 2–3）", fmSub: "作为实验室探索起点，并非排名，也不代表已在本组传感数据上验证适用性。", fmBadge: "候选探索目录", fm1T: "大语言模型 (LLMs)", fm2T: "时序基础模型", fm3T: "生理与穿戴基础模型", fm4T: "视觉与音频基础模型", rolesTitle: "LILA-R 课题方向与研究者角色：", role1: "使用者 (User)", role2: "贡献者 (Contributor)", role3: "共建者 (Co-developer)", role4: "共探者 (Co-explorer)", rolesNote: "不仅可运行模块是成果，发现系统局限或记录详实的失败实验同样是有价值的贡献。", agP1t: "固定工作流 vs. 动态 Agent", agP1d: "已知固定步骤（CI 计算、Policy Gate）走确定性代码；仅在步骤随上下文变化时启用动态 Agent Loop。", agP2t: "从单 Agent 起步（F1）", agP2d: "先围绕 S1/DREAMT 跑通“1 个职责明确的 Agent + 工具 + 测试用例”，再按需扩展多角色编排。", agP3t: "用自有评测集衡量成效", agP3d: "同时记录任务完成率、耗时/追问成本与可靠性（含重试、弃权与人工介入率）。",  mxWork: "文献 / 资源", mxBranch: "所属分支", mxEvolve: "进化对象", mxLayer: "作用层级", mxImp: "处理不完美数据(I)?", mxRel: "与 LILA 关联", asAll: "全部资产", asData: "数据集", asHw: "硬件设备", asCode: "代码与平台", loadDigestBtn: "加载仓库最新周报", copyWechatBtn: "复制微信摘要", orchTitle: "Agent 工程与编排架构参考", orchSub: "RAG 负责提供可信知识，Agent 循环在 Policy Gate、个人记忆与 MCP 工具约束下执行。", exportBibBtn: "📥 导出全部 (.bib)", orchTitle: "Agent 工程与编排架构参考", orchSub: "RAG 负责提供可信知识，Agent 循环在 Policy Gate、个人记忆与 MCP 工具约束下执行。", exportBibBtn: "📥 全論文 .bib 出力",
+        draftBadge: "V0.3 草稿", v03EcoTitle: "LILA V0.3 科研生态系统与三份报告体系", v03EcoSub: "开放演化的 Human × AI 科研生态系统，贯通 LILA 能力演化、研究范式演化与研究者成长。", v03Motto: "Human × AI · “Think, do it, think & do again.”", rep1T: "Report I · 愿景、概念与原则", rep1D: "思维与动机（Why）——研究背景、AI 时代四种互补思维、I/P/R 生态与研究者成长。", rep2T: "Report II · 框架与设计考量", rep2D: "架构与方法（What/How）——LILA-I/P/R 接口、D1–D7 设计维度、智能体共享与管理。", rep3T: "Report III · 初期研发指南", rep3D: "近期行动（What now）——未来 1–2 个月并行试水、个人/团队智能体与阶段复盘。", stPlan: "规划中", th1T: "计算思维 (Computing)", th1D: "观察 · 抽象 · 建模 · 验证", th2T: "大模型思维 (LLM)", th2D: "理解 · 推理 · 启发", th3T: "智能体思维 (Agentic)", th3D: "组织 · 行动 · 协同", th4T: "创造性思维 (Creative)", th4D: "想象 · 发现 · 创造", statusLegend: "状态区分（Blueprint §8）：", stConc: "概念规划（V0.3 草稿）", stProto: "实验原型（LILA-H F1 · WESAD/HHAR）", stLive: "已上线（门户与 GitHub 运维脚本）", iprTitle: "V0.3 三大结构组件（并行研发 · 相互增强）", iprFlow: "自下而上贡献闭环：发现能力 → 评估增强 → 共享复用", stPartial: "基础设施就绪", stConcShort: "规划与演进中", stProtoShort: "7 个课题方向 · F1 进行中", iprID: "物理与数字资源：24GB 显存服务器、12TB NAS、穿戴/雷达/EEG 设备、权限安全与运行环境。", iprPD: "共享大模型、其他基础模型（FM）、智能体、MCP 工具、技能、记忆与评测体系（兼容本地与外部服务）。", iprRD: "各独立科研项目的总称（睡眠、健康、情感、行为、认知、脑波、机器人）；各课题独立推进，无需等待平台完工。", fmTitle: "多类基础模型探索清单（Report I 表 2–3）", fmSub: "作为实验室探索起点，并非排名，也不代表已在本组传感数据上验证适用性。", fmBadge: "候选探索目录", ovV03Drawer: "▸ 展开查看三份报告体系（I–III）与四种 AI 时代思维模式", clickExpand: "点击展开", platRefDrawerT: "▸ 展开技术参考与选型目录（Agent 编排框架 · 能力演进与构建策略 · 非 LLM 基础模型）", platRefDrawerS: "偏工程参考的资料默认收起，让主页面的核心架构一眼就能看清。", platRefBadge: "点击展开 · 3 项参考", pilotRmDrawerT: "▸ 展开 9 个月建设排期草案（参考方案 · 时间待定）", pilotRmDrawerS: "伦理审批通过后推进 S2 实验室试点与 S1 居家试点的分阶段里程碑草案。",  ftgTitle: "从工具到智能体的演进与四类构建策略（FTG）", ftgSub: "避免重复造轮子，推动实验室模块从原子脚本渐进沉淀为可复用智能体的工程原则。", ftgBadge: "LILA-P 设计原则", ftgLeftT: "FTG 演进路径：Tool → Skill → Agent", ftgS1T: "1. Tool", ftgS1D: "确定性脚本、API 或 MCP 工具调用", ftgS2T: "2. Skill", ftgS2D: "可复用流程、结构化约束与校验", ftgS3T: "3. Agent", ftgS3D: "结合记忆与策略门控的智能体推理", ftgRightT: "四类构建策略：Adopt · Integrate · Adapt · Create", acq1D: "直接复用成熟开源基础模型与数据库", acq2D: "集成 MCP 工具、沙箱执行与外部 SDK", acq3D: "叠加 CI 质量指标、隐私红线与策略门控", acq4D: "仅在领域缺口处自研不完全性与回放核心",  fm1T: "大语言模型 (LLMs)", fm2T: "时序基础模型", fm3T: "生理与穿戴基础模型", fm4T: "视觉与音频基础模型", rolesTitle: "LILA-R 课题方向与研究者角色：", role1: "使用者 (User)", role2: "贡献者 (Contributor)", role3: "共建者 (Co-developer)", role4: "共探者 (Co-explorer)", rolesNote: "不仅可运行模块是成果，发现系统局限或记录详实的失败实验同样是有价值的贡献。", agP1t: "固定工作流 vs. 动态 Agent", agP1d: "已知固定步骤（CI 计算、Policy Gate）走确定性代码；仅在步骤随上下文变化时启用动态 Agent Loop。", agP2t: "从单 Agent 起步（F1）", agP2d: "先围绕 S1/DREAMT 跑通“1 个职责明确的 Agent + 工具 + 测试用例”，再按需扩展多角色编排。", agP3t: "用自有评测集衡量成效", agP3d: "同时记录任务完成率、耗时/追问成本与可靠性（含重试、弃权与人工介入率）。",  mxWork: "文献 / 资源", mxBranch: "所属分支", mxEvolve: "进化对象", mxLayer: "作用层级", mxImp: "处理不完美数据(I)?", mxRel: "与 LILA 关联", asAll: "全部资产", asData: "数据集", asHw: "硬件设备", asCode: "代码与平台", loadDigestBtn: "加载仓库最新周报", copyWechatBtn: "复制微信摘要", orchTitle: "Agent 工程与编排架构参考", orchSub: "RAG 负责提供可信知识，Agent 循环在 Policy Gate、个人记忆与 MCP 工具约束下执行。", exportBibBtn: "📥 导出全部 (.bib)", orchTitle: "Agent 工程与编排架构参考", orchSub: "RAG 负责提供可信知识，Agent 循环在 Policy Gate、个人记忆与 MCP 工具约束下执行。", exportBibBtn: "📥 全論文 .bib 出力",
         tabOverview: "1. 整体全景", labKicker: "法政大学研究室 · 研究框架与核心平台草案", qjSam: "体验 Sam 示例演示 →", qjVids: "观看 4 个演示视频 →", qjPapers: "查看最新论文与资讯 →", prinTitle: "核心设计原则：", footLab: "法政大学实验室讨论草案", backTop: "返回顶部 ↑", tabHow: "2. 原理与视频", tabBuild: "3. 平台与试点", subOvLoop: "概念与闭环全景", subOvFigs: "5 张分解图 (讲解)", subHowSam: "Sam 示例演示", subHowVids: "4 个演示视频", subBuildPlat: "软件与硬件拓扑", subBuildPilots: "试点与 9 个月路线",
         tabExample: "2. 具体例子 (Sam)",
         tabPlatform: "3. 平台与硬件图",
         tabPilots: "4. 试点与路线",
         tabVideos: "5. 演示视频 (4)",
-        tabFigures: "6. 原图图库 (5)", tabProgress: "4. 团队与论文", subProj: "项目进展", subFeed: "论文与时事资讯", subPubs: "📚 课题组论文 (22)", subAssets: "📦 数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "🎛️ 交互式不完美数据与决策门控沙盒 (L · I → LA)", simSub: "拖动滑块或点击预设场景，实时观察数据完整度、信号质量与紧急度如何触发 推断 / 追问 / 弃权 / 上报。", simP1: "完整夜间", simP2: "摘表缺失", simP3: "高噪低质", simP4: "高风险告警", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "🤖 Portal Agents (运维中枢)", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周定时抓取 arXiv / ACL / CHI 的可穿戴、纵向建模与脑波论文，自动写入资讯流。", ag3s: "已收录 20 条文献与工具动态", viewFeedBtn: "进入论文资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
+        tabFigures: "6. 原图图库 (5)", tabProgress: "4. 团队与论文", subProj: "项目进展", subFeed: "论文与时事资讯", subPubs: "📚 课题组论文 (22)", subAssets: "📦 数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "🎛️ 交互式不完美数据与决策门控沙盒 (L · I → LA)", simSub: "拖动滑块或点击预设场景，实时观察数据完整度、信号质量与紧急度如何触发 推断 / 追问 / 弃权 / 上报。", simP1: "完整夜间", simP2: "摘表缺失", simP3: "高噪低质", simP4: "高风险告警", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "🤖 Portal Agents (运维中枢)", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周定时抓取 arXiv / ACL / CHI 的可穿戴、纵向建模与脑波论文，自动写入资讯流。", ag3s: "已收录 28 条文献与工具动态", viewFeedBtn: "进入论文资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
         rqLabel: "v1 问题:",
         rqLeft: "置信度门控 Agent + 个体模型",
         rqMid: "被动模型 / 无门控",
@@ -2337,6 +2420,214 @@
       "evolve": "Tool / Code-Gen",
       "layer": "Individual",
       "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-paper2agent",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2025-09-08",
+    "by": {
+      "en": "arXiv · Paper2Agent (Research-to-Agent Pipeline)",
+      "ja": "arXiv · Paper2Agent（論文→エージェント変換）",
+      "zh": "arXiv · Paper2Agent（论文转智能体框架）"
+    },
+    "authors": "Paper2Agent Authors",
+    "arxivId": "2509.06917",
+    "title": "Paper2Agent: Reimagining Research Papers As Interactive and Reliable AI Agents",
+    "url": "https://arxiv.org/abs/2509.06917",
+    "note": {
+      "en": "Converts static research papers and reference codebases into interactive, reproducible AI agents whose tools are validated against reported results and locked—a concrete public reference for LILA-P's Tool → Skill → Agent progression.",
+      "ja": "論文と参照コードベースを対話型かつ再現可能なAIエージェントへ自動変換し、各ツールを報告結果で検証・固定化するフレームワーク。LILA-PのTool→Skill→Agent化の実践的リファレンス。",
+      "zh": "将静态论文与参考代码库自动转化为可交互、可复现的 AI Agent，并对每个工具用示例数据校验后锁定，为 LILA-P 的 Tool → Skill → Agent 渐进沉淀提供公开范例。"
+    },
+    "lilaDims": {
+      "evolve": "Verified Tool-to-Agent Synthesis",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-paperbench",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2025-04-02",
+    "by": {
+      "en": "arXiv · OpenAI (AI Research Replication Benchmark)",
+      "ja": "arXiv · OpenAI（AI研究再現ベンチマーク）",
+      "zh": "arXiv · OpenAI（AI 科研复现基准）"
+    },
+    "authors": "Giulio Starace, Oliver Jaffe, Dane Sherburn, James Aung et al.",
+    "arxivId": "2504.01848",
+    "title": "PaperBench: Evaluating AI's Ability to Replicate AI Research",
+    "url": "https://arxiv.org/abs/2504.01848",
+    "note": {
+      "en": "Benchmarks AI agents on replicating 20 ICML 2024 Spotlight/Oral papers from scratch using 8,316 author-verified hierarchical rubric tasks—directly informative for LILA-R's auditable replay and rubric-based evaluation design.",
+      "ja": "ICML 2024採択論文20本をゼロから再現する能力を8,316個の著者監修ルーブリック課題で評価するベンチマーク。LILA-Rの監査可能な再現・評価設計の重要参考。",
+      "zh": "以 20 篇 ICML 2024 Spotlight/Oral 论文和 8,316 项作者共编分层评分细则评测智能体的端到端科研复现能力，对 LILA-R 的可审计回放与基准评测具有直接参考价值。"
+    },
+    "lilaDims": {
+      "evolve": "Hierarchical Rubric Replication",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-ai-coscientist",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2025-02-26",
+    "by": {
+      "en": "arXiv · Google Research & DeepMind (Multi-Agent Discovery)",
+      "ja": "arXiv · Google Research / DeepMind（科学発見マルチエージェント）",
+      "zh": "arXiv · Google Research / DeepMind（科研协作多智能体）"
+    },
+    "authors": "Juraj Gottweis, Wei-Hung Weng, Alexander Daryin, Tao Tu et al.",
+    "arxivId": "2502.18864",
+    "title": "Towards an AI Co-Scientist",
+    "url": "https://arxiv.org/abs/2502.18864",
+    "note": {
+      "en": "Multi-agent scientific discovery system built on a generate-debate-evolve tournament loop with expert-in-the-loop feedback—a benchmark reference for Human × AI collaborative hypothesis generation in LILA-R.",
+      "ja": "生成・討論・進化トーナメントと専門家フィードバックを組み合わせたマルチエージェント科学発見システム。LILA-RにおけるHuman×AI仮説共創の代表的リファレンス。",
+      "zh": "基于“生成—辩论—演化”锦标赛循环与科学家在环反馈的多智能体科研系统，是 LILA-R 探索 Human × AI 协同假设生成与评审的重要公开基准。"
+    },
+    "lilaDims": {
+      "evolve": "Generate-Debate-Evolve Loop",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-aios",
+    "type": "Tool",
+    "tag": "Core",
+    "date": "2025-08-12",
+    "by": {
+      "en": "COLM 2025 · Rutgers University (Agent OS Kernel)",
+      "ja": "COLM 2025 · Rutgers大学（エージェントOSカーネル）",
+      "zh": "COLM 2025 · 罗格斯大学（智能体操作系统内核）"
+    },
+    "authors": "Kai Mei, Xi Zhu, Wujiang Xu, Yongfeng Zhang et al.",
+    "arxivId": "2403.16971",
+    "title": "AIOS: LLM Agent Operating System",
+    "url": "https://arxiv.org/abs/2403.16971",
+    "note": {
+      "en": "Isolates LLM and tool resources into an OS kernel providing scheduling, context, memory, storage, and access control via an SDK—key architectural reference for LILA-P's shared runtime and multi-agent resource governance.",
+      "ja": "LLMやツール資源をOSカーネルへ分離し、スケジューリング・文脈・記憶・アクセス制御をSDK経由で統合管理。LILA-Pの共有ランタイム設計の重要参考。",
+      "zh": "将 LLM 与工具资源隔离至 OS 内核，统一提供调度、上下文、记忆、存储与访问控制及 SDK 适配，是 LILA-P 共享运行时与多智能体资源治理的核心架构参考。"
+    },
+    "lilaDims": {
+      "evolve": "Kernel-Level Agent Governance",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-openhands",
+    "type": "Tool",
+    "tag": "Core",
+    "date": "2025-04-18",
+    "by": {
+      "en": "ICLR 2025 · OpenHands Community (Sandboxed CodeAct Platform)",
+      "ja": "ICLR 2025 · OpenHandsコミュニティ（サンドボックスCodeAct基盤）",
+      "zh": "ICLR 2025 · OpenHands 社区（沙箱化 CodeAct 平台）"
+    },
+    "authors": "Xingyao Wang et al.",
+    "arxivId": "2407.16741",
+    "title": "OpenHands: An Open Platform for AI Software Developers as Generalist Agents",
+    "url": "https://arxiv.org/abs/2407.16741",
+    "note": {
+      "en": "MIT-licensed generalist agent platform uniting sandboxed code execution, CLI, web browsing, and multi-agent coordination across 15 benchmarks—a strong Adopt/Integrate candidate for LILA-P's reproducible execution layer.",
+      "ja": "安全なコード実行サンドボックス・CLI・Web操作・マルチエージェント協調を統合したMITライセンス基盤。LILA-P実行層のAdopt/Integrate有力候補。",
+      "zh": "MIT 开源通用智能体平台，整合沙箱代码执行、命令行、网页浏览与多智能体协作并在 15 项基准上验证，是 LILA-P 可复现执行层的重点 Adopt/Integrate 候选。"
+    },
+    "lilaDims": {
+      "evolve": "Sandboxed CodeAct Execution",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-memgpt",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2024-02-12",
+    "by": {
+      "en": "arXiv · UC Berkeley (Hierarchical Virtual Context)",
+      "ja": "arXiv · UCバークレー（階層型仮想コンテキスト）",
+      "zh": "arXiv · 加州大学伯克利分校（分层虚拟上下文记忆）"
+    },
+    "authors": "Charles Packer, Sarah Wooders, Kevin Lin, Joseph Gonzalez et al.",
+    "arxivId": "2310.08560",
+    "title": "MemGPT: Towards LLMs as Operating Systems",
+    "url": "https://arxiv.org/abs/2310.08560",
+    "note": {
+      "en": "Introduces OS-inspired virtual context management paging between working context and external archival storage—foundational reference for LILA's longitudinal personal memory across weeks and months.",
+      "ja": "OSの仮想記憶に着想を得て、作業文脈と外部アーカイブ記憶を動的に管理するMemGPTを提案。LILAの長期縦断パーソナル記憶設計の基礎的リファレンス。",
+      "zh": "借鉴操作系统虚拟内存机制，在主上下文与外部归档存储之间动态调度记忆，是 LILA 设计跨周/跨月纵向个人记忆架构的基础参考文献。"
+    },
+    "lilaDims": {
+      "evolve": "Hierarchical Longitudinal Memory",
+      "layer": "Both",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-chronos",
+    "type": "Paper",
+    "tag": "LILA-H",
+    "date": "2024-11-04",
+    "by": {
+      "en": "TMLR 2024 · AWS AI Labs (Probabilistic Time-Series FM)",
+      "ja": "TMLR 2024 · AWS AI Labs（確率的時系列基盤モデル）",
+      "zh": "TMLR 2024 · AWS AI Labs（概率时序基础模型）"
+    },
+    "authors": "Abdul Fatir Ansari, Lorenzo Stella, Caner Turkmen et al.",
+    "arxivId": "2403.07815",
+    "title": "Chronos: Learning the Language of Time Series",
+    "url": "https://arxiv.org/abs/2403.07815",
+    "note": {
+      "en": "Tokenizes time-series values via scaling and quantization onto T5 architectures (20M–710M) for zero-shot probabilistic forecasting across 42 datasets—key candidate in LILA's Other FMs catalog for uncertainty-aware sensor streams.",
+      "ja": "スケーリングと量子化で時系列をトークン化しT5系（20M–710M）で学習した確率的時系列基盤モデル。不確実性を扱うLILAのOther FMs候補として重要。",
+      "zh": "通过缩放与量化将时序信号词元化并基于 T5（20M–710M）预训练，在 42 个数据集上实现零样本概率预测，是 LILA Other FMs 目录中面向不确定性传感流的重点候选。"
+    },
+    "lilaDims": {
+      "evolve": "Probabilistic Time-Series FM",
+      "layer": "Individual",
+      "handlesImperfect": true
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-timesfm",
+    "type": "Paper",
+    "tag": "LILA-H",
+    "date": "2024-01-31",
+    "by": {
+      "en": "ICML 2024 · Google Research (Decoder-Only Time-Series FM)",
+      "ja": "ICML 2024 · Google Research（デコーダ型時系列基盤モデル）",
+      "zh": "ICML 2024 · Google Research（解码器时序基础模型）"
+    },
+    "authors": "Abhimanyu Das, Weihao Kong, Rajat Sen, Yichen Zhou",
+    "arxivId": "2310.10688",
+    "title": "TimesFM: A Decoder-Only Foundation Model for Time-Series Forecasting",
+    "url": "https://arxiv.org/abs/2310.10688",
+    "note": {
+      "en": "Patch-based decoder-only foundation model with padding masks supporting variable context and horizon lengths in zero-shot forecasting—a core reference for LILA's wearable/physiological time-series FM exploration.",
+      "ja": "パッチ分割とパディングマスクを備えたデコーダ専用時系列基盤モデル。可変長文脈でのゼロショット予測を可能にし、LILAの生体時系列FM探索の核となる参考。",
+      "zh": "采用分块（Patching）与掩码机制的纯解码器时序基础模型，支持可变上下文与预测步长的零样本预测，是 LILA 探索可穿戴/生理时序基础模型的核心参考。"
+    },
+    "lilaDims": {
+      "evolve": "Zero-Shot Patched Time-Series FM",
+      "layer": "Individual",
+      "handlesImperfect": true
     },
     "locked": true
   }

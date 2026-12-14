@@ -476,5 +476,213 @@
       "handlesImperfect": false
     },
     "locked": true
+  },
+  {
+    "id": "fd-paper2agent",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2025-09-08",
+    "by": {
+      "en": "arXiv · Paper2Agent (Research-to-Agent Pipeline)",
+      "ja": "arXiv · Paper2Agent（論文→エージェント変換）",
+      "zh": "arXiv · Paper2Agent（论文转智能体框架）"
+    },
+    "authors": "Paper2Agent Authors",
+    "arxivId": "2509.06917",
+    "title": "Paper2Agent: Reimagining Research Papers As Interactive and Reliable AI Agents",
+    "url": "https://arxiv.org/abs/2509.06917",
+    "note": {
+      "en": "Converts static research papers and reference codebases into interactive, reproducible AI agents whose tools are validated against reported results and locked—a concrete public reference for LILA-P's Tool → Skill → Agent progression.",
+      "ja": "論文と参照コードベースを対話型かつ再現可能なAIエージェントへ自動変換し、各ツールを報告結果で検証・固定化するフレームワーク。LILA-PのTool→Skill→Agent化の実践的リファレンス。",
+      "zh": "将静态论文与参考代码库自动转化为可交互、可复现的 AI Agent，并对每个工具用示例数据校验后锁定，为 LILA-P 的 Tool → Skill → Agent 渐进沉淀提供公开范例。"
+    },
+    "lilaDims": {
+      "evolve": "Verified Tool-to-Agent Synthesis",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-paperbench",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2025-04-02",
+    "by": {
+      "en": "arXiv · OpenAI (AI Research Replication Benchmark)",
+      "ja": "arXiv · OpenAI（AI研究再現ベンチマーク）",
+      "zh": "arXiv · OpenAI（AI 科研复现基准）"
+    },
+    "authors": "Giulio Starace, Oliver Jaffe, Dane Sherburn, James Aung et al.",
+    "arxivId": "2504.01848",
+    "title": "PaperBench: Evaluating AI's Ability to Replicate AI Research",
+    "url": "https://arxiv.org/abs/2504.01848",
+    "note": {
+      "en": "Benchmarks AI agents on replicating 20 ICML 2024 Spotlight/Oral papers from scratch using 8,316 author-verified hierarchical rubric tasks—directly informative for LILA-R's auditable replay and rubric-based evaluation design.",
+      "ja": "ICML 2024採択論文20本をゼロから再現する能力を8,316個の著者監修ルーブリック課題で評価するベンチマーク。LILA-Rの監査可能な再現・評価設計の重要参考。",
+      "zh": "以 20 篇 ICML 2024 Spotlight/Oral 论文和 8,316 项作者共编分层评分细则评测智能体的端到端科研复现能力，对 LILA-R 的可审计回放与基准评测具有直接参考价值。"
+    },
+    "lilaDims": {
+      "evolve": "Hierarchical Rubric Replication",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-ai-coscientist",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2025-02-26",
+    "by": {
+      "en": "arXiv · Google Research & DeepMind (Multi-Agent Discovery)",
+      "ja": "arXiv · Google Research / DeepMind（科学発見マルチエージェント）",
+      "zh": "arXiv · Google Research / DeepMind（科研协作多智能体）"
+    },
+    "authors": "Juraj Gottweis, Wei-Hung Weng, Alexander Daryin, Tao Tu et al.",
+    "arxivId": "2502.18864",
+    "title": "Towards an AI Co-Scientist",
+    "url": "https://arxiv.org/abs/2502.18864",
+    "note": {
+      "en": "Multi-agent scientific discovery system built on a generate-debate-evolve tournament loop with expert-in-the-loop feedback—a benchmark reference for Human × AI collaborative hypothesis generation in LILA-R.",
+      "ja": "生成・討論・進化トーナメントと専門家フィードバックを組み合わせたマルチエージェント科学発見システム。LILA-RにおけるHuman×AI仮説共創の代表的リファレンス。",
+      "zh": "基于“生成—辩论—演化”锦标赛循环与科学家在环反馈的多智能体科研系统，是 LILA-R 探索 Human × AI 协同假设生成与评审的重要公开基准。"
+    },
+    "lilaDims": {
+      "evolve": "Generate-Debate-Evolve Loop",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-aios",
+    "type": "Tool",
+    "tag": "Core",
+    "date": "2025-08-12",
+    "by": {
+      "en": "COLM 2025 · Rutgers University (Agent OS Kernel)",
+      "ja": "COLM 2025 · Rutgers大学（エージェントOSカーネル）",
+      "zh": "COLM 2025 · 罗格斯大学（智能体操作系统内核）"
+    },
+    "authors": "Kai Mei, Xi Zhu, Wujiang Xu, Yongfeng Zhang et al.",
+    "arxivId": "2403.16971",
+    "title": "AIOS: LLM Agent Operating System",
+    "url": "https://arxiv.org/abs/2403.16971",
+    "note": {
+      "en": "Isolates LLM and tool resources into an OS kernel providing scheduling, context, memory, storage, and access control via an SDK—key architectural reference for LILA-P's shared runtime and multi-agent resource governance.",
+      "ja": "LLMやツール資源をOSカーネルへ分離し、スケジューリング・文脈・記憶・アクセス制御をSDK経由で統合管理。LILA-Pの共有ランタイム設計の重要参考。",
+      "zh": "将 LLM 与工具资源隔离至 OS 内核，统一提供调度、上下文、记忆、存储与访问控制及 SDK 适配，是 LILA-P 共享运行时与多智能体资源治理的核心架构参考。"
+    },
+    "lilaDims": {
+      "evolve": "Kernel-Level Agent Governance",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-openhands",
+    "type": "Tool",
+    "tag": "Core",
+    "date": "2025-04-18",
+    "by": {
+      "en": "ICLR 2025 · OpenHands Community (Sandboxed CodeAct Platform)",
+      "ja": "ICLR 2025 · OpenHandsコミュニティ（サンドボックスCodeAct基盤）",
+      "zh": "ICLR 2025 · OpenHands 社区（沙箱化 CodeAct 平台）"
+    },
+    "authors": "Xingyao Wang et al.",
+    "arxivId": "2407.16741",
+    "title": "OpenHands: An Open Platform for AI Software Developers as Generalist Agents",
+    "url": "https://arxiv.org/abs/2407.16741",
+    "note": {
+      "en": "MIT-licensed generalist agent platform uniting sandboxed code execution, CLI, web browsing, and multi-agent coordination across 15 benchmarks—a strong Adopt/Integrate candidate for LILA-P's reproducible execution layer.",
+      "ja": "安全なコード実行サンドボックス・CLI・Web操作・マルチエージェント協調を統合したMITライセンス基盤。LILA-P実行層のAdopt/Integrate有力候補。",
+      "zh": "MIT 开源通用智能体平台，整合沙箱代码执行、命令行、网页浏览与多智能体协作并在 15 项基准上验证，是 LILA-P 可复现执行层的重点 Adopt/Integrate 候选。"
+    },
+    "lilaDims": {
+      "evolve": "Sandboxed CodeAct Execution",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-memgpt",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2024-02-12",
+    "by": {
+      "en": "arXiv · UC Berkeley (Hierarchical Virtual Context)",
+      "ja": "arXiv · UCバークレー（階層型仮想コンテキスト）",
+      "zh": "arXiv · 加州大学伯克利分校（分层虚拟上下文记忆）"
+    },
+    "authors": "Charles Packer, Sarah Wooders, Kevin Lin, Joseph Gonzalez et al.",
+    "arxivId": "2310.08560",
+    "title": "MemGPT: Towards LLMs as Operating Systems",
+    "url": "https://arxiv.org/abs/2310.08560",
+    "note": {
+      "en": "Introduces OS-inspired virtual context management paging between working context and external archival storage—foundational reference for LILA's longitudinal personal memory across weeks and months.",
+      "ja": "OSの仮想記憶に着想を得て、作業文脈と外部アーカイブ記憶を動的に管理するMemGPTを提案。LILAの長期縦断パーソナル記憶設計の基礎的リファレンス。",
+      "zh": "借鉴操作系统虚拟内存机制，在主上下文与外部归档存储之间动态调度记忆，是 LILA 设计跨周/跨月纵向个人记忆架构的基础参考文献。"
+    },
+    "lilaDims": {
+      "evolve": "Hierarchical Longitudinal Memory",
+      "layer": "Both",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-chronos",
+    "type": "Paper",
+    "tag": "LILA-H",
+    "date": "2024-11-04",
+    "by": {
+      "en": "TMLR 2024 · AWS AI Labs (Probabilistic Time-Series FM)",
+      "ja": "TMLR 2024 · AWS AI Labs（確率的時系列基盤モデル）",
+      "zh": "TMLR 2024 · AWS AI Labs（概率时序基础模型）"
+    },
+    "authors": "Abdul Fatir Ansari, Lorenzo Stella, Caner Turkmen et al.",
+    "arxivId": "2403.07815",
+    "title": "Chronos: Learning the Language of Time Series",
+    "url": "https://arxiv.org/abs/2403.07815",
+    "note": {
+      "en": "Tokenizes time-series values via scaling and quantization onto T5 architectures (20M–710M) for zero-shot probabilistic forecasting across 42 datasets—key candidate in LILA's Other FMs catalog for uncertainty-aware sensor streams.",
+      "ja": "スケーリングと量子化で時系列をトークン化しT5系（20M–710M）で学習した確率的時系列基盤モデル。不確実性を扱うLILAのOther FMs候補として重要。",
+      "zh": "通过缩放与量化将时序信号词元化并基于 T5（20M–710M）预训练，在 42 个数据集上实现零样本概率预测，是 LILA Other FMs 目录中面向不确定性传感流的重点候选。"
+    },
+    "lilaDims": {
+      "evolve": "Probabilistic Time-Series FM",
+      "layer": "Individual",
+      "handlesImperfect": true
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-timesfm",
+    "type": "Paper",
+    "tag": "LILA-H",
+    "date": "2024-01-31",
+    "by": {
+      "en": "ICML 2024 · Google Research (Decoder-Only Time-Series FM)",
+      "ja": "ICML 2024 · Google Research（デコーダ型時系列基盤モデル）",
+      "zh": "ICML 2024 · Google Research（解码器时序基础模型）"
+    },
+    "authors": "Abhimanyu Das, Weihao Kong, Rajat Sen, Yichen Zhou",
+    "arxivId": "2310.10688",
+    "title": "TimesFM: A Decoder-Only Foundation Model for Time-Series Forecasting",
+    "url": "https://arxiv.org/abs/2310.10688",
+    "note": {
+      "en": "Patch-based decoder-only foundation model with padding masks supporting variable context and horizon lengths in zero-shot forecasting—a core reference for LILA's wearable/physiological time-series FM exploration.",
+      "ja": "パッチ分割とパディングマスクを備えたデコーダ専用時系列基盤モデル。可変長文脈でのゼロショット予測を可能にし、LILAの生体時系列FM探索の核となる参考。",
+      "zh": "采用分块（Patching）与掩码机制的纯解码器时序基础模型，支持可变上下文与预测步长的零样本预测，是 LILA 探索可穿戴/生理时序基础模型的核心参考。"
+    },
+    "lilaDims": {
+      "evolve": "Zero-Shot Patched Time-Series FM",
+      "layer": "Individual",
+      "handlesImperfect": true
+    },
+    "locked": true
   }
 ]
