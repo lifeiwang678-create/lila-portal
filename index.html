@@ -7,11 +7,17 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     body {
-      font-family: 'Inter', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background-color: #f8fafc;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       color: #0f172a;
+    }
+    html[lang="zh-CN"] body {
+      font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Hiragino Sans GB', 'Source Han Sans SC', sans-serif;
+    }
+    html[lang="ja"] body {
+      font-family: 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', 'Noto Sans JP', sans-serif;
     }
     .tab-btn, .diagram-node { transition: all 0.18s ease; }
     .diagram-node { cursor: pointer; }
@@ -84,7 +90,7 @@
             </div>
           </div>
           <div class="inline-flex flex-wrap items-center gap-1.5 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-1.5 text-xs font-bold text-indigo-900">
-            <span class="text-indigo-600 uppercase text-[10px]" data-i18n="rqLabel">v1 RQ:</span>
+            <span class="text-indigo-600 text-[11px] font-extrabold" data-i18n="rqLabel">v1 RQ:</span>
             <span class="bg-white px-2 py-0.5 rounded border border-indigo-200" data-i18n="rqLeft">CI-Gated Agent + Personal Model</span>
             <span>vs</span>
             <span class="bg-white px-2 py-0.5 rounded border border-slate-200 text-slate-600" data-i18n="rqMid">Passive / Ungated</span>
@@ -1525,7 +1531,7 @@
         s5Prompt: "5. Samの回答をタップ:",
         platLeftTitle: "ソフトウェア構造（各層をクリック）",
         platRightTitle: "研究室ハードウェアとプライバシー",
-        s1Tag: "Cloud · 提案", s2Tag: "Edge · 提案",
+        s1Tag: "云端路径 · 提案", s2Tag: "边缘路径 · 提案",
         jumpS1: "基盤図で S1 (Cloud) を表示 →",
         jumpS2: "基盤図で S2 (Edge) を表示 →",
         roadmapTitle: "9ヶ月構築プラン（修士1名＋学部3名想定）",
@@ -1550,20 +1556,20 @@
         ft0: "1. 概念とビジョン", ft1: "2. 三者の相互関係", ft2: "3. 運用と適応", ft3: "4. コア基盤", ft4: "5. 研究領域", viewOriginal: "原寸で見る", pillQuiet: "✓ 夜間ルールOK", pillBudget: "✓ 予算 4/5", btnOff: "⌚ 時計を外した（痒くて）", btnBad: "😴 よく眠れなかった", valid30: "30日間有効", pathAll: "すべて", modalClose: "✕ 閉じる", guideBtn: "? 使い方", guideModalTitle: "📖 LILA Research Portal — クイックガイド", teamBtn: "チーム共有", teamModalTitle: "チーム共有・共同編集の方法", teamViewTitle: "1. 研究室メンバーへの共有（閲覧・議論）", teamViewDesc: "GitHub PagesのURLを共有すれば、ログイン不要で図版と4本の動画をそのまま閲覧できます。", copyUrl: "URLをコピー", teamEditTitle: "2. 共同編集とフィードバック", teamEditDesc: "GitHubリポジトリにWalidやメンバーをCollaboratorとして招待すると直接編集でき、Issueで意見も残せます。", openRepo: "GitHubリポジトリを開く →", openIssue: "フィードバックを書く →", v1t: "1/4 · LILAとは？ (1:25)", v2t: "2/4 · LILA Coreの使い方 (1:50)", v3t: "3/4 · LILA Coreの仕組み (1:23)", v4t: "4/4 · 自己改善ループ (1:41)", v1d: "L・I・LAの3要素とSamの6週間睡眠の例をわかりやすく紹介します。", v2d: "研究パック作成からライブ警告、分析Q&A、v2公開までの流れを解説します。", v3d: "5層構造、機器構成、MCPとポリシーエンジン、L0–L3、NAS階層を説明します。", v4d: "内側/外側の改善ループ、4段階の適応、5つの安全ガードレールを紹介します。"
       },
       zh: {
-        draftBadge: "V0.3 草稿", v03EcoTitle: "LILA V0.3 科研生态系统与三份报告体系", v03EcoSub: "开放演化的 Human × AI 科研生态系统，贯通 LILA 能力演化、研究范式演化与研究者成长。", v03Motto: "Human × AI · “Think, do it, think & do again.”", rep1T: "Report I · 愿景、概念与原则", rep1D: "思维与动机（Why）——研究背景、AI 时代四种互补思维、I/P/R 生态与研究者成长。", rep2T: "Report II · 框架与设计考量", rep2D: "架构与方法（What/How）——LILA-I/P/R 接口、D1–D7 设计维度、智能体共享与管理。", rep3T: "Report III · 初期研发指南", rep3D: "近期行动（What now）——未来 1–2 个月并行试水、个人/团队智能体与阶段复盘。", stPlan: "规划中", th1T: "计算思维 (Computing)", th1D: "观察 · 抽象 · 建模 · 验证", th2T: "大模型思维 (LLM)", th2D: "理解 · 推理 · 启发", th3T: "智能体思维 (Agentic)", th3D: "组织 · 行动 · 协同", th4T: "创造性思维 (Creative)", th4D: "想象 · 发现 · 创造", statusLegend: "状态区分（Blueprint §8）：", stConc: "概念规划（V0.3 草稿）", stProto: "实验原型（LILA-H F1 · WESAD/HHAR）", stLive: "已上线（门户与 GitHub 运维脚本）", iprTitle: "V0.3 三大结构组件（并行研发 · 相互增强）", iprFlow: "自下而上贡献闭环：发现能力 → 评估增强 → 共享复用", stPartial: "基础设施就绪", stConcShort: "规划与演进中", stProtoShort: "7 个课题方向 · F1 进行中", iprID: "物理与数字资源：24GB 显存服务器、12TB NAS、穿戴/雷达/EEG 设备、权限安全与运行环境。", iprPD: "共享大模型、其他基础模型（FM）、智能体、MCP 工具、技能、记忆与评测体系（兼容本地与外部服务）。", iprRD: "各独立科研项目的总称（睡眠、健康、情感、行为、认知、脑波、机器人）；各课题独立推进，无需等待平台完工。", fmTitle: "多类基础模型探索清单（Report I 表 2–3）", fmSub: "作为实验室探索起点，并非排名，也不代表已在本组传感数据上验证适用性。", fmBadge: "候选探索目录", ovV03Drawer: "查看三份报告体系（I–III）与四种 AI 时代思维模式", clickExpand: "点击展开", clickCollapse: "点击收起", platRefDrawerT: "技术参考与选型目录（Agent 编排框架 · 能力演进与构建策略 · 非 LLM 基础模型）", platRefDrawerS: "偏工程参考的资料默认收起，让主页面的核心架构一眼就能看清。", platRefBadge: "点击展开 · 3 项参考", pilotRmDrawerT: "9 个月建设排期草案（参考方案 · 时间待定）", pilotRmDrawerS: "伦理审批通过后推进 S2 实验室试点与 S1 居家试点的分阶段里程碑草案。",  ftgTitle: "从工具到智能体的演进与四类构建策略（FTG）", ftgSub: "避免重复造轮子，推动实验室模块从原子脚本渐进沉淀为可复用智能体的工程原则。", ftgBadge: "LILA-P 设计原则", ftgLeftT: "Function–Task–Goal（FTG）：互补抽象（非强制层级，智能体可直接调工具）", ftgS1T: "功能 · Tool", ftgS1D: "确定性脚本、API 或 MCP 工具调用", ftgS2T: "任务 · Skill", ftgS2D: "可复用流程、结构化约束与校验", ftgS3T: "目标 · Agent", ftgS3D: "结合记忆与策略门控的智能体推理", ftgRightT: "四类构建策略：Adopt · Integrate · Adapt · Create", acq1D: "直接复用成熟开源基础模型与数据库", acq2D: "集成 MCP 工具、沙箱执行与外部 SDK", acq3D: "叠加 CI 质量指标、隐私红线与策略门控", acq4D: "仅在领域缺口处自研不完全性与回放核心", tensLabel: "四组核心设计张力：", tens1: "能力 ⇔ 可信性", tens2: "自主性 ⇔ 治理边界", tens3: "多样性 ⇔ 系统一致性", tens4: "持续演化 ⇔ 研究连续性",  fm1T: "大语言模型 (LLMs)", fm2T: "时序基础模型", fm3T: "生理与穿戴基础模型", fm4T: "视觉与音频基础模型", rolesTitle: "LILA-R 课题方向与研究者角色：", role1: "使用者 (User)", role2: "贡献者 (Contributor)", role3: "共建者 (Co-developer)", role4: "共探者 (Co-explorer)", rolesNote: "不仅可运行模块是成果，发现系统局限或记录详实的失败实验同样是有价值的贡献。", agP1t: "固定工作流 vs. 动态 Agent", agP1d: "已知固定步骤（CI 计算、Policy Gate）走确定性代码；仅在步骤随上下文变化时启用动态 Agent Loop。", agP2t: "从单 Agent 起步（F1）", agP2d: "先围绕 S1/DREAMT 跑通“1 个职责明确的 Agent + 工具 + 测试用例”，再按需扩展多角色编排。", agP3t: "用自有评测集衡量成效", agP3d: "同时记录任务完成率、耗时/追问成本与可靠性（含重试、弃权与人工介入率）。",  mxWork: "文献 / 资源", mxBranch: "所属分支", mxEvolve: "进化对象", mxLayer: "作用层级", mxImp: "处理不完美数据(I)?", mxRel: "与 LILA 关联", asAll: "全部资产", asData: "数据集", asHw: "硬件设备", asCode: "代码与平台", loadDigestBtn: "加载仓库最新周报", copyWechatBtn: "复制微信摘要", orchTitle: "Agent 工程与编排架构参考", orchSub: "RAG 负责提供可信知识，Agent 循环在 Policy Gate、个人记忆与 MCP 工具约束下执行。", exportBibBtn: "📥 导出全部 (.bib)", orchTitle: "Agent 工程与编排架构参考", orchSub: "RAG 负责提供可信知识，Agent 循环在 Policy Gate、个人记忆与 MCP 工具约束下执行。", exportBibBtn: "📥 全論文 .bib 出力",
-        tabOverview: "1. 整体全景", labKicker: "法政大学研究室 · 研究框架与核心平台草案", qjSam: "体验 Sam 示例演示 →", qjVids: "观看 4 个演示视频 →", qjPapers: "查看最新论文与资讯 →", prinTitle: "核心设计原则：", footLab: "法政大学实验室讨论草案", backTop: "返回顶部 ↑", tabHow: "2. 原理与视频", tabBuild: "3. 平台与试点", subOvLoop: "概念与闭环全景", subOvFigs: "5 张分解图 (讲解)", subHowSam: "Sam 示例演示", subHowVids: "4 个演示视频", subBuildPlat: "软件与硬件拓扑", subBuildPilots: "试点与 9 个月路线",
+        draftBadge: "V0.3 草稿", v03EcoTitle: "LILA V0.3 科研生态系统与三份报告体系", v03EcoSub: "开放演化的 Human × AI 科研生态系统，贯通 LILA 能力演化、研究范式演化与研究者成长。", v03Motto: "人机协同（Human × AI）· “思考、实践、再思考、再实践”", rep1T: "报告 I · 愿景、概念与原则", rep1D: "思维与动机（Why）——研究背景、AI 时代四种互补思维、I/P/R 生态与研究者成长。", rep2T: "报告 II · 框架与设计考量", rep2D: "架构与方法（What/How）——LILA-I/P/R 接口、D1–D7 设计维度、智能体共享与管理。", rep3T: "报告 III · 初期研发指南", rep3D: "近期行动（What now）——未来 1–2 个月并行试水、个人/团队智能体与阶段复盘。", stPlan: "规划中", th1T: "计算思维 (Computing)", th1D: "观察 · 抽象 · 建模 · 验证", th2T: "大模型思维 (LLM)", th2D: "理解 · 推理 · 启发", th3T: "智能体思维 (Agentic)", th3D: "组织 · 行动 · 协同", th4T: "创造性思维 (Creative)", th4D: "想象 · 发现 · 创造", statusLegend: "状态区分（蓝图 §8）：", stConc: "概念规划（V0.3 草稿）", stProto: "实验原型（LILA-H F1 · WESAD/HHAR）", stLive: "已上线（门户与 GitHub 运维脚本）", iprTitle: "三大核心板块：硬件设施 · 共享平台 · 领域研究（LILA-I / P / R）", iprFlow: "自下而上贡献闭环：发现能力 → 评估增强 → 共享复用", stPartial: "基础设施就绪", stConcShort: "规划与演进中", stProtoShort: "7 个课题方向 · F1 进行中", iprID: "物理与数字资源：24GB 显存服务器、12TB NAS、穿戴/雷达/EEG 设备、权限安全与运行环境。", iprPD: "共享大模型、其他基础模型（FM）、智能体、MCP 工具、技能、记忆与评测体系（兼容本地与外部服务）。", iprRD: "各独立科研项目的总称（睡眠、健康、情感、行为、认知、脑波、机器人）；各课题独立推进，无需等待平台完工。", fmTitle: "非 LLM 基础模型候选目录（Other FMs）", fmSub: "作为实验室探索起点，并非排名，也不代表已在本组传感数据上验证适用性。", fmBadge: "候选探索目录", ovV03Drawer: "查看三份报告体系（I–III）与四种 AI 时代思维模式", clickExpand: "点击展开", clickCollapse: "点击收起", platRefDrawerT: "技术参考与选型目录（Agent 编排框架 · 能力演进与构建策略 · 非 LLM 基础模型）", platRefDrawerS: "偏工程参考的资料默认收起，让主页面的核心架构一眼就能看清。", platRefBadge: "点击展开 · 3 项参考", pilotRmDrawerT: "9 个月建设排期草案（参考方案 · 时间待定）", pilotRmDrawerS: "伦理审批通过后推进 S2 实验室试点与 S1 居家试点的分阶段里程碑草案。",  ftgTitle: "从工具到智能体的演进与四类构建策略（FTG）", ftgSub: "避免重复造轮子，推动实验室模块从原子脚本渐进沉淀为可复用智能体的工程原则。", ftgBadge: "LILA-P 设计原则", ftgLeftT: "Function–Task–Goal（FTG）：互补抽象（非强制层级，智能体可直接调工具）", ftgS1T: "功能 · Tool", ftgS1D: "确定性脚本、API 或 MCP 工具调用", ftgS2T: "任务 · Skill", ftgS2D: "可复用流程、结构化约束与校验", ftgS3T: "目标 · Agent", ftgS3D: "结合记忆与策略门控的智能体推理", ftgRightT: "四类构建策略：Adopt · Integrate · Adapt · Create", acq1D: "直接复用成熟开源基础模型与数据库", acq2D: "集成 MCP 工具、沙箱执行与外部 SDK", acq3D: "叠加 CI 质量指标、隐私红线与策略门控", acq4D: "仅在领域缺口处自研不完全性与回放核心", tensLabel: "四组核心设计张力：", tens1: "能力 ⇔ 可信性", tens2: "自主性 ⇔ 治理边界", tens3: "多样性 ⇔ 系统一致性", tens4: "持续演化 ⇔ 研究连续性",  fm1T: "大语言模型 (LLMs)", fm2T: "时序基础模型", fm3T: "生理与穿戴基础模型", fm4T: "视觉与音频基础模型", rolesTitle: "LILA-R 课题方向与研究者角色：", role1: "使用者 (User)", role2: "贡献者 (Contributor)", role3: "共建者 (Co-developer)", role4: "共探者 (Co-explorer)", rolesNote: "不仅可运行模块是成果，发现系统局限或记录详实的失败实验同样是有价值的贡献。", agP1t: "固定工作流 vs. 动态 Agent", agP1d: "已知固定步骤（CI 计算、Policy Gate）走确定性代码；仅在步骤随上下文变化时启用动态 Agent Loop。", agP2t: "从单 Agent 起步（F1）", agP2d: "先围绕 S1/DREAMT 跑通“1 个职责明确的 Agent + 工具 + 测试用例”，再按需扩展多角色编排。", agP3t: "用自有评测集衡量成效", agP3d: "同时记录任务完成率、耗时/追问成本与可靠性（含重试、弃权与人工介入率）。",  mxWork: "文献 / 资源", mxBranch: "所属分支", mxEvolve: "进化对象", mxLayer: "作用层级", mxImp: "处理不完美数据(I)?", mxRel: "与 LILA 关联", asAll: "全部资产", asData: "数据集", asHw: "硬件设备", asCode: "代码与平台", loadDigestBtn: "加载仓库最新周报", copyWechatBtn: "复制微信摘要", orchTitle: "Agent 工程与编排架构参考", orchSub: "RAG 负责提供可信知识，Agent 循环在 Policy Gate、个人记忆与 MCP 工具约束下执行。", exportBibBtn: "📥 导出全部 (.bib)", orchTitle: "Agent 工程与编排架构参考", orchSub: "RAG 负责提供可信知识，Agent 循环在 Policy Gate、个人记忆与 MCP 工具约束下执行。", exportBibBtn: "📥 导出全部 .bib",
+        tabOverview: "1. 整体全景", labKicker: "法政大学研究室 · 研究框架与核心平台草案", qjSam: "体验 Sam 示例演示 →", qjVids: "观看 4 个演示视频 →", qjPapers: "查看最新论文与资讯 →", prinTitle: "核心设计原则：", footLab: "法政大学实验室讨论草案", backTop: "返回顶部 ↑", tabHow: "2. 原理与视频", tabBuild: "3. 平台与试点", subOvLoop: "概念与闭环全景", subOvFigs: "5 张分解图（讲解）", subHowSam: "Sam 示例演示", subHowVids: "4 个演示视频", subBuildPlat: "软件与硬件拓扑", subBuildPilots: "试点与 9 个月路线",
         tabExample: "2. 具体例子 (Sam)",
         tabPlatform: "3. 平台与硬件图",
         tabPilots: "4. 试点与路线",
         tabVideos: "5. 演示视频 (4)",
-        tabFigures: "6. 原图图库 (5)", tabProgress: "4. 团队与论文", subProj: "项目进展", subFeed: "论文与时事资讯", subPubs: "📚 课题组论文 (22)", subAssets: "📦 数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "🎛️ 交互式不完美数据与决策门控沙盒 (L · I → LA)", simSub: "拖动滑块或点击预设场景，实时观察数据完整度、信号质量与紧急度如何触发 推断 / 追问 / 弃权 / 上报。", simP1: "完整夜间", simP2: "摘表缺失", simP3: "高噪低质", simP4: "高风险告警", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "🤖 Portal Agents (运维中枢)", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周定时抓取 arXiv / ACL / CHI 的可穿戴、纵向建模与脑波论文，自动写入资讯流。", ag3s: "已收录 34 条文献与工具动态", viewFeedBtn: "进入论文资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
-        rqLabel: "v1 问题:",
-        rqLeft: "置信度门控 Agent + 个体模型",
+        tabFigures: "6. 原图图库 (5)", tabProgress: "4. 团队与论文", subProj: "项目进展", subFeed: "论文与时事资讯", subPubs: "📚 课题组论文 (22)", subAssets: "📦 数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "🎛️ 交互式不完美数据与决策门控沙盒 (L · I → LA)", simSub: "拖动滑块或点击预设场景，实时观察数据完整度、信号质量与紧急度如何触发 推断 / 追问 / 弃权 / 上报。", simP1: "完整夜间", simP2: "摘表缺失", simP3: "高噪低质", simP4: "高风险告警", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "🤖 门户智能体（运维中枢）", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周定时抓取 arXiv / ACL / CHI 的可穿戴、纵向建模与脑波论文，自动写入资讯流。", ag3s: "已收录 34 条文献与工具动态", viewFeedBtn: "进入论文资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
+        rqLabel: "核心研究问题：",
+        rqLeft: "置信度门控智能体 + 个体模型",
         rqMid: "被动模型 / 无门控",
         rqRight: "校准更准 · 负担更低",
         lTitle: "L · 纵向建模 (Longitudinal)", lSub: "个体基线 · 区分长期变化与偶发波动",
         iTitle: "I · 不完美数据 (Imperfect)", iSub: "缺失 ≠ 零 · 四维置信度指标 (CI)",
-        laTitle: "LA · LLM–Agent 赋能", laSub: "策略门控 · 推断 / 追问 / 暂缓判断",
+        laTitle: "LA · LLM–Agent 智能体辅助", laSub: "策略门控 · 推断 / 追问 / 暂缓判断",
         panoramaTitle: "闭环全景图（点击任意节点）",
         panoramaHint: "点击下方节点看一句话说明",
         exBadge: "交互示例 · Sam 第 23 晚",
@@ -1577,8 +1583,8 @@
         platLeftTitle: "软件四层架构（点击任意层）",
         platRightTitle: "实验室硬件与隐私红线",
         s1Tag: "Cloud · 提案", s2Tag: "Edge · 提案",
-        jumpS1: "在平台图中高亮 S1 Cloud 路径 →",
-        jumpS2: "在平台图中高亮 S2 Edge 路径 →",
+        jumpS1: "在硬件图中高亮 S1 云端路径 →",
+        jumpS2: "在硬件图中高亮 S2 边缘路径 →",
         roadmapTitle: "9 个月建设路线（1 硕士 + 3 本科生分工）",
         p4Head: "准备怎么验证 LILA：2 个试点研究 → 9 个月建设路线",
         p4Sub: "先在实验室开展低风险试点（研究者现场在场），再以同一套核心平台拓展至居家睡眠研究。",
@@ -1595,9 +1601,9 @@
         rm5t: "对外开放复用", rm5d: "启动外部试点，新同学 1 天就能基于模板开启新研究。",
         chalNote: "挑战 R1–R5 · 提案",
         vidTitle: "LILA 概念与核心平台演示视频 (1–4)",
-        vidSub: "解压配套 ZIP 后即可直接播放；也可点击右上角 Load .mp4 选择本地视频预览。",
+        vidSub: "解压配套 ZIP 后即可直接播放；也可点击右上角「加载本地视频」选择 .mp4 预览。",
         figTitle: "LILA 概念与机制高清图库（点击查看大图）",
-        figSub: "包含 Fig. 1 愿景、Fig. 2 三维关系、Fig. 3 运行机制、Fig. 4 核心平台架构与 6 格汇总图。",
+        figSub: "包含图 1 愿景、图 2 三维关系、图 3 运行机制、图 4 核心平台架构与 6 格汇总图。",
         ft0: "1. 概念与愿景", ft1: "2. 三者关系", ft2: "3. 运行与适应", ft3: "4. 核心平台", ft4: "5. 研究领域", viewOriginal: "查看原图", pillQuiet: "✓ 非静默时段", pillBudget: "✓ 预算 4/5", btnOff: "⌚ 我把手表摘了（有点痒）", btnBad: "😴 我昨晚没睡好", valid30: "有效期 30 天", pathAll: "全部", modalClose: "✕ 关闭", guideBtn: "? 使用说明", guideModalTitle: "📖 LILA Research Portal — 简明使用说明", teamBtn: "团队共享", teamModalTitle: "团队共享与协同编辑", teamViewTitle: "1. 组内直接查看（免登录）", teamViewDesc: "将 GitHub Pages 链接发给老师、Walid 和日本同学即可直接浏览全部图版与 4 个演示视频。", copyUrl: "复制链接", teamEditTitle: "2. 多人协同编辑与意见反馈", teamEditDesc: "在 GitHub 仓库中添加 Walid 和团队成员为 Collaborators 即可协同修改内容，或通过 Issues 提交修改建议。", openRepo: "打开 GitHub 仓库 →", openIssue: "提交修改建议 →", v1t: "1/4 · 什么是 LILA？ (1:25)", v2t: "2/4 · 逐步使用 LILA Core (1:50)", v3t: "3/4 · LILA Core 如何运行 (1:23)", v4t: "4/4 · LILA 如何持续自我优化 (1:41)", v1d: "用 Sam 的 6 周睡眠追踪案例，两分钟讲清 L、I、LA 与闭环概念。", v2d: "跟随 Yuki 演示从创建研究包、实时质控告警到问答分析与发布 v2 的全流程。", v3d: "拆解五层架构、实验室硬件、MCP 与代码门控、L0–L3 及 NAS 分层存储。", v4d: "介绍双环自进化机制、4 个改进层级以及 5 条不可逾越的安全护栏。"
       }
     };
@@ -1691,7 +1697,7 @@
       zh: {
         L: "<strong>L · 纵向建模（Longitudinal）：</strong>对照个人数周的纵向基线而非单次快照做判断。<em>示例：</em>同样睡 6 小时对甲是常态、对乙是偏短；连续三周的缓慢漂移比单晚波动更关键。",
         I: "<strong>I · 不完美数据（Imperfect Data）：</strong>显式刻画缺失、噪声与冲突，传递置信度（CI）并限制盲目推断。<em>示例：</em>摘表 90 分钟是“数据缺失”而非“零活动”，覆盖率 60% 会标为低置信度。",
-        LA: "<strong>LA · LLM–Agent 赋能：</strong>在置信度门控与策略约束下调用工具并自然交互。<em>示例：</em>遇到低置信度的异常短夜，不直接猜原因，而是发起 1 句简短确认。"
+        LA: "<strong>LA · LLM–Agent 智能体辅助：</strong>在置信度门控与策略约束下调用工具并自然交互。<em>示例：</em>遇到低置信度的异常短夜，不直接猜原因，而是发起 1 句简短确认。"
       }
     };
     const DOMAIN_HINTS = {
@@ -3664,6 +3670,7 @@
     let state = { lang: "en", subOv: "loop", subHow: "sam", subBuild: "plat", t7Sub: "projects", feedFilter: "ALL", feedView: "cards", feed: loadFeed(), pubYear: "ALL", pubs: DEFAULT_PUBLICATIONS.slice(), assetFilter: "ALL", assets: DEFAULT_ASSETS.slice(), branchFilter: "ALL", projects: loadProjects(), hw: "desktop", rm: "F0", pillar: "L", tab: "overview", autonomy: "L2", reply: "off", layer: "agents", path: "all", ovStep: null, figIdx: 0, spotIdx: 0, tourTimer: null };
 
     function applyLanguage() {
+      document.documentElement.lang = state.lang === "zh" ? "zh-CN" : (state.lang === "ja" ? "ja" : "en");
       const dict = I18N[state.lang];
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const k = el.getAttribute("data-i18n");
