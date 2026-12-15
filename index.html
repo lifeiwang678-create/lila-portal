@@ -837,6 +837,16 @@
               <p class="text-slate-600" data-i18n="agP3d">Evaluate task completion, latency/question burden, and reliability (retries, abstentions &amp; human handoffs).</p>
             </div>
           </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 text-[10.5px]">
+            <span class="font-bold text-slate-500" data-i18n="harLabel">Harness Layering:</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold" data-i18n="har1">Model · Agent · Framework · Harness · Runtime</span>
+            <span class="text-slate-500 ml-1" data-i18n="harNote">Separate execution control, checkpoints, sandboxes &amp; human approval from model text.</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 text-[10.5px]">
+            <span class="font-bold text-slate-500" data-i18n="rsiLabel">Controlled Self-Improvement:</span>
+            <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-semibold" data-i18n="rsi1">L1 Manual → L2 Assisted → L3 Programmatic → L4 Bounded RSI</span>
+            <span class="text-slate-500 ml-1" data-i18n="rsiNote">Keep held-out evaluation &amp; acceptance gates outside the editable scope; retain failed trials.</span>
+          </div>
         </div>
 
         <!-- LILA-P Capability Growth (FTG) & Acquisition Strategy -->
@@ -882,7 +892,7 @@
                   <div class="text-[10px] text-slate-500 mt-0.5" data-i18n="acq3D">Wrap with CI, privacy &amp; Policy Gate</div>
                 </div>
                 <div class="rounded-lg bg-white border border-amber-200 p-2">
-                  <div class="font-extrabold text-amber-900">Create</div>
+                  <div class="font-extrabold text-amber-900">Develop · Explore</div>
                   <div class="text-[10px] text-slate-500 mt-0.5" data-i18n="acq4D">Build original LILA imperfection &amp; replay modules</div>
                 </div>
               </div>
@@ -894,6 +904,26 @@
             <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold" data-i18n="tens2">Autonomy ⇔ Governance</span>
             <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold" data-i18n="tens3">Diversity ⇔ Coherence</span>
             <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold" data-i18n="tens4">Change ⇔ Continuity</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 text-[10.5px]">
+            <span class="font-bold text-slate-500" data-i18n="vmLabel">Virtual Members (5 Scopes):</span>
+            <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 font-semibold" data-i18n="vm1">Personal</span>
+            <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 font-semibold" data-i18n="vm2">Team</span>
+            <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 font-semibold" data-i18n="vm3">Lab</span>
+            <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 font-semibold" data-i18n="vm4">Common</span>
+            <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 font-semibold" data-i18n="vm5">System</span>
+            <span class="text-slate-500 ml-1" data-i18n="vmNote">Identity &amp; memory persist as underlying agents/models evolve.</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 text-[10.5px]">
+            <span class="font-bold text-slate-500" data-i18n="evoLabel">Continuous System Evolution:</span>
+            <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 font-semibold" data-i18n="evo1">Observe</span>
+            <span class="text-slate-400">→</span>
+            <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 font-semibold" data-i18n="evo2">Assess</span>
+            <span class="text-slate-400">→</span>
+            <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 font-semibold" data-i18n="evo3">Adapt &amp; Validate</span>
+            <span class="text-slate-400">→</span>
+            <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 font-semibold" data-i18n="evo4">Evolve &amp; Learn</span>
+            <span class="text-slate-500 ml-1" data-i18n="evoNote">Start with small bounded trials (literature check, baseline reproduction, protocol review).</span>
           </div>
         </div>
 
@@ -917,7 +947,7 @@
             </div>
             <div class="rounded-xl bg-teal-50/50 border border-teal-200 p-2.5 space-y-1">
               <div class="font-extrabold text-teal-950" data-i18n="fm3T">Physiological &amp; Wearable FMs</div>
-              <p class="text-slate-600">LaBraM · ECG-FM · SensorLM · LIMU-BERT</p>
+              <p class="text-slate-600">LaBraM · EEGPT · CBraMod · BIOT · NeuroLM · ECG-FM · HARNet · SensorLM · PhysioOmni · Raw-IQ Radar (98-model review)</p>
             </div>
             <div class="rounded-xl bg-purple-50/50 border border-purple-200 p-2.5 space-y-1">
               <div class="font-extrabold text-purple-950" data-i18n="fm4T">Vision &amp; Audio FMs</div>
@@ -1454,13 +1484,13 @@
   <script>
     const I18N = {
       en: {
-        draftBadge: "V0.3 Draft", v03EcoTitle: "LILA V0.3 Research Ecosystem & Report Series", v03EcoSub: "Open, evolving Human × AI ecosystem linking LILA evolution, Research evolution, and Researcher development.", v03Motto: "Human × AI · \"Think, do it, think & do again.\"", rep1T: "Report I · Vision & Principles", rep1D: "Mindset · Why — Motivation, 4 AI-era thinking modes, I/P/R ecosystem & researcher development.", rep2T: "Report II · Framework & Design", rep2D: "Framework · What / How — LILA-I/P/R interfaces, D1–D7 dimensions, agents, sharing & management.", rep3T: "Report III · Initial R&D Guidelines", rep3D: "Action · What now — 1–2 month parallel trials, personal/team agents & stage review criteria.", stPlan: "Planned", th1T: "Computing Thinking", th1D: "Observe · Abstract · Model · Test", th2T: "LLM Thinking", th2D: "Understand · Reason · Inspire", th3T: "Agentic Thinking", th3D: "Organize · Act · Collaborate", th4T: "Creative Thinking", th4D: "Imagine · Discover · Create", statusLegend: "Status Distinction (Blueprint §8):", stConc: "Conceptual (V0.3 Draft)", stProto: "Prototype (LILA-H F1 on WESAD/HHAR)", stLive: "Live (Portal & GitHub Ops Scripts)", iprTitle: "Three Core Pillars: Infrastructure, Platform & Research (LILA-I / P / R)", iprFlow: "Bottom-Up Cycle: Discover → Evaluate & enhance → Share & reuse", stPartial: "Active Base", stConcShort: "Conceptual / Evolving", stProtoShort: "7 Domains · F1 Active", iprID: "Physical & digital resources: 24 GB GPU desktop server, 12 TB NAS, wearable/radar/EEG devices, access & security.", iprPD: "Shared LLMs, Other FMs, agents, tools/MCP, skills, memory, workflows & evaluation—open to local and external services.", iprRD: "Umbrella for independent projects (Sleep, Health, Emotion, Activity, Cognition, Brain/EEG, Robot); research proceeds without waiting for platform readiness.", fmTitle: "Non-LLM Foundation Model Candidates (Other FMs)", fmSub: "Starting points for lab exploration—not a ranking or claim of verified suitability on our sensor data.", fmBadge: "Exploratory Catalog", ovV03Drawer: "View Report Series (I–III) & 4 AI-Era Thinking Modes", clickExpand: "Click to expand", clickCollapse: "Click to collapse", platRefDrawerT: "Technical Reference & Exploration Catalog (Agent Frameworks · Build Strategy · Non-LLM Models)", platRefDrawerS: "Optional engineering notes collapsed by default so the main architecture stays clear at a glance.", platRefBadge: "Click to expand · 3 sections", pilotRmDrawerT: "Draft 9-Month Build Schedule (Optional Reference · Timeline TBD)", pilotRmDrawerS: "Step-by-step milestone draft for S2 Lab & S1 Home pilots once ethics review is approved.",  ftgTitle: "From Tools to Agents & 4-Path Build Strategy (FTG)", ftgSub: "How lab components mature from atomic scripts into reusable agents without reinventing mature open ecosystems.", ftgBadge: "LILA-P Design Principle", ftgLeftT: "Function–Task–Goal (FTG): Complementary Abstractions (Not Rigid Layers)", ftgS1T: "Function · Tool", ftgS1D: "Deterministic script, API, or MCP call", ftgS2T: "Task · Skill", ftgS2D: "Reusable workflow + schema + verification", ftgS3T: "Goal · Agent", ftgS3D: "Policy-gated reasoning over skills & memory", ftgRightT: "4-Path Build Strategy: Adopt · Integrate · Adapt · Create", acq1D: "Reuse mature open FMs & DBs directly", acq2D: "Connect MCP tools, sandboxes & SDKs", acq3D: "Wrap with CI, privacy & Policy Gate", acq4D: "Build original LILA imperfection & replay modules", tensLabel: "4 Core Design Tensions:", tens1: "Capability ⇔ Trustworthiness", tens2: "Autonomy ⇔ Governance", tens3: "Diversity ⇔ Coherence", tens4: "Change ⇔ Continuity",  fm1T: "LLM Families", fm2T: "Time-Series FMs", fm3T: "Physiological & Wearable FMs", fm4T: "Vision & Audio FMs", rolesTitle: "LILA-R Research Domains & Roles:", role1: "User", role2: "Contributor", role3: "Co-developer", role4: "Co-explorer", rolesNote: "Well-documented limitations or failed experiments are valid contributions, not only working modules.", agP1t: "Workflow vs. Agent Loop", agP1d: "Use plain rules for fixed checks (CI & Policy Gate); use dynamic Agent Loop only when steps depend on context.", agP2t: "Start Single-Agent (F1)", agP2d: "Begin with 1 scoped agent + tools + test cases on S1/DREAMT before adding multi-agent orchestration.", agP3t: "Measure on Lab Benchmarks", agP3d: "Evaluate task completion, latency/question burden, and reliability (retries, abstentions & human handoffs).",  mxWork: "Work / Resource", mxBranch: "Branch", mxEvolve: "What Evolves", mxLayer: "Layer", mxImp: "Imperfect (I)?", mxRel: "LILA Relevance", asAll: "All Assets", asData: "Datasets", asHw: "Hardware", asCode: "Code / Infra", loadDigestBtn: "Load GitHub Digest", copyWechatBtn: "Copy WeChat Summary", orchTitle: "Agent Engineering & Orchestration Reference", orchSub: "RAG provides grounded knowledge; the Agent loop executes under Policy Gate, Memory & MCP tools.", exportBibBtn: "📥 Export All (.bib)",
+        draftBadge: "V0.3 Draft", v03EcoTitle: "LILA V0.3 Research Ecosystem & Report Series", v03EcoSub: "Open, evolving Human × AI ecosystem uniting Better Research × Better Researchers across LILA evolution.", v03Motto: "Human × AI · \"Think, do it, think & do again.\"", rep1T: "Report I · Vision & Principles", rep1D: "Mindset · Why — Motivation, 4 AI-era thinking modes, I/P/R ecosystem & researcher development.", rep2T: "Report II · Framework & Design", rep2D: "Framework & Tech Map (Part II–III Vol.1–3) — LILA-I/P/R, Individual → Team → Lab transformation, platforms & controlled evolution.", rep3T: "Report III · Initial R&D Guidelines", rep3D: "Action · What now — 1–2 month parallel trials, personal/team agents & stage review criteria.", stPlan: "Planned", th1T: "Computing Thinking", th1D: "Observe · Abstract · Model · Test", th2T: "LLM Thinking", th2D: "Understand · Reason · Inspire", th3T: "Agentic Thinking", th3D: "Organize · Act · Collaborate", th4T: "Creative Thinking", th4D: "Imagine · Discover · Create", statusLegend: "Status Distinction (Blueprint §8):", stConc: "Conceptual (V0.3 Draft)", stProto: "Prototype (LILA-H F1 on WESAD/HHAR)", stLive: "Live (Portal & GitHub Ops Scripts)", iprTitle: "Three Core Pillars: Infrastructure, Platform & Research (LILA-I / P / R)", iprFlow: "Bottom-Up Cycle: Discover → Evaluate & enhance → Share & reuse", stPartial: "Active Base", stConcShort: "Conceptual / Evolving", stProtoShort: "7 Domains · F1 Active", iprID: "Physical & digital resources: 24 GB GPU desktop server, 12 TB NAS, wearable/radar/EEG devices, access & security.", iprPD: "Shared LLMs, Other FMs, agents, tools/MCP, skills, memory, workflows & evaluation—open to local and external services.", iprRD: "Umbrella for independent projects (Sleep, Health, Emotion, Activity, Cognition, Brain/EEG, Robot); research proceeds without waiting for platform readiness.", fmTitle: "Non-LLM Foundation Model Candidates (Other FMs)", fmSub: "Starting points for lab exploration—not a ranking or claim of verified suitability on our sensor data.", fmBadge: "Exploratory Catalog", ovV03Drawer: "View Report Series (I–III) & 4 AI-Era Thinking Modes", clickExpand: "Click to expand", clickCollapse: "Click to collapse", platRefDrawerT: "Technical Reference & Exploration Catalog (Agent Frameworks · Build Strategy · Non-LLM Models)", platRefDrawerS: "Optional engineering notes collapsed by default so the main architecture stays clear at a glance.", platRefBadge: "Click to expand · 3 sections", pilotRmDrawerT: "Draft 9-Month Build Schedule (Optional Reference · Timeline TBD)", pilotRmDrawerS: "Step-by-step milestone draft for S2 Lab & S1 Home pilots once ethics review is approved.",  ftgTitle: "From Tools to Agents & 4-Path Build Strategy (FTG)", ftgSub: "How lab components mature from atomic scripts into reusable agents without reinventing mature open ecosystems.", ftgBadge: "LILA-P Design Principle", ftgLeftT: "Function–Task–Goal (FTG): Complementary Abstractions (Not Rigid Layers)", ftgS1T: "Function · Tool", ftgS1D: "Deterministic script, API, or MCP call", ftgS2T: "Task · Skill", ftgS2D: "Reusable workflow + schema + verification", ftgS3T: "Goal · Agent", ftgS3D: "Policy-gated reasoning over skills & memory", ftgRightT: "5-Path Strategy: Adopt · Adapt · Integrate · Develop · Explore", acq1D: "Reuse mature open FMs & DBs directly", acq2D: "Connect MCP tools, sandboxes & SDKs", acq3D: "Wrap with CI, privacy & Policy Gate", acq4D: "Build original LILA imperfection & replay modules", tensLabel: "4 Core Design Tensions:", tens1: "Capability ⇔ Trustworthiness", tens2: "Autonomy ⇔ Governance", tens3: "Diversity ⇔ Coherence", tens4: "Change ⇔ Continuity", vmLabel: "Virtual Members (5 Scopes):", vm1: "Personal", vm2: "Team", vm3: "Lab", vm4: "Common", vm5: "System", vmNote: "Identity & memory persist as underlying agents/models evolve.", evoLabel: "Continuous System Evolution:", evo1: "Observe", evo2: "Assess", evo3: "Adapt & Validate", evo4: "Evolve & Learn", evoNote: "Start with small bounded trials (literature check, baseline reproduction, protocol review).",  fm1T: "LLM Families", fm2T: "Time-Series FMs", fm3T: "Physiological & Wearable FMs", fm4T: "Vision & Audio FMs", rolesTitle: "LILA-R Research Domains & Roles:", role1: "User", role2: "Contributor", role3: "Co-developer", role4: "Co-explorer", rolesNote: "Well-documented limitations or failed experiments are valid contributions, not only working modules.", agP1t: "Workflow vs. Agent Loop", agP1d: "Use plain rules for fixed checks (CI & Policy Gate); use dynamic Agent Loop only when steps depend on context.", agP2t: "Start Single-Agent (F1)", agP2d: "Begin with 1 scoped agent + tools + test cases on S1/DREAMT before adding multi-agent orchestration.", agP3t: "Measure on Lab Benchmarks", agP3d: "Evaluate task completion, latency/question burden, and reliability (retries, abstentions & human handoffs).", harLabel: "Harness Layering:", har1: "Model · Agent · Framework · Harness · Runtime", harNote: "Separate execution control, checkpoints, sandboxes & human approval from model text.", rsiLabel: "Controlled Self-Improvement:", rsi1: "L1 Manual → L2 Assisted → L3 Programmatic → L4 Bounded RSI", rsiNote: "Keep held-out evaluation & acceptance gates outside the editable scope; retain failed trials.",  mxWork: "Work / Resource", mxBranch: "Branch", mxEvolve: "What Evolves", mxLayer: "Layer", mxImp: "Imperfect (I)?", mxRel: "LILA Relevance", asAll: "All Assets", asData: "Datasets", asHw: "Hardware", asCode: "Code / Infra", loadDigestBtn: "Load GitHub Digest", copyWechatBtn: "Copy WeChat Summary", orchTitle: "Agent Engineering & Orchestration Reference", orchSub: "RAG provides grounded knowledge; the Agent loop executes under Policy Gate, Memory & MCP tools.", exportBibBtn: "📥 Export All (.bib)",
         tabOverview: "1. Overview", labKicker: "Hosei University · Research Concept & Core Platform Proposal", qjSam: "Try Sam's Night Demo →", qjVids: "Watch 4 Videos →", qjPapers: "Latest Papers & Feed →", prinTitle: "Core Design Principles:", footLab: "Hosei University Lab Discussion Draft", backTop: "Back to Top ↑", tabHow: "2. How It Works", tabBuild: "3. Platform & Pilots", subOvLoop: "Interactive Concept & Loop", subOvFigs: "5 Reference Figures (Tour)", subHowSam: "Sam's Night (Demo)", subHowVids: "4 Explainer Videos", subBuildPlat: "Software & Hardware", subBuildPilots: "Pilots & 9-Month Plan",
         tabExample: "2. Sam's Night",
         tabPlatform: "3. Platform & Hardware",
         tabPilots: "4. Pilots & Roadmap",
         tabVideos: "5. Videos (4)",
-        tabFigures: "6. Figures (5)", tabProgress: "4. Team & Papers", subProj: "Project Progress", subFeed: "Papers & News Feed", subPubs: "📚 Our Publications (22)", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "🎛️ Interactive Uncertainty & Policy Gate Simulator (L · I → LA)", simSub: "Drag sliders or click a preset to see how missingness (m_t), signal quality (r_t), and urgency drive Infer / Ask / Abstain / Escalate.", simP1: "Clean Night", simP2: "Watch Removed", simP3: "Noisy + Sparse", simP4: "High Risk", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "🤖 Portal Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Fetches new wearable-LLM, longitudinal & EEG papers weekly, summarizes LILA fit, and updates the Feed.", ag3s: "34 items indexed in Feed", viewFeedBtn: "Open Papers Feed →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "Team Research & Progress Board (by LILA-X Branch)", progSub: "Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All Branches", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
+        tabFigures: "6. Figures (5)", tabProgress: "4. Team & Papers", subProj: "Project Progress", subFeed: "Papers & News Feed", subPubs: "📚 Our Publications (22)", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "🎛️ Interactive Uncertainty & Policy Gate Simulator (L · I → LA)", simSub: "Drag sliders or click a preset to see how missingness (m_t), signal quality (r_t), and urgency drive Infer / Ask / Abstain / Escalate.", simP1: "Clean Night", simP2: "Watch Removed", simP3: "Noisy + Sparse", simP4: "High Risk", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "🤖 Portal Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Fetches new wearable-LLM, longitudinal & EEG papers weekly, summarizes LILA fit, and updates the Feed.", ag3s: "54 items indexed in Feed", viewFeedBtn: "Open Papers Feed →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "Team Research & Progress Board (by LILA-X Branch)", progSub: "Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All Branches", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
         rqLabel: "v1 RQ:",
         rqLeft: "CI-Gated Agent + Personal Model",
         rqMid: "Passive / Ungated",
@@ -1505,13 +1535,13 @@
         ft0: "1. Concept & Vision", ft1: "2. L–I–LA Relations", ft2: "3. Operational Loop", ft3: "4. Core Platform", ft4: "5. Research Domains", viewOriginal: "View Full Image", pillQuiet: "✓ Quiet Hours OK", pillBudget: "✓ Budget 4/5", btnOff: "⌚ I took the watch off (itchy)", btnBad: "😴 I slept badly", valid30: "Valid 30 days", pathAll: "All", modalClose: "✕ Close", guideBtn: "? Guide", guideModalTitle: "📖 LILA Research Portal — Quick Guide", teamBtn: "Team Share", teamModalTitle: "Team Sharing & Collaborative Editing", teamViewTitle: "1. Share with Lab Members (Read & Discuss)", teamViewDesc: "Anyone in the lab can open the live GitHub Pages link without logging in (including all figures & 4 videos).", copyUrl: "Copy Link", teamEditTitle: "2. Collaborative Editing & Feedback", teamEditDesc: "Add Walid & team members as Collaborators on the GitHub repository to co-edit figures, videos, or text, or submit feedback via GitHub Issues.", openRepo: "Open GitHub Repo →", openIssue: "Leave Feedback (Issue) →", v1t: "1/4 · What is LILA? (1:25)", v2t: "2/4 · Using LILA Core, step by step (1:50)", v3t: "3/4 · How LILA Core works (1:23)", v4t: "4/4 · How LILA improves itself (1:41)", v1d: "Introduces L, I, LA and walks through Sam's 6-week sleep example.", v2d: "Follows Yuki from creating a study pack to live alerts, analyst Q&A, and v2 release.", v3d: "Explains the 5-layer stack, hardware setup, MCP + Policy Engine, L0–L3, and NAS tiers.", v4d: "Shows the Inner/Outer improvement loops, 4 adaptation levels, and 5 safety guardrails."
       },
       ja: {
-        draftBadge: "V0.3 ドラフト", v03EcoTitle: "LILA V0.3 研究エコシステム & 3部作レポート体系", v03EcoSub: "LILAの進化・研究の進化・研究者の成長をつなぐ、オープンで拡張可能な Human × AI 研究エコシステム。", v03Motto: "Human × AI · 「Think, do it, think & do again.」", rep1T: "Report I · ビジョンと原則", rep1D: "Mindset・Why — 背景、AI時代の4つの思考法、I/P/Rエコシステム、研究者育成。", rep2T: "Report II · フレームワーク設計", rep2D: "Framework・What/How — LILA-I/P/R連携、D1–D7設計軸、Agent共有と管理。", rep3T: "Report III · 初期研究開発ガイド", rep3D: "Action・What now — 1〜2か月の並行試行、個人/チームAgentと段階レビュー。", stPlan: "策定予定", th1T: "Computing Thinking", th1D: "観察・抽象化・モデル化・検証", th2T: "LLM Thinking", th2D: "理解・推論・着想", th3T: "Agentic Thinking", th3D: "組織化・行動・協働", th4T: "Creative Thinking", th4D: "想像・発見・創造", statusLegend: "実装ステータス区分（Blueprint §8）：", stConc: "構想段階（V0.3 ドラフト）", stProto: "プロトタイプ（LILA-H F1 / WESAD・HHAR）", stLive: "稼働中（ポータル・GitHub自動化）", iprTitle: "V0.3 3大構造コンポーネント（並行開発・相互強化）", iprFlow: "ボトムアップ循環：発見 → 評価・改善 → 共有・再利用", stPartial: "基盤稼働中", stConcShort: "構想・段階整備", stProtoShort: "7領域・F1検証中", iprID: "物理・デジタル資源：24GB GPUサーバー、12TB NAS、ウェアラブル/レーダー/EEG機器、アクセスと安全管理。", iprPD: "共有LLM・その他基盤モデル(FM)・Agent・MCPツール・記憶・評価環境（ローカルおよび外部サービス併用）。", iprRD: "独立研究プロジェクト群（睡眠・健康・感情・行動・認知・脳波・ロボット）の総称。プラットフォーム完成を待たずに推進。", fmTitle: "LLM以外の基盤モデル探索候補（Report I 表2–3）", fmSub: "研究室での検証出発点であり、順位付けや当研究室データでの適合保証ではありません。", fmBadge: "探索カタログ", ovV03Drawer: "3部作レポート（I–III）と 4つの思考モードを見る", clickExpand: "クリックして展開", clickCollapse: "クリックして閉じる", platRefDrawerT: "技術リファレンス・探索カタログ（エージェント基盤・構築戦略・非LLMモデル）", platRefDrawerS: "主架構を見やすく保つため、補足的な技術資料は初期状態で折りたたんでいます。", platRefBadge: "クリックして展開 · 3項目", pilotRmDrawerT: "9か月構築スケジュール草案（参考・時期未定）", pilotRmDrawerS: "倫理審査承認後に進める S2（研究室）および S1（自宅）パイロットの段階案。",  ftgTitle: "ツールからエージェントへの発展と 4経路の構築戦略（FTG）", ftgSub: "成熟したオープン資産を再発明せず、単発スクリプトから再利用可能なエージェントへ段階的に発展させる設計方針。", ftgBadge: "LILA-P 設計原則", ftgLeftT: "Function–Task–Goal（FTG）：相補的抽象（固定階層ではない）", ftgS1T: "Function · Tool", ftgS1D: "決定論的スクリプト・API・MCP 呼び出し", ftgS2T: "Task · Skill", ftgS2D: "再利用ワークフロー・スキーマ・検証付き", ftgS3T: "Goal · Agent", ftgS3D: "スキルと記憶を扱うポリシーゲート推論", ftgRightT: "4経路の構築戦略：Adopt · Integrate · Adapt · Create", acq1D: "成熟した公開FM・DBを直接採用", acq2D: "MCPツール・サンドボックス・SDKを統合", acq3D: "CI・プライバシー・ポリシーゲートで適合", acq4D: "LILA固有の不完全性対処・再現層を開発", tensLabel: "4つの設計トレードオフ：", tens1: "能力 ⇔ 信頼性", tens2: "自律性 ⇔ ガバナンス", tens3: "多様性 ⇔ 一貫性", tens4: "変化 ⇔ 継続性",  fm1T: "LLMファミリー", fm2T: "時系列FM", fm3T: "生体・ウェアラブルFM", fm4T: "視覚・音声FM", rolesTitle: "LILA-R 研究領域とメンバーの役割：", role1: "利用者 (User)", role2: "貢献者 (Contributor)", role3: "共同開発者 (Co-developer)", role4: "共同探索者 (Co-explorer)", rolesNote: "動作モジュールだけでなく、限界の発見や記録された失敗実験も重要な貢献とみなします。", agP1t: "固定フロー vs. Agentループ", agP1d: "定型判定（CI・Policy Gate）は明示ルールで処理し、文脈依存の判断のみ動的Agentループを用います。", agP2t: "単一Agentから構築 (F1)", agP2d: "最初から多Agentにせず、S1/DREAMT上で1つのAgent＋ツール＋テストケースから始めます。", agP3t: "独自ベンチマークで評価", agP3d: "タスク達成率・コスト/質問負担・信頼性（再試行・保留・人手引継ぎ）を研究室データで計測します。",  mxWork: "文献・リソース", mxBranch: "分野", mxEvolve: "進化対象", mxLayer: "階層", mxImp: "不完全データ対応", mxRel: "LILAとの関連", asAll: "すべて", asData: "データセット", asHw: "ハードウェア", asCode: "コード・基盤", loadDigestBtn: "GitHub週報を読込", copyWechatBtn: "チャット要約コピー", orchTitle: "Agent 工学・オーケストレーション設計参照", orchSub: "RAGが知識を支え、AgentループがPolicy Gate・記憶・MCPツールのもとで実行します。", exportBibBtn: "📥 全論文 .bib 出力",
+        draftBadge: "V0.3 ドラフト", v03EcoTitle: "LILA V0.3 研究エコシステム & 3部作レポート体系", v03EcoSub: "Better Research × Better Researchers を両立し、LILA・研究・研究者の進化をつなぐオープンな Human × AI 研究エコシステム。", v03Motto: "Human × AI · 「Think, do it, think & do again.」", rep1T: "Report I · ビジョンと原則", rep1D: "Mindset・Why — 背景、AI時代の4つの思考法、I/P/Rエコシステム、研究者育成。", rep2T: "Report II · フレームワーク設計", rep2D: "設計・実践・技術基盤（Part II–III Vol.1–3）— LILA-I/P/R、個人→チーム→研究室の変革とプラットフォーム技術体系。", rep3T: "Report III · 初期研究開発ガイド", rep3D: "Action・What now — 1〜2か月の並行試行、個人/チームAgentと段階レビュー。", stPlan: "策定予定", th1T: "Computing Thinking", th1D: "観察・抽象化・モデル化・検証", th2T: "LLM Thinking", th2D: "理解・推論・着想", th3T: "Agentic Thinking", th3D: "組織化・行動・協働", th4T: "Creative Thinking", th4D: "想像・発見・創造", statusLegend: "実装ステータス区分（Blueprint §8）：", stConc: "構想段階（V0.3 ドラフト）", stProto: "プロトタイプ（LILA-H F1 / WESAD・HHAR）", stLive: "稼働中（ポータル・GitHub自動化）", iprTitle: "V0.3 3大構造コンポーネント（並行開発・相互強化）", iprFlow: "ボトムアップ循環：発見 → 評価・改善 → 共有・再利用", stPartial: "基盤稼働中", stConcShort: "構想・段階整備", stProtoShort: "7領域・F1検証中", iprID: "物理・デジタル資源：24GB GPUサーバー、12TB NAS、ウェアラブル/レーダー/EEG機器、アクセスと安全管理。", iprPD: "共有LLM・その他基盤モデル(FM)・Agent・MCPツール・記憶・評価環境（ローカルおよび外部サービス併用）。", iprRD: "独立研究プロジェクト群（睡眠・健康・感情・行動・認知・脳波・ロボット）の総称。プラットフォーム完成を待たずに推進。", fmTitle: "LLM以外の基盤モデル探索候補（Report I 表2–3）", fmSub: "研究室での検証出発点であり、順位付けや当研究室データでの適合保証ではありません。", fmBadge: "探索カタログ", ovV03Drawer: "3部作レポート（I–III）と 4つの思考モードを見る", clickExpand: "クリックして展開", clickCollapse: "クリックして閉じる", platRefDrawerT: "技術リファレンス・探索カタログ（エージェント基盤・構築戦略・非LLMモデル）", platRefDrawerS: "主架構を見やすく保つため、補足的な技術資料は初期状態で折りたたんでいます。", platRefBadge: "クリックして展開 · 3項目", pilotRmDrawerT: "9か月構築スケジュール草案（参考・時期未定）", pilotRmDrawerS: "倫理審査承認後に進める S2（研究室）および S1（自宅）パイロットの段階案。",  ftgTitle: "ツールからエージェントへの発展と 4経路の構築戦略（FTG）", ftgSub: "成熟したオープン資産を再発明せず、単発スクリプトから再利用可能なエージェントへ段階的に発展させる設計方針。", ftgBadge: "LILA-P 設計原則", ftgLeftT: "Function–Task–Goal（FTG）：相補的抽象（固定階層ではない）", ftgS1T: "Function · Tool", ftgS1D: "決定論的スクリプト・API・MCP 呼び出し", ftgS2T: "Task · Skill", ftgS2D: "再利用ワークフロー・スキーマ・検証付き", ftgS3T: "Goal · Agent", ftgS3D: "スキルと記憶を扱うポリシーゲート推論", ftgRightT: "5経路の戦略：Adopt · Adapt · Integrate · Develop · Explore", acq1D: "成熟した公開FM・DBを直接採用", acq2D: "MCPツール・サンドボックス・SDKを統合", acq3D: "CI・プライバシー・ポリシーゲートで適合", acq4D: "LILA固有の不完全性対処・再現層を開発", tensLabel: "4つの設計トレードオフ：", tens1: "能力 ⇔ 信頼性", tens2: "自律性 ⇔ ガバナンス", tens3: "多様性 ⇔ 一貫性", tens4: "変化 ⇔ 継続性", vmLabel: "仮想メンバー（5階層スコープ）：", vm1: "個人", vm2: "チーム", vm3: "研究室", vm4: "共通", vm5: "システム", vmNote: "基盤モデルやエージェントが更新されても、役割と記憶の継続性を維持。", evoLabel: "継続的システム進化ループ：", evo1: "観察 (Observe)", evo2: "評価 (Assess)", evo3: "適合・検証 (Adapt)", evo4: "進化・学習 (Evolve)", evoNote: "文献確認・ベースライン再現・手順点検など小さく限定した試行から開始。",  fm1T: "LLMファミリー", fm2T: "時系列FM", fm3T: "生体・ウェアラブルFM", fm4T: "視覚・音声FM", rolesTitle: "LILA-R 研究領域とメンバーの役割：", role1: "利用者 (User)", role2: "貢献者 (Contributor)", role3: "共同開発者 (Co-developer)", role4: "共同探索者 (Co-explorer)", rolesNote: "動作モジュールだけでなく、限界の発見や記録された失敗実験も重要な貢献とみなします。", agP1t: "固定フロー vs. Agentループ", agP1d: "定型判定（CI・Policy Gate）は明示ルールで処理し、文脈依存の判断のみ動的Agentループを用います。", agP2t: "単一Agentから構築 (F1)", agP2d: "最初から多Agentにせず、S1/DREAMT上で1つのAgent＋ツール＋テストケースから始めます。", agP3t: "独自ベンチマークで評価", agP3d: "タスク達成率・コスト/質問負担・信頼性（再試行・保留・人手引継ぎ）を研究室データで計測します。", harLabel: "ハーネス階層分離：", har1: "Model · Agent · Framework · Harness · Runtime", harNote: "実行制御・チェックポイント・権限・人間承認をモデル出力から分離して管理。", rsiLabel: "制御された自己改善：", rsi1: "L1 手動 → L2 支援 → L3 固定手順 → L4 限定的RSI", rsiNote: "検証データと合格基準は編集対象外に置き、失敗試行も負の知見として保存。",  mxWork: "文献・リソース", mxBranch: "分野", mxEvolve: "進化対象", mxLayer: "階層", mxImp: "不完全データ対応", mxRel: "LILAとの関連", asAll: "すべて", asData: "データセット", asHw: "ハードウェア", asCode: "コード・基盤", loadDigestBtn: "GitHub週報を読込", copyWechatBtn: "チャット要約コピー", orchTitle: "Agent 工学・オーケストレーション設計参照", orchSub: "RAGが知識を支え、AgentループがPolicy Gate・記憶・MCPツールのもとで実行します。", exportBibBtn: "📥 全論文 .bib 出力",
         tabOverview: "1. 全体像", labKicker: "法政大学 研究構想＆コア基盤ドラフト", qjSam: "Samの事例デモへ →", qjVids: "解説動画(4本)を見る →", qjPapers: "最新論文・ニュース →", prinTitle: "設計原則 (Draft 4):", footLab: "法政大学 研究室ディスカッション用ドラフト", backTop: "トップへ戻る ↑", tabHow: "2. 仕組み・動画", tabBuild: "3. 基盤・実証", subOvLoop: "概念とループ図", subOvFigs: "解説図版 (5枚)", subHowSam: "具体例 (Sam)", subHowVids: "解説動画 (4本)", subBuildPlat: "基盤・ハード構成", subBuildPilots: "実証と9ヶ月計画",
         tabExample: "2. 具体例 (Sam)",
         tabPlatform: "3. 基盤・ハード図",
         tabPilots: "4. 実証・計画",
         tabVideos: "5. 動画 (4本)",
-        tabFigures: "6. 図版集 (5枚)", tabProgress: "4. 進捗・論文", subProj: "研究進捗", subFeed: "最新論文・ニュース", subPubs: "📚 発表論文 (22)", subAssets: "📦 研究室資産", ghIssueBtn: "📝 GitHub 週報提出 ↗", fvCards: "カード", fvMatrix: "📊 LILA 比較表", expMat: "比較表コピー (.md)", fStar: "⭐ 必読リスト", simTitle: "🎛️ 不確実性・ポリシーゲート体験シミュレータ (L · I → LA)", simSub: "スライダーを動かして、データ完全性・信号品質・緊急度が 推論 / 質問 / 保留 / エスカレーション をどう切り替えるか試せます。", simP1: "良好な夜間", simP2: "時計外し", simP3: "高ノイズ・欠損", simP4: "高リスク警告", simComp: "データ完全性", simQual: "信号品質", simUrg: "緊急度", subAgents: "🤖 ポータルAgents", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "arXiv等からウェアラブルLLM・縦断・脳波論文を自動取得し、フィードを更新します。", ag3s: "34本の論文・ツール情報を登録済み", viewFeedBtn: "論文フィードへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
+        tabFigures: "6. 図版集 (5枚)", tabProgress: "4. 進捗・論文", subProj: "研究進捗", subFeed: "最新論文・ニュース", subPubs: "📚 発表論文 (22)", subAssets: "📦 研究室資産", ghIssueBtn: "📝 GitHub 週報提出 ↗", fvCards: "カード", fvMatrix: "📊 LILA 比較表", expMat: "比較表コピー (.md)", fStar: "⭐ 必読リスト", simTitle: "🎛️ 不確実性・ポリシーゲート体験シミュレータ (L · I → LA)", simSub: "スライダーを動かして、データ完全性・信号品質・緊急度が 推論 / 質問 / 保留 / エスカレーション をどう切り替えるか試せます。", simP1: "良好な夜間", simP2: "時計外し", simP3: "高ノイズ・欠損", simP4: "高リスク警告", simComp: "データ完全性", simQual: "信号品質", simUrg: "緊急度", subAgents: "🤖 ポータルAgents", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "arXiv等からウェアラブルLLM・縦断・脳波論文を自動取得し、フィードを更新します。", ag3s: "54本の論文・ツール情報を登録済み", viewFeedBtn: "論文フィードへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
         rqLabel: "v1 問い:",
         rqLeft: "CIゲートAgent + 個人モデル",
         rqMid: "受動 / ゲートなし",
@@ -1556,13 +1586,13 @@
         ft0: "1. 概念とビジョン", ft1: "2. 三者の相互関係", ft2: "3. 運用と適応", ft3: "4. コア基盤", ft4: "5. 研究領域", viewOriginal: "原寸で見る", pillQuiet: "✓ 夜間ルールOK", pillBudget: "✓ 予算 4/5", btnOff: "⌚ 時計を外した（痒くて）", btnBad: "😴 よく眠れなかった", valid30: "30日間有効", pathAll: "すべて", modalClose: "✕ 閉じる", guideBtn: "? 使い方", guideModalTitle: "📖 LILA Research Portal — クイックガイド", teamBtn: "チーム共有", teamModalTitle: "チーム共有・共同編集の方法", teamViewTitle: "1. 研究室メンバーへの共有（閲覧・議論）", teamViewDesc: "GitHub PagesのURLを共有すれば、ログイン不要で図版と4本の動画をそのまま閲覧できます。", copyUrl: "URLをコピー", teamEditTitle: "2. 共同編集とフィードバック", teamEditDesc: "GitHubリポジトリにWalidやメンバーをCollaboratorとして招待すると直接編集でき、Issueで意見も残せます。", openRepo: "GitHubリポジトリを開く →", openIssue: "フィードバックを書く →", v1t: "1/4 · LILAとは？ (1:25)", v2t: "2/4 · LILA Coreの使い方 (1:50)", v3t: "3/4 · LILA Coreの仕組み (1:23)", v4t: "4/4 · 自己改善ループ (1:41)", v1d: "L・I・LAの3要素とSamの6週間睡眠の例をわかりやすく紹介します。", v2d: "研究パック作成からライブ警告、分析Q&A、v2公開までの流れを解説します。", v3d: "5層構造、機器構成、MCPとポリシーエンジン、L0–L3、NAS階層を説明します。", v4d: "内側/外側の改善ループ、4段階の適応、5つの安全ガードレールを紹介します。"
       },
       zh: {
-        draftBadge: "V0.3 草稿", v03EcoTitle: "LILA V0.3 科研生态系统与三份报告体系", v03EcoSub: "开放演化的 Human × AI 科研生态系统，贯通 LILA 能力演化、研究范式演化与研究者成长。", v03Motto: "人机协同（Human × AI）· “思考、实践、再思考、再实践”", rep1T: "报告 I · 愿景、概念与原则", rep1D: "思维与动机（Why）——研究背景、AI 时代四种互补思维、I/P/R 生态与研究者成长。", rep2T: "报告 II · 框架与设计考量", rep2D: "架构与方法（What/How）——LILA-I/P/R 接口、D1–D7 设计维度、智能体共享与管理。", rep3T: "报告 III · 初期研发指南", rep3D: "近期行动（What now）——未来 1–2 个月并行试水、个人/团队智能体与阶段复盘。", stPlan: "规划中", th1T: "计算思维 (Computing)", th1D: "观察 · 抽象 · 建模 · 验证", th2T: "大模型思维 (LLM)", th2D: "理解 · 推理 · 启发", th3T: "智能体思维 (Agentic)", th3D: "组织 · 行动 · 协同", th4T: "创造性思维 (Creative)", th4D: "想象 · 发现 · 创造", statusLegend: "状态区分（蓝图 §8）：", stConc: "概念规划（V0.3 草稿）", stProto: "实验原型（LILA-H F1 · WESAD/HHAR）", stLive: "已上线（门户与 GitHub 运维脚本）", iprTitle: "三大核心板块：硬件设施 · 共享平台 · 领域研究（LILA-I / P / R）", iprFlow: "自下而上贡献闭环：发现能力 → 评估增强 → 共享复用", stPartial: "基础设施就绪", stConcShort: "规划与演进中", stProtoShort: "7 个课题方向 · F1 进行中", iprID: "物理与数字资源：24GB 显存服务器、12TB NAS、穿戴/雷达/EEG 设备、权限安全与运行环境。", iprPD: "共享大模型、其他基础模型（FM）、智能体、MCP 工具、技能、记忆与评测体系（兼容本地与外部服务）。", iprRD: "各独立科研项目的总称（睡眠、健康、情感、行为、认知、脑波、机器人）；各课题独立推进，无需等待平台完工。", fmTitle: "非 LLM 基础模型候选目录（Other FMs）", fmSub: "作为实验室探索起点，并非排名，也不代表已在本组传感数据上验证适用性。", fmBadge: "候选探索目录", ovV03Drawer: "查看三份报告体系（I–III）与四种 AI 时代思维模式", clickExpand: "点击展开", clickCollapse: "点击收起", platRefDrawerT: "技术参考与选型目录（Agent 编排框架 · 能力演进与构建策略 · 非 LLM 基础模型）", platRefDrawerS: "偏工程参考的资料默认收起，让主页面的核心架构一眼就能看清。", platRefBadge: "点击展开 · 3 项参考", pilotRmDrawerT: "9 个月建设排期草案（参考方案 · 时间待定）", pilotRmDrawerS: "伦理审批通过后推进 S2 实验室试点与 S1 居家试点的分阶段里程碑草案。",  ftgTitle: "从工具到智能体的演进与四类构建策略（FTG）", ftgSub: "避免重复造轮子，推动实验室模块从原子脚本渐进沉淀为可复用智能体的工程原则。", ftgBadge: "LILA-P 设计原则", ftgLeftT: "Function–Task–Goal（FTG）：互补抽象（非强制层级，智能体可直接调工具）", ftgS1T: "功能 · Tool", ftgS1D: "确定性脚本、API 或 MCP 工具调用", ftgS2T: "任务 · Skill", ftgS2D: "可复用流程、结构化约束与校验", ftgS3T: "目标 · Agent", ftgS3D: "结合记忆与策略门控的智能体推理", ftgRightT: "四类构建策略：Adopt · Integrate · Adapt · Create", acq1D: "直接复用成熟开源基础模型与数据库", acq2D: "集成 MCP 工具、沙箱执行与外部 SDK", acq3D: "叠加 CI 质量指标、隐私红线与策略门控", acq4D: "仅在领域缺口处自研不完全性与回放核心", tensLabel: "四组核心设计张力：", tens1: "能力 ⇔ 可信性", tens2: "自主性 ⇔ 治理边界", tens3: "多样性 ⇔ 系统一致性", tens4: "持续演化 ⇔ 研究连续性",  fm1T: "大语言模型 (LLMs)", fm2T: "时序基础模型", fm3T: "生理与穿戴基础模型", fm4T: "视觉与音频基础模型", rolesTitle: "LILA-R 课题方向与研究者角色：", role1: "使用者 (User)", role2: "贡献者 (Contributor)", role3: "共建者 (Co-developer)", role4: "共探者 (Co-explorer)", rolesNote: "不仅可运行模块是成果，发现系统局限或记录详实的失败实验同样是有价值的贡献。", agP1t: "固定工作流 vs. 动态 Agent", agP1d: "已知固定步骤（CI 计算、Policy Gate）走确定性代码；仅在步骤随上下文变化时启用动态 Agent Loop。", agP2t: "从单 Agent 起步（F1）", agP2d: "先围绕 S1/DREAMT 跑通“1 个职责明确的 Agent + 工具 + 测试用例”，再按需扩展多角色编排。", agP3t: "用自有评测集衡量成效", agP3d: "同时记录任务完成率、耗时/追问成本与可靠性（含重试、弃权与人工介入率）。",  mxWork: "文献 / 资源", mxBranch: "所属分支", mxEvolve: "进化对象", mxLayer: "作用层级", mxImp: "处理不完美数据(I)?", mxRel: "与 LILA 关联", asAll: "全部资产", asData: "数据集", asHw: "硬件设备", asCode: "代码与平台", loadDigestBtn: "加载仓库最新周报", copyWechatBtn: "复制微信摘要", orchTitle: "Agent 工程与编排架构参考", orchSub: "RAG 负责提供可信知识，Agent 循环在 Policy Gate、个人记忆与 MCP 工具约束下执行。", exportBibBtn: "📥 导出全部 (.bib)", orchTitle: "Agent 工程与编排架构参考", orchSub: "RAG 负责提供可信知识，Agent 循环在 Policy Gate、个人记忆与 MCP 工具约束下执行。", exportBibBtn: "📥 导出全部 .bib",
+        draftBadge: "V0.3 草稿", v03EcoTitle: "LILA V0.3 科研生态系统与三份报告体系", v03EcoSub: "开放演化的 Human × AI 科研生态，以“更好的研究 × 更好的研究者”为双目标，贯通 LILA 演进与研究者成长。", v03Motto: "人机协同（Human × AI）· “思考、实践、再思考、再实践”", rep1T: "报告 I · 愿景、概念与原则", rep1D: "思维与动机（Why）——研究背景、AI 时代四种互补思维、I/P/R 生态与研究者成长。", rep2T: "报告 II · 框架与设计考量", rep2D: "架构、转型与技术图谱（Part II–III Vol.1–3）——LILA-I/P/R 接口、个人→团队→实验室转型及支撑平台体系。", rep3T: "报告 III · 初期研发指南", rep3D: "近期行动（What now）——未来 1–2 个月并行试水、个人/团队智能体与阶段复盘。", stPlan: "规划中", th1T: "计算思维 (Computing)", th1D: "观察 · 抽象 · 建模 · 验证", th2T: "大模型思维 (LLM)", th2D: "理解 · 推理 · 启发", th3T: "智能体思维 (Agentic)", th3D: "组织 · 行动 · 协同", th4T: "创造性思维 (Creative)", th4D: "想象 · 发现 · 创造", statusLegend: "状态区分（蓝图 §8）：", stConc: "概念规划（V0.3 草稿）", stProto: "实验原型（LILA-H F1 · WESAD/HHAR）", stLive: "已上线（门户与 GitHub 运维脚本）", iprTitle: "三大核心板块：硬件设施 · 共享平台 · 领域研究（LILA-I / P / R）", iprFlow: "自下而上贡献闭环：发现能力 → 评估增强 → 共享复用", stPartial: "基础设施就绪", stConcShort: "规划与演进中", stProtoShort: "7 个课题方向 · F1 进行中", iprID: "物理与数字资源：24GB 显存服务器、12TB NAS、穿戴/雷达/EEG 设备、权限安全与运行环境。", iprPD: "共享大模型、其他基础模型（FM）、智能体、MCP 工具、技能、记忆与评测体系（兼容本地与外部服务）。", iprRD: "各独立科研项目的总称（睡眠、健康、情感、行为、认知、脑波、机器人）；各课题独立推进，无需等待平台完工。", fmTitle: "非 LLM 基础模型候选目录（Other FMs）", fmSub: "作为实验室探索起点，并非排名，也不代表已在本组传感数据上验证适用性。", fmBadge: "候选探索目录", ovV03Drawer: "查看三份报告体系（I–III）与四种 AI 时代思维模式", clickExpand: "点击展开", clickCollapse: "点击收起", platRefDrawerT: "技术参考与选型目录（Agent 编排框架 · 能力演进与构建策略 · 非 LLM 基础模型）", platRefDrawerS: "偏工程参考的资料默认收起，让主页面的核心架构一眼就能看清。", platRefBadge: "点击展开 · 3 项参考", pilotRmDrawerT: "9 个月建设排期草案（参考方案 · 时间待定）", pilotRmDrawerS: "伦理审批通过后推进 S2 实验室试点与 S1 居家试点的分阶段里程碑草案。",  ftgTitle: "从工具到智能体的演进与四类构建策略（FTG）", ftgSub: "避免重复造轮子，推动实验室模块从原子脚本渐进沉淀为可复用智能体的工程原则。", ftgBadge: "LILA-P 设计原则", ftgLeftT: "Function–Task–Goal（FTG）：互补抽象（非强制层级，智能体可直接调工具）", ftgS1T: "功能 · Tool", ftgS1D: "确定性脚本、API 或 MCP 工具调用", ftgS2T: "任务 · Skill", ftgS2D: "可复用流程、结构化约束与校验", ftgS3T: "目标 · Agent", ftgS3D: "结合记忆与策略门控的智能体推理", ftgRightT: "五类技术策略：Adopt · Adapt · Integrate · Develop · Explore", acq1D: "直接复用成熟开源基础模型与数据库", acq2D: "集成 MCP 工具、沙箱执行与外部 SDK", acq3D: "叠加 CI 质量指标、隐私红线与策略门控", acq4D: "仅在领域缺口处自研不完全性与回放核心", tensLabel: "四组核心设计张力：", tens1: "能力 ⇔ 可信性", tens2: "自主性 ⇔ 治理边界", tens3: "多样性 ⇔ 系统一致性", tens4: "持续演化 ⇔ 研究连续性", vmLabel: "虚拟成员（5 类服务层级）：", vm1: "个人", vm2: "团队", vm3: "实验室", vm4: "公共", vm5: "系统", vmNote: "底层模型与智能体持续迭代时，角色身份与记忆保持连续。", evoLabel: "系统持续演化闭环：", evo1: "观察 (Observe)", evo2: "评估 (Assess)", evo3: "调优验证 (Adapt)", evo4: "演化学习 (Evolve)", evoNote: "从边界清晰的小型试水起步（文献核查、基线复现、流程评审）。",  fm1T: "大语言模型 (LLMs)", fm2T: "时序基础模型", fm3T: "生理与穿戴基础模型", fm4T: "视觉与音频基础模型", rolesTitle: "LILA-R 课题方向与研究者角色：", role1: "使用者 (User)", role2: "贡献者 (Contributor)", role3: "共建者 (Co-developer)", role4: "共探者 (Co-explorer)", rolesNote: "不仅可运行模块是成果，发现系统局限或记录详实的失败实验同样是有价值的贡献。", agP1t: "固定工作流 vs. 动态 Agent", agP1d: "已知固定步骤（CI 计算、Policy Gate）走确定性代码；仅在步骤随上下文变化时启用动态 Agent Loop。", agP2t: "从单 Agent 起步（F1）", agP2d: "先围绕 S1/DREAMT 跑通“1 个职责明确的 Agent + 工具 + 测试用例”，再按需扩展多角色编排。", agP3t: "用自有评测集衡量成效", agP3d: "同时记录任务完成率、耗时/追问成本与可靠性（含重试、弃权与人工介入率）。", harLabel: "Harness 工程分层：", har1: "Model · Agent · Framework · Harness · Runtime", harNote: "将执行控制、断点恢复、沙箱权限与人工审批门控从模型文本中剥离出来。", rsiLabel: "受控自改进层级：", rsi1: "L1 人工 → L2 辅助 → L3 固定流程 → L4 受控 RSI", rsiNote: "独立验证集与验收门控必须置于可编辑范围之外，并完整保留失败试错记录。",  mxWork: "文献 / 资源", mxBranch: "所属分支", mxEvolve: "进化对象", mxLayer: "作用层级", mxImp: "处理不完美数据(I)?", mxRel: "与 LILA 关联", asAll: "全部资产", asData: "数据集", asHw: "硬件设备", asCode: "代码与平台", loadDigestBtn: "加载仓库最新周报", copyWechatBtn: "复制微信摘要", orchTitle: "Agent 工程与编排架构参考", orchSub: "RAG 负责提供可信知识，Agent 循环在 Policy Gate、个人记忆与 MCP 工具约束下执行。", exportBibBtn: "📥 导出全部 (.bib)", orchTitle: "Agent 工程与编排架构参考", orchSub: "RAG 负责提供可信知识，Agent 循环在 Policy Gate、个人记忆与 MCP 工具约束下执行。", exportBibBtn: "📥 导出全部 .bib",
         tabOverview: "1. 整体全景", labKicker: "法政大学研究室 · 研究框架与核心平台草案", qjSam: "体验 Sam 示例演示 →", qjVids: "观看 4 个演示视频 →", qjPapers: "查看最新论文与资讯 →", prinTitle: "核心设计原则：", footLab: "法政大学实验室讨论草案", backTop: "返回顶部 ↑", tabHow: "2. 原理与视频", tabBuild: "3. 平台与试点", subOvLoop: "概念与闭环全景", subOvFigs: "5 张分解图（讲解）", subHowSam: "Sam 示例演示", subHowVids: "4 个演示视频", subBuildPlat: "软件与硬件拓扑", subBuildPilots: "试点与 9 个月路线",
         tabExample: "2. 具体例子 (Sam)",
         tabPlatform: "3. 平台与硬件图",
         tabPilots: "4. 试点与路线",
         tabVideos: "5. 演示视频 (4)",
-        tabFigures: "6. 原图图库 (5)", tabProgress: "4. 团队与论文", subProj: "项目进展", subFeed: "论文与时事资讯", subPubs: "📚 课题组论文 (22)", subAssets: "📦 数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "🎛️ 交互式不完美数据与决策门控沙盒 (L · I → LA)", simSub: "拖动滑块或点击预设场景，实时观察数据完整度、信号质量与紧急度如何触发 推断 / 追问 / 弃权 / 上报。", simP1: "完整夜间", simP2: "摘表缺失", simP3: "高噪低质", simP4: "高风险告警", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "🤖 门户智能体（运维中枢）", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周定时抓取 arXiv / ACL / CHI 的可穿戴、纵向建模与脑波论文，自动写入资讯流。", ag3s: "已收录 34 条文献与工具动态", viewFeedBtn: "进入论文资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
+        tabFigures: "6. 原图图库 (5)", tabProgress: "4. 团队与论文", subProj: "项目进展", subFeed: "论文与时事资讯", subPubs: "📚 课题组论文 (22)", subAssets: "📦 数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "🎛️ 交互式不完美数据与决策门控沙盒 (L · I → LA)", simSub: "拖动滑块或点击预设场景，实时观察数据完整度、信号质量与紧急度如何触发 推断 / 追问 / 弃权 / 上报。", simP1: "完整夜间", simP2: "摘表缺失", simP3: "高噪低质", simP4: "高风险告警", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "🤖 门户智能体（运维中枢）", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周定时抓取 arXiv / ACL / CHI 的可穿戴、纵向建模与脑波论文，自动写入资讯流。", ag3s: "已收录 54 条文献与工具动态", viewFeedBtn: "进入论文资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
         rqLabel: "核心研究问题：",
         rqLeft: "置信度门控智能体 + 个体模型",
         rqMid: "被动模型 / 无门控",
@@ -1959,6 +1989,526 @@
     }
 
     const DEFAULT_FEED = [
+  {
+    "id": "fd-argusagent",
+    "type": "Tool",
+    "tag": "Core",
+    "date": "2026-08-11",
+    "by": {
+      "en": "arXiv / Microsoft · ArgusAgent",
+      "ja": "arXiv / Microsoft · ArgusAgent",
+      "zh": "arXiv / Microsoft · ArgusAgent"
+    },
+    "authors": "Microsoft ArgusAgent Team",
+    "arxivId": "2608.05144",
+    "title": "ArgusAgent: Driver–Harness Separation for Reviewed Long-Horizon Research",
+    "url": "https://arxiv.org/abs/2608.05144",
+    "note": {
+      "en": "Separates Manager, Planner, Engineer, and independent Reviewer roles across long-horizon research campaigns—completion is a reviewed decision rather than a worker assertion.",
+      "ja": "Manager/Planner/Engineer/Reviewerの4役で権限を分離し、独立検証を経て完了を確定する長期研究ハーネス。",
+      "zh": "将规划、执行与独立评审职责分离的长周期研究 Harness 架构，任务完成需经独立评审判定而非执行者自证。"
+    },
+    "lilaDims": {
+      "evolve": "Driver–Harness Role Separation",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-openviking",
+    "type": "Tool",
+    "tag": "Core",
+    "date": "2026-06-01",
+    "by": {
+      "en": "GitHub / Volcengine · OpenViking",
+      "ja": "GitHub / Volcengine · OpenViking",
+      "zh": "GitHub / Volcengine · OpenViking"
+    },
+    "authors": "Volcengine OpenViking Contributors",
+    "arxivId": "",
+    "title": "OpenViking: Hierarchical Context Database for Agent Resources (L0/L1/L2)",
+    "url": "https://github.com/volcengine/OpenViking",
+    "note": {
+      "en": "Organizes memories, skills, and resources under a virtual filesystem with L0/L1/L2 selective directory loading and session commits—practical reference for longitudinal context engineering.",
+      "ja": "仮想ファイルシステムとL0/L1/L2階層サマリで記憶・スキルを段階読込する文脈DB。長期コンテキスト設計の有用な参照。",
+      "zh": "通过虚拟文件系统与 L0/L1/L2 分层摘要按需加载记忆与技能的上下文数据库，为纵向科研记忆检索提供工程参考。"
+    },
+    "lilaDims": {
+      "evolve": "Hierarchical Context & Memory DB",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-openharness",
+    "type": "Tool",
+    "tag": "Core",
+    "date": "2026-05-01",
+    "by": {
+      "en": "GitHub · OpenHarness",
+      "ja": "GitHub · OpenHarness",
+      "zh": "GitHub · OpenHarness"
+    },
+    "authors": "OpenHarness Research",
+    "arxivId": "",
+    "title": "OpenHarness: Composable Agent Harness with Checkpoints & Durable Execution",
+    "url": "https://github.com/openharness-research/OpenHarness",
+    "note": {
+      "en": "Visual and API-driven execution harness with snapshots, checkpoints, and idempotency keys to recover interrupted workflows without replaying external side effects.",
+      "ja": "スナップショットと冪等性キーにより中断復旧時に外部副作用の重複実行を防ぐ合成可能ハーネス。",
+      "zh": "支持快照、断点恢复与幂等键的可组合执行 Harness，可在任务中断恢复时避免重复触发外部副作用。"
+    },
+    "lilaDims": {
+      "evolve": "Durable Checkpointed Harness",
+      "layer": "System",
+      "handlesImperfect": true
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-letta",
+    "type": "Tool",
+    "tag": "Core",
+    "date": "2025-11-01",
+    "by": {
+      "en": "Letta AI · Stateful Agents",
+      "ja": "Letta AI · ステートフルAgent",
+      "zh": "Letta AI · 有状态智能体框架"
+    },
+    "authors": "Letta Contributors",
+    "arxivId": "",
+    "title": "Letta: Stateful Agent Platform with Editable Long-Term Memory",
+    "url": "https://docs.letta.com/",
+    "note": {
+      "en": "Production evolution of MemGPT providing persistent agent state, explicit memory blocks, and SDK/API interfaces for long-running research assistants.",
+      "ja": "MemGPTを発展させた永続状態・編集可能メモリブロック基盤。長期稼働研究アシスタントの実装候補。",
+      "zh": "由 MemGPT 演进而来的有状态智能体平台，提供持久化状态与可编辑记忆块，适用于长期科研辅助智能体。"
+    },
+    "lilaDims": {
+      "evolve": "Stateful Editable Agent Memory",
+      "layer": "Both",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-harness-rsi-survey",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2026-12-02",
+    "by": {
+      "en": "Preprints.org · Yu et al.",
+      "ja": "Preprints.org · Yu ほか",
+      "zh": "Preprints.org · Yu 等"
+    },
+    "authors": "X. Yu, C. Liu, W. Long, H. Zhang, L. Xue",
+    "arxivId": "",
+    "title": "From Harness Engineering to Recursive Self-Improvement: A Survey of Language Model Agents",
+    "url": "https://www.preprints.org/manuscript/202610.2293",
+    "note": {
+      "en": "Synthesizes 62 papers across L1–L5 improvement levels, distinguishing fixed-procedure programmatic improvement (L3) from bounded recursive self-improvement (L4).",
+      "ja": "62論文をL1–L5の自己改善レベルで整理し、固定手順の自動改善（L3）と限定的RSI（L4）を明確に区別したサーベイ。",
+      "zh": "系统梳理 62 篇相关论文并采用 L1–L5 改进层级，明确区分固定流程自改进（L3）与受控递归自改进（L4）。"
+    },
+    "lilaDims": {
+      "evolve": "L1–L5 Harness & RSI Taxonomy",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-mass",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2026-10-08",
+    "by": {
+      "en": "arXiv / Sakana AI · Lee et al.",
+      "ja": "arXiv / Sakana AI · Lee ほか",
+      "zh": "arXiv / Sakana AI · Lee 等"
+    },
+    "authors": "H. Lee, J. Xu, J. Seely, D. Lee, S. Sojoudi, M. Zaharia, Y. Tang",
+    "arxivId": "2610.12176",
+    "title": "Recursive Self-Improvement through Multi-Agent Self-Supervision (MASS)",
+    "url": "https://arxiv.org/abs/2610.12176",
+    "note": {
+      "en": "Inner workflow search + outer trajectory fine-tuning loop evaluated against held-out strong judges—shows measurable gains on research benchmarks alongside compute cost trade-offs.",
+      "ja": "内部ワークフロー探索と外部軌道ファインチューニングの二層ループで研究ベンチマーク改善を検証した限定RSI事例。",
+      "zh": "结合内环工作流搜索与外环轨迹微调的受控自改进框架，在多项科研基准上取得提升并揭示了算力成本边界。"
+    },
+    "lilaDims": {
+      "evolve": "Bounded Recursive Self-Improvement",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-self-imp-mem",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2026-11-28",
+    "by": {
+      "en": "arXiv · Yu et al.",
+      "ja": "arXiv · Yu ほか",
+      "zh": "arXiv · Yu 等"
+    },
+    "authors": "X. Yu et al.",
+    "arxivId": "2611.18856",
+    "title": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
+    "url": "https://arxiv.org/abs/2611.18856",
+    "note": {
+      "en": "Retains evaluation rationale and failure history across improvement cycles rather than only the latest configuration—directly relevant to controlled outer-loop policy evolution.",
+      "ja": "最新設定だけでなく過去の変更理由と評価履歴を記憶し、継続的な改善に活かすSelf-Improvement Memoryの提案。",
+      "zh": "在迭代改进中保留历史改动依据与失败评测记录，而非仅保存最新配置，直接契合受控外环策略演化。"
+    },
+    "lilaDims": {
+      "evolve": "Improvement Rationale & History Memory",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-biosignal-fm-review",
+    "type": "Paper",
+    "tag": "LILA-H",
+    "date": "2026-11-20",
+    "by": {
+      "en": "Journal of Neural Engineering · Lee et al.",
+      "ja": "Journal of Neural Engineering · Lee ほか",
+      "zh": "Journal of Neural Engineering · Lee 等"
+    },
+    "authors": "N. Lee, K. Barmpas, A. Koliousis, A. Panagakis, D. Adamos, N. Laskaris, S. Zafeiriou",
+    "arxivId": "",
+    "title": "A Comprehensive Review of Biosignal Foundation Models: Landscape, Methods and Opportunities",
+    "url": "https://doi.org/10.1088/1741-2552/aebd1d",
+    "note": {
+      "en": "Screens 94 papers covering 98 biosignal foundation models (53 EEG, 21 ECG, 7 PPG, 3 EMG, 1 MEG, 13 multimodal) with code links—central gateway for BW, HC, and SL model selection.",
+      "ja": "EEG 53・ECG 21・PPG 7・マルチモーダル13など計98の生理基礎モデルとコードリンクを網羅した2026年最新レビュー。",
+      "zh": "系统梳理 98 个生物信号基础模型（涵盖 EEG、ECG、PPG、EMG 与多模态）并附开源代码索引，是实验室选型的重要入口。"
+    },
+    "lilaDims": {
+      "evolve": "Biosignal FM Landscape & Code Index",
+      "layer": "Individual",
+      "handlesImperfect": true
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-universal-radar",
+    "type": "Paper",
+    "tag": "LILA-R",
+    "date": "2026-11-15",
+    "by": {
+      "en": "arXiv · Mueller et al.",
+      "ja": "arXiv · Mueller ほか",
+      "zh": "arXiv · Mueller 等"
+    },
+    "authors": "Mueller et al.",
+    "arxivId": "2611.04534",
+    "title": "A Universal Raw-IQ Radar Encoder for Cross-Sensor Human Sensing",
+    "url": "https://arxiv.org/abs/2611.04534",
+    "note": {
+      "en": "Pretrains a convolutional beta-VAE on raw IQ measurements across four 60/77 GHz radar platforms for cross-device activity and gesture transfer—candidate baseline for LILA-R.",
+      "ja": "4種の60/77 GHzレーダー生IQ信号で事前学習し機種間転移を検証した表現学習モデル。LILA-Rの比較候補。",
+      "zh": "在四种 60/77 GHz 雷达原始 IQ 数据上预训练跨设备人类感知编码器，为 LILA-R 跨雷达表征迁移提供候选基线。"
+    },
+    "lilaDims": {
+      "evolve": "Cross-Sensor Raw-IQ Radar Encoder",
+      "layer": "Individual",
+      "handlesImperfect": true
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-neurolm",
+    "type": "Paper",
+    "tag": "LILA-B",
+    "date": "2024-09-01",
+    "by": {
+      "en": "arXiv · NeuroLM",
+      "ja": "arXiv · NeuroLM",
+      "zh": "arXiv · NeuroLM"
+    },
+    "authors": "Weibang Jiang, Yansen Wang, Bao-Liang Lu, Dongsheng Li",
+    "arxivId": "2409.00101",
+    "title": "NeuroLM: A Universal Multi-Task Foundation Model for Bridging the Gap between Language and EEG Signals",
+    "url": "https://arxiv.org/abs/2409.00101",
+    "note": {
+      "en": "Aligns EEG signal tokens with a language model for multi-task decoding—concrete reference for representation-level LLM × domain-FM integration in brainwave research.",
+      "ja": "EEGトークンと言語モデルを整合させるマルチタスク基盤モデル。脳波分野におけるLLM×専門FM統合の具体例。",
+      "zh": "将脑电信号词元与大语言模型对齐的多任务基础模型，为脑电方向的表示层“LLM × 领域基础模型”融合提供典型范例。"
+    },
+    "lilaDims": {
+      "evolve": "EEG-Language Representation Alignment",
+      "layer": "Individual",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-sciscigpt",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2026-03-01",
+    "by": {
+      "en": "Nature Computational Science · Shao et al.",
+      "ja": "Nature Computational Science · Shao ほか",
+      "zh": "Nature Computational Science · Shao 等"
+    },
+    "authors": "Erzhuo Shao, Yifang Wang, Yifan Qian et al.",
+    "arxivId": "",
+    "title": "SciSciGPT: Advancing Human–AI Collaboration in the Science of Science",
+    "url": "https://doi.org/10.1038/s43588-026-00906-6",
+    "note": {
+      "en": "Multi-agent research assistant integrating Literature, Database, Analytics, and Evaluation specialists for empirical science-of-science workflows—directly informs LILA's collaborative human–AI research practice.",
+      "ja": "文献・DB・分析・評価の専門エージェントを統合した科学計量研究支援システム。LILAの人間・AI協働研究の設計に有用な参照事例。",
+      "zh": "集成文献检索、数据库分析、统计建模与评审校核的多智能体科研协同系统，为 LILA 的人机协同研究实践提供实证参照。"
+    },
+    "lilaDims": {
+      "evolve": "Human–AI Scientific Workflow",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-evoscientist",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2026-03-09",
+    "by": {
+      "en": "arXiv · Yougang Lyu et al.",
+      "ja": "arXiv · Yougang Lyu ほか",
+      "zh": "arXiv · Yougang Lyu 等"
+    },
+    "authors": "Yougang Lyu, Zihan Wang, Maartje ter Hoeve et al.",
+    "arxivId": "2603.08127",
+    "title": "EvoScientist: Towards Multi-Agent Evolving AI Scientists for End-to-End Scientific Discovery",
+    "url": "https://arxiv.org/abs/2603.08127",
+    "note": {
+      "en": "Coordinates Researcher, Engineer, and Evolution Manager agents with persistent ideation and experimentation memory—illustrates how iterative lab systems evolve across cycles.",
+      "ja": "研究者・実装者・進化管理エージェントが着想と実験記憶を継続蓄積する枠組み。LILAの継続的システム進化ループの参考。",
+      "zh": "由研究、工程与演化管理三类角色构成的自演化科研智能体框架，持续沉淀构想与实验记忆，呼应 LILA 的闭环演进思路。"
+    },
+    "lilaDims": {
+      "evolve": "Ideation & Experimentation Memory",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-tooluniverse",
+    "type": "Tool",
+    "tag": "Core",
+    "date": "2026-02-01",
+    "by": {
+      "en": "Nature Methods · ToolUniverse",
+      "ja": "Nature Methods · ToolUniverse",
+      "zh": "Nature Methods · ToolUniverse"
+    },
+    "authors": "Shanghua Gao, Marinka Zitnik et al.",
+    "arxivId": "",
+    "title": "ToolUniverse: An Open Platform for Democratizing AI Scientists",
+    "url": "https://www.nature.com/articles/s41592-026-03412-3",
+    "note": {
+      "en": "Open searchable registry, composition, and testing platform for scientific tools—practical reference for LILA's shared tool & skill ecosystem.",
+      "ja": "科学ツールの検索・合成・検証を統合するオープン基盤。LILAの共有ツール／スキル層（LILA-P）の有力な参考実装。",
+      "zh": "面向科研智能体的开放工具注册、组合与测试平台，为 LILA-P 的跨课题工具共享与复用提供重要工程范例。"
+    },
+    "lilaDims": {
+      "evolve": "Shared Tool Registry & Composition",
+      "layer": "System",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-owasp-agentic-2026",
+    "type": "Tool",
+    "tag": "Core",
+    "date": "2025-12-09",
+    "by": {
+      "en": "OWASP Foundation · Agentic Security",
+      "ja": "OWASP Foundation · エージェントセキュリティ",
+      "zh": "OWASP 基金会 · 智能体安全规范"
+    },
+    "authors": "OWASP GenAI Security Project",
+    "arxivId": "",
+    "title": "OWASP Top 10 for Agentic Applications for 2026",
+    "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+    "note": {
+      "en": "Peer-reviewed risk taxonomy (ASI01–ASI10) covering goal hijack, tool misuse, memory poisoning, cascading failures, and human approval gates—essential baseline for LILA governance & safety.",
+      "ja": "目標乗っ取り・ツール誤用・記憶汚染・連鎖障害・人間承認ゲート（ASI01–ASI10）を整理した国際基準。LILAの安全運用ガバナンスの基盤。",
+      "zh": "梳理智能体应用十大风险（ASI01–ASI10），涵盖目标劫持、工具滥用、记忆投毒、级联故障与人工审批门控，是 LILA 安全治理的重要基线。"
+    },
+    "lilaDims": {
+      "evolve": "Governance, Risk & Approval Gates",
+      "layer": "System",
+      "handlesImperfect": true
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-timeseriesscientist",
+    "type": "Paper",
+    "tag": "LILA-H",
+    "date": "2025-10-02",
+    "by": {
+      "en": "arXiv · Haokun Zhao et al.",
+      "ja": "arXiv · Haokun Zhao ほか",
+      "zh": "arXiv · Haokun Zhao 等"
+    },
+    "authors": "Haokun Zhao, Xiang Zhang, Jiaqi Wei, Yiwei Xu, Yuting He, Siqi Sun, Chenyu You",
+    "arxivId": "2510.01538",
+    "title": "TimeSeriesScientist: A General-Purpose AI Agent for Time Series Analysis",
+    "url": "https://arxiv.org/abs/2510.01538",
+    "note": {
+      "en": "Four-agent pipeline (Curator, Planner, Forecaster, Reporter) orchestrating 21 statistical and deep models with diagnostic preprocessing—relevant to LILA-H longitudinal wearable analysis.",
+      "ja": "Curator/Planner/Forecaster/Reporterの4エージェントが21モデルと前処理診断を協調実行。LILA-Hの時系列解析に直接関連。",
+      "zh": "由整理、规划、预测与报告四类智能体协同调度 21 个时序模型并执行诊断预处理，与 LILA-H 纵向生理时序分析高度契合。"
+    },
+    "lilaDims": {
+      "evolve": "Multi-Agent Time-Series Pipeline",
+      "layer": "Individual",
+      "handlesImperfect": true
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-mem0",
+    "type": "Tool",
+    "tag": "Core",
+    "date": "2025-04-27",
+    "by": {
+      "en": "arXiv · Prateek Chhikara et al.",
+      "ja": "arXiv · Prateek Chhikara ほか",
+      "zh": "arXiv · Prateek Chhikara 等"
+    },
+    "authors": "Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh, Deshraj Yadav",
+    "arxivId": "2504.19413",
+    "title": "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+    "url": "https://arxiv.org/abs/2504.19413",
+    "note": {
+      "en": "Two-stage extraction and consolidation memory layer for scalable long-term agent recall—candidate building block for persistent personal and team virtual members.",
+      "ja": "抽出と統合の2段階処理で長期記憶をスケーラブルに維持する実装。個人・チーム仮想メンバーの記憶基盤候補。",
+      "zh": "采用提取与整合两阶段机制的可扩展长期记忆层，是构建持久个人与团队虚拟成员的实用候选组件。"
+    },
+    "lilaDims": {
+      "evolve": "Scalable Long-Term Agent Memory",
+      "layer": "Both",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-amem",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2025-02-17",
+    "by": {
+      "en": "arXiv · Wujiang Xu et al.",
+      "ja": "arXiv · Wujiang Xu ほか",
+      "zh": "arXiv · Wujiang Xu 等"
+    },
+    "authors": "Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, Yongfeng Zhang",
+    "arxivId": "2502.12110",
+    "title": "A-MEM: Agentic Memory for LLM Agents",
+    "url": "https://arxiv.org/abs/2502.12110",
+    "note": {
+      "en": "Zettelkasten-inspired agentic memory that dynamically links, updates, and evolves structured notes as new experiences arrive—fits LILA's evolving lab knowledge continuity.",
+      "ja": "ツェッテルカステン着想で新経験に応じて記憶ノートを動的結合・更新する手法。研究室知識の継続的進化に適合。",
+      "zh": "受卡片盒笔记法启发的动态智能体记忆机制，可随新经验自动关联与演化知识条目，契合 LILA 的长期科研记忆沉淀。"
+    },
+    "lilaDims": {
+      "evolve": "Dynamic Linked Agentic Memory",
+      "layer": "Both",
+      "handlesImperfect": false
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-zep",
+    "type": "Paper",
+    "tag": "Core",
+    "date": "2025-01-20",
+    "by": {
+      "en": "arXiv · Preston Rasmussen et al.",
+      "ja": "arXiv · Preston Rasmussen ほか",
+      "zh": "arXiv · Preston Rasmussen 等"
+    },
+    "authors": "Preston Rasmussen, Pavlo Paliychuk, Travis Beauvais, Jack Ryan, Daniel Chalef",
+    "arxivId": "2501.13956",
+    "title": "Zep: A Temporal Knowledge Graph Architecture for Agent Memory",
+    "url": "https://arxiv.org/abs/2501.13956",
+    "note": {
+      "en": "Bi-temporal knowledge graph separating event validity time from record time—directly applicable to longitudinal research tracking where facts and baselines change over months.",
+      "ja": "事象の有効期間と記録時刻を分離する二軸時間知識グラフ。長期研究で状態やベースラインが変化するLILAの記憶設計に有用。",
+      "zh": "区分事件有效时间与记录时间的双时态知识图谱记忆架构，适用于基线与事实随时间演变的纵向科研追踪场景。"
+    },
+    "lilaDims": {
+      "evolve": "Bi-Temporal Knowledge Graph Memory",
+      "layer": "Both",
+      "handlesImperfect": true
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-aiopslab",
+    "type": "Tool",
+    "tag": "Core",
+    "date": "2025-01-12",
+    "by": {
+      "en": "arXiv · Yinfang Chen et al.",
+      "ja": "arXiv · Yinfang Chen ほか",
+      "zh": "arXiv · Yinfang Chen 等"
+    },
+    "authors": "Yinfang Chen, Manish Shetty, Gagan Somashekar et al.",
+    "arxivId": "2501.06706",
+    "title": "AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds",
+    "url": "https://arxiv.org/abs/2501.06706",
+    "note": {
+      "en": "Fault-injection benchmark evaluating Detection, Localization, Root Cause Analysis, and Mitigation via an Agent-Cloud Interface—guides LILA's operational monitoring & reliability testing.",
+      "ja": "障害注入で検知・特定・原因分析・緩和を体系検証する運用エージェントベンチマーク。LILAのシステム運用・監視設計の指標。",
+      "zh": "通过故障注入系统评测检测、定位、根因分析与缓解四阶段能力的运维评测框架，为 LILA 系统运维与可靠性验证提供基准参考。"
+    },
+    "lilaDims": {
+      "evolve": "System Ops & Fault-Injection Eval",
+      "layer": "System",
+      "handlesImperfect": true
+    },
+    "locked": true
+  },
+  {
+    "id": "fd-radar-base",
+    "type": "Tool",
+    "tag": "LILA-H",
+    "date": "2019-08-01",
+    "by": {
+      "en": "PMC / Open mHealth · RADAR-base",
+      "ja": "PMC / Open mHealth · RADAR-base",
+      "zh": "PMC / Open mHealth · RADAR-base"
+    },
+    "authors": "Yatharth Ranjan, Zulqarnain Rashid, Callum Stewart et al.",
+    "arxivId": "",
+    "title": "RADAR-base: Open Source Mobile Health Platform for Collecting, Monitoring, and Analyzing Data Using Sensors, Wearables, and Mobile Devices",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6694732/",
+    "note": {
+      "en": "Modular open-source infrastructure for passive wearable and active mobile health streaming—reference architecture for LILA-H longitudinal home/lab data collection.",
+      "ja": "ウェアラブル受動計測とモバイル能動計測を統合するオープンmHealth基盤。LILA-Hの長期データ収集パイプラインの参照構成。",
+      "zh": "支持可穿戴被动传感与移动端主动采集的开源健康数据流基础设施，是 LILA-H 长期居家与实验室采集链路的重要参考。"
+    },
+    "lilaDims": {
+      "evolve": "Wearable & mHealth Streaming Infra",
+      "layer": "System",
+      "handlesImperfect": true
+    },
+    "locked": true
+  },
   {
     "id": "fd-agentic-ai-primer",
     "type": "Paper",
@@ -2802,796 +3352,6 @@
     "locked": true
   }
 ];
-
-
-    const DEFAULT_PUBLICATIONS = [
-      {
-            "id": "pub-cyberscitech-2026",
-            "year": "2026",
-            "venue": "IEEE CyberSciTech 2026",
-            "branch": "Core",
-            "statusLabel": "Accepted · Indexing Pending",
-            "title": "Toward Human-State Inferability in LLM-Based Classification Using Multimodal Wearable Data",
-            "authors": "Lifei Wang, Ao Guo, Jianhua Ma",
-            "datasets": "WESAD · HHAR · DREAMT",
-            "url": "",
-            "doi": "10.1109/CyberSciTech71895.2026.00082",
-            "pages": "523–528",
-            "summary": {
-                  "en": "Introduces IRT-based human-state inferability (0–1) across six LLMs on WESAD, HHAR, and DREAMT, validating sample-level difficulty via permutation tests, split-half stability, and high-agreement error analysis.",
-                  "ja": "WESAD・HHAR・DREAMT上の6つのLLMの正誤応答から項目反応理論（IRT）に基づき人間状態推論可能性（0–1）を提案し、置換検定・折半安定性・高一致誤り分析によりサンプル難易度を検証。",
-                  "zh": "基于项目反应理论（IRT）与 6 个大模型在 WESAD、HHAR 和 DREAMT 上的分类结果提出“人体状态可推断度（0–1）”，并通过置换检验、折半稳定性与高一致错误分析验证样本级难度差异。"
-            }
-      },
-      {
-            "id": "pub-swc-2026",
-            "year": "2026",
-            "venue": "IEEE SWC 2026",
-            "branch": "LILA-B",
-            "title": "Evaluating Cross-Video Emotion Recognition from EEG: A Comparative Study and Factor Exploration",
-            "authors": "Zhiying Huang, Lifei Wang, Ao Guo, Jianhua Ma",
-            "datasets": "DEAP · AMIGOS · DREAMER",
-            "url": "https://doi.org/10.1109/SWC69865.2026.11764100",
-            "doi": "10.1109/SWC69865.2026.11764100",
-            "pages": "35–40",
-            "summary": {
-                  "en": "Benchmarks 2D-CNN, CNN-Transformer, and EEGPT-LP under leave-one-video-out validation on DEAP, AMIGOS, and DREAMER, revealing single-band advantages and annotation noise bottlenecks.",
-                  "ja": "DEAP・AMIGOS・DREAMERのLOVO検証で2D-CNN、CNN-Transformer、EEGPT-LPを比較し、単一周波数帯の優位性とAMIGOS/DREAMERのラベルノイズ課題を解明。",
-                  "zh": "在 DEAP、AMIGOS 和 DREAMER 上采用留一视频验证（LOVO）对比 2D-CNN、CNN-Transformer 与 EEGPT-LP，揭示单频段输入优势及 AMIGOS/DREAMER 的标注噪声瓶颈。"
-            }
-      },
-      {
-            "id": "pub-aciiw-2026",
-            "year": "2026",
-            "venue": "IEEE ACIIW 2026",
-            "branch": "LILA-H",
-            "title": "An Empirical Study for Effective LLM-Based Human-State Prediction from Physiological Data",
-            "authors": "Lifei Wang, Ao Guo, Jianhua Ma",
-            "datasets": "WESAD · HHAR · DREAMT",
-            "url": "https://www.computer.org/csdl/proceedings-article/aciiw/2026/11712086/2kegyXzjbl6",
-            "doi": "",
-            "pages": "1–5",
-            "summary": {
-                  "en": "Organizes LLM physiological prediction into Input Representation, LLM Usage, and Output Form; shows Feature + Few-shot + Label-with-explanation excels and subject-specific prompts lift WESAD to 90.72%.",
-                  "ja": "入力表現・LLM活用・出力形式の3層で生理データ予測を体系評価。特徴量＋Few-shot＋理由付き出力の有効性と、個人別プロンプトによる大幅な精度向上（WESAD 90.72%）を実証。",
-                  "zh": "将 LLM 生理状态预测拆解为输入表示、LLM 使用方式与输出形式三层框架，验证“特征输入 + Few-shot + 带解释输出”最优，且加入个体示例可将 WESAD 准确率提升至 90.72%。"
-            }
-      },
-      {
-            "id": "pub-isase-2026",
-            "year": "2026",
-            "venue": "ISASE 2026",
-            "branch": "LILA-E",
-            "award": "🏆 Presentation Encouragement Award",
-            "awardUrl": "https://iist.hosei.ac.jp/2026/08/09/iist-student-lifei-wang-wins-certificate-of-excellence-presentation-encouragement-award-at-isase2026/",
-            "title": "Subject-independent Bio-signal Fear Estimation in VR Horror Scenarios: Cross-game Evaluation and Individual Difference Analysis",
-            "authors": "Nozomi Tsunoda, Lifei Wang, Maho Sato, Ao Guo, Jianhua Ma",
-            "datasets": "VRMN-bD (HRV + Resp)",
-            "url": "https://www.jstage.jst.go.jp/article/isase/ISASE2026/0/ISASE2026_1_31/_article/-char/en",
-            "doi": "10.5057/isase.2026-C000054",
-            "pages": "1–4",
-            "summary": {
-                  "en": "Evaluates Transformer-based fear estimation across unseen users and 3 VR horror games using HRV and respiration; demonstrates cross-game transfer (F1 > 0.60) and High/Low-Sensitivity individual differences.",
-                  "ja": "HRVと呼吸信号を用いたTransformerベースの恐怖推定を未知ユーザ・3種のVRホラーゲーム間で検証し、ゲーム横断転移と高/低感受性群の個人差を解明（発表奨励賞受賞）。",
-                  "zh": "基于 HRV 与呼吸信号提出跨用户、跨三款 VR 恐怖游戏的 Transformer 恐惧估计方法，验证跨游戏泛化（F1 > 0.60）并揭示高低敏感群体的个体生理反应差异（获 ISASE 2026 优秀发表鼓励奖）。"
-            }
-      },
-      {
-            "id": "pub-cyberscitech-2025",
-            "year": "2025",
-            "venue": "IEEE CyberSciTech 2025",
-            "branch": "Core",
-            "title": "Towards Health-I: Personalized Healthcare Intelligence Based on Generative AI with Cross-modal Learning and Long-term Adaptation",
-            "authors": "Lifei Wang, Ao Guo, Zhiying Huang, Walid Brahim, Jianhua Ma",
-            "datasets": "Polar H10 ECG (10 subj × 9 min)",
-            "url": "https://doi.org/10.1109/CyberSciTech68397.2025.00112",
-            "doi": "10.1109/CyberSciTech68397.2025.00112",
-            "pages": "728–735",
-            "summary": {
-                  "en": "Proposes the three-layer Health-I GenAI framework (multimodal data, GenAI reasoning, user-aware response) and benchmarks GPT-4o, DeepSeek-V3, and Gemini-2.5-Pro on Polar H10 ECG individual identification (up to 77.5%) and emotion recognition.",
-                  "ja": "3層Health-Iフレームワーク（マルチモーダルデータ・GenAI推論・ユーザ適応応答）を提案し、Polar H10心電図を用いた個人識別（最大77.5%）と感情認識でGPT-4o・DeepSeek-V3・Gemini-2.5-Proを検証。",
-                  "zh": "提出三层 Health-I 生成式健康智能框架（多模态数据层、GenAI 推理层与用户感知响应层），并在自采 Polar H10 心电数据集上对比 GPT-4o、DeepSeek-V3 与 Gemini-2.5-Pro 的个体识别（最高 77.5%）与情绪识别表现。"
-            }
-      },
-      {
-            "id": "pub-cyberscitech68397-2025-00133",
-            "year": "2025",
-            "venue": "IEEE CyberSciTech 2025",
-            "branch": "LILA-H",
-            "title": "FMCW Radar Efficient IBI Estimation Using Guided VME: Design and Experimental Validation",
-            "authors": "Walid Brahim, Jianhua Ma, Muxin Ma, Alex Qi",
-            "datasets": "60 GHz FMCW radar · ECG reference (7 subj.)",
-            "url": "https://doi.org/10.1109/cyberscitech68397.2025.00133",
-            "doi": "10.1109/cyberscitech68397.2025.00133",
-            "pages": "1–8",
-            "summary": {
-                  "en": "Phase-guided variational mode extraction isolates the heartbeat from 60 GHz radar; 99.26% beat-detection F1 and 33.94 ms IBI RMSE against ECG.",
-                  "ja": "位相誘導型の変分モード抽出で60 GHzレーダから心拍を分離し、ECG比で心拍検出F1 99.26%、IBI RMSE 33.94 msを達成。",
-                  "zh": "利用相位引导的变分模态提取从 60 GHz 雷达信号中分离心跳，以心电为参考，心搏检测 F1 达 99.26%，IBI 均方根误差 33.94 ms。"
-            }
-      },
-      {
-            "id": "pub-swc62898-2024-00052",
-            "year": "2024",
-            "venue": "IEEE SWC 2024",
-            "branch": "LILA-S",
-            "title": "FMCW Radar-Based Sleep Posture Recognition with Transfer Learning and Range-Aware Dataset",
-            "authors": "Chang Lu, Walid Brahim, Haotian Wang, Jianhua Ma",
-            "datasets": "FMCW radar · 4 postures",
-            "url": "https://doi.org/10.1109/swc62898.2024.00052",
-            "doi": "10.1109/swc62898.2024.00052",
-            "pages": "131–135",
-            "summary": {
-                  "en": "A fine-tuned VGG16 classifies four sleep postures from radar range-time images with over 96% accuracy at 1.5–1.9 m; generalising to new subjects remains open.",
-                  "ja": "レーダのレンジ時間画像から微調整VGG16で4種の睡眠姿勢を分類し、1.5–1.9 mで96%超の精度。未知被験者への汎化は今後の課題。",
-                  "zh": "基于雷达距离-时间图，微调 VGG16 识别四种睡姿，在 1.5–1.9 m 距离下准确率超过 96%；对新受试者的泛化仍待研究。"
-            }
-      },
-      {
-            "id": "pub-swc62898-2024-00053",
-            "year": "2024",
-            "venue": "IEEE SWC 2024",
-            "branch": "LILA-A",
-            "title": "A Comparative Study of Deep Learning Models for Activity Recognition and Fall Detection Using FMCW Radar",
-            "authors": "Yibo Wang, Walid Brahim, Jianhua Ma",
-            "datasets": "TI IWR6843AoP radar",
-            "url": "https://doi.org/10.1109/swc62898.2024.00053",
-            "doi": "10.1109/swc62898.2024.00053",
-            "pages": "136–140",
-            "summary": {
-                  "en": "Compares six deep models (VGG16, ResNet50, MobileNetV2, EfficientNetB0, DenseNet121, custom CNN) for privacy-preserving activity and fall recognition from radar.",
-                  "ja": "レーダによるプライバシー配慮型の行動・転倒認識で、6種の深層モデル（VGG16、ResNet50ほか）を比較。",
-                  "zh": "比较六种深度模型（VGG16、ResNet50、MobileNetV2 等）在雷达隐私友好型活动识别与跌倒检测中的表现。"
-            }
-      },
-      {
-            "id": "pub-cyberscitech64112-2024-00052",
-            "year": "2024",
-            "venue": "IEEE CyberSciTech 2024",
-            "branch": "LILA-H",
-            "title": "Detecting Characteristic Points in Breathing Cycles Using FMCW Radar with Spirometer as Reference",
-            "authors": "Haotian Wang, Walid Brahim, Jianhua Ma, Muxin Ma, Alex Qi",
-            "datasets": "FMCW radar · spirometer reference",
-            "url": "https://doi.org/10.1109/cyberscitech64112.2024.00052",
-            "doi": "10.1109/cyberscitech64112.2024.00052",
-            "pages": "288–293",
-            "summary": {
-                  "en": "Detects inhalation and exhalation onsets, pauses and apnea from radar; 98.7% and 99.5% accuracy for the two onset types against a spirometer.",
-                  "ja": "レーダから吸気・呼気の開始、呼吸停止、無呼吸を検出し、スパイロメータ比で開始点の検出精度98.7%と99.5%。",
-                  "zh": "从雷达信号检测吸气/呼气起点、呼吸暂停与呼吸中止，以肺活量计为参考，两类起点检测准确率分别为 98.7% 和 99.5%。"
-            }
-      },
-      {
-            "id": "pub-picom64201-2024-00007",
-            "year": "2024",
-            "venue": "IEEE PICom 2024",
-            "branch": "LILA-H",
-            "title": "Seismocardiography-Inspired Heart Activity Monitoring Using FMCW Radar",
-            "authors": "Walid Brahim, Jianhua Ma, Muxin Ma, Yunlong Luo, Alex Qi, Yihong Qi",
-            "datasets": "FMCW radar",
-            "url": "https://doi.org/10.1109/picom64201.2024.00007",
-            "doi": "10.1109/picom64201.2024.00007",
-            "pages": "1–7",
-            "summary": {
-                  "en": "A seismocardiography-inspired pipeline reconstructs heartbeats from chest acceleration measured by radar and detects aortic valve opening and closing.",
-                  "ja": "心振図（SCG）に着想を得た処理でレーダの胸部加速度から心拍を再構成し、大動脈弁の開閉を検出。",
-                  "zh": "受心震图（SCG）启发，从雷达测得的胸部加速度重建心跳，并检测主动脉瓣开闭等心脏事件。"
-            }
-      },
-      {
-            "id": "pub-cyberscitech64112-2024-00087",
-            "year": "2024",
-            "venue": "IEEE CyberSciTech 2024",
-            "branch": "LILA-E",
-            "title": "Leveraging ECG Signal for People Identification Under Different Emotion States",
-            "authors": "Zhiying Huang, Yuang Meng, Ao Guo, Walid Brahim, Jianhua Ma",
-            "datasets": "CASE dataset (ECG)",
-            "url": "https://doi.org/10.1109/cyberscitech64112.2024.00087",
-            "doi": "10.1109/cyberscitech64112.2024.00087",
-            "pages": "491–495",
-            "summary": {
-                  "en": "A 1D-CNN identifies people from ECG on the CASE dataset and measures how amusing, boring, relaxed and scary emotional states change accuracy.",
-                  "ja": "CASEデータセットのECGで1D-CNNによる個人識別を行い、娯楽・退屈・リラックス・恐怖の感情状態が精度に与える影響を分析。",
-                  "zh": "在 CASE 数据集上用 1D-CNN 基于心电进行身份识别，并分析愉快、无聊、放松与恐惧等情绪状态对准确率的影响。"
-            }
-      },
-      {
-            "id": "pub-icpads60453-2023-00094",
-            "year": "2023",
-            "venue": "IEEE ICPADS 2023",
-            "branch": "LILA-A",
-            "title": "Range-Aware Hand Gesture Recognition Using FMCW Radar and Deep Learning",
-            "authors": "Yosuke Iida, Mingyang Fan, Walid Brahim, Jianhua Ma, Muxin Ma, Alex Qi",
-            "datasets": "FMCW radar",
-            "url": "https://doi.org/10.1109/icpads60453.2023.00094",
-            "doi": "10.1109/icpads60453.2023.00094",
-            "pages": "602–609",
-            "summary": {
-                  "en": "Locates the hand's range bin automatically (three methods, using the chest or the Doppler signature) before CNN gesture classification.",
-                  "ja": "胸部位置またはドップラー特徴を用いる3手法で手のレンジビンを自動特定し、CNNでジェスチャを分類。",
-                  "zh": "提出三种方法（借助胸部位置或多普勒特征）自动定位手部距离单元，再用 CNN 进行手势分类。"
-            }
-      },
-      {
-            "id": "pub-ithings-greencom-cpscom-smartdata-cyberm",
-            "year": "2023",
-            "venue": "IEEE iThings 2023",
-            "branch": "LILA-H",
-            "title": "IMU-Based Reliable Vital Signs Monitoring From Human to Dog",
-            "authors": "Rina Amano, Walid Brahim, Jianhua Ma",
-            "datasets": "IMU · humans & dogs",
-            "url": "https://doi.org/10.1109/ithings-greencom-cpscom-smartdata-cybermatics60724.2023.00056",
-            "doi": "10.1109/ithings-greencom-cpscom-smartdata-cybermatics60724.2023.00056",
-            "pages": "211–218",
-            "summary": {
-                  "en": "Movement-aware IMU pipeline with automatic axis selection; 0.27 bpm RR and 3.68 bpm HR error in supine humans, 0.3 and 1.8 bpm in sleeping dogs.",
-                  "ja": "自動軸選択と体動考慮を備えたIMU処理で、仰臥位の人で呼吸数誤差0.27 bpm・心拍数3.68 bpm、睡眠中の犬で0.3・1.8 bpm。",
-                  "zh": "具备自动轴选择与运动感知的 IMU 处理流程：仰卧人体呼吸率误差 0.27 bpm、心率 3.68 bpm，睡眠犬分别为 0.3 和 1.8 bpm。"
-            }
-      },
-      {
-            "id": "pub-cy59711-2023-10361426",
-            "year": "2023",
-            "venue": "IEEE DASC 2023",
-            "branch": "LILA-E",
-            "title": "Influences of Mental Stress Level on Individual Identification Using Wearable Biosensors",
-            "authors": "Ao Guo, Walid Brahim, Jianhua Ma",
-            "datasets": "RRI · GSR · respiration (12 subj.)",
-            "url": "https://doi.org/10.1109/dasc/picom/cbdcom/cy59711.2023.10361426",
-            "doi": "10.1109/dasc/picom/cbdcom/cy59711.2023.10361426",
-            "pages": "1058–1063",
-            "summary": {
-                  "en": "CNN identification of 12 people under four stress levels from R-R interval, skin conductance and respiration; some stress levels make people easier to identify.",
-                  "ja": "R-R間隔・皮膚電気反応・呼吸からCNNで12名を4段階のストレス下で識別し、特定のストレス水準で識別しやすくなることを示した。",
-                  "zh": "基于 R-R 间期、皮电与呼吸信号，用 CNN 在四种压力水平下识别 12 名受试者，发现特定压力水平下更易识别个体。"
-            }
-      },
-      {
-            "id": "pub-swc57546-2023-10448750",
-            "year": "2023",
-            "venue": "IEEE SWC 2023",
-            "branch": "LILA-C",
-            "title": "FMCW Radar-Enabled Eyeblink Detection: An AVMD-Based Solution",
-            "authors": "Walid Brahim, Xinze Zhang, Jianhua Ma, Muxin Ma, Alex Qi",
-            "datasets": "FMCW radar (25–100 cm)",
-            "url": "https://doi.org/10.1109/swc57546.2023.10448750",
-            "doi": "10.1109/swc57546.2023.10448750",
-            "pages": "1–8",
-            "summary": {
-                  "en": "Adaptive variational mode decomposition removes heartbeat, breathing and head-motion interference to detect eyeblinks by radar; 93.8% F1 at 25–100 cm.",
-                  "ja": "適応型変分モード分解で心拍・呼吸・頭部動作の干渉を除去し、レーダで瞬目を検出。25–100 cmでF1 93.8%。",
-                  "zh": "利用自适应变分模态分解去除心跳、呼吸与头部运动干扰，以雷达检测眨眼，在 25–100 cm 距离下 F1 达 93.8%。"
-            },
-            "award": "🏆 Best Student Paper Award",
-            "awardUrl": "https://doi.org/10.1109/swc57546.2023.10448750"
-      },
-      {
-            "id": "pub-swc57546-2023-10449193",
-            "year": "2023",
-            "venue": "IEEE SWC 2023",
-            "branch": "LILA-C",
-            "title": "Movement Impacts on Eyeblink Detection Using FMCW Radar",
-            "authors": "Xinze Zhang, Walid Brahim, Jianhua Ma, Bernady O. Apduhan",
-            "datasets": "FMCW radar",
-            "url": "https://doi.org/10.1109/swc57546.2023.10449193",
-            "doi": "10.1109/swc57546.2023.10449193",
-            "pages": "924–927",
-            "summary": {
-                  "en": "Studies how body, head and mouth movements degrade radar blink detection, why, and how to mitigate it.",
-                  "ja": "体・頭・口の動きがレーダ瞬目検出をどう劣化させるか、その原因と対策を分析。",
-                  "zh": "分析身体、头部与口部运动如何影响雷达眨眼检测，探讨原因与缓解策略。"
-            }
-      },
-      {
-            "id": "pub-swc57546-2023-10448663",
-            "year": "2023",
-            "venue": "IEEE SWC 2023",
-            "branch": "LILA-S",
-            "title": "Leveraging FMCW Radar for Monitoring On-bed States of Human Presence, Posture, and Motion",
-            "authors": "Mingyang Fan, Walid Brahim, Xinze Zhang, Jianhua Ma, Muxin Ma, Alex Qi, Yunlong Luo, Yihong Qi",
-            "datasets": "FMCW radar",
-            "url": "https://doi.org/10.1109/swc57546.2023.10448663",
-            "doi": "10.1109/swc57546.2023.10448663",
-            "pages": "1–8",
-            "summary": {
-                  "en": "Models the bed region from the radar's view and uses chest localisation to track on-bed presence, posture, motion and turning together.",
-                  "ja": "レーダ視点でベッド領域をモデル化し、胸部位置推定により在床・姿勢・体動・寝返りを同時に監視。",
-                  "zh": "从雷达视角建模床区域，借助胸部定位同时监测在床、姿势、运动与翻身。"
-            }
-      },
-      {
-            "id": "pub-3587828-3587855",
-            "year": "2023",
-            "venue": "ACM ICSCA 2023",
-            "branch": "LILA-C",
-            "title": "Radar-Based Eyeblink Detection Under Various Conditions",
-            "authors": "Xinze Zhang, Walid Brahim, Mingyang Fan, Jianhua Ma, Muxin Ma, Alex Qi",
-            "datasets": "TI 77 GHz FMCW radar",
-            "url": "https://doi.org/10.1145/3587828.3587855",
-            "doi": "10.1145/3587828.3587855",
-            "pages": "177–183",
-            "summary": {
-                  "en": "Tests radar blink detection up to 1.2 m, at different angles, while chewing and across subjects, with a three-layer AVMD processing chain.",
-                  "ja": "3層のAVMD処理で、最大1.2 m、異なる角度、咀嚼中、複数被験者の条件でレーダ瞬目検出を評価。",
-                  "zh": "采用三层 AVMD 处理链，在最远 1.2 m、不同角度、咀嚼及不同受试者条件下评估雷达眨眼检测。"
-            }
-      },
-      {
-            "id": "pub-isase-2023-c000027",
-            "year": "2023",
-            "venue": "ISASE 2023",
-            "branch": "LILA-E",
-            "title": "Recognition of Psychological Stress Levels Using Wearable Biosensors",
-            "authors": "Miho Miyawaki, Walid Brahim, Yosuke Iida, Jianhua Ma",
-            "datasets": "HRV · GSR · breath force",
-            "url": "https://doi.org/10.5057/isase.2023-c000027",
-            "doi": "10.5057/isase.2023-c000027",
-            "pages": "1–4",
-            "summary": {
-                  "en": "A CNN classifies four levels of work-induced stress from HRV, skin conductance and breathing force with 99.08% accuracy.",
-                  "ja": "HRV・皮膚電気反応・呼吸力からCNNで作業由来の4段階ストレスを分類し、精度99.08%。",
-                  "zh": "基于心率变异性、皮电与呼吸力信号，用 CNN 对工作引起的四级压力进行分类，准确率 99.08%。"
-            }
-      },
-      {
-            "id": "pub-smartworld-uic-atc-scalcom-digitaltwin-p",
-            "year": "2022",
-            "venue": "IEEE SmartWorld/UIC 2022",
-            "branch": "Core",
-            "title": "An Integrated Platform for Synchronous and Auto-Tagged Data Collection From Diverse Sensors",
-            "authors": "Walid Brahim, Jianhua Ma, Muxin Ma, Alex Qi, Yunlong Luo, Yihong Qi",
-            "datasets": "Multi-sensor platform",
-            "url": "https://doi.org/10.1109/smartworld-uic-atc-scalcom-digitaltwin-pricomp-metaverse56740.2022.00118",
-            "doi": "10.1109/smartworld-uic-atc-scalcom-digitaltwin-pricomp-metaverse56740.2022.00118",
-            "pages": "763–769",
-            "summary": {
-                  "en": "A flexible platform that records many sensors in sync and tags the data automatically during lab experiments, shown in two use cases.",
-                  "ja": "多様なセンサを同期記録し、実験中のデータを自動タグ付けする柔軟なプラットフォーム。2つの利用例で実証。",
-                  "zh": "一个可同步采集多种传感器并在实验中自动打标签的灵活平台，并通过两个应用案例验证。"
-            }
-      },
-      {
-            "id": "pub-cy55231-2022-9927992",
-            "year": "2022",
-            "venue": "IEEE DASC 2022",
-            "branch": "LILA-H",
-            "title": "Accuracy Assessment and Improvement of FMCW Radar-Based Vital Signs Monitoring Under Practical Scenarios",
-            "authors": "Walid Brahim, Jianhua Ma",
-            "datasets": "FMCW radar",
-            "url": "https://doi.org/10.1109/dasc/picom/cbdcom/cy55231.2022.9927992",
-            "doi": "10.1109/dasc/picom/cbdcom/cy55231.2022.9927992",
-            "pages": "1–6",
-            "summary": {
-                  "en": "Adaptive VMD for radar breathing and heart rate, assessed across distance, angle, posture, activity and nearby people or a fan.",
-                  "ja": "適応型VMDによるレーダ呼吸数・心拍数推定を、距離・角度・姿勢・活動・近くの人や扇風機などの実環境条件で評価。",
-                  "zh": "提出自适应 VMD 估计雷达呼吸率与心率，并在距离、角度、姿势、活动及旁人、风扇等实际场景下评估精度。"
-            }
-      },
-      {
-            "id": "pub-dasc-picom-cbdcom-cyberscitech52372-2021",
-            "year": "2021",
-            "venue": "IEEE DASC 2021",
-            "branch": "LILA-S",
-            "title": "Recent Advances in Radar-Based Sleep Monitoring—A Review",
-            "authors": "Walid Brahim, Jianhua Ma, Muxin Ma, Alex Qi, Yunlong Luo, Yihong Qi",
-            "datasets": "Literature review",
-            "url": "https://doi.org/10.1109/dasc-picom-cbdcom-cyberscitech52372.2021.00125",
-            "doi": "10.1109/dasc-picom-cbdcom-cyberscitech52372.2021.00125",
-            "pages": "759–766",
-            "summary": {
-                  "en": "Reviews radar hardware providers and recent research on contactless sleep monitoring, including sleep apnea.",
-                  "ja": "レーダ機器の提供企業と、睡眠時無呼吸を含む非接触睡眠モニタリングの最新研究をレビュー。",
-                  "zh": "综述雷达硬件厂商与非接触睡眠监测（含睡眠呼吸暂停）的最新研究进展。"
-            }
-      }
-];
-    const DEFAULT_ASSETS = [
-      {
-            "id": "ast-dreamt",
-            "category": "Dataset",
-            "branch": "LILA-S",
-            "name": "DREAMT (v2.1.0 & v2.2.0) · Wearable Sleep Stages",
-            "location": "\\\\Ma-Lab-NAS\\MaLab-Storage\\public_datasets\\dreamt-dataset-for-real-time-sleep-stage-estimation-using-multisensor-wearable-technology-2.2.0",
-            "owner": "Ma-Lab Public Datasets",
-            "status": "Ready",
-            "note": {
-                  "en": "Multisensor wearable sleep-stage estimation dataset (v2.1.0 & v2.2.0 on NAS); ideal for LILA-S longitudinal sleep & missingness experiments.",
-                  "ja": "マルチセンサ・ウェアラブル睡眠段階推定データセット（v2.1.0 / v2.2.0）。LILA-Sの縦断睡眠・欠損実験に最適。",
-                  "zh": "多传感器可穿戴睡眠分期数据集（NAS 存有 v2.1.0 与 v2.2.0 两个版本），非常适合 LILA-S 纵向睡眠与缺失实验。"
-            }
-      },
-      {
-            "id": "ast-sleep-posture",
-            "category": "Dataset",
-            "branch": "LILA-S",
-            "name": "Sleep Posture Transition & DROZY Drowsiness Datasets",
-            "location": "\\\\Ma-Lab-NAS\\MaLab-Storage\\public_datasets\\Sleep Posture Transition Dataset",
-            "owner": "Ma-Lab Public Datasets",
-            "status": "Ready",
-            "note": {
-                  "en": "Sleep posture transition & DROZY drowsiness/vigilance datasets (also see DROZY_dataset in public_datasets) for sleep & fatigue modeling.",
-                  "ja": "睡眠姿勢遷移データセットおよびDROZY眠気データセット（public_datasets内）—睡眠・覚醒度研究向け。",
-                  "zh": "睡眠睡姿转换数据集与 DROZY 困倦数据集（同目录下另有 DROZY_dataset），支撑睡眠与疲劳度建模。"
-            }
-      },
-      {
-            "id": "ast-eeg-affect",
-            "category": "Dataset",
-            "branch": "LILA-B",
-            "name": "SEED / SEED-V / DEAP / AMIGOS / TUH EEG Corpus",
-            "location": "\\\\Ma-Lab-NAS\\MaLab-Storage\\public_datasets\\SEED",
-            "owner": "Ma-Lab Public Datasets",
-            "status": "Ready",
-            "note": {
-                  "en": "Core EEG & multimodal affect datasets on NAS: SEED, SEED-V, DEAP dataset, AMIGOS Dataset, and TUH EEG Corpus dataset.",
-                  "ja": "NAS上の主要EEG・感情データセット群：SEED、SEED-V、DEAP、AMIGOS、TUH EEG Corpus。",
-                  "zh": "实验室 NAS 现存脑波与多模态情感核心数据集：SEED、SEED-V、DEAP、AMIGOS 与 TUH EEG Corpus。"
-            }
-      },
-      {
-            "id": "ast-stress",
-            "category": "Dataset",
-            "branch": "LILA-E",
-            "name": "Stress Recognition in Automobile Drivers (1.0.0) & VRMN-bD",
-            "location": "\\\\Ma-Lab-NAS\\MaLab-Storage\\public_datasets\\stress-recognition-in-automobile-drivers-1.0.0",
-            "owner": "Ma-Lab Public Datasets",
-            "status": "Ready",
-            "note": {
-                  "en": "Physiological stress recognition (ECG/GSR/Resp) and VRMN-bD datasets for LILA-E affect & real-world noise studies.",
-                  "ja": "運転中の生理的ストレス認識（ECG/GSR/呼吸）およびVRMN-bDデータセット。LILA-Eの感情・ノイズ研究向け。",
-                  "zh": "驾驶员生理应激识别（ECG/GSR/呼吸）与 VRMN-bD 数据集，适合 LILA-E 情绪与真实噪声评估。"
-            }
-      },
-      {
-            "id": "ast-mmwave-pub",
-            "category": "Dataset",
-            "branch": "LILA-A",
-            "name": "mmWaveECG, ColoRadar, RadarEyes, MIMOGR & Gesture Datasets",
-            "location": "\\\\Ma-Lab-NAS\\MaLab-Storage\\public_datasets\\mmWaveECG Dataset - Source",
-            "owner": "Ma-Lab Sensing Team",
-            "status": "Ready",
-            "note": {
-                  "en": "Non-contact radar & gesture datasets on NAS: mmWaveECG, radareyes, ColoRadar, MIMOGRdataset, External_dataset_gesture, and Children Dataset.",
-                  "ja": "非接触レーダ・ジェスチャデータ群：mmWaveECG、radareyes、ColoRadar、MIMOGRdataset、External_dataset_gesture 等。",
-                  "zh": "非接触雷达与动作数据集汇总：mmWaveECG、radareyes、ColoRadar、MIMOGRdataset、手势数据集等。"
-            }
-      },
-      {
-            "id": "ast-exp-radar",
-            "category": "Dataset",
-            "branch": "LILA-A",
-            "name": "Lab Experimental Data (IWR6843 100fps / Radar 16fps / W2026)",
-            "location": "\\\\Ma-Lab-NAS\\MaLab-Storage\\experimental_data",
-            "owner": "Ma-Lab Members",
-            "status": "Active",
-            "note": {
-                  "en": "In-house lab recordings: iwr6843_100fps_8chirp_12ant_4cm, radar_16fps_dataset, and W2026 campaign.",
-                  "ja": "研究室独自計測データ：iwr6843_100fps_8chirp_12ant_4cm、radar_16fps_dataset、W2026。",
-                  "zh": "实验室内部实测数据：iwr6843_100fps_8chirp_12ant_4cm、radar_16fps_dataset 与 W2026 实验目录。"
-            }
-      },
-      {
-            "id": "ast-archive",
-            "category": "Code/Infra",
-            "branch": "Core",
-            "name": "Lab Archive (Graduates & Undergraduates)",
-            "location": "\\\\Ma-Lab-NAS\\MaLab-Storage\\archive",
-            "owner": "Ma-Lab Archive",
-            "status": "Ready",
-            "note": {
-                  "en": "Past Graduates & Undergraduates theses, experimental scripts, and archived project materials.",
-                  "ja": "過去の大学院生・学部生の卒業論文・実験コード・アーカイブ資料。",
-                  "zh": "历届研究生（Graduates）与本科生（Undergraduates）归档材料与历史项目代码。"
-            }
-      },
-      {
-            "id": "ast-code-llm",
-            "category": "Code/Infra",
-            "branch": "Core",
-            "name": "Ma-Lab Code Repo, Local LLM & Software Store",
-            "location": "\\\\Ma-Lab-NAS\\MaLab-Storage\\code_repo",
-            "owner": "Ma-Lab Infra",
-            "status": "Active",
-            "note": {
-                  "en": "Shared code_repo, local LLM weights (Z:\\LLM), and software tools (Z:\\software) on Ma-Lab-NAS.",
-                  "ja": "共有コード（Z:\\code_repo）、ローカルLLM（Z:\\LLM）、ソフトウェア（Z:\\software）。",
-                  "zh": "实验室共享代码库（Z:\\code_repo）、本地大模型权重（Z:\\LLM）与常用软件工具（Z:\\software）。"
-            }
-      },
-      {
-            "id": "ast-polar",
-            "category": "Hardware",
-            "branch": "LILA-A",
-            "name": "Polar H10 + Arduino GSR/HR + TI IWR6843 mmWave Rig",
-            "location": "Lab Bench · Sync → \\\\Ma-Lab-NAS\\MaLab-Storage\\experimental_data",
-            "owner": "Hardware Team",
-            "status": "In Use",
-            "note": {
-                  "en": "Wearable ECG/GSR and 60GHz mmWave radar hardware setup for S2 weekly lab sessions.",
-                  "ja": "S2実験セッション用のウェアラブルECG/GSRおよび60GHzミリ波レーダ計測環境。",
-                  "zh": "用于 S2 每周实验室采集的可穿戴 ECG/GSR 与 TI IWR6843 毫米波雷达硬件平台。"
-            }
-      },
-      {
-            "id": "ast-portal",
-            "category": "Code/Infra",
-            "branch": "Core",
-            "name": "LILA Research Portal & Automation Suite",
-            "location": "github.com/lifeiwang678-create/lila-portal",
-            "owner": "Portal Maintainers",
-            "status": "Active",
-            "note": {
-                  "en": "GitHub Pages + zero-key GitHub Actions (ops-check, paper-scout, weekly-digest, eval-replay) with PR approval.",
-                  "ja": "GitHub Pages + ゼロAPIキーGitHub Actions（リンク点検・arXiv収集・週報集計・オフライン評価）。",
-                  "zh": "GitHub Pages + 零 API Key 自动化工作流（链接巡检、arXiv 抓取、周报汇总、离线回放评估）。"
-            }
-      }
-];
-    function loadFeed() {
-      try {
-        const raw = localStorage.getItem("lila_research_feed_v1");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
-        }
-      } catch (e) {}
-      return DEFAULT_FEED.slice();
-    }
-    function saveFeed(list) {
-      try { localStorage.setItem("lila_research_feed_v1", JSON.stringify(list)); } catch (e) {}
-    }
-    function loadStars() {
-      try { return new Set(JSON.parse(localStorage.getItem("lila_feed_stars_v1") || "[]")); } catch (e) { return new Set(); }
-    }
-    function saveStars(set) {
-      try { localStorage.setItem("lila_feed_stars_v1", JSON.stringify([...set])); } catch (e) {}
-    }
-    function tVal(v) {
-      if (v && typeof v === "object") return v[state.lang] || v.en || v.zh || v.ja || "";
-      return v || "";
-    }
-    function makeBibtex(item) {
-      const yr = (item.date || "2026").slice(0, 4);
-      const key = (item.id || "lila").replace(/[^a-zA-Z0-9]/g, "") + yr;
-      const author = item.authors || tVal(item.by) || "LILA Reference";
-      const eprint = item.arxivId ? `\n  eprint={${item.arxivId}},\n  archivePrefix={arXiv},` : "";
-      return `@misc{${key},\n  title={${tVal(item.title)}},\n  author={${author}},\n  year={${yr}},${eprint}\n  url={${item.url || ""}}\n}`;
-    }
-    function renderFeed() {
-      const box = document.getElementById("feed-list");
-      if (!box) return;
-      box.innerHTML = "";
-      const qEl = document.getElementById("feed-search-input");
-      const fq = qEl ? qEl.value.trim().toLowerCase() : "";
-      const stars = loadStars();
-      const list = state.feed.filter(x => {
-        if (state.feedFilter === "STARRED" && !stars.has(x.id)) return false;
-        if (state.feedFilter !== "ALL" && state.feedFilter !== "STARRED" && x.type !== state.feedFilter) return false;
-        if (!fq) return true;
-        return `${tVal(x.title)} ${tVal(x.note)} ${x.tag} ${tVal(x.by)} ${x.authors || ""}`.toLowerCase().includes(fq);
-      });
-      if (list.length === 0) {
-        box.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-8">No matching items found.</div>`;
-      }
-      list.forEach(item => {
-        const typeCls = item.type === "Paper" ? "bg-blue-100 text-blue-800" : (item.type === "Tool" ? "bg-amber-100 text-amber-800" : "bg-teal-100 text-teal-800");
-        const isStar = stars.has(item.id);
-        const starBtn = `<button type="button" data-star-id="${item.id}" class="star-feed-btn text-[11px] font-bold px-1.5 py-0.5 rounded ${isStar ? "bg-yellow-100 text-yellow-800" : "bg-slate-100 text-slate-500 hover:text-slate-800"}">${isStar ? "⭐" : "☆"}</button>`;
-        const bibBtn = item.type === "Paper" ? `<button type="button" data-bib-id="${item.id}" class="copy-bib-btn text-[11px] font-bold text-slate-600 hover:text-slate-900 px-1.5 py-0.5 rounded bg-slate-100">📋 BibTeX</button>` : "";
-        const openLbl = { en: "Open Link →", ja: "リンクを開く →", zh: "打开链接 →" }[state.lang];
-        const linkHtml = item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-blue-600 hover:underline">${openLbl}</a>` : "";
-        const delBtn = item.locked ? "" : `<button type="button" data-del-feed="${item.id}" class="del-feed-btn text-[10px] font-bold text-red-500 hover:underline ml-2">✕</button>`;
-        const el = document.createElement("div");
-        el.className = "card-lift bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-2";
-        el.innerHTML = `
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${typeCls}">${item.type}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${item.tag}</span>
-              </div>
-              <span class="text-[10px] font-semibold text-slate-400">${item.date}</span>
-            </div>
-            <div class="text-sm font-extrabold text-slate-900 leading-snug">${item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 hover:underline transition">${tVal(item.title)} ↗</a>` : tVal(item.title)}</div>
-            <p class="text-xs text-slate-600">${tVal(item.note)}</p>
-          </div>
-          <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px] text-slate-500 gap-2">
-            <span class="truncate">📌 ${tVal(item.by)}${delBtn}</span>
-            <div class="flex items-center gap-2 shrink-0">${starBtn}${bibBtn}${linkHtml}</div>
-          </div>
-        `;
-        box.appendChild(el);
-      });
-      box.querySelectorAll(".star-feed-btn").forEach(btn => btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-star-id");
-        const s = loadStars();
-        if (s.has(id)) s.delete(id); else s.add(id);
-        saveStars(s);
-        renderFeed();
-      }));
-      box.querySelectorAll(".copy-bib-btn").forEach(btn => btn.addEventListener("click", () => {
-        const it = state.feed.find(f => f.id === btn.getAttribute("data-bib-id"));
-        if (!it || !navigator.clipboard) return;
-        navigator.clipboard.writeText(makeBibtex(it));
-        btn.textContent = "✓ Copied";
-        setTimeout(() => { btn.textContent = "📋 BibTeX"; }, 1400);
-      }));
-      const tbody = document.getElementById("feed-matrix-body");
-      if (tbody) {
-        tbody.innerHTML = list.map(item => {
-          const d = item.lilaDims || {};
-          const impBadge = d.handlesImperfect
-            ? `<span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-bold">✓ Yes</span>`
-            : `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-semibold">— Gap</span>`;
-          const titleCell = item.url
-            ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 hover:underline">${tVal(item.title)} ↗</a>`
-            : `<span class="font-bold text-slate-900">${tVal(item.title)}</span>`;
-          return `<tr class="hover:bg-slate-50">
-            <td class="p-3 max-w-xs">${titleCell}<div class="text-[10px] text-slate-400 mt-0.5">${item.date} · ${tVal(item.by)}</div></td>
-            <td class="p-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-slate-100 font-bold text-slate-700">${item.tag}</span></td>
-            <td class="p-3 whitespace-nowrap text-slate-700">${d.evolve || item.type}</td>
-            <td class="p-3 whitespace-nowrap text-slate-700">${d.layer || "—"}</td>
-            <td class="p-3 whitespace-nowrap">${impBadge}</td>
-            <td class="p-3 text-slate-600 max-w-sm">${tVal(item.note)}</td>
-          </tr>`;
-        }).join("");
-      }
-      const cardsBtn = document.getElementById("feed-view-cards");
-      const matBtn = document.getElementById("feed-view-matrix");
-      const listEl = document.getElementById("feed-list");
-      const matEl = document.getElementById("feed-matrix");
-      if (cardsBtn && matBtn && listEl && matEl) {
-        const isMat = state.feedView === "matrix";
-        listEl.classList.toggle("hidden", isMat);
-        matEl.classList.toggle("hidden", !isMat);
-        cardsBtn.className = !isMat ? "px-2.5 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm" : "px-2.5 py-1 rounded-md text-xs font-bold text-slate-600";
-        matBtn.className = isMat ? "px-2.5 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm" : "px-2.5 py-1 rounded-md text-xs font-bold text-slate-600";
-      }
-      document.querySelectorAll(".del-feed-btn").forEach(btn => btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-del-feed");
-        state.feed = state.feed.filter(x => x.id !== id);
-        saveFeed(state.feed);
-        renderFeed();
-      }));
-      document.querySelectorAll(".feed-filter-btn").forEach(btn => {
-        const active = btn.getAttribute("data-ftype") === state.feedFilter;
-        btn.classList.toggle("ring-2", active);
-        btn.classList.toggle("ring-slate-900", active);
-      });
-    }
-
-
-
-    function makePubBibtex(p) {
-      const key = (p.id || "wang").replace(/[^a-zA-Z0-9]/g, "");
-      const doiLine = p.doi ? `\n  doi={${p.doi}},` : "";
-      const pagesLine = p.pages ? `\n  pages={${p.pages}},` : "";
-      return `@inproceedings{${key},\n  title={${p.title}},\n  author={${p.authors}},\n  booktitle={${p.venue}},\n  year={${p.year}},${pagesLine}${doiLine}${p.url ? `\n  url={${p.url}}` : ""}\n}`;
-    }
-    function renderPublications() {
-      const box = document.getElementById("pubs-list");
-      if (!box) return;
-      const list = state.pubYear === "ALL" ? state.pubs : state.pubs.filter(p => p.year === state.pubYear);
-      box.innerHTML = list.map(p => {
-        const authorsHtml = p.authors.replace(/Lifei Wang/g, '<span class="font-extrabold text-slate-900 underline decoration-blue-400">Lifei Wang</span>');
-        const awardHtml = p.award ? `<a href="${p.awardUrl || p.url}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 hover:bg-amber-200">${p.award} ↗</a>` : "";
-        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">${p.venue}</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${p.branch}</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800">${p.datasets}</span>
-              ${awardHtml}
-            </div>
-            <span class="text-[11px] font-bold text-slate-400">${p.year}</span>
-          </div>
-          <div class="text-sm font-extrabold text-slate-900 leading-snug">${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 hover:underline">${p.title} ↗</a>` : p.title}</div>
-          <div class="text-xs text-slate-600">${authorsHtml}</div>
-          <p class="text-xs text-slate-700">${tVal(p.summary)}</p>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px]">
-            <span class="font-mono text-[10px] text-slate-500">${p.doi ? "DOI: " + p.doi : "IEEE CSDL Proceedings"}</span>
-            <div class="flex items-center gap-2">
-              <button type="button" data-pub-bib="${p.id}" class="copy-pub-bib px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">📋 BibTeX</button>
-              ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-600 hover:underline">${({ en: "Official Paper ↗", ja: "公式論文 ↗", zh: "官方论文 ↗" })[state.lang]}</a>` : `<span class="text-[10px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">📄 ${({ en: "Accepted · Indexing Pending", ja: "採択済・オンライン登録待ち", zh: "已接收 · 待线上检索" })[state.lang]}</span>`}
-            </div>
-          </div>
-        </div>`;
-      }).join("");
-      box.querySelectorAll(".copy-pub-bib").forEach(btn => btn.addEventListener("click", () => {
-        const p = state.pubs.find(x => x.id === btn.getAttribute("data-pub-bib"));
-        if (!p || !navigator.clipboard) return;
-        navigator.clipboard.writeText(makePubBibtex(p));
-        btn.textContent = "✓ Copied";
-        setTimeout(() => { btn.textContent = "📋 BibTeX"; }, 1400);
-      }));
-      document.querySelectorAll(".pub-filter-btn").forEach(btn => {
-        const active = btn.getAttribute("data-pyear") === state.pubYear;
-        btn.classList.toggle("ring-2", active);
-        btn.classList.toggle("ring-slate-900", active);
-      });
-    }
-    function renderAssets() {
-      const box = document.getElementById("assets-list");
-      if (!box) return;
-      const aqEl = document.getElementById("asset-search-input");
-      const aq = aqEl ? aqEl.value.trim().toLowerCase() : "";
-      const list = state.assets.filter(a => {
-        if (state.assetFilter !== "ALL" && a.category !== state.assetFilter) return false;
-        if (!aq) return true;
-        return `${a.name} ${tVal(a.note)} ${a.location} ${a.branch} ${a.owner}`.toLowerCase().includes(aq);
-      });
-      box.innerHTML = list.map(a => {
-        const badgeCls = a.category === "Dataset" ? "bg-blue-100 text-blue-800" : (a.category === "Hardware" ? "bg-amber-100 text-amber-800" : "bg-teal-100 text-teal-800");
-        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-2">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${badgeCls}">${a.category}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${a.branch}</span>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${a.status}</span>
-            </div>
-            <div class="text-sm font-extrabold text-slate-900">${a.name}</div>
-            <p class="text-xs text-slate-600">${tVal(a.note)}</p>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px] text-slate-500">
-            <button type="button" data-copy-loc="${a.location}" class="copy-loc-btn font-mono text-[10px] bg-slate-100 hover:bg-slate-200 px-1.5 py-0.5 rounded transition" title="Click to copy path">📋 ${a.location}</button>
-            <span>👤 ${a.owner}</span>
-          </div>
-        </div>`;
-      }).join("");
-      box.querySelectorAll(".copy-loc-btn").forEach(btn => btn.addEventListener("click", () => {
-        const loc = btn.getAttribute("data-copy-loc");
-        if (navigator.clipboard) navigator.clipboard.writeText(loc);
-        btn.textContent = "✓ Copied";
-        setTimeout(() => { btn.textContent = "📋 " + loc; }, 1200);
-      }));
-      document.querySelectorAll(".asset-filter-btn").forEach(btn => {
-        const active = btn.getAttribute("data-atype") === state.assetFilter;
-        btn.classList.toggle("ring-2", active);
-        btn.classList.toggle("ring-slate-900", active);
-      });
-    }
-    function renderSubOv() {
-      const isLoop = state.subOv === "loop";
-      document.getElementById("ov-panel-loop").classList.toggle("hidden", !isLoop);
-      document.getElementById("ov-panel-figs").classList.toggle("hidden", isLoop);
-      if (isLoop) stopFigTour();
-      document.querySelectorAll(".sub-ov-btn").forEach(b => {
-        const a = b.getAttribute("data-sub-ov") === state.subOv;
-        b.className = a ? "sub-ov-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm" : "sub-ov-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900";
-      });
-    }
-    function renderSubHow() {
-      const isSam = state.subHow === "sam";
-      document.getElementById("how-panel-sam").classList.toggle("hidden", !isSam);
-      document.getElementById("how-panel-vids").classList.toggle("hidden", isSam);
-      document.querySelectorAll(".sub-how-btn").forEach(b => {
-        const a = b.getAttribute("data-sub-how") === state.subHow;
-        b.className = a ? "sub-how-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm" : "sub-how-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900";
-      });
-    }
-    function renderSubBuild() {
-      const isPlat = state.subBuild === "plat";
-      document.getElementById("build-panel-plat").classList.toggle("hidden", !isPlat);
-      document.getElementById("build-panel-pilots").classList.toggle("hidden", isPlat);
-      document.querySelectorAll(".sub-build-btn").forEach(b => {
-        const a = b.getAttribute("data-sub-build") === state.subBuild;
-        b.className = a ? "sub-build-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm" : "sub-build-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900";
-      });
-    }
-    document.querySelectorAll(".sub-ov-btn").forEach(b => b.addEventListener("click", () => { state.subOv = b.getAttribute("data-sub-ov"); renderSubOv(); }));
-    document.querySelectorAll(".sub-how-btn").forEach(b => b.addEventListener("click", () => { state.subHow = b.getAttribute("data-sub-how"); renderSubHow(); }));
-    document.querySelectorAll(".sub-build-btn").forEach(b => b.addEventListener("click", () => { state.subBuild = b.getAttribute("data-sub-build"); renderSubBuild(); }));
-
-    const QUERY_INDEX = [
-      { kw: "sleep s1 watch polar cloud open wearables", title: "S1 · Sleep at Home (Cloud Dataset & Path)", desc: "Smartwatch sleep data via Open Wearables / Polar AccessLink.", action: () => { state.path = "cloud"; state.subBuild = "plat"; renderSubBuild(); renderPathFilter(); switchTab("build"); } },
-      { kw: "lab s2 polar h10 arduino gsr lsl edge camera", title: "S2 · Lab Sessions (Edge Hardware & LSL)", desc: "Polar H10, Arduino GSR/HR & cameras synchronized via LSL/NTP.", action: () => { state.path = "edge"; state.subBuild = "plat"; renderSubBuild(); renderPathFilter(); switchTab("build"); } },
-      { kw: "nas server gpu 24gb timescaledb pgvector keys video privacy", title: "Desktop Server (24GB GPU) & Synology NAS (12TB)", desc: "TimescaleDB, local open-weight LLM, restricted /video & encrypted /lila-keys.", action: () => { state.hw = "nas"; state.subBuild = "plat"; renderSubBuild(); renderHwDetail(); switchTab("build"); } },
-      { kw: "sam night 23 ci missing baseline l0 l1 l2", title: "Sam's Night 23 (Interactive CI & Policy Gate)", desc: "7-night bar chart + L0/L1/L2 simulation + morning check-in.", action: () => { state.subHow = "sam"; renderSubHow(); switchTab("how"); } },
-      { kw: "eeg brain brainwave lila-b", title: "LILA-B · Brain / EEG Branch", desc: "View or add Brain / EEG projects in Team & Papers.", action: () => { state.branchFilter = "LILA-B"; state.t7Sub = "projects"; renderT7Subtab(); renderProgressBoard(); } },
-      { kw: "video explainer yuki loop", title: "4 LILA Explainer Videos", desc: "Watch What is LILA, Using LILA Core, How Core Works & Self-Improvement.", action: () => { state.subHow = "vids"; renderSubHow(); switchTab("how"); } }
-    ];
 
     function runAgentQuery() {
       const q = (document.getElementById("agent-query-input").value || "").trim().toLowerCase();

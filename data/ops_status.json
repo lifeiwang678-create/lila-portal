@@ -1,6 +1,6 @@
 {
-  "last_checked": "2026-12-14T05:43:32Z",
-  "total_links": 55,
+  "last_checked": "2026-12-15T07:13:41Z",
+  "total_links": 75,
   "broken_links": [],
   "missing_images": [],
   "active_branches": [
@@ -14,7 +14,7 @@
   ],
   "missing_branches": [],
   "eval_metrics": {
-    "last_replay": "2026-12-14T08:47:08Z",
+    "last_replay": "2026-12-15T07:13:42Z",
     "passed": 6,
     "total": 6,
     "accuracy": 100.0
