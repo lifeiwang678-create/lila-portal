@@ -1200,6 +1200,108 @@
 
   </main>
 
+  
+  <!-- Add LILA-H Log Entry Modal -->
+  <div id="lilah-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-slate-900" data-i18n="lhModalT">Add LILA-H Research Log Entry</h3>
+        <button type="button" id="lh-modal-close" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+      </div>
+      <form id="lilah-form" class="space-y-2.5 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1" data-i18n="lhFDate">Date</label>
+            <input id="lh-f-date" type="date" required class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1" data-i18n="lhFTag">Category</label>
+            <select id="lh-f-tag" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
+              <option value="Offline Improvement">Offline Improvement</option>
+              <option value="Baseline">Baseline</option>
+              <option value="Literature">Literature</option>
+              <option value="Design">Design</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1" data-i18n="lhFTitle">Title</label>
+          <input id="lh-f-title" type="text" required class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1" data-i18n="lhFChanges">What Changed / Tried</label>
+          <textarea id="lh-f-changes" rows="2" required class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></textarea>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1" data-i18n="lhFResult">Key Result / Negative Evidence</label>
+          <textarea id="lh-f-result" rows="2" required class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></textarea>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1" data-i18n="lhFBlocker">Open Question / Next Step</label>
+          <input id="lh-f-blocker" type="text" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="submit" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white font-bold hover:bg-slate-800" data-i18n="lhFSubmit">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  
+  <!-- LILA-H Research Log & Interactive Demo Modal (opened from LILA-H branch card) -->
+  <div id="lilah-workspace-modal" class="fixed inset-0 z-40 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-slate-50 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-4 sm:p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800">LILA-H · Health</span>
+        <button type="button" id="lilah-workspace-close" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-slate-900 text-xs font-bold">✕</button>
+      </div>
+      
+      <!-- Upper Card: Interactive LILA-H Framework & Benchmark Explorer -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900" data-i18n="lhHeroT">LILA-H · Longitudinal Imperfection-Aware Health Research</h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="lhHeroS">Interactive overview of quality-aware gating, subject-disjoint evaluation, and offline outer-loop policy improvement on WESAD &amp; HHAR.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-[11px] font-bold" data-i18n="lhBadge">Prototype · Subject-Disjoint</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px] font-bold">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 px-2.5 py-2 text-slate-800" data-i18n="lhSt1">1. Sense &amp; Quality (m_t, r_t)</div>
+          <div class="rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-2 text-amber-900" data-i18n="lhSt2">2. Policy Gate &amp; Repair</div>
+          <div class="rounded-xl bg-blue-50 border border-blue-200 px-2.5 py-2 text-blue-900" data-i18n="lhSt3">3. Held-Out Eval (AURC)</div>
+          <div class="rounded-xl bg-teal-50 border border-teal-200 px-2.5 py-2 text-teal-900" data-i18n="lhSt4">4. Offline Improvement Loop</div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 pt-1" id="lh-preset-btns">
+          <button type="button" data-lh-preset="wesad_repair" class="lh-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white" data-i18n="lhP1">WESAD · Repair Gain</button>
+          <button type="button" data-lh-preset="hhar_mismatch" class="lh-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200" data-i18n="lhP2">HHAR · Threshold Mismatch</button>
+          <button type="button" data-lh-preset="hhar_fix" class="lh-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200" data-i18n="lhP3">HHAR · Offline Policy Fix</button>
+          <button type="button" data-lh-preset="wesad_sat" class="lh-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200" data-i18n="lhP4">WESAD · 800-Trial Saturation</button>
+        </div>
+
+        <div id="lh-preset-detail" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+
+      <!-- Lower Card: Evolving Research Log -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900" data-i18n="lhLogT">LILA-H Evolving Research Log</h3>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="lhLogS">Track meaningful experiments, negative results, and open questions—export anytime as a concise Markdown update.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="lh-add-btn" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition" data-i18n="lhAddBtn">+ Add Log Entry</button>
+            <button type="button" id="lh-copy-md-btn" class="px-3 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold hover:bg-teal-100 transition" data-i18n="lhCopyMdBtn">Copy Report (.md)</button>
+            <button type="button" id="lh-export-json-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition" data-i18n="lhExpJsonBtn">Export JSON</button>
+          </div>
+        </div>
+        <div id="lh-log-list" class="space-y-3"></div>
+      </div>
+    
+    </div>
+  </div>
+
   <!-- In-Page Figure Lightbox Modal -->
   <div id="fig-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-5xl w-full p-4 shadow-2xl space-y-3">
@@ -1421,7 +1523,7 @@
         tabPlatform: "3. Platform & Hardware",
         tabPilots: "4. Pilots & Roadmap",
         tabVideos: "5. Videos (4)",
-        tabFigures: "6. Figures (5)", tabProgress: "4. Team & Papers", subProj: "Project Progress", subFeed: "Papers & News Feed", subPubs: "📚 Our Publications (22)", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "🎛️ Interactive Uncertainty & Policy Gate Simulator (L · I → LA)", simSub: "Drag sliders or click a preset to see how missingness (m_t), signal quality (r_t), and urgency drive Infer / Ask / Abstain / Escalate.", simP1: "Clean Night", simP2: "Watch Removed", simP3: "Noisy + Sparse", simP4: "High Risk", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "🤖 Portal Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Fetches new wearable-LLM, longitudinal & EEG papers weekly, summarizes LILA fit, and updates the Feed.", ag3s: "54 items indexed in Feed", viewFeedBtn: "Open Papers Feed →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "Team Research & Progress Board (by LILA-X Branch)", progSub: "Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All Branches", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
+        tabFigures: "6. Figures (5)", tabProgress: "4. Team & Papers", lhHeroT: "LILA-H · Longitudinal Imperfection-Aware Health Research", lhHeroS: "Interactive overview of quality-aware gating, subject-disjoint evaluation, and offline outer-loop policy improvement on WESAD & HHAR.", lhBadge: "Prototype · Subject-Disjoint", lhSt1: "1. Sense & Quality (m_t, r_t)", lhSt2: "2. Policy Gate & Repair", lhSt3: "3. Held-Out Eval (AURC)", lhSt4: "4. Offline Improvement Loop", lhP1: "WESAD · Repair Gain", lhP2: "HHAR · Threshold Mismatch", lhP3: "HHAR · Offline Policy Fix", lhP4: "WESAD · 800-Trial Saturation", lhLogT: "LILA-H Evolving Research Log", lhLogS: "Track meaningful experiments, negative results, and open questions—export anytime as a concise Markdown update.", lhAddBtn: "+ Add Log Entry", lhCopyMdBtn: "Copy Report (.md)", lhExpJsonBtn: "Export JSON", lhModalT: "Add LILA-H Research Log Entry", lhFDate: "Date", lhFTag: "Category", lhFTitle: "Title", lhFChanges: "What Changed / Tried", lhFResult: "Key Result / Negative Evidence", lhFBlocker: "Open Question / Next Step", lhFSubmit: "Save Entry", subProj: "Project Progress", subFeed: "Papers & News Feed", subPubs: "📚 Our Publications (22)", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "🎛️ Interactive Uncertainty & Policy Gate Simulator (L · I → LA)", simSub: "Drag sliders or click a preset to see how missingness (m_t), signal quality (r_t), and urgency drive Infer / Ask / Abstain / Escalate.", simP1: "Clean Night", simP2: "Watch Removed", simP3: "Noisy + Sparse", simP4: "High Risk", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "🤖 Portal Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Fetches new wearable-LLM, longitudinal & EEG papers weekly, summarizes LILA fit, and updates the Feed.", ag3s: "54 items indexed in Feed", viewFeedBtn: "Open Papers Feed →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "Team Research & Progress Board (by LILA-X Branch)", progSub: "Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All Branches", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
         rqLabel: "v1 RQ:",
         rqLeft: "CI-Gated Agent + Personal Model",
         rqMid: "Passive / Ungated",
@@ -1472,7 +1574,7 @@
         tabPlatform: "3. 基盤・ハード図",
         tabPilots: "4. 実証・計画",
         tabVideos: "5. 動画 (4本)",
-        tabFigures: "6. 図版集 (5枚)", tabProgress: "4. 進捗・論文", subProj: "研究進捗", subFeed: "最新論文・ニュース", subPubs: "📚 発表論文 (22)", subAssets: "📦 研究室資産", ghIssueBtn: "📝 GitHub 週報提出 ↗", fvCards: "カード", fvMatrix: "📊 LILA 比較表", expMat: "比較表コピー (.md)", fStar: "⭐ 必読リスト", simTitle: "🎛️ 不確実性・ポリシーゲート体験シミュレータ (L · I → LA)", simSub: "スライダーを動かして、データ完全性・信号品質・緊急度が 推論 / 質問 / 保留 / エスカレーション をどう切り替えるか試せます。", simP1: "良好な夜間", simP2: "時計外し", simP3: "高ノイズ・欠損", simP4: "高リスク警告", simComp: "データ完全性", simQual: "信号品質", simUrg: "緊急度", subAgents: "🤖 ポータルAgents", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "arXiv等からウェアラブルLLM・縦断・脳波論文を自動取得し、フィードを更新します。", ag3s: "54本の論文・ツール情報を登録済み", viewFeedBtn: "論文フィードへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
+        tabFigures: "6. 図版集 (5枚)", tabProgress: "4. 進捗・論文", lhHeroT: "LILA-H · 不完全性対応・縦断ヘルスケア研究", lhHeroS: "WESAD・HHARにおける品質ゲート、被験者分離評価、およびオフライン外ループ方針改善のインタラクティブ概要。", lhBadge: "プロトタイプ · 被験者分離", lhSt1: "1. 計測・品質指標 (m_t, r_t)", lhSt2: "2. ポリシーゲート & 修復", lhSt3: "3. 検証評価 (AURC)", lhSt4: "4. オフライン改善ループ", lhP1: "WESAD · 修復による改善", lhP2: "HHAR · 閾値ミスマッチ", lhP3: "HHAR · オフライン方針修復", lhP4: "WESAD · 800試行飽和", lhLogT: "LILA-H 継続研究ログ", lhLogS: "有意な実験変更・負の知見・未解決の論点を記録し、いつでも指導教員向けMarkdown報告として出力できます。", lhAddBtn: "+ 進捗を記録", lhCopyMdBtn: "報告コピー (.md)", lhExpJsonBtn: "JSON出力", lhModalT: "LILA-H 研究ログを追加", lhFDate: "日付", lhFTag: "カテゴリ", lhFTitle: "タイトル", lhFChanges: "変更・試行内容", lhFResult: "主な結果・負の知見", lhFBlocker: "未解決の論点・次のステップ", lhFSubmit: "保存する", subProj: "研究進捗", subFeed: "最新論文・ニュース", subPubs: "📚 発表論文 (22)", subAssets: "📦 研究室資産", ghIssueBtn: "📝 GitHub 週報提出 ↗", fvCards: "カード", fvMatrix: "📊 LILA 比較表", expMat: "比較表コピー (.md)", fStar: "⭐ 必読リスト", simTitle: "🎛️ 不確実性・ポリシーゲート体験シミュレータ (L · I → LA)", simSub: "スライダーを動かして、データ完全性・信号品質・緊急度が 推論 / 質問 / 保留 / エスカレーション をどう切り替えるか試せます。", simP1: "良好な夜間", simP2: "時計外し", simP3: "高ノイズ・欠損", simP4: "高リスク警告", simComp: "データ完全性", simQual: "信号品質", simUrg: "緊急度", subAgents: "🤖 ポータルAgents", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "arXiv等からウェアラブルLLM・縦断・脳波論文を自動取得し、フィードを更新します。", ag3s: "54本の論文・ツール情報を登録済み", viewFeedBtn: "論文フィードへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
         rqLabel: "v1 問い:",
         rqLeft: "CIゲートAgent + 個人モデル",
         rqMid: "受動 / ゲートなし",
@@ -1523,7 +1625,7 @@
         tabPlatform: "3. 平台与硬件图",
         tabPilots: "4. 试点与路线",
         tabVideos: "5. 演示视频 (4)",
-        tabFigures: "6. 原图图库 (5)", tabProgress: "4. 团队与论文", subProj: "项目进展", subFeed: "论文与时事资讯", subPubs: "📚 课题组论文 (22)", subAssets: "📦 数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "🎛️ 交互式不完美数据与决策门控沙盒 (L · I → LA)", simSub: "拖动滑块或点击预设场景，实时观察数据完整度、信号质量与紧急度如何触发 推断 / 追问 / 弃权 / 上报。", simP1: "完整夜间", simP2: "摘表缺失", simP3: "高噪低质", simP4: "高风险告警", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "🤖 门户智能体（运维中枢）", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周定时抓取 arXiv / ACL / CHI 的可穿戴、纵向建模与脑波论文，自动写入资讯流。", ag3s: "已收录 54 条文献与工具动态", viewFeedBtn: "进入论文资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
+        tabFigures: "6. 原图图库 (5)", tabProgress: "4. 团队与论文", lhHeroT: "LILA-H · 纵向不完美感知健康研究工作区", lhHeroS: "围绕 WESAD 与 HHAR 展示信号质量门控、跨受试者验证（Subject-Disjoint）及离线外环策略改进进展。", lhBadge: "实验原型 · Subject-Disjoint", lhSt1: "1. 信号与质量 (m_t, r_t)", lhSt2: "2. 策略门控与修复", lhSt3: "3. 独立验证 (AURC)", lhSt4: "4. 离线策略改进闭环", lhP1: "WESAD · 修复增益", lhP2: "HHAR · 阈值错配", lhP3: "HHAR · 离线策略修复", lhP4: "WESAD · 800 次采样饱和", lhLogT: "LILA-H 动态研究日志", lhLogS: "记录实质性实验改动、负结果与待讨论卡点，支持随时一键导出发给导师的 Markdown 汇报。", lhAddBtn: "+ 新增研究记录", lhCopyMdBtn: "复制汇报 (.md)", lhExpJsonBtn: "导出 JSON", lhModalT: "新增 LILA-H 研究记录", lhFDate: "日期", lhFTag: "类别", lhFTitle: "标题", lhFChanges: "做了什么改动", lhFResult: "关键结果 / 负结果", lhFBlocker: "未解卡点 / 下一步", lhFSubmit: "保存记录", subProj: "项目进展", subFeed: "论文与时事资讯", subPubs: "📚 课题组论文 (22)", subAssets: "📦 数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "🎛️ 交互式不完美数据与决策门控沙盒 (L · I → LA)", simSub: "拖动滑块或点击预设场景，实时观察数据完整度、信号质量与紧急度如何触发 推断 / 追问 / 弃权 / 上报。", simP1: "完整夜间", simP2: "摘表缺失", simP3: "高噪低质", simP4: "高风险告警", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "🤖 门户智能体（运维中枢）", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周定时抓取 arXiv / ACL / CHI 的可穿戴、纵向建模与脑波论文，自动写入资讯流。", ag3s: "已收录 54 条文献与工具动态", viewFeedBtn: "进入论文资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
         rqLabel: "核心研究问题：",
         rqLeft: "置信度门控智能体 + 个体模型",
         rqMid: "被动模型 / 无门控",
@@ -1873,11 +1975,17 @@
             </div>
             <div class="space-y-2">${itemsHtml}</div>
           </div>
+          ${b.id === "LILA-H" ? `<button type="button" id="open-lilah-workspace-btn" class="w-full py-1.5 rounded-lg border border-teal-200 bg-teal-50/70 hover:bg-teal-100 text-[11px] font-bold text-teal-800 transition mb-1.5">${state.lang === "zh" ? `查看研究日志与交互演示 (${(state.lilahLogs||[]).length}) ▾` : (state.lang === "ja" ? `研究ログ・デモを見る (${(state.lilahLogs||[]).length}) ▾` : `View Research Log & Demo (${(state.lilahLogs||[]).length}) ▾`)}</button>` : ""}
           <button type="button" data-add-branch="${b.id}" class="quick-add-branch w-full py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px] font-bold text-slate-600 transition">${addLbl}</button>
         `;
         board.appendChild(card);
       });
 
+      const openLhBtn = document.getElementById("open-lilah-workspace-btn");
+      if (openLhBtn) openLhBtn.addEventListener("click", () => {
+        if (typeof renderLilah === "function") renderLilah();
+        document.getElementById("lilah-workspace-modal")?.classList.remove("hidden");
+      });
       document.querySelectorAll(".quick-add-branch").forEach(btn => btn.addEventListener("click", () => {
         document.getElementById("f-branch").value = btn.getAttribute("data-add-branch");
         document.getElementById("prog-modal").classList.remove("hidden");
@@ -4170,7 +4278,7 @@
       const as = document.getElementById("asset-search-input"); if (as) as.placeholder = phMap.a;
       const qs = document.getElementById("agent-query-input"); if (qs) qs.placeholder = phMap.q;
       renderPillar(); renderProgressBoard(); renderPublications(); renderFeed(); renderSubOv(); renderSubHow(); renderSubBuild(); renderT7Subtab(); renderAutonomy(); renderReply(); renderLayerDetail(); renderHwDetail(); renderRmDetail(); renderFigureViewer(); renderOrch(); renderSimulator();
-      renderOvStep();
+      renderOvStep(); if (typeof renderLilah === 'function') renderLilah();
     }
 
     function switchTab(tabId) {
@@ -4703,12 +4811,13 @@
 
     async function syncRemotePortalData() {
       try {
-        const [projRes, feedRes, opsRes, astRes, pubRes] = await Promise.all([
+        const [projRes, feedRes, opsRes, astRes, pubRes, lhRes] = await Promise.all([
           fetch("./data/projects.json", { cache: "no-store" }),
           fetch("./data/feed.json", { cache: "no-store" }),
           fetch("./data/ops_status.json", { cache: "no-store" }),
           fetch("./data/assets.json", { cache: "no-store" }),
-          fetch("./data/publications.json", { cache: "no-store" })
+          fetch("./data/publications.json", { cache: "no-store" }),
+          fetch("./data/lila_h_log.json", { cache: "no-store" }).catch(() => ({ ok: false }))
         ]);
         let changed = false;
         if (projRes.ok) {
@@ -4762,6 +4871,7 @@
           renderProgressBoard();
           renderPublications();
           renderFeed();
+          if (typeof renderLilah === 'function') renderLilah();
           renderAssets();
           runAgentQuery();
         }
@@ -5088,6 +5198,266 @@
       activeOrch = b.getAttribute("data-orch");
       renderOrch();
     }));
+
+
+    const DEFAULT_LILAH_LOGS = [
+  {
+    "id": "lh-2026-12-15",
+    "date": "2026-12-15",
+    "tag": "Offline Improvement",
+    "title": {
+      "en": "Agent vs. 1-Shot LLM vs. Random Search / Mutation (WESAD & HHAR)",
+      "ja": "Agent・単発LLM・ランダム探索・変異の比較実験（WESAD & HHAR）",
+      "zh": "离线系统改进对比实验：Agent vs. 单次 LLM vs. 随机搜索 / 变异（WESAD & HHAR）"
+    },
+    "changes": {
+      "en": "Shifted LLM usage from per-window decisions to an offline outer-loop system improver that inspects failure cases, proposes policy edits (thresholds / repair switches), and commits only after validation-set checks.",
+      "ja": "LLMの役割を窓ごとの逐次判断からオフライン外ループ改善へ変更。失敗例を分析して閾値・修復スイッチの修正案を出し、検証セット合格時のみ採用。",
+      "zh": "将 LLM 从逐窗口实时决策改为离线外环系统改进：读取错例并提出策略修改方案（调阈值、开关修复动作），经验证集达标才采纳。"
+    },
+    "result": {
+      "en": "HHAR: baseline policy abstained on 100% of windows; all 4 methods recovered (~0.065 AURC), with LLM accepted on first proposal but task too simple to separate quality. WESAD: no method improved over baseline even after 800 random trials (near ceiling).",
+      "ja": "HHAR：既存方針では全窓棄権だったが4手法とも修復成功（AURC約0.065、LLMは初回で合格するも課題が容易）。WESAD：800回のランダム探索でも改善せず上限近傍と確認。",
+      "zh": "HHAR：沿用旧策略会全拒答，四种方法均能修好（AURC 约 0.065），LLM 首次提交即通过但任务偏简单；WESAD：追加 800 组随机采样仍无提升，当前策略空间已近上限。"
+    },
+    "blocker": {
+      "en": "Current benchmarks are either too easy (HHAR) or saturated (WESAD); next round needs a harder starting point with genuine headroom to test Agent vs. random baselines.",
+      "ja": "現行ベンチマークは容易すぎる（HHAR）か飽和（WESAD）状態。次回は改善余地のあるより難しい出発点を設計予定。",
+      "zh": "目前两个测试一易一饱和，拉不开 Agent 与随机基线的差距；下一轮需换一个更有挑战性、有明显改进空间的起点再比。"
+    },
+    "locked": true
+  },
+  {
+    "id": "lh-2026-12-14",
+    "date": "2026-12-14",
+    "tag": "Literature",
+    "title": {
+      "en": "Reviewed 4 Wearable-Data + LLM Agent Papers for LILA-H Design",
+      "ja": "ウェアラブル×LLMエージェント関連論文4編の精読",
+      "zh": "精读 4 篇可穿戴传感 + LLM Agent 文献"
+    },
+    "changes": {
+      "en": "Synthesized design patterns from VitalAgent, Affective Agent, AskWearables, and From Sensing to Sense-Making.",
+      "ja": "VitalAgent・Affective Agent・AskWearables・From Sensing to Sense-Makingの4編から設計指針を抽出。",
+      "zh": "重点梳理 VitalAgent、Affective Agent、AskWearables 与 From Sensing to Sense-Making 的传感到推理链路。"
+    },
+    "result": {
+      "en": "Identified minimum-necessary context packaging and sensor-quality grounding before LLM reasoning as key reusable patterns.",
+      "ja": "LLM推論前の最小必要コンテキスト構築と信号品質グラウンディングが再利用可能な設計核であることを整理。",
+      "zh": "提炼出“先做信号质量锚定、再向大模型传递最小必要上下文”的可复用设计模式。"
+    },
+    "blocker": {
+      "en": "Aligning multi-turn agentic context budgets with subject-disjoint wearable evaluation.",
+      "ja": "被験者分離（Subject-disjoint）評価とエージェントの文脈予算の両立を今後検討。",
+      "zh": "后续需结合 Subject-disjoint 评估约束，确定多轮上下文的最优精简粒度。"
+    },
+    "locked": true
+  },
+  {
+    "id": "lh-2026-12-10",
+    "date": "2026-12-10",
+    "tag": "Baseline",
+    "title": {
+      "en": "Subject-Disjoint Baseline: 5-Modality WESAD vs. HHAR Repair Diagnosis",
+      "ja": "被験者分離ベースライン：5モダリティWESADとHHAR修復診断",
+      "zh": "Subject-Disjoint 基线诊断：5 模态 WESAD 与 HHAR 修复机制分析"
+    },
+    "changes": {
+      "en": "Evaluated pooled robust_repair vs. robust_no_repair across 15 WESAD subjects and 7 valid HHAR subjects under subject-disjoint splits.",
+      "ja": "WESAD 15名・HHAR 7名（有効被験者）で robust_repair と robust_no_repair を被験者分離で比較。",
+      "zh": "在 15 名 WESAD 受试者与 7 名 HHAR 有效受试者上对比 robust_repair 与 robust_no_repair。"
+    },
+    "result": {
+      "en": "WESAD: robust_repair reduced AURC (0.1927 ± 0.0808 vs. 0.2767 ± 0.0511, Holm p = 0.0061, 13/15 improved). HHAR: no_repair outperformed (0.1085 vs. 0.4019) because roughness misclassified normal activity as noise (59.9% rejected).",
+      "ja": "WESADではrepairが有意改善（0.1927 vs 0.2767, p=0.0061, 13/15名改善）。HHARでは粗さ指標が通常動作をノイズ誤判定（59.9%棄却）し、no_repairが優位（0.1085 vs 0.4019）。",
+      "zh": "WESAD 上 repair 显著降误（AURC 0.1927 vs 0.2767，p=0.0061，13/15 人改善）；HHAR 因粗糙度阈值把正常活动误判为噪声（59.9% 窗口无有效子集），no_repair 更优（0.1085 vs 0.4019）。"
+    },
+    "blocker": {
+      "en": "Motivated adding structural policy switches (including no_repair fallback) into the outer-loop search space.",
+      "ja": "no_repairフォールバックを含む構造的ポリシー切替を探索空間へ導入する根拠となった。",
+      "zh": "该负结果直接促使外环策略空间引入结构开关（含 no_repair 回退机制）。"
+    },
+    "locked": true
+  }
+];
+    function loadLilahLogs() {
+      try {
+        const raw = localStorage.getItem("lila_h_logs_v1");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch {}
+      return DEFAULT_LILAH_LOGS;
+    }
+    function saveLilahLogs(list) {
+      try { localStorage.setItem("lila_h_logs_v1", JSON.stringify(list)); } catch {}
+    }
+    state.lilahLogs = loadLilahLogs();
+    let activeLhPreset = "wesad_repair";
+
+    const LH_PRESETS = {
+      wesad_repair: {
+        en: { cTitle: "Input & Condition", cBody: "WESAD 5-modality chest+wrist streams (15 subjects, subject-disjoint splits).", gTitle: "Gate & Repair", gBody: "robust_repair enables signal repair on noisy segments before risk scoring.", rTitle: "Outcome & Takeaway", rBody: "AURC improved from 0.2767 ± 0.0511 to 0.1927 ± 0.0808 (Holm p = 0.0061, 13/15 subjects improved)." },
+        ja: { cTitle: "入力条件", cBody: "WESAD 5モダリティ（15名、被験者分離評価）。", gTitle: "ゲート・修復", gBody: "robust_repair がノイズ区間を修復した上でリスク判定を実行。", rTitle: "結果・示唆", rBody: "AURC が 0.2767 ± 0.0511 → 0.1927 ± 0.0808 へ有意改善（Holm p = 0.0061、13/15名改善）。" },
+        zh: { cTitle: "输入条件", cBody: "WESAD 5 模态生理数据（15 名受试者，Subject-Disjoint 划分）。", gTitle: "门控与修复", gBody: "启用 robust_repair 对噪声片段执行修复后再进行风险评估。", rTitle: "结果与结论", rBody: "AURC 从 0.2767 ± 0.0511 降至 0.1927 ± 0.0808（Holm p = 0.0061，13/15 人显著改善）。" }
+      },
+      hhar_mismatch: {
+        en: { cTitle: "Input & Condition", cBody: "HHAR activity streams (7 valid subjects); WESAD-tuned policy applied directly.", gTitle: "Gate & Repair", gBody: "Roughness threshold misclassified normal motion as noise (59.9% windows had no valid subset).", rTitle: "Outcome & Takeaway", rBody: "100% abstention under old gate; no_repair baseline achieves AURC 0.1085 ± 0.0594 vs. 0.4019 with repair." },
+        ja: { cTitle: "入力条件", cBody: "HHAR 行動データ（有効7名）へ WESAD 用方針をそのまま適用。", gTitle: "ゲート・修復", gBody: "粗さ閾値が通常動作をノイズと誤判定し、59.9%の窓で有効部分集合が消滅。", rTitle: "結果・示唆", rBody: "旧方針は全窓棄権。no_repair ベースラインの AURC 0.1085 に対し repair は 0.4019。" },
+        zh: { cTitle: "输入条件", cBody: "HHAR 行为数据集（7 名有效受试者），直接沿用 WESAD 调好的策略。", gTitle: "门控与修复", gBody: "粗糙度阈值将正常活动误判为噪声，导致 59.9% 窗口无有效子集。", rTitle: "结果与结论", rBody: "直接沿用会 100% 拒答；对比下 no_repair（0.1085）显著优于误修复（0.4019）。" }
+      },
+      hhar_fix: {
+        en: { cTitle: "Input & Condition", cBody: "Offline outer-loop comparison: Agent, 1-shot LLM, Random Search, and Random Mutation.", gTitle: "Gate & Repair", gBody: "Proposes policy JSON edits from failure cases; commits only if validation AURC passes.", rTitle: "Outcome & Takeaway", rBody: "All 4 methods fixed abstention (~0.065 AURC); LLM converged on first proposal, but task is too easy to separate methods." },
+        ja: { cTitle: "入力条件", cBody: "オフライン外ループ比較：Agent・単発LLM・ランダム探索・変異。", gTitle: "ゲート・修復", gBody: "失敗例から方針JSON修正案を生成し、検証セット合格時のみ採用。", rTitle: "結果・示唆", rBody: "4手法とも修復成功（AURC約0.065）。LLMは初回で合格したが課題が容易で差が開かず。" },
+        zh: { cTitle: "输入条件", cBody: "离线外环对比：Agent、单次 LLM、随机搜索、随机变异四种方法。", gTitle: "门控与修复", gBody: "基于错例提出策略 JSON 修改方案，经验证集检查合格才接受。", rTitle: "结果与结论", rBody: "四种方法均修至 AURC ≈ 0.065；LLM 首次提交即通过，但任务偏简单拉不开差距。" }
+      },
+      wesad_sat: {
+        en: { cTitle: "Input & Condition", cBody: "Offline outer-loop optimization on WESAD + 800 additional random policy trials.", gTitle: "Gate & Repair", gBody: "Tested threshold and structural repair switches across current parameterization.", rTitle: "Outcome & Takeaway", rBody: "No method beat baseline—confirming WESAD is near saturation and motivating a harder starting point next round." },
+        ja: { cTitle: "入力条件", cBody: "WESAD 上でのオフライン最適化＋追加800回のランダム試行。", gTitle: "ゲート・修復", gBody: "現行パラメータ空間で閾値と修復スイッチを網羅探索。", rTitle: "結果・示唆", rBody: "いずれの手法も改善せず飽和を確認。次回は改善余地のある難しい出発点へ切替予定。" },
+        zh: { cTitle: "输入条件", cBody: "WESAD 外环优化测试 + 额外 800 组随机策略采样。", gTitle: "门控与修复", gBody: "在当前参数与开关空间内全面搜索更优策略配置。", rTitle: "结果与结论", rBody: "均未超越基线，说明当前设计下 WESAD 已接近上限；下一轮将更换更有改进余地的起点。" }
+      }
+    };
+
+    function renderLilah() {
+      const pBox = document.getElementById("lh-preset-detail");
+      if (pBox) {
+        const d = (LH_PRESETS[activeLhPreset] || LH_PRESETS.wesad_repair)[state.lang] || LH_PRESETS.wesad_repair.en;
+        pBox.innerHTML = `
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1">
+            <div class="font-extrabold text-slate-900">${d.cTitle}</div>
+            <p class="text-slate-600 leading-relaxed">${d.cBody}</p>
+          </div>
+          <div class="rounded-xl bg-amber-50/50 border border-amber-200 p-3 space-y-1">
+            <div class="font-extrabold text-amber-950">${d.gTitle}</div>
+            <p class="text-slate-700 leading-relaxed">${d.gBody}</p>
+          </div>
+          <div class="rounded-xl bg-teal-50/50 border border-teal-200 p-3 space-y-1">
+            <div class="font-extrabold text-teal-950">${d.rTitle}</div>
+            <p class="text-slate-700 leading-relaxed">${d.rBody}</p>
+          </div>
+        `;
+      }
+      document.querySelectorAll(".lh-preset-btn").forEach(b => {
+        const on = b.getAttribute("data-lh-preset") === activeLhPreset;
+        b.className = on
+          ? "lh-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white"
+          : "lh-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+
+      const lBox = document.getElementById("lh-log-list");
+      if (lBox) {
+        const lbl = {
+          en: { chg: "Changes:", res: "Result:", blk: "Open / Next:" },
+          ja: { chg: "変更内容：", res: "結果・知見：", blk: "課題・次回：" },
+          zh: { chg: "改动内容：", res: "实验结果：", blk: "卡点与下一步：" }
+        }[state.lang] || { chg: "Changes:", res: "Result:", blk: "Open / Next:" };
+        lBox.innerHTML = (state.lilahLogs || []).map(it => {
+          const title = typeof it.title === "object" ? (it.title[state.lang] || it.title.en) : it.title;
+          const chg = typeof it.changes === "object" ? (it.changes[state.lang] || it.changes.en) : it.changes;
+          const res = typeof it.result === "object" ? (it.result[state.lang] || it.result.en) : it.result;
+          const blk = typeof it.blocker === "object" ? (it.blocker[state.lang] || it.blocker.en) : (it.blocker || "");
+          const delBtn = it.locked ? "" : `<button type="button" data-del-lh="${it.id}" class="del-lh-btn text-[11px] text-rose-600 hover:underline font-bold">✕</button>`;
+          return `
+            <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3.5 space-y-1.5 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[10px] font-bold">${it.date}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-teal-50 border border-teal-200 text-teal-800 text-[10px] font-bold">${it.tag}</span>
+                  <span class="font-extrabold text-slate-900">${title}</span>
+                </div>
+                ${delBtn}
+              </div>
+              <p class="text-slate-700"><span class="font-bold text-slate-900">${lbl.chg}</span> ${chg}</p>
+              <p class="text-slate-700"><span class="font-bold text-teal-900">${lbl.res}</span> ${res}</p>
+              ${blk ? `<p class="text-slate-600"><span class="font-bold text-amber-900">${lbl.blk}</span> ${blk}</p>` : ""}
+            </div>
+          `;
+        }).join("");
+        lBox.querySelectorAll(".del-lh-btn").forEach(btn => btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-del-lh");
+          state.lilahLogs = state.lilahLogs.filter(x => x.id !== id);
+          saveLilahLogs(state.lilahLogs);
+          renderLilah(); renderProgressBoard();
+        }));
+      }
+    }
+
+    document.querySelectorAll(".lh-preset-btn").forEach(b => b.addEventListener("click", () => {
+      activeLhPreset = b.getAttribute("data-lh-preset");
+      renderLilah();
+    }));
+
+    
+    const lhWsModal = document.getElementById("lilah-workspace-modal");
+    const lhWsClose = document.getElementById("lilah-workspace-close");
+    if (lhWsModal && lhWsClose) {
+      lhWsClose.addEventListener("click", () => lhWsModal.classList.add("hidden"));
+      lhWsModal.addEventListener("click", (e) => { if (e.target === lhWsModal) lhWsModal.classList.add("hidden"); });
+    }
+
+    const lhModal = document.getElementById("lilah-modal");
+    const lhAddBtn = document.getElementById("lh-add-btn");
+    const lhCloseBtn = document.getElementById("lh-modal-close");
+    const lhForm = document.getElementById("lilah-form");
+    if (lhAddBtn && lhModal && lhCloseBtn && lhForm) {
+      lhAddBtn.addEventListener("click", () => {
+        const dEl = document.getElementById("lh-f-date");
+        if (dEl && !dEl.value) dEl.value = new Date().toISOString().slice(0, 10);
+        lhModal.classList.remove("hidden");
+      });
+      lhCloseBtn.addEventListener("click", () => lhModal.classList.add("hidden"));
+      lhModal.addEventListener("click", (e) => { if (e.target === lhModal) lhModal.classList.add("hidden"); });
+      lhForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entry = {
+          id: "lh-" + Date.now(),
+          date: document.getElementById("lh-f-date").value,
+          tag: document.getElementById("lh-f-tag").value,
+          title: document.getElementById("lh-f-title").value.trim(),
+          changes: document.getElementById("lh-f-changes").value.trim(),
+          result: document.getElementById("lh-f-result").value.trim(),
+          blocker: document.getElementById("lh-f-blocker").value.trim(),
+          locked: false
+        };
+        state.lilahLogs = [entry, ...(state.lilahLogs || [])];
+        saveLilahLogs(state.lilahLogs);
+        lhModal.classList.add("hidden");
+        lhForm.reset();
+        renderLilah(); renderProgressBoard();
+      });
+    }
+
+    const lhCopyMdBtn = document.getElementById("lh-copy-md-btn");
+    if (lhCopyMdBtn) {
+      lhCopyMdBtn.addEventListener("click", () => {
+        const md = (state.lilahLogs || []).map(it => {
+          const t = typeof it.title === "object" ? (it.title[state.lang] || it.title.en) : it.title;
+          const c = typeof it.changes === "object" ? (it.changes[state.lang] || it.changes.en) : it.changes;
+          const r = typeof it.result === "object" ? (it.result[state.lang] || it.result.en) : it.result;
+          const b = typeof it.blocker === "object" ? (it.blocker[state.lang] || it.blocker.en) : (it.blocker || "");
+          return `### [${it.date}] ${t} (${it.tag})
+- Changes: ${c}
+- Result: ${r}${b ? `
+- Open/Next: ${b}` : ""}`;
+        }).join("\n\n");
+        navigator.clipboard?.writeText(md);
+        const origTxt = lhCopyMdBtn.textContent;
+        lhCopyMdBtn.textContent = state.lang === "zh" ? "已复制 ✓" : (state.lang === "ja" ? "コピー済 ✓" : "Copied ✓");
+        setTimeout(() => { lhCopyMdBtn.textContent = origTxt; }, 1500);
+      });
+    }
+
+    const lhExpJsonBtn = document.getElementById("lh-export-json-btn");
+    if (lhExpJsonBtn) {
+      lhExpJsonBtn.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state.lilahLogs || [], null, 2)], { type: "application/json;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "lila_h_log.json";
+        a.click();
+      });
+    }
 
     applyLanguage();
     renderPathFilter();

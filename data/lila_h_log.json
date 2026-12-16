@@ -1,0 +1,80 @@
+[
+  {
+    "id": "lh-2026-12-15",
+    "date": "2026-12-15",
+    "tag": "Offline Improvement",
+    "title": {
+      "en": "Agent vs. 1-Shot LLM vs. Random Search / Mutation (WESAD & HHAR)",
+      "ja": "Agent・単発LLM・ランダム探索・変異の比較実験（WESAD & HHAR）",
+      "zh": "离线系统改进对比实验：Agent vs. 单次 LLM vs. 随机搜索 / 变异（WESAD & HHAR）"
+    },
+    "changes": {
+      "en": "Shifted LLM usage from per-window decisions to an offline outer-loop system improver that inspects failure cases, proposes policy edits (thresholds / repair switches), and commits only after validation-set checks.",
+      "ja": "LLMの役割を窓ごとの逐次判断からオフライン外ループ改善へ変更。失敗例を分析して閾値・修復スイッチの修正案を出し、検証セット合格時のみ採用。",
+      "zh": "将 LLM 从逐窗口实时决策改为离线外环系统改进：读取错例并提出策略修改方案（调阈值、开关修复动作），经验证集达标才采纳。"
+    },
+    "result": {
+      "en": "HHAR: baseline policy abstained on 100% of windows; all 4 methods recovered (~0.065 AURC), with LLM accepted on first proposal but task too simple to separate quality. WESAD: no method improved over baseline even after 800 random trials (near ceiling).",
+      "ja": "HHAR：既存方針では全窓棄権だったが4手法とも修復成功（AURC約0.065、LLMは初回で合格するも課題が容易）。WESAD：800回のランダム探索でも改善せず上限近傍と確認。",
+      "zh": "HHAR：沿用旧策略会全拒答，四种方法均能修好（AURC 约 0.065），LLM 首次提交即通过但任务偏简单；WESAD：追加 800 组随机采样仍无提升，当前策略空间已近上限。"
+    },
+    "blocker": {
+      "en": "Current benchmarks are either too easy (HHAR) or saturated (WESAD); next round needs a harder starting point with genuine headroom to test Agent vs. random baselines.",
+      "ja": "現行ベンチマークは容易すぎる（HHAR）か飽和（WESAD）状態。次回は改善余地のあるより難しい出発点を設計予定。",
+      "zh": "目前两个测试一易一饱和，拉不开 Agent 与随机基线的差距；下一轮需换一个更有挑战性、有明显改进空间的起点再比。"
+    },
+    "locked": true
+  },
+  {
+    "id": "lh-2026-12-14",
+    "date": "2026-12-14",
+    "tag": "Literature",
+    "title": {
+      "en": "Reviewed 4 Wearable-Data + LLM Agent Papers for LILA-H Design",
+      "ja": "ウェアラブル×LLMエージェント関連論文4編の精読",
+      "zh": "精读 4 篇可穿戴传感 + LLM Agent 文献"
+    },
+    "changes": {
+      "en": "Synthesized design patterns from VitalAgent, Affective Agent, AskWearables, and From Sensing to Sense-Making.",
+      "ja": "VitalAgent・Affective Agent・AskWearables・From Sensing to Sense-Makingの4編から設計指針を抽出。",
+      "zh": "重点梳理 VitalAgent、Affective Agent、AskWearables 与 From Sensing to Sense-Making 的传感到推理链路。"
+    },
+    "result": {
+      "en": "Identified minimum-necessary context packaging and sensor-quality grounding before LLM reasoning as key reusable patterns.",
+      "ja": "LLM推論前の最小必要コンテキスト構築と信号品質グラウンディングが再利用可能な設計核であることを整理。",
+      "zh": "提炼出“先做信号质量锚定、再向大模型传递最小必要上下文”的可复用设计模式。"
+    },
+    "blocker": {
+      "en": "Aligning multi-turn agentic context budgets with subject-disjoint wearable evaluation.",
+      "ja": "被験者分離（Subject-disjoint）評価とエージェントの文脈予算の両立を今後検討。",
+      "zh": "后续需结合 Subject-disjoint 评估约束，确定多轮上下文的最优精简粒度。"
+    },
+    "locked": true
+  },
+  {
+    "id": "lh-2026-12-10",
+    "date": "2026-12-10",
+    "tag": "Baseline",
+    "title": {
+      "en": "Subject-Disjoint Baseline: 5-Modality WESAD vs. HHAR Repair Diagnosis",
+      "ja": "被験者分離ベースライン：5モダリティWESADとHHAR修復診断",
+      "zh": "Subject-Disjoint 基线诊断：5 模态 WESAD 与 HHAR 修复机制分析"
+    },
+    "changes": {
+      "en": "Evaluated pooled robust_repair vs. robust_no_repair across 15 WESAD subjects and 7 valid HHAR subjects under subject-disjoint splits.",
+      "ja": "WESAD 15名・HHAR 7名（有効被験者）で robust_repair と robust_no_repair を被験者分離で比較。",
+      "zh": "在 15 名 WESAD 受试者与 7 名 HHAR 有效受试者上对比 robust_repair 与 robust_no_repair。"
+    },
+    "result": {
+      "en": "WESAD: robust_repair reduced AURC (0.1927 ± 0.0808 vs. 0.2767 ± 0.0511, Holm p = 0.0061, 13/15 improved). HHAR: no_repair outperformed (0.1085 vs. 0.4019) because roughness misclassified normal activity as noise (59.9% rejected).",
+      "ja": "WESADではrepairが有意改善（0.1927 vs 0.2767, p=0.0061, 13/15名改善）。HHARでは粗さ指標が通常動作をノイズ誤判定（59.9%棄却）し、no_repairが優位（0.1085 vs 0.4019）。",
+      "zh": "WESAD 上 repair 显著降误（AURC 0.1927 vs 0.2767，p=0.0061，13/15 人改善）；HHAR 因粗糙度阈值把正常活动误判为噪声（59.9% 窗口无有效子集），no_repair 更优（0.1085 vs 0.4019）。"
+    },
+    "blocker": {
+      "en": "Motivated adding structural policy switches (including no_repair fallback) into the outer-loop search space.",
+      "ja": "no_repairフォールバックを含む構造的ポリシー切替を探索空間へ導入する根拠となった。",
+      "zh": "该负结果直接促使外环策略空间引入结构开关（含 no_repair 回退机制）。"
+    },
+    "locked": true
+  }
+]
