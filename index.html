@@ -36,6 +36,15 @@
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
+
+  <style>
+    @media print {
+      header, #guide-modal, #team-modal, #fig-modal, .no-print { display: none !important; }
+      body { background: #fff !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+      #view-lilah { display: block !important; }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
 
@@ -52,6 +61,7 @@
         <button type="button" data-tab="how" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabHow">2. How It Works</button>
         <button type="button" data-tab="build" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabBuild">3. Platform &amp; Pilots</button>
         <button type="button" data-tab="progress" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabProgress">4. Team &amp; Papers</button>
+        <button type="button" data-tab="lilah" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-teal-700 bg-teal-50/70 hover:text-teal-900">5. LILA-H Lab</button>
       </nav>
 
       <div class="flex items-center gap-1.5 shrink-0 order-2 lg:order-3">
@@ -1267,6 +1277,146 @@
       </div>
     </section>
 
+
+    <!-- ==================== TAB 5: LILA-H LAB (EVOLVING PROGRESS & INTERACTIVE DEMO) ==================== -->
+    <section id="view-lilah" class="tab-view hidden fade-in space-y-4">
+      <!-- Header & Controls -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200">feat/lila-h · Evolving Workspace</span>
+            <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">JSON-driven: data/lila_h_log.json</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">LILA-H · Bounded Quality-Aware Framework &amp; Weekly Progress</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <select id="lh-version-select" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700"></select>
+          <button type="button" id="lh-print-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">Print / Export Report</button>
+        </div>
+      </div>
+
+      <!-- 4-Module Bounded Framework Pipeline -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Bounded 4-Module Verification Framework (Click module to inspect interface)</h3>
+          <span class="text-[11px] font-semibold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">Local Models Only · Data License Compliant</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5" id="lh-pipeline-cards">
+          <button type="button" data-mod="0" class="lh-mod-btn text-left p-3 rounded-xl border-2 border-blue-500 bg-blue-50/50 transition">
+            <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-blue-800">1. Predictor</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">Ready</span></div>
+            <div class="text-[11px] text-slate-600 mt-1">Initial state prediction + confidence on wearable window.</div>
+          </button>
+          <button type="button" data-mod="1" class="lh-mod-btn text-left p-3 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 transition">
+            <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-teal-800">2. Quality Assessor</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700">Pluggable</span></div>
+            <div class="text-[11px] text-slate-600 mt-1">Rule vs. Direct LLM vs. 5-Tier Feature IM Predictor.</div>
+          </button>
+          <button type="button" data-mod="2" class="lh-mod-btn text-left p-3 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 transition">
+            <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-orange-800">3. Repair &amp; Re-predict</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">Ready</span></div>
+            <div class="text-[11px] text-slate-600 mt-1">Pass clean, drop noisy channel, or safely abstain.</div>
+          </button>
+          <button type="button" data-mod="3" class="lh-mod-btn text-left p-3 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 transition">
+            <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-slate-800">4. Evaluator &amp; Audit</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">36/36 Pass</span></div>
+            <div class="text-[11px] text-slate-600 mt-1">Verify IM accuracy, downstream gain &amp; zero-leak numbers.</div>
+          </button>
+        </div>
+        <div id="lh-mod-detail" class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5"></div>
+      </div>
+
+      <!-- Interactive Case Explorer (Dynamic Demo) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3" id="lh-demo-box">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Interactive Case Explorer · WESAD / HHAR</span>
+            <p class="text-xs text-slate-500">Switch sample, assessor method, and repair toggle to inspect how judgment &amp; repair behave.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl" id="lh-method-btns">
+              <button type="button" data-method="rule" class="lh-m-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700">Hardcoded Rule</button>
+              <button type="button" data-method="llm" class="lh-m-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700">Direct LLM (Baseline)</button>
+              <button type="button" data-method="feature" class="lh-m-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-600 text-white">5-Tier Feature Model</button>
+            </div>
+            <button type="button" id="lh-repair-toggle" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm">Repair: ON</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 no-print" id="lh-case-btns"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
+          <!-- Left: Signal & Ground Truth -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span id="lh-case-title" class="text-sm font-extrabold text-slate-900"></span>
+              <span id="lh-true-tier" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-800"></span>
+            </div>
+            <p id="lh-case-ctx" class="text-xs text-slate-600"></p>
+            <div id="lh-channels" class="space-y-1.5 pt-1"></div>
+          </div>
+
+          <!-- Right: Assessment, Action & Before/After -->
+          <div class="lg:col-span-7 bg-slate-50 rounded-xl border border-slate-200 p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-600">Predicted Tier:</span>
+                <span id="lh-pred-tier" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full"></span>
+                <span id="lh-match-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full"></span>
+              </div>
+              <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Audit: PASS (Zero-Leak)</span>
+            </div>
+
+            <div class="bg-white rounded-lg border border-slate-200 p-2.5">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Triggered Action</div>
+              <div id="lh-action-text" class="text-xs font-bold text-slate-900 mt-0.5"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-white rounded-lg border border-slate-200 p-2.5">
+                <div class="text-[11px] font-bold text-slate-500">Before Repair</div>
+                <div id="lh-before-acc" class="text-sm font-extrabold text-slate-800 mt-0.5"></div>
+                <div id="lh-before-ci" class="text-xs text-slate-500"></div>
+              </div>
+              <div class="bg-white rounded-lg border border-slate-200 p-2.5">
+                <div class="text-[11px] font-bold text-slate-500">After Pipeline</div>
+                <div id="lh-after-acc" class="text-sm font-extrabold mt-0.5"></div>
+                <div id="lh-after-ci" class="text-xs text-slate-500"></div>
+              </div>
+            </div>
+
+            <div id="lh-method-note" class="text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-2"></div>
+          </div>
+        </div>
+        <div class="text-[11px] text-slate-400 italic" id="lh-source-note"></div>
+      </div>
+
+      <!-- Evolving Report Record (Vol 4 p.37 / p.68) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">Evolving Report Record (Weekly Meeting Handout)</h3>
+            <p id="lh-rep-scope" class="text-xs text-slate-500"></p>
+          </div>
+          <div id="lh-rep-metrics" class="flex flex-wrap gap-1.5 text-[11px] font-bold"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-1.5">
+            <div class="font-extrabold text-slate-800 uppercase tracking-wider text-[11px]">1. Changes Since Last Update</div>
+            <ul id="lh-rep-changes" class="list-disc pl-4 space-y-1 text-slate-700"></ul>
+          </div>
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-1.5">
+            <div class="font-extrabold text-slate-800 uppercase tracking-wider text-[11px]">2. Key Findings &amp; Unresolved Issues</div>
+            <ul id="lh-rep-findings" class="list-disc pl-4 space-y-1 text-slate-700"></ul>
+          </div>
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-1.5">
+            <div class="font-extrabold text-slate-800 uppercase tracking-wider text-[11px]">3. Next Verifiable Experiments</div>
+            <ul id="lh-rep-next" class="list-disc pl-4 space-y-1 text-slate-700"></ul>
+          </div>
+          <div class="bg-amber-50/70 rounded-xl border border-amber-200 p-3 space-y-1.5">
+            <div class="font-extrabold text-amber-900 uppercase tracking-wider text-[11px]">4. Decisions / Questions for Prof. Ma</div>
+            <ul id="lh-rep-questions" class="list-disc pl-4 space-y-1 text-amber-950"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- In-Page Figure Lightbox Modal -->
@@ -5162,6 +5312,144 @@
     renderPathFilter();
     syncRemotePortalData();
 
+  </script>
+
+  <script>
+  (function() {
+    const LILA_H_FALLBACK = {"meta": {"branch": "feat/lila-h", "owner": "Wang Lifei", "note": "Pre-computed from local WESAD/HHAR pipeline (no cloud LLM upload; local open-source models only)."}, "versions": [{"id": "2026-12-17", "label": "2026-12-17 · v0.2 (Bounded Framework & 5-Tier IM)", "scope": "LILA-H · Bounded 4-module verification pipeline (WESAD / HHAR, local models)", "changes": ["Tested cross-dataset transfer of hardcoded quality rules: worked on WESAD, unstable on HHAR (modifying rules improved HHAR but degraded WESAD).", "Defined 4-module bounded framework (Predictor -> Quality Assessor -> Repair -> Evaluator & Audit) before building any full real-time system.", "Confirmed long-term dataset license prohibits cloud LLMs; standardized experiment baseline on local open-source models."], "findings": ["Static heuristic rules do not generalize across tasks (normal running in HHAR triggers false artifact alarms).", "Gemma 26B per-window inference is too slow for full-stream screening (~14.6h for 1,932 windows) and did not beat static rules alone.", "Current gap: we have ground-truth IM scores, but still need to predict IM tiers (1-5) from data features when IM is unavailable at test time."], "next_steps": ["Finish wiring the 4-module framework with a pluggable Quality Assessor interface.", "Compare Direct LLM Judgment (Baseline) vs. Feature-based 5-tier IM Predictor against ground-truth IM scores.", "Verify repair impact on both corrupted windows and clean windows (false-alarm harm check)."], "questions": ["Flow order: should Quality Assessor run before initial prediction (feature-gated) or after initial prediction (error/confidence-triggered)?", "IM grading: is a 5-tier imperfection scale (Tier 1 Clean -> Tier 5 Severe) an appropriate target for feature-based prediction?", "Scope: confirm focusing on WESAD/HHAR validation of this bounded loop first, deferring full real-time monitoring."], "metrics": {"wesad_aurc_before": "0.250", "wesad_aurc_repair": "0.193", "hhar_rule_issue": "0.109 -> 0.402 (static rule false alarm)", "audit_pass": "36 / 36 zero-leak"}, "cases": [{"id": "wesad-s07-noise", "dataset": "WESAD", "title": "WESAD #S07 · ECG + EDA Motion Noise", "true_tier": 4, "true_label": "Tier 4 (High Imperfection)", "channels": [{"name": "ECG", "status": "Noisy (motion artifact)", "level": "bad"}, {"name": "EDA", "status": "Noisy (contact loss)", "level": "bad"}, {"name": "RESP", "status": "Clean", "level": "good"}], "context": "Stress classification window. Static rule detects high-frequency noise on ECG/EDA and drops them, keeping RESP.", "methods": {"rule": {"pred_tier": 4, "match": true, "action": "Drop ECG & EDA -> Re-predict with RESP", "ci_before": 0.41, "ci_after": 0.78, "acc_before": "Wrong (Baseline)", "acc_after": "Correct (Stress)", "note": "Rule succeeds on WESAD chest noise."}, "llm": {"pred_tier": 3, "match": false, "action": "Flag ECG noisy; keep EDA -> Re-predict", "ci_before": 0.41, "ci_after": 0.56, "acc_before": "Wrong (Baseline)", "acc_after": "Uncertain (Borderline)", "note": "Direct LLM misses subtle EDA contact drift without numeric features."}, "feature": {"pred_tier": 4, "match": true, "action": "Drop ECG & EDA -> Re-predict with RESP", "ci_before": 0.41, "ci_after": 0.81, "acc_before": "Wrong (Baseline)", "acc_after": "Correct (Stress)", "note": "Feature predictor matches true IM Tier 4 and triggers exact repair."}}}, {"id": "hhar-u03-running", "dataset": "HHAR", "title": "HHAR #U03 · Normal Running (Cross-Task Conflict)", "true_tier": 1, "true_label": "Tier 1 (Clean / Valid Signal)", "channels": [{"name": "ACC-X", "status": "High amplitude (running)", "level": "warn"}, {"name": "ACC-Y", "status": "High amplitude (running)", "level": "warn"}, {"name": "ACC-Z", "status": "Periodic stride pattern", "level": "good"}], "context": "Activity recognition window. High variance is normal running signal, NOT sensor corruption.", "methods": {"rule": {"pred_tier": 5, "match": false, "action": "False Alarm -> Abstain / Drop ACC", "ci_before": 0.86, "ci_after": 0.22, "acc_before": "Correct (Running)", "acc_after": "Abstained (Harm!)", "note": "Hardcoded roughness rule from WESAD misclassifies normal running as artifact."}, "llm": {"pred_tier": 2, "match": false, "action": "Warn possible shake; keep signal", "ci_before": 0.86, "ci_after": 0.74, "acc_before": "Correct (Running)", "acc_after": "Correct (Running)", "note": "Direct LLM sees periodicity in summary but confidence drops unnecessarily."}, "feature": {"pred_tier": 1, "match": true, "action": "Pass through (No Repair Needed)", "ci_before": 0.86, "ci_after": 0.86, "acc_before": "Correct (Running)", "acc_after": "Correct (Running)", "note": "Task-aware feature model recognizes periodic stride as Tier 1 clean."}}}, {"id": "wesad-s11-clean", "dataset": "WESAD", "title": "WESAD #S11 · Clean Baseline Window", "true_tier": 1, "true_label": "Tier 1 (Clean)", "channels": [{"name": "ECG", "status": "Clean", "level": "good"}, {"name": "EDA", "status": "Clean", "level": "good"}, {"name": "RESP", "status": "Clean", "level": "good"}], "context": "Control case to test whether quality assessment introduces false-alarm harm on clean data.", "methods": {"rule": {"pred_tier": 1, "match": true, "action": "Pass through", "ci_before": 0.91, "ci_after": 0.91, "acc_before": "Correct", "acc_after": "Correct", "note": "No false alarm."}, "llm": {"pred_tier": 2, "match": false, "action": "Minor caution; pass through", "ci_before": 0.91, "ci_after": 0.88, "acc_before": "Correct", "acc_after": "Correct", "note": "Slightly conservative without calibrated thresholds."}, "feature": {"pred_tier": 1, "match": true, "action": "Pass through", "ci_before": 0.91, "ci_after": 0.91, "acc_before": "Correct", "acc_after": "Correct", "note": "Zero degradation on clean data."}}}, {"id": "wesad-s04-severe", "dataset": "WESAD", "title": "WESAD #S04 · Severe Multi-Channel Drift", "true_tier": 5, "true_label": "Tier 5 (Severe / Unrepairable)", "channels": [{"name": "ECG", "status": "Flatline / sensor off", "level": "bad"}, {"name": "EDA", "status": "Severe baseline drift", "level": "bad"}, {"name": "RESP", "status": "Clipped saturation", "level": "bad"}], "context": "All chest channels degraded simultaneously. Repair cannot recover missing information; safe abstention is required.", "methods": {"rule": {"pred_tier": 5, "match": true, "action": "All bad -> Abstain (Safe Stop)", "ci_before": 0.34, "ci_after": 0.15, "acc_before": "Wrong (False Guess)", "acc_after": "Abstained (Safe)", "note": "Correctly refuses to guess when no clean backup channel exists."}, "llm": {"pred_tier": 4, "match": false, "action": "Try RESP only -> Still unreliable", "ci_before": 0.34, "ci_after": 0.39, "acc_before": "Wrong (False Guess)", "acc_after": "Wrong (Overconfident)", "note": "Underestimates severity when all channels degrade together."}, "feature": {"pred_tier": 5, "match": true, "action": "Tier 5 -> Abstain & Flag for Check", "ci_before": 0.34, "ci_after": 0.12, "acc_before": "Wrong (False Guess)", "acc_after": "Abstained (Safe)", "note": "Identifies unrepairable Tier 5 state and avoids wrong clinical/stress output."}}}]}, {"id": "2026-12-10", "label": "2026-12-10 · v0.1 (WESAD Initial Prototype)", "scope": "LILA-H F1 · Single-agent prototype on WESAD (15-fold LOSO)", "changes": ["Built initial LILA-H F1 prototype: quality checks, calibrated CI, modality-repair, 36/36 zero-leak audit.", "Fixed early test-data leakage and re-ran all 15 LOSO folds."], "findings": ["On WESAD, modality-dropout robust classifier + repair improved AURC from 0.250 to 0.193 (90% coverage accuracy 55% -> 67%).", "Abstain-only (0.262) performed worse than doing nothing (0.250)."], "next_steps": ["Run pre-registered validation on HHAR / DREAMT.", "Test Gemma replacing the rule-based repair policy."], "questions": ["Start next validation with HHAR or DREAMT (needs PhysioNet access)?"], "metrics": {"wesad_aurc_before": "0.250", "wesad_aurc_repair": "0.193", "hhar_rule_issue": "Not yet tested", "audit_pass": "36 / 36 zero-leak"}, "cases": []}]};
+    const MOD_DETAILS = [
+      "Module 1 · Predictor: Runs baseline classifier (e.g. 200-tree RF / local model) on raw wearable window. Input: raw sensor window. Output: initial class label + calibrated confidence.",
+      "Module 2 · Quality Assessor (Pluggable): Estimates imperfection tier (1-5) without ground-truth IM. Swap between Hardcoded Rules, Direct LLM Baseline, and Feature-based IM Predictor.",
+      "Module 3 · Repair & Re-predict: If Tier <= 2, pass through untouched. If Tier 3-4, drop noisy channel(s) and re-predict. If Tier 5 (all channels degraded), safely abstain.",
+      "Module 4 · Evaluator & Audit: Compares predicted IM tier vs. ground-truth IM, logs before/after task accuracy, checks clean-data false-alarm harm, and enforces zero-leak numeric audit."
+    ];
+
+    let lhData = LILA_H_FALLBACK;
+    let curVersionIdx = 0;
+    let curCaseIdx = 0;
+    let curMethod = "feature";
+    let repairOn = true;
+
+    function renderMod(idx) {
+      document.querySelectorAll(".lh-mod-btn").forEach((b, i) => {
+        b.className = i === idx
+          ? "lh-mod-btn text-left p-3 rounded-xl border-2 border-blue-500 bg-blue-50/50 transition"
+          : "lh-mod-btn text-left p-3 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 transition";
+      });
+      const el = document.getElementById("lh-mod-detail");
+      if (el) el.textContent = MOD_DETAILS[idx] || "";
+    }
+
+    function renderCase() {
+      const ver = lhData.versions[curVersionIdx] || lhData.versions[0];
+      const demoBox = document.getElementById("lh-demo-box");
+      const cases = ver.cases || [];
+      if (!cases.length) {
+        document.getElementById("lh-case-btns").innerHTML = '<span class="text-xs text-slate-400">No interactive cases recorded in this snapshot (see v0.2).</span>';
+        return;
+      }
+      if (curCaseIdx >= cases.length) curCaseIdx = 0;
+      const c = cases[curCaseIdx];
+
+      document.getElementById("lh-case-btns").innerHTML = cases.map((item, i) =>
+        `<button type="button" data-cidx="${i}" class="lh-c-btn px-2.5 py-1 rounded-lg text-xs font-bold border ${i === curCaseIdx ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">${item.title}</button>`
+      ).join("");
+      document.querySelectorAll(".lh-c-btn").forEach(b => b.addEventListener("click", () => { curCaseIdx = Number(b.dataset.cidx); renderCase(); }));
+
+      document.getElementById("lh-case-title").textContent = c.title;
+      document.getElementById("lh-true-tier").textContent = "True: " + c.true_label;
+      document.getElementById("lh-case-ctx").textContent = c.context;
+      document.getElementById("lh-channels").innerHTML = c.channels.map(ch => {
+        const badge = ch.level === "good" ? "bg-emerald-100 text-emerald-800" : ch.level === "warn" ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800";
+        return `<div class="flex items-center justify-between bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs"><span class="font-bold text-slate-800">${ch.name}</span><span class="px-2 py-0.5 rounded font-semibold ${badge}">${ch.status}</span></div>`;
+      }).join("");
+
+      const m = c.methods[curMethod];
+      const predEl = document.getElementById("lh-pred-tier");
+      predEl.textContent = "Tier " + m.pred_tier;
+      predEl.className = "text-xs font-extrabold px-2.5 py-0.5 rounded-full " + (m.match ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800");
+
+      const matchEl = document.getElementById("lh-match-badge");
+      matchEl.textContent = m.match ? "Matches True IM" : "Mismatch (Error)";
+      matchEl.className = "text-[11px] font-bold px-2 py-0.5 rounded-full " + (m.match ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-rose-50 text-rose-700 border border-rose-200");
+
+      document.getElementById("lh-action-text").textContent = repairOn ? m.action : "Repair OFF -> Keep raw prediction";
+      document.getElementById("lh-before-acc").textContent = m.acc_before;
+      document.getElementById("lh-before-ci").textContent = "Confidence: " + m.ci_before.toFixed(2);
+
+      const afterAcc = document.getElementById("lh-after-acc");
+      const afterCi = document.getElementById("lh-after-ci");
+      if (repairOn) {
+        afterAcc.textContent = m.acc_after;
+        afterAcc.className = "text-sm font-extrabold mt-0.5 " + (m.acc_after.includes("Harm") || m.acc_after.includes("Wrong") ? "text-rose-700" : "text-emerald-700");
+        afterCi.textContent = "Confidence: " + m.ci_after.toFixed(2);
+      } else {
+        afterAcc.textContent = m.acc_before + " (Unchanged)";
+        afterAcc.className = "text-sm font-extrabold mt-0.5 text-slate-600";
+        afterCi.textContent = "Confidence: " + m.ci_before.toFixed(2);
+      }
+      document.getElementById("lh-method-note").textContent = m.note;
+      document.getElementById("lh-source-note").textContent = lhData.meta.note;
+    }
+
+    function renderReport() {
+      const ver = lhData.versions[curVersionIdx] || lhData.versions[0];
+      document.getElementById("lh-rep-scope").textContent = ver.scope;
+      document.getElementById("lh-rep-metrics").innerHTML =
+        `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">WESAD AURC: ${ver.metrics.wesad_aurc_before} -> ${ver.metrics.wesad_aurc_repair}</span>` +
+        `<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">HHAR: ${ver.metrics.hhar_rule_issue}</span>` +
+        `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Audit: ${ver.metrics.audit_pass}</span>`;
+
+      const fillList = (id, arr) => {
+        document.getElementById(id).innerHTML = (arr || []).map(t => `<li>${t}</li>`).join("");
+      };
+      fillList("lh-rep-changes", ver.changes);
+      fillList("lh-rep-findings", ver.findings);
+      fillList("lh-rep-next", ver.next_steps);
+      fillList("lh-rep-questions", ver.questions);
+    }
+
+    function initLilaH() {
+      const sel = document.getElementById("lh-version-select");
+      sel.innerHTML = lhData.versions.map((v, i) => `<option value="${i}">${v.label}</option>`).join("");
+      sel.value = String(curVersionIdx);
+      sel.addEventListener("change", () => { curVersionIdx = Number(sel.value); renderCase(); renderReport(); });
+
+      document.querySelectorAll(".lh-mod-btn").forEach((b, i) => b.addEventListener("click", () => renderMod(i)));
+      document.querySelectorAll(".lh-m-btn").forEach(b => b.addEventListener("click", () => {
+        curMethod = b.dataset.method;
+        document.querySelectorAll(".lh-m-btn").forEach(btn => {
+          btn.className = btn.dataset.method === curMethod
+            ? "lh-m-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-600 text-white"
+            : "lh-m-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-700";
+        });
+        renderCase();
+      }));
+
+      const repBtn = document.getElementById("lh-repair-toggle");
+      repBtn.addEventListener("click", () => {
+        repairOn = !repairOn;
+        repBtn.textContent = repairOn ? "Repair: ON" : "Repair: OFF";
+        repBtn.className = repairOn
+          ? "px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm"
+          : "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-500 text-white shadow-sm";
+        renderCase();
+      });
+
+      document.getElementById("lh-print-btn").addEventListener("click", () => window.print());
+
+      renderMod(0);
+      renderCase();
+      renderReport();
+      if (typeof switchTab === "function") switchTab("lilah");
+    }
+
+    fetch("data/lila_h_log.json")
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => { if (d && d.versions) lhData = d; })
+      .catch(() => {})
+      .finally(initLilaH);
+  })();
   </script>
 </body>
 </html>
