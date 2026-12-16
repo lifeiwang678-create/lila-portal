@@ -1,5 +1,31 @@
 [
   {
+    "id": "lh-2026-12-15-p2",
+    "date": "2026-12-15",
+    "tag": "Part 2 Design",
+    "title": {
+      "en": "Window-Level Prompt Construction & Offline Agent Rule Discovery (Part 2)",
+      "ja": "ウィンドウ単位の入力構築とオフラインAgent規則発見 (Part 2)",
+      "zh": "按窗口构建输入与离线 Agent 规则发现方案（第二部分）"
+    },
+    "changes": {
+      "en": "Frozen local LLM weights; formulated 5 prompt actions (Keep, Drop, Quality Warning, Add Motion, Full) conditioned on wrist motion and Orphanidou PPG quality q. Agent discovers <= 2 frozen rules offline only if Oracle(5) - Oracle(Keep) >= 1 pp.",
+      "ja": "ローカルLLMの重みを固定し、手首運動量とOrphanidou PPG品質qに応じた5種のプロンプト操作（維持・削除・品質注記・運動補足・全体）を定義。Oracle改善幅>=1pp時のみオフラインAgentで最大2本の凍結規則を探索。",
+      "zh": "固定本地 LLM 参数，围绕手腕运动与 Orphanidou PPG 质量指标 q 设计 5 种输入动作（保留、删除、质量标注、补充、完整上下文）；仅当 5 种输入的 Oracle 上限比保留基线高 ≥ 1 pp 时启动离线 Agent 归纳 ≤ 2 条冻结规则。"
+    },
+    "result": {
+      "en": "Pre-validation confirmed PPG quality q monotonically tracks wrist HR error vs. chest ECG: WESAD MAE 17.1 (G1) -> 1.2 bpm (G4), with ~37% of windows breaking 'motion -> bad'; PPG-DaLiA MAE 19.3 (G1) -> 2.1 bpm (G4).",
+      "ja": "事前検証でPPG品質qが胸部ECG基準の手首心拍誤差と単調相関することを確認：WESAD MAE 17.1 (G1) -> 1.2 bpm (G4、約37%が運動=低品質に反例)、PPG-DaLiA 19.3 -> 2.1 bpm。",
+      "zh": "预实验验证 PPG 质量 q 与腕部心率误差单调相关：WESAD MAE 从 G1 17.1 降至 G4 1.2 bpm（约 37% 窗口打破“运动即低质”），PPG-DaLiA 从 19.3 降至 2.1 bpm。"
+    },
+    "blocker": {
+      "en": "PPG-DaLiA has 62% windows at q = 0 (degenerating P25/50/75 quantiles); add q > 0 binary split or smooth SQI before running Agent.",
+      "ja": "PPG-DaLiAは62%の窓がq=0でP25/50/75が縮退するため、q>0の二値条件または連続SQIの導入を検討中。",
+      "zh": "PPG-DaLiA 有 62% 窗口 q=0 导致 P25/50/75 分位数退化，需补充 q>0 二值条件或连续 SQI 指标后再启动 Agent。"
+    },
+    "locked": true
+  },
+  {
     "id": "lh-2026-12-15",
     "date": "2026-12-15",
     "tag": "Offline Improvement",

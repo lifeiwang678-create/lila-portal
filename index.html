@@ -1394,6 +1394,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-1.5" id="lh-log-filters">
           <button type="button" data-lh-filter="ALL" class="lh-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900 text-white" data-i18n="lhFiltAll">All</button>
+          <button type="button" data-lh-filter="Part 2 Design" class="lh-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Part 2 Design</button>
           <button type="button" data-lh-filter="Offline Improvement" class="lh-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Offline Improvement</button>
           <button type="button" data-lh-filter="Literature" class="lh-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Literature</button>
           <button type="button" data-lh-filter="Baseline" class="lh-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Baseline</button>
@@ -5304,84 +5305,110 @@
 
 
     const DEFAULT_LILAH_LOGS = [
-  {
-    "id": "lh-2026-12-15",
-    "date": "2026-12-15",
-    "tag": "Offline Improvement",
-    "title": {
-      "en": "Agent vs. 1-Shot LLM vs. Random Search / Mutation (WESAD & HHAR)",
-      "ja": "Agent・単発LLM・ランダム探索・変異の比較実験（WESAD & HHAR）",
-      "zh": "离线系统改进对比实验：Agent vs. 单次 LLM vs. 随机搜索 / 变异（WESAD & HHAR）"
-    },
-    "changes": {
-      "en": "Shifted LLM usage from per-window decisions to an offline outer-loop system improver that inspects failure cases, proposes policy edits (thresholds / repair switches), and commits only after validation-set checks.",
-      "ja": "LLMの役割を窓ごとの逐次判断からオフライン外ループ改善へ変更。失敗例を分析して閾値・修復スイッチの修正案を出し、検証セット合格時のみ採用。",
-      "zh": "将 LLM 从逐窗口实时决策改为离线外环系统改进：读取错例并提出策略修改方案（调阈值、开关修复动作），经验证集达标才采纳。"
-    },
-    "result": {
-      "en": "HHAR: baseline policy abstained on 100% of windows; all 4 methods recovered (~0.065 AURC), with LLM accepted on first proposal but task too simple to separate quality. WESAD: no method improved over baseline even after 800 random trials (near ceiling).",
-      "ja": "HHAR：既存方針では全窓棄権だったが4手法とも修復成功（AURC約0.065、LLMは初回で合格するも課題が容易）。WESAD：800回のランダム探索でも改善せず上限近傍と確認。",
-      "zh": "HHAR：沿用旧策略会全拒答，四种方法均能修好（AURC 约 0.065），LLM 首次提交即通过但任务偏简单；WESAD：追加 800 组随机采样仍无提升，当前策略空间已近上限。"
-    },
-    "blocker": {
-      "en": "Current benchmarks are either too easy (HHAR) or saturated (WESAD); next round needs a harder starting point with genuine headroom to test Agent vs. random baselines.",
-      "ja": "現行ベンチマークは容易すぎる（HHAR）か飽和（WESAD）状態。次回は改善余地のあるより難しい出発点を設計予定。",
-      "zh": "目前两个测试一易一饱和，拉不开 Agent 与随机基线的差距；下一轮需换一个更有挑战性、有明显改进空间的起点再比。"
-    },
-    "locked": true
-  },
-  {
-    "id": "lh-2026-12-14",
-    "date": "2026-12-14",
-    "tag": "Literature",
-    "title": {
-      "en": "Reviewed 4 Wearable-Data + LLM Agent Papers for LILA-H Design",
-      "ja": "ウェアラブル×LLMエージェント関連論文4編の精読",
-      "zh": "精读 4 篇可穿戴传感 + LLM Agent 文献"
-    },
-    "changes": {
-      "en": "Synthesized design patterns from VitalAgent, Affective Agent, AskWearables, and From Sensing to Sense-Making.",
-      "ja": "VitalAgent・Affective Agent・AskWearables・From Sensing to Sense-Makingの4編から設計指針を抽出。",
-      "zh": "重点梳理 VitalAgent、Affective Agent、AskWearables 与 From Sensing to Sense-Making 的传感到推理链路。"
-    },
-    "result": {
-      "en": "Identified minimum-necessary context packaging and sensor-quality grounding before LLM reasoning as key reusable patterns.",
-      "ja": "LLM推論前の最小必要コンテキスト構築と信号品質グラウンディングが再利用可能な設計核であることを整理。",
-      "zh": "提炼出“先做信号质量锚定、再向大模型传递最小必要上下文”的可复用设计模式。"
-    },
-    "blocker": {
-      "en": "Aligning multi-turn agentic context budgets with subject-disjoint wearable evaluation.",
-      "ja": "被験者分離（Subject-disjoint）評価とエージェントの文脈予算の両立を今後検討。",
-      "zh": "后续需结合 Subject-disjoint 评估约束，确定多轮上下文的最优精简粒度。"
-    },
-    "locked": true
-  },
-  {
-    "id": "lh-2026-12-10",
-    "date": "2026-12-10",
-    "tag": "Baseline",
-    "title": {
-      "en": "Subject-Disjoint Baseline: 5-Modality WESAD vs. HHAR Repair Diagnosis",
-      "ja": "被験者分離ベースライン：5モダリティWESADとHHAR修復診断",
-      "zh": "Subject-Disjoint 基线诊断：5 模态 WESAD 与 HHAR 修复机制分析"
-    },
-    "changes": {
-      "en": "Evaluated pooled robust_repair vs. robust_no_repair across 15 WESAD subjects and 7 valid HHAR subjects under subject-disjoint splits.",
-      "ja": "WESAD 15名・HHAR 7名（有効被験者）で robust_repair と robust_no_repair を被験者分離で比較。",
-      "zh": "在 15 名 WESAD 受试者与 7 名 HHAR 有效受试者上对比 robust_repair 与 robust_no_repair。"
-    },
-    "result": {
-      "en": "WESAD: robust_repair reduced AURC (0.1927 ± 0.0808 vs. 0.2767 ± 0.0511, Holm p = 0.0061, 13/15 improved). HHAR: no_repair outperformed (0.1085 vs. 0.4019) because roughness misclassified normal activity as noise (59.9% rejected).",
-      "ja": "WESADではrepairが有意改善（0.1927 vs 0.2767, p=0.0061, 13/15名改善）。HHARでは粗さ指標が通常動作をノイズ誤判定（59.9%棄却）し、no_repairが優位（0.1085 vs 0.4019）。",
-      "zh": "WESAD 上 repair 显著降误（AURC 0.1927 vs 0.2767，p=0.0061，13/15 人改善）；HHAR 因粗糙度阈值把正常活动误判为噪声（59.9% 窗口无有效子集），no_repair 更优（0.1085 vs 0.4019）。"
-    },
-    "blocker": {
-      "en": "Motivated adding structural policy switches (including no_repair fallback) into the outer-loop search space.",
-      "ja": "no_repairフォールバックを含む構造的ポリシー切替を探索空間へ導入する根拠となった。",
-      "zh": "该负结果直接促使外环策略空间引入结构开关（含 no_repair 回退机制）。"
-    },
-    "locked": true
-  }
+      {
+            "id": "lh-2026-12-15-p2",
+            "date": "2026-12-15",
+            "tag": "Part 2 Design",
+            "title": {
+                  "en": "Window-Level Prompt Construction & Offline Agent Rule Discovery (Part 2)",
+                  "ja": "ウィンドウ単位の入力構築とオフラインAgent規則発見 (Part 2)",
+                  "zh": "按窗口构建输入与离线 Agent 规则发现方案（第二部分）"
+            },
+            "changes": {
+                  "en": "Frozen local LLM weights; formulated 5 prompt actions (Keep, Drop, Quality Warning, Add Motion, Full) conditioned on wrist motion and Orphanidou PPG quality q. Agent discovers <= 2 frozen rules offline only if Oracle(5) - Oracle(Keep) >= 1 pp.",
+                  "ja": "ローカルLLMの重みを固定し、手首運動量とOrphanidou PPG品質qに応じた5種のプロンプト操作（維持・削除・品質注記・運動補足・全体）を定義。Oracle改善幅>=1pp時のみオフラインAgentで最大2本の凍結規則を探索。",
+                  "zh": "固定本地 LLM 参数，围绕手腕运动与 Orphanidou PPG 质量指标 q 设计 5 种输入动作（保留、删除、质量标注、补充、完整上下文）；仅当 5 种输入的 Oracle 上限比保留基线高 ≥ 1 pp 时启动离线 Agent 归纳 ≤ 2 条冻结规则。"
+            },
+            "result": {
+                  "en": "Pre-validation confirmed PPG quality q monotonically tracks wrist HR error vs. chest ECG: WESAD MAE 17.1 (G1) -> 1.2 bpm (G4), with ~37% of windows breaking 'motion -> bad'; PPG-DaLiA MAE 19.3 (G1) -> 2.1 bpm (G4).",
+                  "ja": "事前検証でPPG品質qが胸部ECG基準の手首心拍誤差と単調相関することを確認：WESAD MAE 17.1 (G1) -> 1.2 bpm (G4、約37%が運動=低品質に反例)、PPG-DaLiA 19.3 -> 2.1 bpm。",
+                  "zh": "预实验验证 PPG 质量 q 与腕部心率误差单调相关：WESAD MAE 从 G1 17.1 降至 G4 1.2 bpm（约 37% 窗口打破“运动即低质”），PPG-DaLiA 从 19.3 降至 2.1 bpm。"
+            },
+            "blocker": {
+                  "en": "PPG-DaLiA has 62% windows at q = 0 (degenerating P25/50/75 quantiles); add q > 0 binary split or smooth SQI before running Agent.",
+                  "ja": "PPG-DaLiAは62%の窓がq=0でP25/50/75が縮退するため、q>0の二値条件または連続SQIの導入を検討中。",
+                  "zh": "PPG-DaLiA 有 62% 窗口 q=0 导致 P25/50/75 分位数退化，需补充 q>0 二值条件或连续 SQI 指标后再启动 Agent。"
+            },
+            "locked": true
+      },
+      {
+            "id": "lh-2026-12-15",
+            "date": "2026-12-15",
+            "tag": "Offline Improvement",
+            "title": {
+                  "en": "Agent vs. 1-Shot LLM vs. Random Search / Mutation (WESAD & HHAR)",
+                  "ja": "Agent・単発LLM・ランダム探索・変異の比較実験（WESAD & HHAR）",
+                  "zh": "离线系统改进对比实验：Agent vs. 单次 LLM vs. 随机搜索 / 变异（WESAD & HHAR）"
+            },
+            "changes": {
+                  "en": "Shifted LLM usage from per-window decisions to an offline outer-loop system improver that inspects failure cases, proposes policy edits (thresholds / repair switches), and commits only after validation-set checks.",
+                  "ja": "LLMの役割を窓ごとの逐次判断からオフライン外ループ改善へ変更。失敗例を分析して閾値・修復スイッチの修正案を出し、検証セット合格時のみ採用。",
+                  "zh": "将 LLM 从逐窗口实时决策改为离线外环系统改进：读取错例并提出策略修改方案（调阈值、开关修复动作），经验证集达标才采纳。"
+            },
+            "result": {
+                  "en": "HHAR: baseline policy abstained on 100% of windows; all 4 methods recovered (~0.065 AURC), with LLM accepted on first proposal but task too simple to separate quality. WESAD: no method improved over baseline even after 800 random trials (near ceiling).",
+                  "ja": "HHAR：既存方針では全窓棄権だったが4手法とも修復成功（AURC約0.065、LLMは初回で合格するも課題が容易）。WESAD：800回のランダム探索でも改善せず上限近傍と確認。",
+                  "zh": "HHAR：沿用旧策略会全拒答，四种方法均能修好（AURC 约 0.065），LLM 首次提交即通过但任务偏简单；WESAD：追加 800 组随机采样仍无提升，当前策略空间已近上限。"
+            },
+            "blocker": {
+                  "en": "Current benchmarks are either too easy (HHAR) or saturated (WESAD); next round needs a harder starting point with genuine headroom to test Agent vs. random baselines.",
+                  "ja": "現行ベンチマークは容易すぎる（HHAR）か飽和（WESAD）状態。次回は改善余地のあるより難しい出発点を設計予定。",
+                  "zh": "目前两个测试一易一饱和，拉不开 Agent 与随机基线的差距；下一轮需换一个更有挑战性、有明显改进空间的起点再比。"
+            },
+            "locked": true
+      },
+      {
+            "id": "lh-2026-12-14",
+            "date": "2026-12-14",
+            "tag": "Literature",
+            "title": {
+                  "en": "Reviewed 4 Wearable-Data + LLM Agent Papers for LILA-H Design",
+                  "ja": "ウェアラブル×LLMエージェント関連論文4編の精読",
+                  "zh": "精读 4 篇可穿戴传感 + LLM Agent 文献"
+            },
+            "changes": {
+                  "en": "Synthesized design patterns from VitalAgent, Affective Agent, AskWearables, and From Sensing to Sense-Making.",
+                  "ja": "VitalAgent・Affective Agent・AskWearables・From Sensing to Sense-Makingの4編から設計指針を抽出。",
+                  "zh": "重点梳理 VitalAgent、Affective Agent、AskWearables 与 From Sensing to Sense-Making 的传感到推理链路。"
+            },
+            "result": {
+                  "en": "Identified minimum-necessary context packaging and sensor-quality grounding before LLM reasoning as key reusable patterns.",
+                  "ja": "LLM推論前の最小必要コンテキスト構築と信号品質グラウンディングが再利用可能な設計核であることを整理。",
+                  "zh": "提炼出“先做信号质量锚定、再向大模型传递最小必要上下文”的可复用设计模式。"
+            },
+            "blocker": {
+                  "en": "Aligning multi-turn agentic context budgets with subject-disjoint wearable evaluation.",
+                  "ja": "被験者分離（Subject-disjoint）評価とエージェントの文脈予算の両立を今後検討。",
+                  "zh": "后续需结合 Subject-disjoint 评估约束，确定多轮上下文的最优精简粒度。"
+            },
+            "locked": true
+      },
+      {
+            "id": "lh-2026-12-10",
+            "date": "2026-12-10",
+            "tag": "Baseline",
+            "title": {
+                  "en": "Subject-Disjoint Baseline: 5-Modality WESAD vs. HHAR Repair Diagnosis",
+                  "ja": "被験者分離ベースライン：5モダリティWESADとHHAR修復診断",
+                  "zh": "Subject-Disjoint 基线诊断：5 模态 WESAD 与 HHAR 修复机制分析"
+            },
+            "changes": {
+                  "en": "Evaluated pooled robust_repair vs. robust_no_repair across 15 WESAD subjects and 7 valid HHAR subjects under subject-disjoint splits.",
+                  "ja": "WESAD 15名・HHAR 7名（有効被験者）で robust_repair と robust_no_repair を被験者分離で比較。",
+                  "zh": "在 15 名 WESAD 受试者与 7 名 HHAR 有效受试者上对比 robust_repair 与 robust_no_repair。"
+            },
+            "result": {
+                  "en": "WESAD: robust_repair reduced AURC (0.1927 ± 0.0808 vs. 0.2767 ± 0.0511, Holm p = 0.0061, 13/15 improved). HHAR: no_repair outperformed (0.1085 vs. 0.4019) because roughness misclassified normal activity as noise (59.9% rejected).",
+                  "ja": "WESADではrepairが有意改善（0.1927 vs 0.2767, p=0.0061, 13/15名改善）。HHARでは粗さ指標が通常動作をノイズ誤判定（59.9%棄却）し、no_repairが優位（0.1085 vs 0.4019）。",
+                  "zh": "WESAD 上 repair 显著降误（AURC 0.1927 vs 0.2767，p=0.0061，13/15 人改善）；HHAR 因粗糙度阈值把正常活动误判为噪声（59.9% 窗口无有效子集），no_repair 更优（0.1085 vs 0.4019）。"
+            },
+            "blocker": {
+                  "en": "Motivated adding structural policy switches (including no_repair fallback) into the outer-loop search space.",
+                  "ja": "no_repairフォールバックを含む構造的ポリシー切替を探索空間へ導入する根拠となった。",
+                  "zh": "该负结果直接促使外环策略空间引入结构开关（含 no_repair 回退机制）。"
+            },
+            "locked": true
+      }
 ];
     function loadLilahLogs() {
       try {
@@ -5562,77 +5589,77 @@
 
     const LH_TREE_DATA = {
       en: {
-        root: "LILA-H F1\nQuality-Aware Agent",
+        root: "LILA-H · Part 2\nWindow Input + Agent",
         branches: [
-          { id: "b1", color: "#0284c7", bg: "#f0f9ff", border: "#bae6fd", title: "1. Problem & LILA Fit", leaves: [
-            "4 Imperfections (A Missing, B Noise, C Drift, D Loss)",
-            "Core Q: Value beyond 'abstain when unsure'?",
-            "Public Data + Local LLM (No IRB, fast iteration)"
+          { id: "b1", color: "#0284c7", bg: "#f0f9ff", border: "#bae6fd", title: "1. Core Idea & 5 Input Actions", leaves: [
+            "Freeze local LLM weights; adapt prompt per 60s window",
+            "5 Actions: Keep / Drop / Quality Warning / Add Motion / Full",
+            "Observable conditions: Wrist motion + PPG quality q (Orphanidou 2015)"
           ]},
-          { id: "b2", color: "#d97706", bg: "#fffbeb", border: "#fde68a", title: "2. 3-Step Architecture", leaves: [
-            "Measure (Python): m_t, r_t, calibrated CI",
-            "Decide (LLM): Infer / Repair (drop noisy ch.) / Abstain",
-            "Check (Audit): 36/36 fake numbers blocked"
+          { id: "b2", color: "#d97706", bg: "#fffbeb", border: "#fde68a", title: "2. PPG Quality Pre-Validation", leaves: [
+            "WESAD MAE: 17.1 (G1) → 1.2 bpm (G4); 37% break 'motion → bad'",
+            "PPG-DaLiA MAE: 19.3 (G1) → 2.1 bpm (G4); 62% at q = 0 noted",
+            "Entry Gate: Run Agent only if Oracle(5) − Oracle(Keep) ≥ 1 pp"
           ]},
-          { id: "b3", color: "#7c3aed", bg: "#f5f3ff", border: "#ddd6fe", title: "3. Fair Evaluation", leaves: [
-            "15-Fold LOSO (11 Train / 2 Cal / 1 Thresh / 1 Test)",
-            "Same-Coverage AURC (lower = better)",
-            "Learned CI > hand-made (p<0.001); leak fixed"
+          { id: "b3", color: "#7c3aed", bg: "#f5f3ff", border: "#ddd6fe", title: "3. Offline Agent → Frozen Rules", leaves: [
+            "Dev-only Agent: Competing hypotheses + query_paired + counterexamples",
+            "Rule Grammar: ≤ 2 rules, ≤ 2 conditions, P25/50/75 thresholds",
+            "Runtime (New Subjects): Execute frozen rules only (zero Agent cost)"
           ]},
-          { id: "b4", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4", title: "4. Evolution: Rule → Outer-Loop", leaves: [
-            "12.10 Rule Repair: AURC 0.250→0.193 (90% cov: 55%→67%)",
-            "12.14 Same-RF Ablation: 0.2767→0.1927 (p=0.0061, 13/15)",
-            "12.15 Outer-Loop: HHAR fixed (~0.065); WESAD 800-trial sat."
+          { id: "b4", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4", title: "4. Held-Out Hypotheses (H1–H3)", leaves: [
+            "H1: Same input edit helps/hurts oppositely across conditions",
+            "H2 & Agent: Rule-selected input beats best fixed, TPE & random",
+            "H3: Task knowledge improves cross-subject generalization"
           ]}
         ]
       },
       ja: {
-        root: "LILA-H F1\n品質認識エージェント",
+        root: "LILA-H · Part 2\n窓入力構築 + Agent",
         branches: [
-          { id: "b1", color: "#0284c7", bg: "#f0f9ff", border: "#bae6fd", title: "1. 課題設定と LILA 位置づけ", leaves: [
-            "4種の不完全性 (A欠損, Bノイズ, Cドリフト, Dチャネル欠落)",
-            "核心的問い: 「不確実時に棄権」以上の価値はあるか",
-            "公開データ + ローカルLLM (IRB不要・高速検証)"
+          { id: "b1", color: "#0284c7", bg: "#f0f9ff", border: "#bae6fd", title: "1. 基本構想と5つの入力操作", leaves: [
+            "ローカルLLMの重み固定・60秒窓ごとにPromptを動的構築",
+            "5操作: 維持 / 削除 / 品質注記 / 運動補足 / 全体コンテキスト",
+            "観測条件: 手首運動量 + Orphanidou PPG 品質指標 q"
           ]},
-          { id: "b2", color: "#d97706", bg: "#fffbeb", border: "#fde68a", title: "2. 3段階アーキテクチャ", leaves: [
-            "計測 (Python): m_t, r_t, 較正済み信頼度 CI",
-            "判断 (LLM): 推論 / 修復 (破損チャネル除去) / 棄権",
-            "監査 (Audit): 捏造数値 36/36 ブロック"
+          { id: "b2", color: "#d97706", bg: "#fffbeb", border: "#fde68a", title: "2. PPG 品質指標の事前検証", leaves: [
+            "WESAD MAE: 17.1 (G1) → 1.2 bpm (G4)、約37%が運動=低品質に反例",
+            "PPG-DaLiA MAE: 19.3 (G1) → 2.1 bpm (G4)、62%が q=0 に集中",
+            "起動条件: Oracle(5種) − Oracle(維持) ≥ 1 pp の場合のみAgent起動"
           ]},
-          { id: "b3", color: "#7c3aed", bg: "#f5f3ff", border: "#ddd6fe", title: "3. 公平な評価設計", leaves: [
-            "15分割 LOSO (学習11 / 較正2 / 閾値1 / テスト1)",
-            "同カバレッジ比較 AURC (低いほど良好)",
-            "学習CIが手動式に勝利 (p<0.001)・リーク修正済"
+          { id: "b3", color: "#7c3aed", bg: "#f5f3ff", border: "#ddd6fe", title: "3. オフラインAgent → 凍結規則", leaves: [
+            "開発時のみ: 対立仮説・query_paired・反例探索で規則を修正",
+            "規則文法: 最大2本・各2条件以内・閾値は P25/50/75",
+            "本番推論 (新被験者): 凍結規則を実行するのみ（追加Agent不要）"
           ]},
-          { id: "b4", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4", title: "4. 進化: ルール → 外ループ", leaves: [
-            "12.10 ルール修復: AURC 0.250→0.193 (90%時 55%→67%)",
-            "12.14 同一分類器検証: 0.2767→0.1927 (p=0.0061, 13/15)",
-            "12.15 外ループ: HHAR修復(~0.065)、WESAD 800試行飽和"
+          { id: "b4", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4", title: "4. 新被験者での検証仮説 (H1–H3)", leaves: [
+            "H1: 同一の入力編集が観測条件により逆効果になり得る",
+            "H2 & Agent: 固定入力・TPE・ランダム探索より高利得",
+            "H3: タスク知識により被験者間の汎化性能が向上"
           ]}
         ]
       },
       zh: {
-        root: "LILA-H F1\n质量感知智能体",
+        root: "LILA-H · 第二部分\n按窗构建输入 + Agent",
         branches: [
-          { id: "b1", color: "#0284c7", bg: "#f0f9ff", border: "#bae6fd", title: "1. 问题定义与 LILA 定位", leaves: [
-            "4 类不完美数据 (A 缺失 / B 噪声 / C 漂移 / D 通道丢失)",
-            "核心问题：除了「不稳就拒答」，Agent 还能带来什么增益？",
-            "公开数据集 + 本地 LLM（免 IRB 审批，低成本快速迭代）"
+          { id: "b1", color: "#0284c7", bg: "#f0f9ff", border: "#bae6fd", title: "1. 核心思路与 5 种输入动作", leaves: [
+            "不改本地 LLM 参数，按 60 秒窗口动态构建 Prompt 输入",
+            "5 种动作：保留 / 删除 / 质量标注 / 补充运动 / 完整上下文",
+            "观测条件：手腕运动 + Orphanidou 2015 PPG 质量指标 q"
           ]},
-          { id: "b2", color: "#d97706", bg: "#fffbeb", border: "#fde68a", title: "2. 三步隔离架构", leaves: [
-            "Python 精确测量：缺失率 m_t、粗糙度 r_t、校准置信度 CI",
-            "LLM 策略决策：直接推断 / 信号修复（丢弃坏通道）/ 拒答",
-            "数值审计拦截：36/36 伪造数字全部拦下，零幻觉泄露"
+          { id: "b2", color: "#d97706", bg: "#fffbeb", border: "#fde68a", title: "2. PPG 质量指标预验证", leaves: [
+            "WESAD 心率 MAE：17.1 (G1) → 1.2 bpm (G4)，约 37% 打破“动即差”",
+            "PPG-DaLiA MAE：19.3 (G1) → 2.1 bpm (G4)，62% 窗口 q=0 需处理",
+            "启动门槛：仅当 Oracle(5 种) − Oracle(保留) ≥ 1 pp 才启动 Agent"
           ]},
-          { id: "b3", color: "#7c3aed", bg: "#f5f3ff", border: "#ddd6fe", title: "3. 公平评测规范", leaves: [
-            "15 折受试者分离 LOSO（11 训练 / 2 校准 / 1 调阈值 / 1 测试）",
-            "同覆盖率下的 AURC 指标（越低越好）",
-            "数据学习 CI 显著优于手写公式 (p<0.001)；已修复早期的泄露"
+          { id: "b3", color: "#7c3aed", bg: "#f5f3ff", border: "#ddd6fe", title: "3. 离线 Agent → 冻结规则", leaves: [
+            "开发集离线：Agent 提对立假设，调用配对查询与反例检索找规律",
+            "规则语法：≤ 2 条规则、≤ 2 个条件、阈值取 P25/50/75",
+            "运行时（新受试者）：只执行冻结规则，不调 Agent、不读真值"
           ]},
-          { id: "b4", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4", title: "4. 演进路线：规则 → 离线外环", leaves: [
-            "12.10 规则修复初版：AURC 0.250→0.193（90% 覆盖率 55%→67%）",
-            "12.14 同一分类器消融：0.2767→0.1927（p=0.0061，13/15 改善）",
-            "12.15 离线外环对比：HHAR 修至 ~0.065；WESAD 800 次采样饱和"
+          { id: "b4", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4", title: "4. 新受试者验证假设 (H1–H3)", leaves: [
+            "H1：同一种输入改动在不同观测条件下效果相反",
+            "H2 与 Agent 贡献：胜过最佳固定输入、TPE 与随机搜索",
+            "H3：任务知识让规则在跨受试者时保留更多收益"
           ]}
         ]
       }
@@ -5640,22 +5667,22 @@
 
     const LH_COMPARE_ITEMS = {
       en: [
-        { tag: "Done · WESAD", cls: "border-teal-200 bg-teal-50/40", badgeCls: "bg-teal-100 text-teal-800", plan: "12.10 Plan: Ablation with same robust classifier (repair vs. no_repair)", outcome: "12.16 Result: Confirmed significant gain on WESAD: AURC 0.2767 → 0.1927 (Holm p = 0.0061, 13/15 subjects improved)." },
-        { tag: "Done · HHAR", cls: "border-amber-200 bg-amber-50/40", badgeCls: "bg-amber-100 text-amber-900", plan: "12.10 Plan: Pre-registered validation on HHAR / DREAMT", outcome: "12.16 Result: HHAR exposed cross-dataset threshold mismatch—WESAD gate abstained 100% (59.9% rejected); no_repair (0.1085) beat mis-repair (0.4019)." },
-        { tag: "Shifted · Outer-Loop", cls: "border-blue-200 bg-blue-50/40", badgeCls: "bg-blue-100 text-blue-800", plan: "12.10 Plan: Local LLM (Gemma) replaces per-window rule policy", outcome: "12.16 Result: Shifted LLM to offline outer-loop policy editor. Fixed HHAR (~0.065), but too easy; WESAD + 800 random trials hit plateau (0.1927)." },
-        { tag: "Next · Hard Benchmark", cls: "border-purple-200 bg-purple-50/40", badgeCls: "bg-purple-100 text-purple-800", plan: "12.10 Open Q: Start with HHAR or DREAMT?", outcome: "12.16 Pivot: Both HHAR (too easy) and WESAD (saturated) fail to separate Agent vs. random search; next round moves to a harder starting point with real headroom." }
+        { tag: "Done · WESAD", cls: "border-teal-200 bg-teal-50/40", badgeCls: "bg-teal-100 text-teal-800", plan: "12.10 Plan: Ablation with same robust classifier (repair vs. no_repair)", outcome: "12.15 Result: Confirmed WESAD gain (0.2767 → 0.1927, Holm p=0.0061, 13/15); 800 random trials showed that space saturated." },
+        { tag: "Done · HHAR", cls: "border-amber-200 bg-amber-50/40", badgeCls: "bg-amber-100 text-amber-900", plan: "12.10 Plan: Validate across HHAR / DREAMT", outcome: "12.15 Result: Exposed WESAD→HHAR threshold mismatch; outer-loop fixed it (~0.065), motivating richer prompt actions." },
+        { tag: "Part 2 · Frozen LLM", cls: "border-blue-200 bg-blue-50/40", badgeCls: "bg-blue-100 text-blue-800", plan: "12.10 Plan: Gemma replaces per-window rule policy", outcome: "12.15 Design: Freeze local LLM; Agent offline discovers <= 2 frozen rules over 5 prompt actions with Oracle >= 1 pp gate." },
+        { tag: "Done · PPG SQI", cls: "border-purple-200 bg-purple-50/40", badgeCls: "bg-purple-100 text-purple-800", plan: "12.10 Open Q: Ground signal quality beyond motion", outcome: "12.15 Result: Orphanidou q tracks wrist HR error on WESAD (17.1→1.2 bpm) & PPG-DaLiA (19.3→2.1 bpm); 37% non-redundant with motion." }
       ],
       ja: [
-        { tag: "完了 · WESAD", cls: "border-teal-200 bg-teal-50/40", badgeCls: "bg-teal-100 text-teal-800", plan: "12.10 計画: 同一分類器での repair 有無アブレーション", outcome: "12.16 結果: WESAD で有意改善を確認：AURC 0.2767 → 0.1927（Holm p = 0.0061、13/15名改善）。" },
-        { tag: "完了 · HHAR", cls: "border-amber-200 bg-amber-50/40", badgeCls: "bg-amber-100 text-amber-900", plan: "12.10 計画: HHAR / DREAMT での事前登録検証", outcome: "12.16 結果: HHAR で閾値ミスマッチを発見（旧ゲートが100%棄権、59.9%拒否）。no_repair (0.1085) が誤修復 (0.4019) に勝利。" },
-        { tag: "転換 · 外ループ", cls: "border-blue-200 bg-blue-50/40", badgeCls: "bg-blue-100 text-blue-800", plan: "12.10 計画: Gemma で窓ごとのルール判断を置換", outcome: "12.16 結果: オフライン外ループへ移行。HHAR は全手法 ~0.065 で回復（容易すぎ）、WESAD は800試行でも飽和 (0.1927)。" },
-        { tag: "次週 · 難課題へ", cls: "border-purple-200 bg-purple-50/40", badgeCls: "bg-purple-100 text-purple-800", plan: "12.10 相談: HHAR と DREAMT のどちらから始めるか", outcome: "12.16 方針: HHAR（容易）も WESAD（飽和）も Agent とランダム探索の差が出ないため、改善余地のある難しい出発点へ切替。" }
+        { tag: "完了 · WESAD", cls: "border-teal-200 bg-teal-50/40", badgeCls: "bg-teal-100 text-teal-800", plan: "12.10 計画: 同一分類器での repair 有無アブレーション", outcome: "12.15 結果: WESAD で有意改善 (0.2767 → 0.1927, p=0.0061, 13/15)。800試行で飽和を確認し新空間へ移行。" },
+        { tag: "完了 · HHAR", cls: "border-amber-200 bg-amber-50/40", badgeCls: "bg-amber-100 text-amber-900", plan: "12.10 計画: HHAR / DREAMT での検証", outcome: "12.15 結果: 閾値ミスマッチを発見し外ループで修復 (~0.065)。5種の入力操作空間へ拡張。" },
+        { tag: "Part 2 · 重み固定", cls: "border-blue-200 bg-blue-50/40", badgeCls: "bg-blue-100 text-blue-800", plan: "12.10 計画: Gemma で窓ごとのルール判断を置換", outcome: "12.15 設計: LLM重みを固定し、5種のPrompt操作からオフラインAgentで最大2本の凍結規則を探索（Oracle>=1pp条件）。" },
+        { tag: "完了 · PPG 品質", cls: "border-purple-200 bg-purple-50/40", badgeCls: "bg-purple-100 text-purple-800", plan: "12.10 論点: 運動量以外の品質指標の有効性", outcome: "12.15 結果: Orphanidou q が心拍誤差と単調相関（WESAD 17.1→1.2, DaLiA 19.3→2.1 bpm）、37%は運動と独立。" }
       ],
       zh: [
-        { tag: "已完成 · WESAD", cls: "border-teal-200 bg-teal-50/40", badgeCls: "bg-teal-100 text-teal-800", plan: "12.10 上周计划：用同一鲁棒分类器做开/关修复的公平消融", outcome: "12.16 本周结果：WESAD 显著有效！AURC 从 0.2767 降至 0.1927（Holm p = 0.0061，13/15 人改善）。" },
-        { tag: "已完成 · HHAR", cls: "border-amber-200 bg-amber-50/40", badgeCls: "bg-amber-100 text-amber-900", plan: "12.10 上周计划：在 HHAR / DREAMT 上做预注册验证", outcome: "12.16 本周结果：暴露跨数据集阈值错配——WESAD 门控在 HHAR 上 100% 拒答（59.9% 被误拦），不修 (0.1085) 远胜误修 (0.4019)。" },
-        { tag: "已升级 · 外环优化", cls: "border-blue-200 bg-blue-50/40", badgeCls: "bg-blue-100 text-blue-800", plan: "12.10 上周计划：用本地 Gemma 替换逐窗口规则策略", outcome: "12.16 本周结果：将 LLM 升级为离线外环策略改进器；HHAR 一次修好 (~0.065) 但偏简单，WESAD 加跑 800 次随机仍饱和在 0.1927。" },
-        { tag: "下一步 · 换难题", cls: "border-purple-200 bg-purple-50/40", badgeCls: "bg-purple-100 text-purple-800", plan: "12.10 待定问题：先做 HHAR 还是直接上 DREAMT？", outcome: "12.16 路线调整：HHAR 太简单、WESAD 已饱和，都拉不开 Agent 与随机搜索的差距；下一轮切换更有提升空间的硬起点。" }
+        { tag: "已完成 · WESAD", cls: "border-teal-200 bg-teal-50/40", badgeCls: "bg-teal-100 text-teal-800", plan: "12.10 上周计划：用同一分类器做开/关修复消融", outcome: "12.15 结果：WESAD 显著改善 (0.2767 → 0.1927, p=0.0061, 13/15)；800 次随机试验证实原空间已饱和。" },
+        { tag: "已完成 · HHAR", cls: "border-amber-200 bg-amber-50/40", badgeCls: "bg-amber-100 text-amber-900", plan: "12.10 上周计划：跨数据集验证 HHAR / DREAMT", outcome: "12.15 结果：暴露跨库阈值错配，外环一次修至 ~0.065；推动升级为 5 种 Prompt 构建动作。" },
+        { tag: "第二部分 · 冻结权重", cls: "border-blue-200 bg-blue-50/40", badgeCls: "bg-blue-100 text-blue-800", plan: "12.10 上周计划：用本地 LLM 替换逐窗口规则", outcome: "12.15 新方案：固定本地 LLM 参数，离线 Agent 从 5 种输入动作中归纳 ≤ 2 条冻结规则（先过 Oracle ≥ 1 pp 门槛）。" },
+        { tag: "已完成 · PPG 质量", cls: "border-purple-200 bg-purple-50/40", badgeCls: "bg-purple-100 text-purple-800", plan: "12.10 待验证：质量指标是否独立于运动", outcome: "12.15 实测：Orphanidou q 单调反映腕部心率误差（WESAD 17.1→1.2、DaLiA 19.3→2.1 bpm），37% 窗口独立于运动。" }
       ]
     };
 
