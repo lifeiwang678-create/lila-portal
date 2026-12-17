@@ -1,5 +1,221 @@
 [
   {
+    "id": "fd-sleeplm",
+    "type": "Paper",
+    "date": "2026-02",
+    "tag": "LILA-S",
+    "pillar": "I",
+    "url": "https://arxiv.org/abs/2602.23605",
+    "title": {
+      "en": "SleepLM: Natural-Language Intelligence for Human Sleep",
+      "ja": "SleepLM: 睡眠データのための自然言語基盤モデル",
+      "zh": "SleepLM：面向人类睡眠的多模态语言基础模型"
+    },
+    "note": {
+      "en": "Sleep-language foundation model (ReCoCa) enabling zero-shot 5-class sleep staging, event localization, and cross-modal retrieval; outperforms generic LLMs/VLMs.",
+      "ja": "ReCoCa 構造で睡眠段階分類・イベント検出・クロスモーダル検索をゼロショットで実行し、汎用 LLM/VLM を上回る。",
+      "zh": "采用 ReCoCa 统一预训练框架，实现零样本五分类睡眠分期、事件定位与跨模态检索，显著优于通用 LLM/VLM。"
+    }
+  },
+  {
+    "id": "fd-mem-stress",
+    "type": "Paper",
+    "date": "2026-11",
+    "tag": "LILA-E",
+    "pillar": "L",
+    "url": "https://arxiv.org/abs/2611.23691",
+    "title": {
+      "en": "MEM-STRESS: Longitudinal Field Study of a Wearable-Informed AI Chatbot for Stress Management",
+      "ja": "MEM-STRESS: ウェアラブル生理記憶を備えたストレス支援チャットボットの縦断実証",
+      "zh": "MEM-STRESS：融合可穿戴生理记忆的压力管理智能体纵向现场研究"
+    },
+    "note": {
+      "en": "4-week field study (n=60, 772 sessions) layering Oura Ring physiological memory with dialogue summaries; personalization praise 3x higher (44.4% vs. 14.3%).",
+      "ja": "4週間の実証研究（60名・772セッション）。Oura Ring の生理記憶と会話要約を統合し、個別化評価が3倍に向上。",
+      "zh": "为期 4 周的现场研究（60 人、772 次会话），将 Oura Ring 生理特征记忆与对话摘要分层融合，个性化认可度提升 3 倍。"
+    }
+  },
+  {
+    "id": "fd-embot-ih26",
+    "type": "Paper",
+    "date": "2026-04",
+    "tag": "LILA-E",
+    "pillar": "LA",
+    "url": "https://arxiv.org/abs/2604.04915",
+    "title": {
+      "en": "EmBot: Expert Perspectives on Wearable-Triggered LLM Conversational Support for Daily Stress (IH '26)",
+      "ja": "EmBot: ウェアラブル連動 LLM ストレス支援に関する専門家評価 (IH '26)",
+      "zh": "EmBot：可穿戴触发的 LLM 日常压力对话支持专家视角研究（IH '26）"
+    },
+    "note": {
+      "en": "Pairs wearable-triggered stress detection with conversational LLM support; interviews with 15 mental health experts surface key design tensions.",
+      "ja": "ウェアラブルによるストレス検知と LLM 対話を連携し、メンタルヘルス専門家15名へのインタビューから設計課題を抽出。",
+      "zh": "将可穿戴压力检测与 LLM 对话结合，通过访谈 15 名心理健康专家揭示触发时机与干预边界等核心设计张力。"
+    }
+  },
+  {
+    "id": "fd-har-fm-survey-2026",
+    "type": "Paper",
+    "date": "2026-04",
+    "tag": "LILA-A",
+    "pillar": "I",
+    "url": "https://arxiv.org/abs/2604.02711",
+    "title": {
+      "en": "Foundation Models Defining A New Era in Sensor-Based Human Activity Recognition (Survey)",
+      "ja": "センサベース行動認識 (HAR) における基盤モデル総説 (2026)",
+      "zh": "传感器人体活动识别（HAR）基础模型综述（2026）"
+    },
+    "note": {
+      "en": "Systematic review defining HAR foundation models across encoder-decoder and sensor-language LLM stacks, covering cross-user and on-device adaptation.",
+      "ja": "センサ・言語統合 LLM を含む HAR 基盤モデルの構造を体系化し、個人差・オンデバイス適応の動向を整理。",
+      "zh": "系统梳理传感器-语言融合 LLM 等 HAR 基础模型范式，涵盖跨设备/跨用户泛化与端侧适应。"
+    }
+  },
+  {
+    "id": "fd-rag-har-plus",
+    "type": "Paper",
+    "date": "2026-07",
+    "tag": "LILA-A",
+    "pillar": "LA",
+    "url": "https://arxiv.org/abs/2607.26631",
+    "title": {
+      "en": "RAG-HAR+: Towards Cost-Efficient LLM-Based Human Activity Recognition",
+      "ja": "RAG-HAR+: 高効率な LLM 活用型行動認識フレームワーク",
+      "zh": "RAG-HAR+：面向低成本部署的检索增强型 LLM 行为识别"
+    },
+    "note": {
+      "en": "Shifts LLM to an offline Retrieval Designer Agent + online fallback for ambiguous cases, cutting online LLM usage by 89.3–99.9% across 6 HAR benchmarks.",
+      "ja": "LLMをオフライン設計者と曖昧例のみのフォールバックへ移行し、オンラインLLM呼出を89.3–99.9%削減。",
+      "zh": "将 LLM 转为离线特征检索设计智能体与在线疑难样本兜底，在 6 个 HAR 基准上减少 89.3–99.9% 在线调用。"
+    }
+  },
+  {
+    "id": "fd-proactive-cog-load",
+    "type": "Paper",
+    "date": "2026-02",
+    "tag": "LILA-C",
+    "pillar": "LA",
+    "url": "https://arxiv.org/abs/2602.00880",
+    "title": {
+      "en": "Understanding and Personalizing Proactive LLM Support by User Cognitive Load",
+      "ja": "認知負荷の生理検知に基づく能動的 LLM サポートの個別化",
+      "zh": "基于用户认知负荷感知的个性化主动式 LLM 支持"
+    },
+    "note": {
+      "en": "Uses lightweight EDA and behavioral sensing to detect cognitive overload before performance degrades and triggers timely LLM assistance.",
+      "ja": "軽量な EDA と行動センシングで過負荷を事前検知し、適切なタイミングで LLM 支援を起動する手法を検証。",
+      "zh": "结合轻量 EDA 生理信号与行为特征在表现下滑前识别认知过载，精准触发主动式 LLM 辅助。"
+    }
+  },
+  {
+    "id": "fd-brainagent",
+    "type": "Paper",
+    "date": "2026-06",
+    "tag": "LILA-B",
+    "pillar": "LA",
+    "url": "https://arxiv.org/abs/2606.25400",
+    "title": {
+      "en": "BrainAgent: A Large Language Model-Driven Multi-Agent Framework for Brain Signal Analysis",
+      "ja": "BrainAgent: 脳波・BCI 解析向け LLM マルチエージェント基盤",
+      "zh": "BrainAgent：面向脑电与脑机接口分析的多智能体框架"
+    },
+    "note": {
+      "en": "Translates natural-language instructions into end-to-end EEG/BCI processing pipelines using coordinated LLM agents.",
+      "ja": "自然言語の指示をエンドツーエンドの脳波・BCI解析パイプラインへ自動変換するマルチエージェント基盤。",
+      "zh": "通过多智能体协作将自然语言指令转化为端到端 EEG/BCI 信号分析流程，提升脑信号分析可靠性。"
+    }
+  },
+  {
+    "id": "fd-eeg-blid",
+    "type": "Paper",
+    "date": "2026-03",
+    "tag": "LILA-B",
+    "pillar": "L",
+    "url": "https://arxiv.org/abs/2603.16897",
+    "title": {
+      "en": "EEG-Based Brain-LLM Interface for Human Preference Aligned Test-Time Scaling (BLID)",
+      "ja": "EEG フィードバックによる LLM テスト時スケーリング適応 (BLID)",
+      "zh": "基于脑电反馈免微调对齐人类偏好的 Brain-LLM 接口（BLID）"
+    },
+    "note": {
+      "en": "Introduces BLID dataset and EEG-gated generate-check-refine loop to align frozen LLM outputs with implicit neural feedback without fine-tuning.",
+      "ja": "BLID データセットを提案し、再学習なしで脳波満足度信号を LLM 推論の生成・検証・改善ループに統合。",
+      "zh": "构建 BLID 脑电偏好数据集，在不微调参数前提下将 EEG 隐式反馈嵌入生成-核查-优化闭环。"
+    }
+  },
+  {
+    "id": "fd-roboteq",
+    "type": "Paper",
+    "date": "2026-05",
+    "tag": "LILA-Rob",
+    "pillar": "LA",
+    "url": "https://arxiv.org/abs/2605.06234",
+    "title": {
+      "en": "RobotEQ: Towards Social Proactive Intelligence in Embodied Agents",
+      "ja": "RobotEQ: 身体性エージェントの社会的・能動的知能ベンチマーク",
+      "zh": "RobotEQ：面向具身智能体的社会主动智能评测基准"
+    },
+    "note": {
+      "en": "Evaluates robot-perspective proactive behavior judgment and spatial grounding across 56 open-domain social scenarios.",
+      "ja": "56の開放領域シナリオで、ロボット視点からの能動的行動判断と空間接地を評価するベンチマーク。",
+      "zh": "在 56 个开放社会场景下从机器人第一视角评测主动行为判断与空间定位能力。"
+    }
+  },
+  {
+    "id": "fd-caregiver-robot",
+    "type": "Paper",
+    "date": "2026-04",
+    "tag": "LILA-Rob",
+    "pillar": "I",
+    "url": "https://arxiv.org/abs/2604.16408",
+    "title": {
+      "en": "An Edge-Host-Cloud Architecture for Robot-Agnostic, Caregiver-in-the-Loop Socially Assistive Robotics",
+      "ja": "介護者参加型・プライバシー配慮ロボット支援の Edge-Host-Cloud 構造",
+      "zh": "面向失智照护的端-边-云护理者协同社交辅助机器人架构"
+    },
+    "note": {
+      "en": "Sub-6s latency, multimodal sync under noisy clinical conditions, and caregiver-in-the-loop personalization for dementia care robots.",
+      "ja": "6秒未満の低遅延とノイズ下での多モダリティ同期、介護者監督による個別化を実現する実運用設計。",
+      "zh": "实现 6 秒内响应延迟、噪声环境多模态同步与护理者参与的隐私保护个性化交互。"
+    }
+  },
+  {
+    "id": "fd-long-mem-eval-2026",
+    "type": "Paper",
+    "date": "2026-07",
+    "tag": "Core",
+    "pillar": "L",
+    "url": "https://arxiv.org/abs/2607.21962",
+    "title": {
+      "en": "A Longitudinal Evaluation Instrument for Agent Memory (Horizon-Dependent Ranking Inversions)",
+      "ja": "長期 Agent メモリの評価指標と履歴長による順位逆転現象",
+      "zh": "面向长期智能体记忆的评测基准与历史长度排名反转分析"
+    },
+    "note": {
+      "en": "Ground-truth-first benchmark with temporal validity, volatility classes, and injection probes; shows short-horizon benchmarks mis-rank long-lived assistants.",
+      "ja": "有効期限・変化頻度・注入検証を備えた縦断評価。短期ベンチマークでは長期アシスタントの優劣が逆転する問題を実証。",
+      "zh": "引入时间有效期、易变分类与注入测试，揭示短期记忆基准会误判长期个人助手的真实排序。"
+    }
+  },
+  {
+    "id": "fd-jarvis-bench",
+    "type": "Paper",
+    "date": "2026-11",
+    "tag": "Core",
+    "pillar": "LA",
+    "url": "https://arxiv.org/abs/2611.40844",
+    "title": {
+      "en": "JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Daily Traces",
+      "ja": "JARVIS-Bench: 長期日常軌跡に基づくパーソナル知能 Agent 評価",
+      "zh": "JARVIS-Bench：基于长期日常轨迹的个人智能体综合基准"
+    },
+    "note": {
+      "en": "Evaluates implicit preference reasoning, proactive help prediction, emotion-aware modeling, and cross-domain transfer over extended trajectories.",
+      "ja": "長期日常データ上で暗黙の選好推論・能動的支援予測・感情認識・ドメイン間転移を包括的に評価。",
+      "zh": "基于长期日常交互轨迹系统评估隐式偏好推理、主动协助预测、情感感知建模与跨域迁移能力。"
+    }
+  },
+  {
     "id": "fd-person-conformal-hr",
     "type": "Paper",
     "date": "2026-12",
