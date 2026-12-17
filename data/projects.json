@@ -74,7 +74,7 @@
   {
     "id": "reporting-sync-progress-briefing-deck-65120ed1",
     "branch": "LILA-S",
-    "author": "Reporting · Pinned Deck",
+    "author": "Pinned Deck · Hongran Ye",
     "status": "In Progress",
     "title": "Wrist Sleep Staging Deck",
     "summary": "Can a pretrained language model stage sleep from wrist signals? BIDSleep: 47 subjects, 253 nights | DREAMT: 100 subjects, external test only. Covers: Experimental Workflow · Signal Preprocessing · Input Construction · Training Protocol · 16 Window Statistics as Tokens · Sleep-Stage Distribution of the Two Datasets.",
@@ -84,7 +84,7 @@
   {
     "id": "reporting-sync-bidsleep-progress-deck-20261216-synthesized-editorial-v2-16d6204d",
     "branch": "LILA-S",
-    "author": "Reporting · Pinned Deck",
+    "author": "Pinned Deck · Hongran Ye",
     "status": "In Progress",
     "title": "BIDSleep · Weekly Progress · 17 Dec 2026",
     "summary": "Does pretraining still matter once Laya is fine-tuned on readable text? 15-feature text · LoRA fine-tuning · 47 subjects. Findings: Zero-shot fails; LoRA works; pretraining helps; What 5 folds will settle. Covers: BIDSleep Setup · 15-Feature Text Prompt · Why LoRA Only · Three LoRA Arms · Benchmark · Paired Differences.",
