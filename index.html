@@ -1299,6 +1299,18 @@
         </div>
       </div>
 
+      <!-- New Card: What's Done vs. Concrete Next Plan -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3" id="lh-status-plan-card">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900" data-i18n="lhPlanT">Current Progress &amp; Concrete Plan</h3>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="lhPlanS">A clear snapshot of what has already been built or validated versus the exact next steps planned.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-[11px] font-bold" data-i18n="lhPlanBadge">Done vs. Next</span>
+        </div>
+        <div id="lh-done-plan-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+
       <!-- Second Card: Weekly Progress Comparison (12.10 vs 12.16) -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1626,7 +1638,7 @@
         tabPlatform: "3. Platform & Hardware",
         tabPilots: "4. Pilots & Roadmap",
         tabVideos: "5. Videos (4)",
-        tabFigures: "6. Figures (5)", tabProgress: "4. Team & Papers", lhTreeT: "LILA-H F1 · Complete Design Thinking Tree", lhTreeS: "Click any branch node to expand or collapse leaves—tracing problem framing, 3-step architecture, LOSO evaluation, and outer-loop evolution.", lhTreeExp: "Expand All", lhTreeCol: "Collapse", lhCompT: "Weekly Progress Comparison (2026.12.10 → 2026.12.16)", lhCompS: "Tracking how last week's group-meeting plan evolved into this week's experimental findings and next-step pivot.", lhCompBadge: "2-Week Delta", lhPlayBtn: "▶ Play Flow", lhWaveT: "Live Signal Window & Policy Gate", lhChartT: "Method & AURC Comparison", lhLowerBetter: "Lower AURC = Better", lhFiltAll: "All", lhHeroT: "LILA-H · Longitudinal Imperfection-Aware Health Research", lhHeroS: "Interactive overview of quality-aware gating, subject-disjoint evaluation, and offline outer-loop policy improvement on WESAD & HHAR.", lhBadge: "Prototype · Subject-Disjoint", lhSt1: "1. Sense & Quality (m_t, r_t)", lhSt2: "2. Policy Gate & Repair", lhSt3: "3. Held-Out Eval (AURC)", lhSt4: "4. Offline Improvement Loop", lhP1: "WESAD · Repair Gain", lhP2: "HHAR · Threshold Mismatch", lhP3: "HHAR · Offline Policy Fix", lhP4: "WESAD · 800-Trial Saturation", lhLogT: "LILA-H Evolving Research Log", lhLogS: "Track meaningful experiments, negative results, and open questions—export anytime as a concise Markdown update.", lhAddBtn: "+ Add Log Entry", lhCopyMdBtn: "Copy Report (.md)", lhExpJsonBtn: "Export JSON", lhModalT: "Add LILA-H Research Log Entry", lhFDate: "Date", lhFTag: "Category", lhFTitle: "Title", lhFChanges: "What Changed / Tried", lhFResult: "Key Result / Negative Evidence", lhFBlocker: "Open Question / Next Step", lhFSubmit: "Save Entry", subProj: "Project Progress", subFeed: "Papers & News Feed", subPubs: "📚 Our Publications (22)", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "🎛️ Interactive Uncertainty & Policy Gate Simulator (L · I → LA)", simSub: "Drag sliders or click a preset to see how missingness (m_t), signal quality (r_t), and urgency drive Infer / Ask / Abstain / Escalate.", simP1: "Clean Night", simP2: "Watch Removed", simP3: "Noisy + Sparse", simP4: "High Risk", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "🤖 Portal Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Fetches new wearable-LLM, longitudinal & EEG papers weekly, summarizes LILA fit, and updates the Feed.", ag3s: "54 items indexed in Feed", viewFeedBtn: "Open Papers Feed →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "Team Research & Progress Board (by LILA-X Branch)", progSub: "Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All Branches", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
+        tabFigures: "6. Figures (5)", tabProgress: "4. Team & Papers", lhTreeT: "LILA-H · My Research Thinking Tree", lhTreeS: "Click any branch to expand or collapse—showing what problem I target, what my idea is, and how I plan to test it.", lhPlanT: "Current Progress & Concrete Plan", lhPlanS: "A clear snapshot of what has already been built or validated versus the exact next steps planned.", lhPlanBadge: "Done vs. Next", lhTreeExp: "Expand All", lhTreeCol: "Collapse", lhCompT: "Weekly Progress Comparison (2026.12.10 → 2026.12.16)", lhCompS: "Tracking how last week's group-meeting plan evolved into this week's experimental findings and next-step pivot.", lhCompBadge: "2-Week Delta", lhPlayBtn: "▶ Play Flow", lhWaveT: "Live Signal Window & Policy Gate", lhChartT: "Method & AURC Comparison", lhLowerBetter: "Lower AURC = Better", lhFiltAll: "All", lhHeroT: "LILA-H · Longitudinal Imperfection-Aware Health Research", lhHeroS: "Interactive overview of quality-aware gating, subject-disjoint evaluation, and offline outer-loop policy improvement on WESAD & HHAR.", lhBadge: "Prototype · Subject-Disjoint", lhSt1: "1. Sense & Quality (m_t, r_t)", lhSt2: "2. Policy Gate & Repair", lhSt3: "3. Held-Out Eval (AURC)", lhSt4: "4. Offline Improvement Loop", lhP1: "WESAD · Repair Gain", lhP2: "HHAR · Threshold Mismatch", lhP3: "HHAR · Offline Policy Fix", lhP4: "WESAD · 800-Trial Saturation", lhLogT: "LILA-H Evolving Research Log", lhLogS: "Track meaningful experiments, negative results, and open questions—export anytime as a concise Markdown update.", lhAddBtn: "+ Add Log Entry", lhCopyMdBtn: "Copy Report (.md)", lhExpJsonBtn: "Export JSON", lhModalT: "Add LILA-H Research Log Entry", lhFDate: "Date", lhFTag: "Category", lhFTitle: "Title", lhFChanges: "What Changed / Tried", lhFResult: "Key Result / Negative Evidence", lhFBlocker: "Open Question / Next Step", lhFSubmit: "Save Entry", subProj: "Project Progress", subFeed: "Papers & News Feed", subPubs: "📚 Our Publications (22)", subAssets: "📦 Lab Assets", ghIssueBtn: "📝 GitHub Weekly Issue ↗", fvCards: "Cards", fvMatrix: "📊 LILA Matrix", expMat: "Copy Matrix (.md)", fStar: "⭐ Must-Read", simTitle: "🎛️ Interactive Uncertainty & Policy Gate Simulator (L · I → LA)", simSub: "Drag sliders or click a preset to see how missingness (m_t), signal quality (r_t), and urgency drive Infer / Ask / Abstain / Escalate.", simP1: "Clean Night", simP2: "Watch Removed", simP3: "Noisy + Sparse", simP4: "High Risk", simComp: "Completeness", simQual: "Signal Quality", simUrg: "Urgency", subAgents: "🤖 Portal Agents", ag1t: "1. Ops & Maintenance Agent", ag1d: "Monitors broken links, checks missing weekly check-ins, and opens human-approved PRs to update the portal.", runCheck: "Run Check", ag2t: "2. Progress Digest Agent", ag2d: "Collects student updates (Form / Sheet / GitHub), groups by LILA branch, flags blockers & outputs weekly report.", ag2s: "Output: Markdown + WeChat summary", genReportBtn2: "Generate Report →", ag3t: "3. Paper Scout Agent", ag3d: "Fetches new wearable-LLM, longitudinal & EEG papers weekly, summarizes LILA fit, and updates the Feed.", ag3s: "54 items indexed in Feed", viewFeedBtn: "Open Papers Feed →", ag4t: "4. Data Query & Jump Agent", ag4d: "Search datasets, hardware, papers, or team projects in plain language and jump directly to the target view.", queryBtn: "Query", qResTitle: "Query Results & Direct Jumps", addFeedBtn: "+ Post Paper / News", fAll: "All", fPaper: "Papers", fTool: "Tools / APIs", fNews: "Lab Updates", feedModalTitle: "Post Paper or Research News", ffType: "Category", ffTag: "Branch / Scope", ffDate: "Date", ffBy: "Posted By", ffTitle: "Title (Paper / News)", ffUrl: "Link (Optional https://...)", ffNote: "Takeaway for LILA (1–2 lines)", ffSubmit: "Post Item", progHead: "Team Research & Progress Board (by LILA-X Branch)", progSub: "Add your project or milestone under any LILA branch. Saved locally in browser; export JSON or submit via GitHub to publish for everyone.", addProgBtn: "+ Add Progress", genReportBtn: "🤖 Agent Weekly Report", fBlocker: "Blockers (Optional)", fNext: "Next Week Plan", repModalTitle: "🤖 Agent Weekly Lab Report (Preview)", repModalSub: "Auto-summarized by LILA Branch & Blockers. Copy or download as Markdown.", repNote: "Tip: Connect to Lab FastAPI / Google Sheet to auto-collect from all students.", copyRepBtn: "Copy Report", dlRepBtn: "Download .md", exportProgBtn: "Copy / Export JSON", branchAll: "All Branches", progModalTitle: "Add Research / Progress", fBranch: "LILA Branch", fAuthor: "Member / Lead", fStatus: "Status", fTitle: "Project / Milestone Title", fSummary: "Progress / Next Step (1–2 lines)", fSubmit: "Save Entry",
         rqLabel: "v1 RQ:",
         rqLeft: "CI-Gated Agent + Personal Model",
         rqMid: "Passive / Ungated",
@@ -1677,7 +1689,7 @@
         tabPlatform: "3. 基盤・ハード図",
         tabPilots: "4. 実証・計画",
         tabVideos: "5. 動画 (4本)",
-        tabFigures: "6. 図版集 (5枚)", tabProgress: "4. 進捗・論文", lhTreeT: "LILA-H F1 · 全体設計思想ツリー", lhTreeS: "各ブランチをクリックして展開・折りたたみ可能。課題設定・3段階構造・LOSO評価・外ループ進化を一覧できます。", lhTreeExp: "すべて展開", lhTreeCol: "折りたたむ", lhCompT: "週次進捗比較 (2026.12.10 → 2026.12.16)", lhCompS: "先週のゼミ計画が今週の検証結果と次週の方針転換へどう進展したかを比較します。", lhCompBadge: "2週間比較", lhPlayBtn: "▶ フロー再生", lhWaveT: "信号ウィンドウ & ポリシーゲート実演", lhChartT: "手法別 AURC 比較", lhLowerBetter: "AURC は低いほど良好", lhFiltAll: "すべて", lhHeroT: "LILA-H · 不完全性対応・縦断ヘルスケア研究", lhHeroS: "WESAD・HHARにおける品質ゲート、被験者分離評価、およびオフライン外ループ方針改善のインタラクティブ概要。", lhBadge: "プロトタイプ · 被験者分離", lhSt1: "1. 計測・品質指標 (m_t, r_t)", lhSt2: "2. ポリシーゲート & 修復", lhSt3: "3. 検証評価 (AURC)", lhSt4: "4. オフライン改善ループ", lhP1: "WESAD · 修復による改善", lhP2: "HHAR · 閾値ミスマッチ", lhP3: "HHAR · オフライン方針修復", lhP4: "WESAD · 800試行飽和", lhLogT: "LILA-H 継続研究ログ", lhLogS: "有意な実験変更・負の知見・未解決の論点を記録し、いつでも指導教員向けMarkdown報告として出力できます。", lhAddBtn: "+ 進捗を記録", lhCopyMdBtn: "報告コピー (.md)", lhExpJsonBtn: "JSON出力", lhModalT: "LILA-H 研究ログを追加", lhFDate: "日付", lhFTag: "カテゴリ", lhFTitle: "タイトル", lhFChanges: "変更・試行内容", lhFResult: "主な結果・負の知見", lhFBlocker: "未解決の論点・次のステップ", lhFSubmit: "保存する", subProj: "研究進捗", subFeed: "最新論文・ニュース", subPubs: "📚 発表論文 (22)", subAssets: "📦 研究室資産", ghIssueBtn: "📝 GitHub 週報提出 ↗", fvCards: "カード", fvMatrix: "📊 LILA 比較表", expMat: "比較表コピー (.md)", fStar: "⭐ 必読リスト", simTitle: "🎛️ 不確実性・ポリシーゲート体験シミュレータ (L · I → LA)", simSub: "スライダーを動かして、データ完全性・信号品質・緊急度が 推論 / 質問 / 保留 / エスカレーション をどう切り替えるか試せます。", simP1: "良好な夜間", simP2: "時計外し", simP3: "高ノイズ・欠損", simP4: "高リスク警告", simComp: "データ完全性", simQual: "信号品質", simUrg: "緊急度", subAgents: "🤖 ポータルAgents", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "arXiv等からウェアラブルLLM・縦断・脳波論文を自動取得し、フィードを更新します。", ag3s: "54本の論文・ツール情報を登録済み", viewFeedBtn: "論文フィードへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
+        tabFigures: "6. 図版集 (5枚)", tabProgress: "4. 進捗・論文", lhTreeT: "LILA-H · 研究の考え方ツリー", lhTreeS: "各ブランチをクリックして展開・折りたたみ可能。「課題 → アイデア → 進め方」の全体像を示します。", lhPlanT: "現在の進捗と具体的な計画", lhPlanS: "すでに完了・検証できたことと、次に具体的に進めるステップを整理しています。", lhPlanBadge: "完了 vs 計画", lhTreeExp: "すべて展開", lhTreeCol: "折りたたむ", lhCompT: "週次進捗比較 (2026.12.10 → 2026.12.16)", lhCompS: "先週のゼミ計画が今週の検証結果と次週の方針転換へどう進展したかを比較します。", lhCompBadge: "2週間比較", lhPlayBtn: "▶ フロー再生", lhWaveT: "信号ウィンドウ & ポリシーゲート実演", lhChartT: "手法別 AURC 比較", lhLowerBetter: "AURC は低いほど良好", lhFiltAll: "すべて", lhHeroT: "LILA-H · 不完全性対応・縦断ヘルスケア研究", lhHeroS: "WESAD・HHARにおける品質ゲート、被験者分離評価、およびオフライン外ループ方針改善のインタラクティブ概要。", lhBadge: "プロトタイプ · 被験者分離", lhSt1: "1. 計測・品質指標 (m_t, r_t)", lhSt2: "2. ポリシーゲート & 修復", lhSt3: "3. 検証評価 (AURC)", lhSt4: "4. オフライン改善ループ", lhP1: "WESAD · 修復による改善", lhP2: "HHAR · 閾値ミスマッチ", lhP3: "HHAR · オフライン方針修復", lhP4: "WESAD · 800試行飽和", lhLogT: "LILA-H 継続研究ログ", lhLogS: "有意な実験変更・負の知見・未解決の論点を記録し、いつでも指導教員向けMarkdown報告として出力できます。", lhAddBtn: "+ 進捗を記録", lhCopyMdBtn: "報告コピー (.md)", lhExpJsonBtn: "JSON出力", lhModalT: "LILA-H 研究ログを追加", lhFDate: "日付", lhFTag: "カテゴリ", lhFTitle: "タイトル", lhFChanges: "変更・試行内容", lhFResult: "主な結果・負の知見", lhFBlocker: "未解決の論点・次のステップ", lhFSubmit: "保存する", subProj: "研究進捗", subFeed: "最新論文・ニュース", subPubs: "📚 発表論文 (22)", subAssets: "📦 研究室資産", ghIssueBtn: "📝 GitHub 週報提出 ↗", fvCards: "カード", fvMatrix: "📊 LILA 比較表", expMat: "比較表コピー (.md)", fStar: "⭐ 必読リスト", simTitle: "🎛️ 不確実性・ポリシーゲート体験シミュレータ (L · I → LA)", simSub: "スライダーを動かして、データ完全性・信号品質・緊急度が 推論 / 質問 / 保留 / エスカレーション をどう切り替えるか試せます。", simP1: "良好な夜間", simP2: "時計外し", simP3: "高ノイズ・欠損", simP4: "高リスク警告", simComp: "データ完全性", simQual: "信号品質", simUrg: "緊急度", subAgents: "🤖 ポータルAgents", ag1t: "1. 運用・保守 Agent", ag1d: "リンク切れや未提出をチェックし、人間の承認を経てリポジトリ更新PRを作成します。", runCheck: "点検を実行", ag2t: "2. 進捗集約・週報 Agent", ag2d: "学生の週次進捗を集計し、LILA分野別の整理と課題抽出を行いレポートを出力します。", ag2s: "出力: Markdown + チャット要約", genReportBtn2: "週報を生成 →", ag3t: "3. 論文収集 Agent", ag3d: "arXiv等からウェアラブルLLM・縦断・脳波論文を自動取得し、フィードを更新します。", ag3s: "54本の論文・ツール情報を登録済み", viewFeedBtn: "論文フィードへ →", ag4t: "4. データ検索・ジャンプ Agent", ag4d: "データ・機器・論文・進捗を自然言語で検索し、該当箇所へ直接ジャンプします。", queryBtn: "検索", qResTitle: "検索結果・直接ジャンプ", addFeedBtn: "+ 論文・ニュース投稿", fAll: "すべて", fPaper: "論文", fTool: "ツール・API", fNews: "研究室動向", feedModalTitle: "論文・研究ニュースを投稿", ffType: "カテゴリ", ffTag: "対象分野", ffDate: "日付", ffBy: "投稿者", ffTitle: "タイトル", ffUrl: "リンク (任意 https://...)", ffNote: "LILAへの示唆・不足点", ffSubmit: "投稿する", progHead: "メンバー別 研究・進捗ボード (LILA-X)", progSub: "各LILA分野に自分の研究や進捗を追加できます（ブラウザ保存／JSON書き出しやGitHub経由で共有可能）。", addProgBtn: "+ 進捗を追加", genReportBtn: "🤖 Agent 週報生成", fBlocker: "課題・ブロッカー (任意)", fNext: "来週の予定", repModalTitle: "🤖 Agent 週次ラボレポート (プレビュー)", repModalSub: "LILA分野別・課題別に自動集計しました。コピーまたはMarkdown保存が可能です。", repNote: "ヒント: 研究室サーバやGoogleフォームと連携すると全員分を自動集計できます。", copyRepBtn: "レポートをコピー", dlRepBtn: ".md保存", exportProgBtn: "JSONをコピー", branchAll: "全分野", progModalTitle: "研究・進捗を追加", fBranch: "LILA 分野", fAuthor: "担当者名", fStatus: "ステータス", fTitle: "研究テーマ / マイルストーン", fSummary: "現在の進捗・次のステップ", fSubmit: "保存する",
         rqLabel: "v1 問い:",
         rqLeft: "CIゲートAgent + 個人モデル",
         rqMid: "受動 / ゲートなし",
@@ -1728,7 +1740,7 @@
         tabPlatform: "3. 平台与硬件图",
         tabPilots: "4. 试点与路线",
         tabVideos: "5. 演示视频 (4)",
-        tabFigures: "6. 原图图库 (5)", tabProgress: "4. 团队与论文", lhTreeT: "LILA-H F1 · 完整设计思路树形图", lhTreeS: "点击任意分支节点可展开或收起子节点，完整串联问题定义、三步架构、LOSO 公平评测与外环策略演进。", lhTreeExp: "全部展开", lhTreeCol: "收起分支", lhCompT: "两周进展对比 (2026.12.10 上周组会 → 2026.12.16 本周最新)", lhCompS: "对照上周组会 PPT 的计划与本周实测结果，直观展示每项任务的落地情况与下一步调整。", lhCompBadge: "双周进展对照", lhPlayBtn: "▶ 播放流程动画", lhWaveT: "实时信号窗口与策略门控演示", lhChartT: "方法与 AURC 指标对比", lhLowerBetter: "AURC 越低越好", lhFiltAll: "全部", lhHeroT: "LILA-H · 纵向不完美感知健康研究工作区", lhHeroS: "围绕 WESAD 与 HHAR 展示信号质量门控、跨受试者验证（Subject-Disjoint）及离线外环策略改进进展。", lhBadge: "实验原型 · Subject-Disjoint", lhSt1: "1. 信号与质量 (m_t, r_t)", lhSt2: "2. 策略门控与修复", lhSt3: "3. 独立验证 (AURC)", lhSt4: "4. 离线策略改进闭环", lhP1: "WESAD · 修复增益", lhP2: "HHAR · 阈值错配", lhP3: "HHAR · 离线策略修复", lhP4: "WESAD · 800 次采样饱和", lhLogT: "LILA-H 动态研究日志", lhLogS: "记录实质性实验改动、负结果与待讨论卡点，支持随时一键导出发给导师的 Markdown 汇报。", lhAddBtn: "+ 新增研究记录", lhCopyMdBtn: "复制汇报 (.md)", lhExpJsonBtn: "导出 JSON", lhModalT: "新增 LILA-H 研究记录", lhFDate: "日期", lhFTag: "类别", lhFTitle: "标题", lhFChanges: "做了什么改动", lhFResult: "关键结果 / 负结果", lhFBlocker: "未解卡点 / 下一步", lhFSubmit: "保存记录", subProj: "项目进展", subFeed: "论文与时事资讯", subPubs: "📚 课题组论文 (22)", subAssets: "📦 数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "🎛️ 交互式不完美数据与决策门控沙盒 (L · I → LA)", simSub: "拖动滑块或点击预设场景，实时观察数据完整度、信号质量与紧急度如何触发 推断 / 追问 / 弃权 / 上报。", simP1: "完整夜间", simP2: "摘表缺失", simP3: "高噪低质", simP4: "高风险告警", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "🤖 门户智能体（运维中枢）", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周定时抓取 arXiv / ACL / CHI 的可穿戴、纵向建模与脑波论文，自动写入资讯流。", ag3s: "已收录 54 条文献与工具动态", viewFeedBtn: "进入论文资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
+        tabFigures: "6. 原图图库 (5)", tabProgress: "4. 团队与论文", lhTreeT: "LILA-H · 我的研究思路树形图", lhTreeS: "点击任意分支节点可展开或收起，直观展示「针对什么问题 → 有什么想法 → 打算怎么做」。", lhPlanT: "目前已经做了什么 & 具体打算怎么做", lhPlanS: "把已经跑通的原型与验证结果，和下一步具体要推进的执行计划分开列清楚。", lhPlanBadge: "已完成 vs 待推进", lhTreeExp: "全部展开", lhTreeCol: "收起分支", lhCompT: "两周进展对比 (2026.12.10 上周组会 → 2026.12.16 本周最新)", lhCompS: "对照上周组会 PPT 的计划与本周实测结果，直观展示每项任务的落地情况与下一步调整。", lhCompBadge: "双周进展对照", lhPlayBtn: "▶ 播放流程动画", lhWaveT: "实时信号窗口与策略门控演示", lhChartT: "方法与 AURC 指标对比", lhLowerBetter: "AURC 越低越好", lhFiltAll: "全部", lhHeroT: "LILA-H · 纵向不完美感知健康研究工作区", lhHeroS: "围绕 WESAD 与 HHAR 展示信号质量门控、跨受试者验证（Subject-Disjoint）及离线外环策略改进进展。", lhBadge: "实验原型 · Subject-Disjoint", lhSt1: "1. 信号与质量 (m_t, r_t)", lhSt2: "2. 策略门控与修复", lhSt3: "3. 独立验证 (AURC)", lhSt4: "4. 离线策略改进闭环", lhP1: "WESAD · 修复增益", lhP2: "HHAR · 阈值错配", lhP3: "HHAR · 离线策略修复", lhP4: "WESAD · 800 次采样饱和", lhLogT: "LILA-H 动态研究日志", lhLogS: "记录实质性实验改动、负结果与待讨论卡点，支持随时一键导出发给导师的 Markdown 汇报。", lhAddBtn: "+ 新增研究记录", lhCopyMdBtn: "复制汇报 (.md)", lhExpJsonBtn: "导出 JSON", lhModalT: "新增 LILA-H 研究记录", lhFDate: "日期", lhFTag: "类别", lhFTitle: "标题", lhFChanges: "做了什么改动", lhFResult: "关键结果 / 负结果", lhFBlocker: "未解卡点 / 下一步", lhFSubmit: "保存记录", subProj: "项目进展", subFeed: "论文与时事资讯", subPubs: "📚 课题组论文 (22)", subAssets: "📦 数据集与硬件", ghIssueBtn: "📝 GitHub 提交周报 ↗", fvCards: "卡片视图", fvMatrix: "📊 LILA 定位矩阵", expMat: "复制矩阵 (.md)", fStar: "⭐ 必读收藏", simTitle: "🎛️ 交互式不完美数据与决策门控沙盒 (L · I → LA)", simSub: "拖动滑块或点击预设场景，实时观察数据完整度、信号质量与紧急度如何触发 推断 / 追问 / 弃权 / 上报。", simP1: "完整夜间", simP2: "摘表缺失", simP3: "高噪低质", simP4: "高风险告警", simComp: "数据完整度", simQual: "信号质量", simUrg: "风险紧迫度", subAgents: "🤖 门户智能体（运维中枢）", ag1t: "1. 运转维护 Agent", ag1d: "自动巡检链接有效性、统计未提交周报的同学，并通过人工审批 PR 更新网站内容。", runCheck: "运行自检", ag2t: "2. 成员进展汇总 Agent", ag2d: "自动收集学生每周提交（表单/表格/GitHub），按 LILA 分支汇总并标出卡点输出报告。", ag2s: "输出：Markdown 周报 + 微信摘要", genReportBtn2: "生成周报 →", ag3t: "3. 论文抓取更新 Agent", ag3d: "每周定时抓取 arXiv / ACL / CHI 的可穿戴、纵向建模与脑波论文，自动写入资讯流。", ag3s: "已收录 54 条文献与工具动态", viewFeedBtn: "进入论文资讯 →", ag4t: "4. 数据查询与跳转 Agent", ag4d: "输入关键词即可跨库检索数据集、硬件路径、论文或成员进展，并一键跳转到对应模块。", queryBtn: "查询", qResTitle: "查询结果与一键跳转", addFeedBtn: "+ 发布论文/资讯", fAll: "全部", fPaper: "前沿论文", fTool: "工具与API", fNews: "团队动态", feedModalTitle: "发布论文或研究资讯", ffType: "类型", ffTag: "所属分支", ffDate: "日期", ffBy: "发布人", ffTitle: "标题（论文 / 资讯）", ffUrl: "链接（可选 https://...）", ffNote: "对 LILA 的启发或不足", ffSubmit: "保存发布", progHead: "LILA 各分支研究与进展看板", progSub: "大家可以把自己的课题与阶段进展放到对应的 LILA 分支下（本地即时保存，支持导出 JSON 或提交到 GitHub 同步全组）。", addProgBtn: "+ 添加进展", genReportBtn: "🤖 Agent 生成周报", fBlocker: "遇到卡点（可选）", fNext: "下周计划", repModalTitle: "🤖 Agent 实验室周报汇总（预览）", repModalSub: "已按 LILA 分支与风险卡点自动汇总，可直接复制发微信或下载 Markdown。", repNote: "提示：接入实验室服务器或飞书/Google表格后，可自动收集全组同学每周提交。", copyRepBtn: "复制周报", dlRepBtn: "下载 .md", exportProgBtn: "复制 / 导出 JSON", branchAll: "全部分支", progModalTitle: "添加研究 / 进展", fBranch: "所属分支", fAuthor: "负责人 / 成员", fStatus: "当前状态", fTitle: "课题 / 里程碑名称", fSummary: "进展说明与下一步计划", fSubmit: "保存条目",
         rqLabel: "核心研究问题：",
         rqLeft: "置信度门控智能体 + 个体模型",
         rqMid: "被动模型 / 无门控",
@@ -5585,81 +5597,66 @@
       }
     }
 
-    const lhTreeCollapsed = { b1: false, b2: false, b3: false, b4: false };
+    const lhTreeCollapsed = { b1: false, b2: false, b3: false };
 
     const LH_TREE_DATA = {
       en: {
-        root: "LILA-H · Part 2\nWindow Input + Agent",
+        root: "LILA-H\nResearch Thinking",
         branches: [
-          { id: "b1", color: "#0284c7", bg: "#f0f9ff", border: "#bae6fd", title: "1. Core Idea & 5 Input Actions", leaves: [
-            "Freeze local LLM weights; adapt prompt per 60s window",
-            "5 Actions: Keep / Drop / Quality Warning / Add Motion / Full",
-            "Observable conditions: Wrist motion + PPG quality q (Orphanidou 2015)"
+          { id: "b1", color: "#e11d48", bg: "#fff1f2", border: "#fecdd3", title: "1. What Problem I Target", leaves: [
+            "Real wearable data is imperfect: missing, motion noise, drift, channel loss",
+            "Local LLMs lag behind closed-source models on noisy/imperfect windows",
+            "One fixed prompt or naive dropping fails across windows and datasets (e.g. HHAR)"
           ]},
-          { id: "b2", color: "#d97706", bg: "#fffbeb", border: "#fde68a", title: "2. PPG Quality Pre-Validation", leaves: [
-            "WESAD MAE: 17.1 (G1) → 1.2 bpm (G4); 37% break 'motion → bad'",
-            "PPG-DaLiA MAE: 19.3 (G1) → 2.1 bpm (G4); 62% at q = 0 noted",
-            "Entry Gate: Run Agent only if Oracle(5) − Oracle(Keep) ≥ 1 pp"
+          { id: "b2", color: "#d97706", bg: "#fffbeb", border: "#fde68a", title: "2. What My Idea Is", leaves: [
+            "Don't modify local LLM weights (low cost, zero retraining, deployable)",
+            "Adapt prompt input per 60s window using 5 actions: Keep / Drop / Quality Warning / Add Motion / Full",
+            "Let observable conditions (wrist motion + PPG quality q) guide which input to use"
           ]},
-          { id: "b3", color: "#7c3aed", bg: "#f5f3ff", border: "#ddd6fe", title: "3. Offline Agent → Frozen Rules", leaves: [
-            "Dev-only Agent: Competing hypotheses + query_paired + counterexamples",
-            "Rule Grammar: ≤ 2 rules, ≤ 2 conditions, P25/50/75 thresholds",
-            "Runtime (New Subjects): Execute frozen rules only (zero Agent cost)"
-          ]},
-          { id: "b4", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4", title: "4. Held-Out Hypotheses (H1–H3)", leaves: [
-            "H1: Same input edit helps/hurts oppositely across conditions",
-            "H2 & Agent: Rule-selected input beats best fixed, TPE & random",
-            "H3: Task knowledge improves cross-subject generalization"
+          { id: "b3", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4", title: "3. How I Plan to Do It", leaves: [
+            "First measure gap & check entry gate: Oracle(5) − Oracle(Keep) ≥ 1 pp",
+            "Offline on dev subjects: Agent forms hypotheses, checks paired queries & counterexamples to freeze ≤ 2 simple rules",
+            "Test on unseen subjects (zero Agent cost at runtime) vs. fixed input, TPE & random search"
           ]}
         ]
       },
       ja: {
-        root: "LILA-H · Part 2\n窓入力構築 + Agent",
+        root: "LILA-H\n研究の考え方",
         branches: [
-          { id: "b1", color: "#0284c7", bg: "#f0f9ff", border: "#bae6fd", title: "1. 基本構想と5つの入力操作", leaves: [
-            "ローカルLLMの重み固定・60秒窓ごとにPromptを動的構築",
-            "5操作: 維持 / 削除 / 品質注記 / 運動補足 / 全体コンテキスト",
-            "観測条件: 手首運動量 + Orphanidou PPG 品質指標 q"
+          { id: "b1", color: "#e11d48", bg: "#fff1f2", border: "#fecdd3", title: "1. どんな課題か", leaves: [
+            "現実のウェアラブルデータは欠損・体動ノイズ・ドリフト・チャネル欠落が起きる",
+            "不完全なデータではローカルLLMが商用モデルに劣る",
+            "単一の固定ルールや一律削除では、窓やデータセット間で破綻する (HHAR等)"
           ]},
-          { id: "b2", color: "#d97706", bg: "#fffbeb", border: "#fde68a", title: "2. PPG 品質指標の事前検証", leaves: [
-            "WESAD MAE: 17.1 (G1) → 1.2 bpm (G4)、約37%が運動=低品質に反例",
-            "PPG-DaLiA MAE: 19.3 (G1) → 2.1 bpm (G4)、62%が q=0 に集中",
-            "起動条件: Oracle(5種) − Oracle(維持) ≥ 1 pp の場合のみAgent起動"
+          { id: "b2", color: "#d97706", bg: "#fffbeb", border: "#fde68a", title: "2. どんなアイデアか", leaves: [
+            "ローカルLLMの重みは変えない（低コスト・再学習不要・既存モデル活用）",
+            "60秒窓ごとに5種の入力操作（維持・削除・品質注記・運動補足・全体）を切り替える",
+            "手首運動量とPPG品質指標qといった観測条件だけで適切な入力を選ぶ"
           ]},
-          { id: "b3", color: "#7c3aed", bg: "#f5f3ff", border: "#ddd6fe", title: "3. オフラインAgent → 凍結規則", leaves: [
-            "開発時のみ: 対立仮説・query_paired・反例探索で規則を修正",
-            "規則文法: 最大2本・各2条件以内・閾値は P25/50/75",
-            "本番推論 (新被験者): 凍結規則を実行するのみ（追加Agent不要）"
-          ]},
-          { id: "b4", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4", title: "4. 新被験者での検証仮説 (H1–H3)", leaves: [
-            "H1: 同一の入力編集が観測条件により逆効果になり得る",
-            "H2 & Agent: 固定入力・TPE・ランダム探索より高利得",
-            "H3: タスク知識により被験者間の汎化性能が向上"
+          { id: "b3", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4", title: "3. どう進めるか", leaves: [
+            "まず差を測定し、起動条件 Oracle(5) − Oracle(維持) ≥ 1 pp を確認する",
+            "開発被験者でオフラインAgentが仮説・比較・反例検証を行い、最大2本の規則を凍結",
+            "新被験者では凍結規則のみを実行（推論時Agent不要）し、固定入力・TPE・ランダムと比較"
           ]}
         ]
       },
       zh: {
-        root: "LILA-H · 第二部分\n按窗构建输入 + Agent",
+        root: "LILA-H\n我的研究思路",
         branches: [
-          { id: "b1", color: "#0284c7", bg: "#f0f9ff", border: "#bae6fd", title: "1. 核心思路与 5 种输入动作", leaves: [
-            "不改本地 LLM 参数，按 60 秒窗口动态构建 Prompt 输入",
-            "5 种动作：保留 / 删除 / 质量标注 / 补充运动 / 完整上下文",
-            "观测条件：手腕运动 + Orphanidou 2015 PPG 质量指标 q"
+          { id: "b1", color: "#e11d48", bg: "#fff1f2", border: "#fecdd3", title: "1. 针对什么问题", leaves: [
+            "真实可穿戴数据普遍不完美：缺失、运动噪声、漂移、通道丢失",
+            "本地开源小模型在这些不完美窗口上的表现明显落后于闭源大模型",
+            "用同一套固定输入或一刀切丢弃噪声，换个窗口或数据集就失效（如 HHAR 误拦）"
           ]},
-          { id: "b2", color: "#d97706", bg: "#fffbeb", border: "#fde68a", title: "2. PPG 质量指标预验证", leaves: [
-            "WESAD 心率 MAE：17.1 (G1) → 1.2 bpm (G4)，约 37% 打破“动即差”",
-            "PPG-DaLiA MAE：19.3 (G1) → 2.1 bpm (G4)，62% 窗口 q=0 需处理",
-            "启动门槛：仅当 Oracle(5 种) − Oracle(保留) ≥ 1 pp 才启动 Agent"
+          { id: "b2", color: "#d97706", bg: "#fffbeb", border: "#fde68a", title: "2. 有什么想法", leaves: [
+            "不改本地 LLM 参数（低成本、免微调、保留本地部署优势）",
+            "按 60 秒窗口动态切换 5 种输入动作：保留 / 删除 / 质量标注 / 补充运动 / 完整上下文",
+            "只根据当前窗口看得到的条件（手腕运动 + PPG 质量 q）决定怎么给模型喂数据"
           ]},
-          { id: "b3", color: "#7c3aed", bg: "#f5f3ff", border: "#ddd6fe", title: "3. 离线 Agent → 冻结规则", leaves: [
-            "开发集离线：Agent 提对立假设，调用配对查询与反例检索找规律",
-            "规则语法：≤ 2 条规则、≤ 2 个条件、阈值取 P25/50/75",
-            "运行时（新受试者）：只执行冻结规则，不调 Agent、不读真值"
-          ]},
-          { id: "b4", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4", title: "4. 新受试者验证假设 (H1–H3)", leaves: [
-            "H1：同一种输入改动在不同观测条件下效果相反",
-            "H2 与 Agent 贡献：胜过最佳固定输入、TPE 与随机搜索",
-            "H3：任务知识让规则在跨受试者时保留更多收益"
+          { id: "b3", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4", title: "3. 打算怎么做", leaves: [
+            "先量出本地与闭源的差距，并卡住启动门槛：Oracle(5 种) − Oracle(保留) ≥ 1 pp",
+            "在开发集上离线让 Agent 提对立假设、查配对收益和反例，归纳出 ≤ 2 条简单冻结规则",
+            "到没见过的新受试者上只执行冻结规则（零 Agent 开销），对比固定输入、TPE 和随机搜索"
           ]}
         ]
       }
@@ -5692,8 +5689,8 @@
       const tdata = LH_TREE_DATA[state.lang] || LH_TREE_DATA.en;
 
       const rootX = 12, rootW = 148, rootH = 54;
-      const brX = 215, brW = 205, brH = 34;
-      const lfX = 475, lfW = 355, lfH = 26;
+      const brX = 205, brW = 195, brH = 38;
+      const lfX = 450, lfW = 430, lfH = 34;
 
       let curY = 12;
       const nodes = [];
@@ -5724,8 +5721,8 @@
       });
 
       const rootLines = tdata.root.split("\n");
-      let htmlTree = `<div class="relative" style="width:845px;height:${totalH}px;">
-        <svg class="absolute inset-0 pointer-events-none" width="845" height="${totalH}">${pathsSvg}</svg>
+      let htmlTree = `<div class="relative" style="width:895px;height:${totalH}px;">
+        <svg class="absolute inset-0 pointer-events-none" width="895" height="${totalH}">${pathsSvg}</svg>
         <div class="absolute rounded-xl bg-slate-900 text-white px-3 py-2 flex flex-col justify-center shadow-sm border border-slate-700" style="left:${rootX}px;top:${rootY}px;width:${rootW}px;height:${rootH}px;">
           <div class="text-[11px] font-extrabold leading-tight">${rootLines[0]}</div>
           <div class="text-[10px] text-teal-300 font-semibold leading-tight mt-0.5">${rootLines[1] || ""}</div>
@@ -5740,7 +5737,7 @@
         n.lfItems.forEach(lf => {
           htmlTree += `<div class="lh-anim-in absolute rounded-lg bg-white border border-slate-200 px-2.5 flex items-center text-[10.5px] font-medium text-slate-700 shadow-xs" style="left:${lfX}px;top:${lf.y}px;width:${lfW}px;height:${lfH}px;">
             <span class="w-1.5 h-1.5 rounded-full mr-2 shrink-0" style="background:${n.br.color};"></span>
-            <span class="truncate" title="${lf.txt}">${lf.txt}</span>
+            <span class="leading-tight" title="${lf.txt}">${lf.txt}</span>
           </div>`;
         });
       });
@@ -5752,6 +5749,93 @@
         lhTreeCollapsed[bid] = !lhTreeCollapsed[bid];
         renderLilahTree();
       }));
+    }
+
+    const LH_DONE_PLAN_DATA = {
+      en: {
+        doneTitle: "What I Have Done",
+        doneItems: [
+          "Built LILA-H F1 prototype (15-fold LOSO, calibrated CI, 36/36 zero-leak numerical audit, local LLM).",
+          "Confirmed WESAD same-classifier repair gain (AURC 0.2767 → 0.1927, Holm p = 0.0061, 13/15 subjects improved) and verified saturation after 800 random trials.",
+          "Validated cross-dataset HHAR transfer: exposed WESAD→HHAR threshold mismatch and confirmed outer-loop policy recovery (~0.065).",
+          "Completed Part 2 PPG quality pre-validation: Orphanidou q monotonically tracks wrist HR error vs. chest ECG (WESAD 17.1 → 1.2 bpm, ~37% non-redundant with motion; PPG-DaLiA 19.3 → 2.1 bpm).",
+          "Finalized the 5-action window prompt framework and offline Agent rule-discovery design."
+        ],
+        planTitle: "Concrete Next Plan",
+        planItems: [
+          "Finish Part 1 local-LLM evaluation runs across datasets to pick the strongest fixed starting configuration for Part 2.",
+          "Compute the Oracle entry gate on cached predictions: proceed to Agent search only where Oracle(5) − Oracle(Keep) ≥ 1 pp.",
+          "Handle PPG-DaLiA's 62% q = 0 windows by adding a q > 0 binary split or smooth SQI metric so quantiles do not degenerate.",
+          "Run the offline Agent on dev subjects to discover ≤ 2 frozen rules (P25/50/75 thresholds) with paired queries and counterexample checks.",
+          "Evaluate Hypotheses H1–H3 on unseen subjects against best fixed input, utility estimator, TPE, and random search."
+        ]
+      },
+      ja: {
+        doneTitle: "すでにやったこと",
+        doneItems: [
+          "LILA-H F1 プロトタイプを構築（15分割LOSO、較正済みCI、数値監査 36/36 遮断、ローカルLLM連携）。",
+          "WESAD 同一分類器検証で修復効果を確認（AURC 0.2767 → 0.1927, p = 0.0061, 13/15名改善）、追加800試行で飽和を特定。",
+          "HHAR への転移検証で閾値ミスマッチを発見し、外ループでの方針回復 (~0.065) を確認。",
+          "Part 2 の PPG 品質事前検証を完了：Orphanidou q が胸部ECG基準の心拍誤差と単調相関（WESAD 17.1 → 1.2 bpm、約37%が運動と独立；PPG-DaLiA 19.3 → 2.1 bpm）。",
+          "5種の入力操作とオフラインAgent規則発見の設計を確定。"
+        ],
+        planTitle: "今後具体的に進めること",
+        planItems: [
+          "Part 1 のローカルLLM評価を完了させ、Part 2 の出発点となる最良の固定構成を選定する。",
+          "キャッシュ済み予測行列から起動条件 Oracle(5種) − Oracle(維持) ≥ 1 pp を確認した上で Agent 探索に進む。",
+          "PPG-DaLiA で 62% が q = 0 になる退化問題に対し、q > 0 の二値条件や連続 SQI 指標を追加する。",
+          "開発被験者でオフライン Agent を動かし、対立仮説・反例検証から最大2本の凍結規則（P25/50/75）を抽出する。",
+          "新被験者上で仮説 H1–H3 を検証し、固定入力・効用推定器・TPE・ランダム探索と比較評価する。"
+        ]
+      },
+      zh: {
+        doneTitle: "已经做了什么",
+        doneItems: [
+          "搭好 LILA-H F1 原型（15 折受试者分离 LOSO、校准置信度 CI、数值审计 36/36 零泄露、接入本地 LLM）。",
+          "在 WESAD 上跑完同一分类器的消融验证：确认修复显著有效（AURC 0.2767 → 0.1927，p = 0.0061，13/15 人改善），并测出额外 800 次随机采样已饱和。",
+          "完成 HHAR 跨库验证：暴露 WESAD→HHAR 阈值错配，并用离线外环修至 ~0.065。",
+          "完成第二部分 PPG 质量预验证：Orphanidou q 单调追踪腕部心率误差（WESAD 17.1 → 1.2 bpm，约 37% 窗口打破“动即差”；PPG-DaLiA 19.3 → 2.1 bpm）。",
+          "定下第二部分“不改参数、按窗切换 5 种输入 + 离线 Agent 找冻结规则”的整体方案。"
+        ],
+        planTitle: "目前具体打算怎么做",
+        planItems: [
+          "跑完第一部分本地 LLM 正式评测，选出每个数据集的最佳固定配置作为第二部分起点。",
+          "用缓存预测矩阵先算启动门槛：只在 Oracle(5 种) − Oracle(保留) ≥ 1 pp 的库上启动 Agent。",
+          "解决 PPG-DaLiA 有 62% 窗口 q = 0 的退化问题（加入 q > 0 二值条件或连续型 SQI 指标）。",
+          "在开发集上跑离线 Agent，提对立假设、查配对收益和反例，归纳出 ≤ 2 条简单冻结规则（阈值取 P25/50/75）。",
+          "在没见过的新受试者上验证假设 H1–H3，与最佳固定输入、效用估计器、TPE 及随机搜索做公平对比。"
+        ]
+      }
+    };
+
+    function renderLilahDonePlan() {
+      const box = document.getElementById("lh-done-plan-grid");
+      if (!box) return;
+      const d = LH_DONE_PLAN_DATA[state.lang] || LH_DONE_PLAN_DATA.en;
+      const doneList = d.doneItems.map((t, i) => `
+        <li class="flex items-start gap-2 leading-relaxed">
+          <span class="mt-0.5 inline-flex items-center justify-center w-4 h-4 rounded-full bg-teal-600 text-white text-[10px] font-bold shrink-0">✓</span>
+          <span class="text-slate-700">${t}</span>
+        </li>`).join("");
+      const planList = d.planItems.map((t, i) => `
+        <li class="flex items-start gap-2 leading-relaxed">
+          <span class="mt-0.5 inline-flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] font-bold shrink-0">${i + 1}</span>
+          <span class="text-slate-700">${t}</span>
+        </li>`).join("");
+      box.innerHTML = `
+        <div class="rounded-xl border border-teal-200 bg-teal-50/40 p-3.5 space-y-2.5 lh-anim-in">
+          <div class="flex items-center gap-1.5 text-xs font-extrabold text-teal-900">
+            <span>✅</span><span>${d.doneTitle}</span>
+          </div>
+          <ul class="space-y-2 text-[11.5px]">${doneList}</ul>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-blue-50/40 p-3.5 space-y-2.5 lh-anim-in">
+          <div class="flex items-center gap-1.5 text-xs font-extrabold text-blue-900">
+            <span>🧭</span><span>${d.planTitle}</span>
+          </div>
+          <ul class="space-y-2 text-[11.5px]">${planList}</ul>
+        </div>
+      `;
     }
 
     function renderLilahCompare() {
@@ -5771,6 +5855,7 @@
 
     function renderLilah() {
       renderLilahTree();
+      renderLilahDonePlan();
       renderLilahCompare();
       const preset = LH_PRESETS[activeLhPreset] || LH_PRESETS.wesad_repair;
 
