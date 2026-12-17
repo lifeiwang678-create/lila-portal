@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrist Sleep Staging Deck</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#fff;color:#000;font-family:"Helvetica Neue",Helvetica,Arial,"Segoe UI",sans-serif;overflow:hidden}
+.s{position:absolute;inset:0;padding:4vh 6vw 13vh;display:flex;flex-direction:column;justify-content:center;justify-content:safe center;gap:2.4vh;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .5s}
+.s.on{opacity:1;pointer-events:auto}
+h1{font-size:5.6vw;line-height:1.05;font-weight:800;letter-spacing:-.03em}
+h2{font-size:3.4vw;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.k{font-size:1.4vw;letter-spacing:.2em;text-transform:uppercase;color:#777}
+.big{font-size:8vw;font-weight:800;letter-spacing:-.04em;line-height:1}
+.sub{font-size:2.2vw;color:#555;line-height:1.3}
+.why{font-size:1.5vw;border-left:.45vw solid #000;padding-left:1.4vw;color:#222;line-height:1.3}
+.why b{display:block;font-size:1.1vw;letter-spacing:.2em;color:#888;text-transform:uppercase;margin-bottom:.4vh}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:3vw}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:start}
+.n{font-size:4vw;font-weight:800;letter-spacing:-.03em}
+.l{font-size:1.7vw;color:#444;margin-top:.8vh;line-height:1.25}
+/* buttons */
+.tg{display:flex;gap:.8vw;flex-wrap:wrap;align-items:center;font-size:1.4vw}
+.tg span{color:#888;margin-right:.5vw;letter-spacing:.1em;text-transform:uppercase;font-size:1.1vw}
+.tg button{font:inherit;font-size:1.5vw;font-weight:700;padding:.8vh 1.4vw;border:2px solid #000;background:#fff;color:#000;cursor:pointer;transition:background .25s,color .25s}
+.tg button.a{background:#000;color:#fff}
+.tg button:hover{background:#eee}.tg button.a:hover{background:#000}
+/* bars */
+.bars{display:grid;gap:1.1vh}
+.r{display:grid;grid-template-columns:24vw 1fr 7vw;align-items:center;gap:1.2vw;font-size:1.7vw;transition:opacity .4s}
+.r.dim{opacity:.15}
+.t{height:3.2vh;position:relative;background:#f3f3f3}
+.f{position:absolute;left:0;top:0;bottom:0;width:0;background:#000;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.f.gr{background:#aaa}.f.md{background:#555}.f.lt{background:#ddd}
+.v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.ref{position:absolute;top:-1vh;bottom:-1vh;border-left:2px dashed #000;transition:left .9s}
+.ref i{position:absolute;top:-2.6vh;left:.3vw;font-size:1.1vw;font-style:normal;color:#666;white-space:nowrap}
+/* stacked */
+.st{display:flex;height:7vh;margin-top:.8vh}
+.st div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4vw;font-weight:700;overflow:hidden;white-space:nowrap;transition:flex .8s}
+/* blocks */
+.blk{display:grid;grid-template-columns:repeat(33,1fr);gap:.3vw}
+.blk i{height:8vh;background:#e8e8e8;transition:background .4s,opacity .4s}
+.blk i.on{background:#888}.blk i.tgt{background:#000}.blk i.off{opacity:.12}
+/* forest */
+.fr{display:grid;grid-template-columns:28vw 1fr 8vw;align-items:center;gap:1vw;font-size:1.6vw;margin:.9vh 0;transition:opacity .4s}
+.fr.dim{opacity:.15}
+.ft{position:relative;height:3vh}
+.ft .z{position:absolute;top:-.8vh;bottom:-.8vh;border-left:2px solid #000}
+.ft .m{position:absolute;top:-.8vh;bottom:-.8vh;border-left:2px dotted #888}
+.ft .ci{position:absolute;top:1.2vh;height:.6vh;background:#000;transition:left .8s,width .8s}
+.ft .d{position:absolute;top:.4vh;width:2.2vh;height:2.2vh;margin-left:-1.1vh;border-radius:50%;background:#000;transition:left .8s}
+.ft .d.o{background:#fff;border:3px solid #000}.ft .ci.o{background:#aaa}
+.ticks{display:flex;justify-content:space-between;color:#888;font-size:1.2vw}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:1vw}
+.box{border:2px solid #000;padding:2vh 1.2vw;min-height:20vh;display:flex;flex-direction:column;gap:.8vh}
+.box h4{font-size:1.9vw}.box p{font-size:1.4vw;color:#555;line-height:1.3}
+.arr{font-size:2.5vw;color:#999}
+.pipe .box{opacity:0;transform:translateY(2vh);transition:all .5s}
+.on .pipe .box{opacity:1;transform:none}
+.on .pipe .box:nth-of-type(2){transition-delay:.2s}.on .pipe .box:nth-of-type(3){transition-delay:.4s}.on .pipe .box:nth-of-type(4){transition-delay:.6s}
+/* frozen map */
+.fz{display:grid;grid-template-columns:repeat(4,1fr);gap:.6vw}
+.fz div{border:2px solid #000;padding:1.4vh .8vw;font-size:1.3vw;line-height:1.25;transition:background .4s,color .4s}
+.fz div b{display:block;font-size:1.05vw;letter-spacing:.15em;margin-top:.4vh}
+.fz div.tr{background:#000;color:#fff}
+.fz div.fr0{background:#fff;color:#999;border-color:#ccc}
+.chip{display:inline-block;border:2px solid #000;padding:.4vh .8vw;font-size:1.3vw;font-weight:700}
+.chip.a{background:#000;color:#fff}
+table{border-collapse:collapse;font-size:1.7vw;width:100%}
+td{padding:1vh 1vw;border-bottom:1px solid #ddd;transition:opacity .3s}
+td:last-child{font-weight:700;text-align:right}
+ul.b{list-style:none;display:grid;gap:2vh;font-size:2.3vw;line-height:1.25}
+ul.b li::before{content:"— ";color:#999}
+#nav{position:fixed;bottom:2.5vh;right:3vw;font-size:1.3vw;color:#999;z-index:5;display:flex;gap:1vw;align-items:center}
+#nav button{font:inherit;border:1px solid #ccc;background:#fff;padding:.4vh .8vw;cursor:pointer}
+#pb{position:fixed;left:0;bottom:0;height:4px;background:#000;transition:width .4s;z-index:5}
+.fade>*{opacity:0;transform:translateY(1.5vh);transition:opacity .5s,transform .5s}
+.on.fade>*{opacity:1;transform:none}
+.on.fade>*:nth-child(2){transition-delay:.1s}.on.fade>*:nth-child(3){transition-delay:.2s}.on.fade>*:nth-child(4){transition-delay:.3s}.on.fade>*:nth-child(5){transition-delay:.4s}
+.na{color:#aaa;font-weight:400}
+.flow{display:grid;grid-template-columns:1fr auto 1.1fr auto 1.2fr auto 1fr;align-items:center;gap:1vw}
+.fc{display:flex;flex-direction:column;gap:2vh}
+.fb{border:2px solid #000;padding:1.8vh 1.1vw;display:flex;flex-direction:column;gap:.6vh;opacity:0;transform:translateY(2vh);transition:all .5s}
+.fb h4{font-size:1.8vw}.fb p{font-size:1.3vw;color:#555;line-height:1.3}
+.fb.dk{background:#000}.fb.dk h4,.fb.dk p{color:#fff}
+.fa{font-size:2.6vw;color:#999;opacity:0;transition:opacity .4s}
+.on .fb,.on .fa{opacity:1;transform:none}
+.on .flow>*:nth-child(2){transition-delay:.2s}.on .flow>*:nth-child(3) .fb{transition-delay:.35s}.on .flow>*:nth-child(4){transition-delay:.5s}.on .flow>*:nth-child(5) .fb{transition-delay:.65s}.on .flow>*:nth-child(6){transition-delay:.8s}.on .flow>*:nth-child(7) .fb{transition-delay:.95s}
+.abbr{position:absolute;left:6vw;bottom:2.2vh;max-width:80vw;max-height:9vh;overflow:hidden;font-size:1vw;line-height:1.4;color:#777;border-top:1px solid #ddd;padding-top:.8vh}
+.abbr b{color:#000;font-weight:700}
+.drref{position:absolute;top:0;bottom:-1vh;border-left:2px dashed #000;pointer-events:none;transition:left .8s}.drref i{position:absolute;top:0;left:.4vw;font-size:1.2vw;font-style:normal;color:#555;white-space:nowrap}
+.pp{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2vw}
+.pb{border:2px solid #000;padding:1.4vh 1vw;display:flex;flex-direction:column;gap:.8vh;opacity:0;transform:translateY(2vh);transition:all .5s}
+.pb h4{font-size:1.7vw}.pb p{font-size:1.35vw;color:#555;line-height:1.3}
+.pn{font-size:2.4vw;font-weight:800;line-height:1}
+.on .pb{opacity:1;transform:none}
+.on .pb:nth-child(2){transition-delay:.15s}.on .pb:nth-child(3){transition-delay:.3s}.on .pb:nth-child(4){transition-delay:.45s}.on .pb:nth-child(5){transition-delay:.6s}
+.fw{display:flex;height:6vh;font-size:1.5vw;font-weight:700}
+.fw div{display:flex;align-items:center;justify-content:center;background:#e5e5e5;border-right:2px solid #fff}
+.fw .t30{background:#000;color:#fff;font-size:1.1vw}
+.ftab{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5vw}
+.ftab div{border-top:4px solid #000;padding-top:1.5vh;opacity:0;transition:opacity .5s}
+.ftab h4{font-size:2.2vw;margin-bottom:1vh}.ftab p{font-size:1.5vw;color:#444;line-height:1.45}
+.on .ftab div{opacity:1}.on .ftab div:nth-child(2){transition-delay:.15s}.on .ftab div:nth-child(3){transition-delay:.3s}.on .ftab div:nth-child(4){transition-delay:.45s}
+.raw{display:grid;grid-template-columns:1.4fr 1fr;gap:2vw}
+.raw div{border-left:.45vw solid #000;padding-left:1.2vw}
+.raw h4{font-size:1.6vw;margin-bottom:.6vh}.raw p{font-size:1.3vw;color:#444;line-height:1.45}
+.pb p{font-size:1.2vw}
+.rt{border-collapse:collapse;font-size:1.3vw;width:100%}
+.rt th{text-align:left;font-weight:700;padding:.5vh 1vw;border-bottom:2px solid #000}
+.rt td{padding:.5vh 1vw;border-bottom:1px solid #ddd;color:#333}.rt td:first-child{font-weight:700;color:#000;width:12vw}
+.rt td:last-child{font-weight:400;text-align:left}
+.hd{display:grid;gap:1.6vh;margin-top:.5vh}
+.hr{display:grid;grid-template-columns:10vw 1fr 22vw;align-items:center;gap:1.2vw;opacity:0;transition:opacity .5s}
+.on .hr{opacity:1}.on .hr:nth-child(2){transition-delay:.5s}.on .hr:nth-child(3){transition-delay:1s}.on .hr:nth-child(4){transition-delay:1s}
+.hl{font-size:1.5vw;font-weight:700}.hx{font-size:1.3vw;color:#555;line-height:1.25}
+.ht{position:relative;height:4vh}
+.ht::after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:1px solid #999}
+.ht i{position:absolute;bottom:-.9vh;width:1.8vh;height:1.8vh;margin-left:-.9vh;border-radius:50%;background:#000}
+.ht i.out{background:#fff;border:2px solid #000}.ht i.out::after{content:"×";position:absolute;left:50%;top:-2.6vh;transform:translateX(-50%);font-size:1.4vw;font-style:normal}
+.hc{display:grid;grid-template-columns:repeat(60,1fr);gap:1px;height:3.4vh}
+.hc i{background:#f0f0f0}.hc i.ob{background:#000}.hc i.ip{background:#999}.hc i.rm{background:#fff;outline:1px dashed #000;outline-offset:-1px}
+.hax{display:flex;justify-content:space-between;font-size:1.3vw;color:#888}
+.src{font-size:1.15vw;color:#777}
+.gapl{position:absolute;top:-.4vh;bottom:-.4vh;border:2px dashed #000;display:flex;align-items:center;justify-content:center;font-size:1.1vw;font-weight:700;background:rgba(255,255,255,.6)}
+.lgd{display:flex;gap:2vw;font-size:1.3vw;color:#555}.lgd i{display:inline-block;width:1.2vw;height:1.2vw;margin-right:.4vw;vertical-align:middle;background:#f0f0f0}
+.lgd i.ob{background:#000}.lgd i.ip{background:#999}.lgd i.rm{background:#fff;outline:1px dashed #000;outline-offset:-1px}
+body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:6vw;z-index:4;cursor:pointer}
+body::before{left:0;cursor:w-resize}body::after{right:0;cursor:e-resize}
+body:hover::before,body:hover::after{background:transparent}
+.folds{display:grid;gap:.8vh}
+.fd{display:grid;grid-template-columns:5vw repeat(5,1fr);gap:.4vw;align-items:center;font-size:1.15vw;opacity:0;transform:translateX(-1vw);transition:all .4s}
+.on .fd{opacity:1;transform:none}
+.fd i{height:3.4vh;background:#ccc;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:1vw;color:#333}
+.fd i.te{background:#000;color:#fff}
+.flg{display:flex;gap:2vw;margin-top:1.4vh;font-size:1.1vw;color:#555}.flg i{display:inline-block;width:1.2vw;height:1.2vw;margin-right:.4vw;vertical-align:middle}
+.flg i.te{background:#000}.flg i.trn{background:#ccc}
+.tp{border-collapse:collapse;font-size:1.35vw;width:100%}
+.tp td{padding:1vh .8vw;border-bottom:1px solid #ddd;vertical-align:top}
+.tp td:first-child{font-weight:700;white-space:nowrap;width:13vw}.tp td:last-child{font-weight:400;text-align:left;color:#333}
+#laser{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+body.laser-on,body.laser-on *{cursor:none!important}
+/* =====================================================================
+   Slide 4 · Input Construction (#secIn)
+   Rows: Night → Window → Segment → Embedding, then the Tokens row (.aln).
+   Connector lines between rows are drawn by JS into svg#lnk.
+   Type scale (4 levels):
+     L1 row name   1.4vw bold
+     L2 part name  1.1vw bold   (Prompt, Linear projection, encoder/head/scorer, kept/dropped, night start/end, 10 s, target)
+     L3 content    1vw  regular #000 (text inside blocks and cards: Segment blocks, Prompt card, Laya output card)
+     L4 note       1vw  regular #555 (annotations, sublines, captions, dimensions, connector labels);
+                   a highlighted value inside a note is bold #000
+     (only exception: the words inside the 1.5vw token chips)
+   Lines: every bracket and every arrow is #000, 2px; brackets have 8px end ticks pointing at what they span,
+     10px away from it. The only grey is the faded "dropped" state.
+   ===================================================================== */
+#secIn .lnk{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* --- row frame: label column + body; rows fade in one after another --- */
+#secIn .ir{position:relative;z-index:1;display:grid;grid-template-columns:8vw 1fr;align-items:center;gap:1.2vw;opacity:0;transition:opacity .5s}
+#secIn.on .ir{opacity:1}
+#secIn.on .row-night{transition-delay:.2s}
+#secIn.on .row-window{transition-delay:.4s}
+#secIn.on .row-segment{transition-delay:.8s}
+#secIn.on .row-embed{transition-delay:1.2s}
+#secIn .row-window{margin:1.8vh 0 2.6vh}
+#secIn .row-segment{margin-top:2.2vh}
+#secIn .row-embed{margin-top:2.6vh}
+#secIn .il{font-size:1.4vw;font-weight:700;color:#000}
+#secIn .ib{position:relative;min-width:0}
+
+/* --- Night: recording strip with the sliding 330 s window (built by JS) --- */
+#secIn .ann{margin:0 0 2vh;font-size:1vw;line-height:1.25;color:#555}
+#secIn .nt0{position:relative;height:3.4vh;margin:3vh 4.6vw 4vh}
+#secIn .nt0 i{position:absolute;top:0;bottom:0;background:#ddd;box-shadow:inset 0 0 0 1px #fff}
+#secIn .nt0 i.ctx{background:repeating-linear-gradient(45deg,#ddd 0 3px,#fff 3px 6px)}
+#secIn .nt0 .dots{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:1.6vw;color:#888}
+#secIn .nt0 .sl{position:absolute;top:calc(-.6vh - 3px - .6vh);bottom:calc(-.6vh - 3px - .6vh);width:2px;background:#000}
+#secIn .nt0 .sl-l{left:calc(-5px - .35vw - 2px)}
+#secIn .nt0 .sl-r{right:calc(-5px - .35vw - 2px)}
+#secIn .nt0 .se{position:absolute;top:50%;transform:translateY(-50%);font-size:1.1vw;font-weight:700;line-height:1.2;white-space:nowrap}
+#secIn .nt0 .se-l{left:-4.6vw;text-align:left}
+#secIn .nt0 .se-r{right:-4.6vw;text-align:right}
+#secIn .nt0 .e30b{position:absolute;top:calc(100% + .6vh + 3px + .7vh);transform:translateX(-50%);font-size:1.1vw;font-weight:700;line-height:1.2;text-align:center;white-space:nowrap}
+#secIn .nt0 .e30b small{display:block;font-size:1vw;font-weight:400;line-height:1.25;color:#555}
+#secIn .nt0 .kd{position:absolute;top:-3.2vh;transform:translateX(-50%);font-size:1.1vw;font-weight:700;line-height:1.2;white-space:nowrap;transition:left .35s ease}
+#secIn .win0{position:absolute;top:calc(-.6vh - 3px);bottom:calc(-.6vh - 3px);border:3px solid #000;transition:left .35s ease,width .35s ease}
+#secIn .nt0 .tg0{position:absolute;top:0;bottom:0;background:#000;box-shadow:inset 0 0 0 1px #fff;transition:left .35s ease}
+#secIn .nt0 .tg0.x{background:transparent;box-shadow:none}
+#secIn .nt0 .tg0 svg{position:absolute;left:2.25px;top:2.25px;width:calc(100% - 4.5px);height:calc(100% - 4.5px);overflow:visible;display:none}
+#secIn .nt0 .tg0.x svg{display:block}
+
+/* --- Window: 33 × 10 s segments, target epoch in black --- */
+#secIn .sgw{position:relative;padding-top:2.6vh}
+#secIn .sgl{position:absolute;top:-.5vh;transform:translateX(-50%);font-size:1.1vw;font-weight:700;line-height:1.2;white-space:nowrap}
+#secIn .seg{position:relative;display:grid;grid-template-columns:repeat(33,1fr);gap:2px;height:3.4vh}
+#secIn .seg i{background:#bbb}
+#secIn .seg i.t{background:#000}
+#secIn .brk{position:relative;height:10px;margin-top:2px}   /* empty box: its bracket is drawn by JS (connector 0) */
+#secIn .brk span{position:absolute;left:0;top:calc(100% + .4vh);font-size:1vw;line-height:1.25;color:#555;white-space:nowrap}
+
+/* --- Segment: the 50-value vector of one segment --- */
+#secIn .vec{display:flex;height:6vh}
+#secIn .vec div{flex:1;display:flex;align-items:center;justify-content:center;border-right:2px solid #fff;background:#555;color:#fff;font-size:1vw;line-height:1.25;text-align:center}
+#secIn .vec .lt2{background:#ccc;color:#000}
+#secIn .vec .dk2{background:#000}
+
+/* --- Embedding: 33×50 input → shared linear projection → 33×1024, then the Prompt card --- */
+#secIn .lay{display:flex;align-items:center;gap:1vw;width:100%;min-width:0}
+/* The two strips are stacked so that segment k of the input sits right above segment k of the embedding.
+   Between them one small "W" lens slides with the cursor: the same projection is applied to every column in turn.
+   2 × 3 grid: [caption | strip] × [33 × 50 input | lane with the W lens | 33 × 1,024 embedding] */
+#secIn .pj{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;grid-template-rows:2.4vh auto 6.2vh;align-items:center;column-gap:1.2vw}
+#secIn .vin,#secIn .vout{position:relative;width:100%;display:grid;grid-template-columns:repeat(33,1fr);gap:1px;align-items:end;grid-column:2}
+#secIn .vin{grid-row:1;height:2.4vh}
+#secIn .vout{grid-row:3;height:6.2vh}   /* = .alv height: one 1,024-d vector has the same height everywhere */
+#secIn .pcap{grid-column:1;justify-self:end;text-align:right;font-size:1vw;line-height:1.25;color:#555;white-space:nowrap}
+#secIn .pcap b{font-size:1.1vw;line-height:1.2;color:#000}
+#secIn .pc1{grid-row:1}
+#secIn .pc2{grid-row:2}
+#secIn .pc3{grid-row:3}
+#secIn .lane{grid-column:2;grid-row:2;align-self:stretch;position:relative;min-height:4.4vh}   /* the column arrow runs through it */
+/* "50 values" / "1,024 dimensions" are framed; an arrow runs from one frame down to the other.
+   "Linear projection" stops short of that arrow. */
+#secIn .nb{display:inline-block;padding:0 .3vw;border:2px solid #000}
+#secIn .pc2{padding-right:calc(3.6vw + 8px)}
+#secIn .vin i,#secIn .vout i{height:100%;background:#c4c4c4}
+#secIn .vin i.t,#secIn .vout i.t{background:#000}
+#secIn .vout i{transform:scaleY(0);transform-origin:bottom;transition:transform .4s}
+#secIn.on .vout i{transform:scaleY(1)}
+#secIn .arw{flex:none;align-self:stretch;width:3.4vw}   /* room for the soft-tokens bracket and its arrow (connector 5) */
+#secIn .prw{flex:none;min-width:0;align-self:flex-end;display:flex;flex-direction:column;gap:.5vh}
+#secIn .prl{align-self:flex-start;font-size:1.1vw;font-weight:700;line-height:1.2}
+#secIn .pr{flex:1;display:flex;flex-direction:column;gap:.7vh;padding:1vh .8vw 1vh 1.6vw;border:2px solid #000;font-size:1vw;line-height:1.25}
+#secIn .prt{white-space:nowrap;padding-left:.35vw}
+#secIn .sigbox{display:inline-block;padding:.1vh .35vw;background:#ccc;line-height:1.25}
+
+/* --- sliding cursor that marks the current segment in Window / Embedding --- */
+#secIn .cz{position:absolute;top:-5px;bottom:-5px;border:3px solid #000;pointer-events:none;z-index:3}
+#secIn .cz.czc{top:-3px;bottom:-3px;border-width:2px}
+
+/* --- Tokens row (laid out right → left): token sequence → encoder → decision head → scorer → prediction --- */
+/* .aln is the 2nd grid row of .row-embed (label "Tokens" in column 1) */
+#secIn .row-embed{row-gap:calc(.7vw + .8vh)}   /* the Tokens row starts at the old "tokenize" bracket line */
+#secIn .aln{align-self:stretch;min-width:0}
+/* one grid for the whole row. Rows: 1 titles / tokens, 2 the 1,024-d lane, 3 captions.
+   Columns: prediction ← scorer ← head ← encoder ← (long arrow) token group.
+   justify-content:end: the row is a little wider than its column, so it overflows to the LEFT (towards "Tokens") */
+#secIn .alrow{display:grid;grid-template-columns:minmax(max-content,1fr) repeat(7,auto) auto;grid-template-rows:auto auto auto;justify-content:end;column-gap:.2vw;row-gap:.4vh;width:100%;min-width:0}
+#secIn .algrp{grid-row:1/4;display:grid;grid-template-rows:subgrid}
+#secIn .alenc{grid-row:1/3;display:grid;grid-template-rows:subgrid}
+#secIn .c2{grid-column:2}#secIn .c3{grid-column:3}#secIn .c4{grid-column:4}#secIn .c5{grid-column:5}
+#secIn .c6{grid-column:6}#secIn .c7{grid-column:7}
+#secIn .tk-arrow{grid-column:8}
+#secIn .algrp{grid-column:9}
+/* everything in row 2 starts at the lane's top; lane = 6.2vh = one 1,024-d vector */
+#secIn .alar{grid-row:2;align-self:start;display:flex;align-items:center;height:6.2vh;font-size:1.3vw;line-height:1;color:#000}
+/* row 1: title line + one glyph line (attention arcs / stage names) right above the lane */
+#secIn .bt{align-self:start;font-size:1.1vw;font-weight:700;line-height:1.2;text-align:center;white-space:nowrap}
+#secIn .bt small{font-size:1vw;font-weight:400;color:#555}
+/* Laya output, as returned: "choice" + softmax "probabilities" (rows 1–3) */
+#secIn .out{grid-row:1/3;grid-column:1;align-self:stretch;margin-bottom:-12px;   /* bottom edge = the Laya bracket line */
+ display:flex;flex-direction:column;justify-content:center;padding:0 .4vw;background:#f2f2f2;border-left:3px solid #000;font-size:1vw;line-height:1;color:#000;white-space:nowrap}   /* L3, like the Prompt card */
+#secIn .op{display:grid;grid-template-columns:auto auto;column-gap:.6vw;padding-left:.3vw;font-variant-numeric:tabular-nums}
+/* the three Laya boxes (rows 1–2) */
+#secIn .alenc{justify-items:center;row-gap:0;padding:.3vh .6vw .5vh;border:2px solid #000}
+#secIn .ln{display:block;align-self:start;height:6.2vh;width:6vw;overflow:visible}
+#secIn .ln[data-ln="score"]{width:9.4vw}
+#secIn .lnw{align-self:start;display:flex;align-items:stretch;gap:.4vw;height:6.2vh}
+/* row 1 of a box: title on top, glyph line (arcs / stage names) at the bottom, right above the lane */
+#secIn 
+#secIn .c5 .ln,#secIn .c7 .lnw{justify-self:end}
+#secIn .c5 .lyr,#secIn .c7 .lyr{align-self:flex-end}
+#secIn .lyr{display:flex;align-items:flex-end;gap:.25vw;font-size:1vw;line-height:1;color:#555;white-space:nowrap}
+#secIn .lyr small{order:-1;font-size:1vw}
+#secIn .albr small{font-size:1vw}
+#secIn .arc{display:block;width:6vw;height:1.3vh;overflow:visible}
+#secIn .stl{display:grid;grid-template-columns:repeat(5,1fr);width:9.4vw;font-size:1vw;color:#555;line-height:1.3;text-align:center;white-space:nowrap}
+#secIn .stl .mx{font-weight:700;color:#000}
+/* dimension marker |-| (token lane and encoder) */
+#secIn .dim{display:flex;align-items:center;gap:.3vw;font-size:1vw;line-height:1.25;color:#555;white-space:nowrap}
+#secIn .lnw .dim{line-height:1.25;text-align:left}
+#secIn .dim b{position:relative;display:block;width:0;height:100%;border-left:1.5px solid #000}
+#secIn .dim b::before,#secIn .dim b::after{content:"";position:absolute;left:-4px;width:7px;border-top:1.5px solid #000}
+#secIn .dim b::before{top:0}
+#secIn .dim b::after{bottom:0}
+/* row 3 under the boxes: "Laya" (bracket drawn by JS) */
+#secIn .laya-br{grid-row:3;grid-column:3/8;align-self:start;font-size:1.1vw;font-weight:700;line-height:1.2;text-align:center;white-space:nowrap}
+/* row 3: under-brackets (Laya; text / signal tokens). Room for the 8px ticks above, then the label */
+/* plain caption under the output card, on the same line as "Laya" and the token-brace labels */
+#secIn .outl{grid-row:3;grid-column:1;align-self:start;justify-self:center;margin-top:calc(10px - .4vh);padding-top:.4vh;font-size:1vw;line-height:1.25;color:#555;white-space:nowrap}
+#secIn .laya-br,#secIn .albr span{margin-top:calc(10px - .4vh);padding-top:.4vh}   /* their brackets are drawn by JS (connector 0) */
+/* token sequence: tokens (row 1), their 1,024-d vectors (row 2), text/signal braces (row 3) */
+#secIn .algrp{position:relative}
+#secIn .alc{align-self:end}
+#secIn .algrp .alv{align-self:start;height:6.2vh}
+#secIn .alc{display:flex;gap:3px}
+#secIn .tk{display:flex;align-items:center;justify-content:center;width:1.5vw;height:1.5vw;font-size:.62vw;font-style:normal;line-height:1.2;opacity:0;transform:translateY(.8vh);transition:opacity .35s,transform .35s}
+#secIn.on .tk{opacity:1;transform:none}
+#secIn .tk.tt{border:1.5px solid #000;background:#fff}
+#secIn .tk.ts{background:#c4c4c4}
+#secIn .tk.ts.tgt{background:#000;color:#fff}
+#secIn .tk.el{border:0;background:none;width:1vw}
+#secIn .alv i.e{width:1vw;align-items:center;font-size:.62vw;font-style:normal;line-height:1}   /* "…" slots are narrower than token slots, in tokens and vectors alike */
+#secIn .alv i.e::before{content:"…"}   /* the vector lane has the same "…" as the token row above it */
+#secIn .alv{position:relative;display:flex;gap:3px;height:100%}
+#secIn .alv::before,#secIn .alv::after{content:"";position:absolute;left:0;right:0;border-top:1.5px dashed #000}
+#secIn .alv::before{top:0}
+#secIn .alv::after{bottom:0}
+#secIn .alv i{flex:none;display:flex;justify-content:center;width:1.5vw}
+#secIn .alv i.v::before{content:"";box-sizing:border-box;width:.6vw;height:100%;border:1px solid #555;background:repeating-linear-gradient(#555 0 2px,#fff 2px 4px)}
+/* gap column between text and signal tokens (in tokens, vectors and braces) holding the "1,024" marker */
+#secIn .alc .gp,#secIn .alv .gp{flex:none;width:2.4vw;font-style:normal}
+#secIn .alv .gp{position:relative;z-index:1;background:#fff}   /* the dashed lane lines stop at the marker */
+#secIn .alv .gp .dim{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%)}
+/* |—| bars where each token lane starts: before the first text token and before s1 */
+#secIn .alv .dim.ds{position:absolute;top:0;bottom:0;left:0;z-index:1}
+#secIn .alv .gp .dim.de{left:auto;right:0;transform:none}
+#secIn .alv .gp .dim.dl{left:0;transform:none}   /* end of the text-token lane */
+#secIn .alv .gp .dim.dv{top:50%;bottom:auto;transform:translate(-50%,-50%) rotate(-90deg)}   /* "1,024" written vertically between the bars */
+#secIn .albr{align-self:start;display:grid;grid-template-columns:calc(7*1.5vw + 2*1vw + 8*3px) 2.4vw calc(6*1.5vw + 2*1vw + 7*3px);gap:3px;font-size:1vw;line-height:1.25;color:#555}
+#secIn .albr span{display:flex;justify-content:center;gap:.28em;white-space:nowrap}   /* one line; a label a little wider than its brace stays centred on it */
+#secIn .albr span+span{grid-column:3}
+/* ================== end slide 4 ================== */
+.fb .sm{font-size:.85vw;color:#555;line-height:1.3}
+
+.accd{display:flex;flex-direction:column;gap:.6vh}
+.accrow{display:flex;align-items:center;gap:.8vw;font-size:1.5vw}
+.accrow i{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #000;padding:.4vh .7vw;font-style:normal;font-weight:700}
+.accrow i.ax{background:#555;color:#fff}.accrow i.ax{background:#555;color:#fff}.accrow i.ay{background:#888;color:#fff}.accrow i.az{background:#bbb}
+.accrow i.amag{background:#fff;font-weight:600}
+.accar{font-size:1.5vw;color:#777}
+.accnote{font-size:1.3vw;color:#555;margin-top:.6vh}
+
+/* Raw HR row: uses the SAME .hr grid row as the other two rows (10vw label | 1fr content | 22vw caption),
+   so it shares the identical baseline/height. The content cell is just a positioning box (no flex,
+   no negative margins) — dots are absolutely placed inside it, and a line sits at its vertical center. */
+.rawhrDots{position:relative;height:3.4vh}
+.rawhrDots::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#999}
+.rawhrDots i{position:absolute;top:50%;width:1.8vh;height:1.8vh;margin-top:-.9vh;margin-left:-.9vh;border-radius:50%;background:#000;z-index:1}
+.rawhrDots i.out{background:#fff;border:2px solid #000}
+.rawhrDots i.out::after{content:"×";position:absolute;left:50%;top:-2.6vh;transform:translateX(-50%);font-size:1.4vw;font-style:normal}
+
+.pmt{background:#f2f2f2;border-left:.45vw solid #000;padding:1.4vh 1.4vw;font-size:1.3vw;line-height:1.5;font-family:ui-monospace,Consolas,monospace;color:#222}
+.pmtline{margin-bottom:.3vh}
+.pmtslot{background:#000;color:#fff;padding:.1vh .5vw;font-weight:700;font-family:inherit}
+</style></head><body>
+
+<!-- 1 -->
+<section class="s fade">
+<h1>Can a pretrained<br>language model stage sleep<br>from wrist signals?</h1>
+<div class="sub">BIDSleep: 47 subjects, 253 nights &nbsp;|&nbsp; DREAMT: 100 subjects, external test only</div></section>
+
+<!-- 2 flow -->
+<section class="s fade"><h2>Experimental Workflow</h2>
+<div class="flow">
+<div class="fc"><div class="fb"><h4>330 s input window</h4><p>ACC + HR</p><p>150 s + <b>30 s targeted</b><br>+ 150 s</p></div></div>
+<div class="fa">→</div>
+<div class="fc"><div class="fb"><h4>Waveform segments</h4><p>33 × 10 s, keeps time order</p></div><div class="fb"><h4>16 window statistics</h4><p>Statistics computed from the raw waveform</p></div></div>
+<div class="fa">→</div>
+<div class="fc"><div class="fb dk"><h4>Laya</h4><p class="sm">Multilingual, non-autoregressive<br>System 1 decision model</p><p>421M pretrained encoder + 26.2M head</p><p>Signal vectors as tokens in a prompt naming the 5 stages</p></div><div class="fb"><h4>Conventional models</h4><p>SLAMSS (CNN+RNN), HGB, Transformer</p></div></div>
+<div class="fa">→</div>
+<div class="fc"><div class="fb"><h4>Predicted stage</h4><p>5-class:<br>W, N1, N2, N3, REM</p><p>4-class:<br>W, Light, Deep, REM</p><p><b>Subject-level Macro-F1</b></p></div></div>
+</div>
+<div class="why">One 30 s epoch per decision. 5-fold subject-independent cross-validation; neural models: 8 training epochs, seed 42.</div></section>
+
+<!-- preprocessing -->
+<section class="s fade" style="justify-content:flex-start;padding-top:7vh;gap:3vh"><h2>Signal Preprocessing</h2>
+<table class="rt">
+<tr><th></th><th>BIDSleep (Apple Watch Series 6)</th><th>DREAMT (Empatica E4)</th></tr>
+<tr><td>Acceleration</td><td>3 axes, 50 Hz (33–66 Hz across nights)</td><td>3 axes, native 32 Hz; repeat-filled to 64 Hz in release</td></tr>
+<tr><td>Heart rate</td><td>irregular, typically ~0.2 Hz; higher when more active</td><td>native 1 Hz, derived from BVP; repeat-filled to 64 Hz in release</td></tr>
+<tr><td>Labels</td><td>Dreem 2 EEG headband, expert-reviewed, per 30 s</td><td>PSG, technician-scored, per 30 s</td></tr>
+</table>
+<div class="hd">
+<div class="hr"><span class="hl">Raw HR</span><div class="rawhrDots" id="hrRaw"></div><span class="hx">drop &gt; 3 SD from night mean or outside 30–220 bpm</span></div>
+<div class="hr"><span class="hl">1 Hz grid</span><div class="hc" id="hrGrid"></div><span class="hx">mean of valid samples in each second</span></div>
+<div class="hr"><span class="hl">Gap filling</span><div style="position:relative"><div class="hc" id="hrFill"></div><div class="gapl" style="left:calc(25/60*100%);width:calc(33/60*100%)">gap &gt; 30 s: not interpolated</div></div><span class="hx">linear if gap ≤ 30 s; longer gaps stay missing</span></div>
+<div class="hr"><span class="hl"></span><div class="hax"><span>0 s</span><span>60 s</span></div><span class="hx"></span></div>
+<div class="hr"><span class="hl"></span><div class="lgd"><span><i class="ob"></i>measured</span><span><i class="ip"></i>interpolated</span><span><i></i>missing</span><span><i class="rm"></i>removed outlier</span></div><span class="hx"></span></div>
+</div>
+<div class="g2" style="grid-template-columns:0.8fr 1.2fr;gap:3vw;align-items:center;margin-top:1.5vh">
+<div class="accd">
+<div class="accrow"><i class="ax">ax</i><i class="ay">ay</i><i class="az">az</i><span class="accar">→</span><i class="amag">a = √(ax²+ay²+az²)</i></div>
+<div class="accnote">~50 samples/s → 1 value/s per axis</div>
+</div>
+<div class="why">Following Song et al., IEEE TBME 2026 (BIDSleep).<br>Labels are not used in preprocessing.</div>
+</div>
+</section>
+
+<!-- 4 · Input construction: Night → Window → Segment → Embedding → Tokens.
+     Connectors between rows are drawn into svg#lnk by the "slide 4" scripts at the end of the file. -->
+<section class="s fade" id="secIn" data-abbr-skip="DREAMT|REM|N1 / N2 / N3|HR|PSG">
+<svg class="lnk" id="lnk"></svg>
+<h2>Input Construction</h2>
+
+<!-- Night: whole recording with the sliding 330 s window (strip is built by JS) -->
+<div class="ir row-night">
+  <span class="il">Night</span>
+  <div class="ib">
+    <div class="ann">one 330 s window (5 + 1 + 5 epochs of 30 s) per target epoch; dropped if it extends past the recording (night start/end; DREAMT also at PSG label breaks)</div>
+    <div class="nt0" id="nt0"></div>
+  </div>
+</div>
+
+<!-- Window: 330 s = 33 segments × 10 s -->
+<div class="ir row-window">
+  <span class="il">Window</span>
+  <div class="ib">
+    <div class="sgw">
+      <span class="sgl" style="left:calc(100%/66)">10 s</span>
+      <span class="sgl" style="left:50%">target (30 s)</span>
+      <div class="seg" id="seg33"></div>
+      <div class="brk"><span>330 s = 33 segments × 10 s</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Segment: one 10 s segment as a 50-value vector -->
+<div class="ir row-segment">
+  <span class="il">Segment</span>
+  <div class="ib">
+    <div class="vec">
+      <div>acc. magnitude<br>10</div>
+      <div>HR<br>10</div>
+      <div class="lt2">acc. valid<br>10</div>
+      <div class="lt2">HR valid<br>10</div>
+      <div class="dk2">target flag<br>10</div>
+    </div>
+  </div>
+</div>
+
+<!-- Embedding: 33 × 50 input → shared linear projection → 33 × 1,024, plus the Prompt card -->
+<div class="ir row-embed">
+  <span class="il">Embedding</span>
+  <div class="ib">
+    <div class="lay">
+      <div class="pj">
+        <span class="pcap pc1">33 × <span class="nb" id="n50">50 values</span></span>
+        <div class="vin" id="vin"></div>
+        <span class="pcap pc2"><b>Linear projection</b></span>
+        <div class="lane"></div>
+        <span class="pcap pc3">33 × <span class="nb" id="n1k">1,024 dimensions</span></span>
+        <div class="vout" id="vout"></div>
+      </div>
+      <div class="arw" id="arw"></div>
+      <div class="prw">
+        <span class="prl">Prompt</span>
+        <div class="pr">
+          <div class="prt">task text, 5 stage names and descriptions</div>
+          <div><span class="sigbox" id="sigbox">33 signal tokens</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tokens = second grid row of the Embedding block (reads right → left):
+       token sequence → encoder → decision head → scorer → Laya output.
+       .alrow is a 3-row grid shared by every column (boxes and token group use subgrid, so their parts line up):
+       1 titles / tokens   2 the 1,024-d lane (6.2vh)   3 brackets: "Laya" under the three boxes, text/signal under the tokens -->
+  <span class="il">Tokens</span>
+  <div class="aln">
+    <div class="alrow">
+      <!-- Laya's answer as it is returned: the chosen option + softmax probabilities over the 5 stage options (example values) -->
+      <span class="outl">output</span>
+      <div class="out">
+        <div><span class="ok">"choice":</span> <b>"N2"</b></div>
+        <div><span class="ok">"probabilities":</span></div>
+        <div class="op"><span>W</span><span>0.06</span><span>N1</span><span>0.03</span><b>N2</b><b>0.71</b><span>N3</span><span>0.12</span><span>REM</span><span>0.08</span></div>
+      </div>
+      <span class="alar c2">←</span>
+      <!-- Laya: scorer ← decision head ← encoder. Lanes (.ln) and attention arcs (.arc) are drawn by JS -->
+      <div class="alenc c3">
+        <div class="hd"><span class="bt">Scorer <small>1,024 → 1</small></span>
+        <div class="stl"><span>W</span><span>N1</span><span class="mx">N2</span><span>N3</span><span>REM</span></div></div>
+        <svg class="ln" data-ln="score" preserveAspectRatio="none"></svg>
+      </div>
+      <span class="alar vd c4">←</span>
+      <div class="alenc c5">
+        <div class="hd"><span class="bt">Decision head</span>
+        <div class="lyr"><svg class="arc" preserveAspectRatio="none"></svg><small>×2</small></div></div>
+        <svg class="ln" data-ln="vec" preserveAspectRatio="none"></svg>
+      </div>
+      <span class="alar vd c6">←</span>
+      <div class="alenc c7">
+        <div class="hd"><span class="bt">Encoder <small>ModernBERT-large</small></span>
+        <div class="lyr"><svg class="arc" preserveAspectRatio="none"></svg><small>×28</small></div></div>
+        <div class="lnw"><span class="dim"><b></b>hidden<br>1,024</span><svg class="ln" data-ln="vec" preserveAspectRatio="none"></svg></div>
+      </div>
+      <div class="laya-br">Laya</div>
+      <span class="alar tk-arrow">←</span>
+      <div class="algrp">
+        <div class="alc">
+          <i class="tk tt">task</i><i class="tk tt">text</i><i class="tk tt el">…</i>
+          <i class="tk tt">Wake</i><i class="tk tt">N1</i><i class="tk tt">N2</i><i class="tk tt">N3</i><i class="tk tt">REM</i><i class="tk tt el">…</i><i class="gp"></i>
+          <i class="tk ts">s1</i><i class="tk ts">s2</i><i class="tk ts el">…</i>
+          <i class="tk ts tgt">s16</i><i class="tk ts tgt">s17</i><i class="tk ts tgt">s18</i><i class="tk ts el">…</i>
+          <i class="tk ts">s33</i>
+        </div>
+        <div class="alv">
+          <span class="dim ds"><b></b></span><i class="v"></i><i class="v"></i><i class="e"></i>
+          <i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="e"></i><i class="gp"><span class="dim dl"><b></b></span><span class="dim dv">1,024</span><span class="dim de"><b></b></span></i>
+          <i class="v"></i><i class="v"></i><i class="e"></i>
+          <i class="v"></i><i class="v"></i><i class="v"></i><i class="e"></i>
+          <i class="v"></i>
+        </div>
+        <div class="albr">
+          <span>text tokens <small>(prompt words)</small></span>
+          <span>signal tokens <small>(33 segments)</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- training -->
+<section class="s fade"><h2>Training Protocol</h2>
+<div class="g2" style="align-items:start;gap:4vw">
+<div><div class="l" style="margin:0 0 1.2vh">5-fold cross-validation by subject (47 subjects)</div>
+<div class="folds" id="folds"></div>
+<div class="flg"><span><i class="te"></i>test fold (unseen subjects)</span><span><i class="trn"></i>training folds (~170k labelled epochs)</span></div></div>
+<table class="tp">
+<tr><td>Loss</td><td>Cross-entropy on labelled epochs</td></tr>
+<tr><td>Optimizer</td><td>AdamW, learning rate 1e-4, weight decay 0.01</td></tr>
+<tr><td>Batch / passes</td><td>32 / 8 passes over the training folds</td></tr>
+<tr><td>Seed / checkpoint</td><td>42 / last pass; no early stopping, no tuning on test</td></tr>
+<tr><td>Trained (Laya, full)</td><td>Input layer, LoRA adapters (r = 8, α = 16), decision head + scorer: ~27.2M</td></tr>
+<tr><td>Frozen</td><td>ModernBERT-large encoder weights: 421M</td></tr>
+<tr><td>4-class result</td><td>Not trained separately: p(N1) + p(N2) = p(Light)</td></tr>
+</table></div>
+</section>
+
+<!-- 16 statistics -->
+<section class="s fade"><h2>16 Window Statistics as Tokens</h2>
+<div class="fw"><div style="flex:150">Before (150 s)</div><div class="t30" style="flex:30">Target (30 s)</div><div style="flex:150">After (150 s)</div></div>
+<div class="ftab">
+<div><h4>Before</h4><p>1. Acc. magnitude mean</p><p>2. Acc. magnitude variance</p><p>3. HR mean</p><p>4. HR variance</p></div>
+<div><h4>Target</h4><p>5. Acc. magnitude mean</p><p>6. Acc. magnitude max</p><p>7. HR mean</p><p>8. HR min</p><p>9. HR SD</p><p>10. HR kurtosis</p></div>
+<div><h4>Change</h4><p>11. Acc. magnitude: target − before</p><p>12. HR: target − before</p><p>13. Acc. magnitude: after − target</p><p>14. HR: after − target</p></div>
+<div><h4>Quality</h4><p>15. Valid HR fraction, target</p><p>16. Valid HR fraction, before</p></div>
+</div>
+<div class="pmt">
+<div class="pmtline">Task: Classify the sleep stage of the target 30-second epoch.</div>
+<div class="pmtline">Window: 330 seconds. Target interval: 150 to 180 seconds.</div>
+<div class="pmtline">Observations: <span class="pmtslot">[ the 16 statistics above ]</span></div>
+<div class="pmtline">Candidate stages: Wake / N1 / N2 / N3 / REM, each with its PSG definition.</div>
+</div>
+</section>
+
+<!-- 4 cohorts -->
+<section class="s fade" id="sCoh"><h2>Sleep-Stage Distribution of the Two Datasets</h2>
+<div class="tg" data-g="cls"><span>Classes</span><button class="a" data-v="5">5-class</button><button data-v="4">4-class</button></div>
+<div><div class="l">BIDSleep: training and test (5-fold CV)</div><div class="st" id="stB"></div>
+<div class="l" style="margin-top:2.5vh">DREAMT: zero-shot test only</div><div class="st" id="stD"></div></div>
+<div class="why">4-class merges N1+N2 into Light. DREAMT vs BIDSleep: 2.4× Wake, 5.5× less N3.</div></section>
+
+<!-- 5 window -->
+<section class="s fade"><h2>Effect of Context Window Length</h2>
+<div class="tg" data-g="win"><span>Window</span><button class="a" data-v="330">330 s</button><button data-v="210">210 s</button><button data-v="150">150 s</button><button data-v="30">30 s</button></div>
+<div><div class="blk" id="blk"></div><div class="ax"><span>◀ before</span><span style="color:#000;font-weight:700">30 s targeted</span><span>after ▶</span></div></div>
+<div class="g2" style="align-items:center"><div><div class="big" id="winV">33.7%</div><div class="sub" id="winD">5-class Macro-F1, full 330 s window</div></div>
+<div><div class="bars" id="winBars"></div><div class="why" style="margin-top:2vh">Black = 30 s epoch scored; grey = context kept; dashed = uniform guess 18.5%. Fold 0, 4-ch Laya. <span id="winCI"></span></div></div></div></section>
+
+<!-- 6 leaderboard -->
+<section class="s fade"><h2>Five-Fold Benchmark on BIDSleep</h2>
+<div style="display:flex;gap:4vw"><div class="tg" data-g="cls"><span>Classes</span><button class="a" data-v="5">5-class</button><button data-v="4">4-class</button></div>
+<div class="tg" data-g="lbf"><span>Filter</span><button class="a" data-v="all">All</button><button data-v="wave">Waveform</button><button data-v="feat">Statistics</button></div></div>
+<div class="bars" id="lb"></div>
+<div class="why">Full training: Laya trains input layer, LoRA adapters and decision head (~27.2M); encoder weights frozen. Random-init Laya: same trained parameters, but the frozen encoder is random. Transformer, SLAMSS: all parameters trained; HGB: 500 trees. Black = Laya, grey = conventional models. 4-class scores are ~7 points higher mainly because N1 (per-class F1 1–13%) is merged into Light; κ for 4-ch Laya changes only 0.221 → 0.228.</div></section>
+
+<!-- 7 paired -->
+<section class="s fade"><h2>Paired Comparisons: Input Format vs. Model</h2>
+<div style="display:flex;gap:4vw"><div class="tg" data-g="cls"><span>Classes</span><button class="a" data-v="5">5-class</button><button data-v="4">4-class</button></div>
+<div class="tg" data-g="pf"><span>Filter</span><button class="a" data-v="all">All 6</button><button data-v="main">Wave vs statistics</button><button data-v="primary">Laya vs conventional</button></div></div>
+<div id="forest"></div>
+<div class="why">Dot = mean subject-level difference A − B (Macro-F1 points); line = 95% CI, 47 subjects. Filled = CI entirely above 0; hollow = CI crosses 0.</div></section>
+
+<!-- 8 attribution -->
+<section class="s fade"><h2>Attribution: Does Language Drive the Decision?</h2>
+<div style="display:flex;gap:3vw;flex-wrap:wrap">
+<div class="tg" data-g="step"><span>Trained parameters</span><button class="a" data-v="1">Input layer only</button><button data-v="2">+ LoRA adapters</button><button data-v="3">+ Decision head (full)</button></div>
+<div class="tg" data-g="inp"><span>Input</span><button class="a" data-v="w">2-ch wave</button><button data-v="f">16 statistics</button><button data-v="b">Both</button></div>
+<div class="tg" data-g="cls"><span>Classes</span><button class="a" data-v="5">5-class</button><button data-v="4">4-class</button></div></div>
+<div class="fz" id="fz"></div>
+<div class="g2"><div class="bars" id="arms"></div><div id="ctr"></div></div>
+<div class="why" id="attrWhy"></div></section>
+
+
+
+<!-- 11 dreamt -->
+<section class="s fade"><h2>External Validation on DREAMT (Zero-Shot)</h2>
+<div class="tg" data-g="dm"><span>Metric</span><button class="a" data-v="f5">5-class Macro-F1</button><button data-v="f4">4-class Macro-F1</button></div>
+<div class="bars" id="dr" style="position:relative;padding-top:3vh"></div>
+<div class="why" id="drwhy"></div></section>
+
+<!-- 12 speed -->
+<section class="s fade"><h2>Inference Cost</h2>
+
+<div class="g2" style="align-items:center"><div><div class="big">67×</div><div class="sub" style="margin-top:2vh">slower per epoch than a Transformer with matched decision head (same GPU)</div></div>
+<div><div class="tg" data-g="sc"><span>Scale</span><button class="a" data-v="log">Log</button><button data-v="lin">Linear</button></div>
+<div class="bars" id="sp" style="margin-top:2vh"></div></div></div>
+<div class="why">ms per epoch (fold 0, 44,032 epochs). SLAMSS and HGB timed on CPU. One night ≈ 1,000 epochs ≈ 4 s for Laya. Excludes preprocessing and loading.</div></section>
+
+<!-- 13 evidence -->
+<section class="s fade"><h2>Strength of Evidence</h2>
+<div class="tg" data-g="ev"><span>Filter</span><button class="a" data-v="all">All</button><button data-v="s">Strong / moderate</button><button data-v="n">Not supported</button></div>
+<table id="evt"></table></section>
+
+<!-- thanks -->
+<section class="s fade" style="align-items:center;text-align:center"><h1 style="font-size:9vw">Thank you</h1></section>
+
+<!-- 14 caveats -->
+<section class="s fade"><h2>Limitations</h2>
+<ul class="b">
+<li>One run per fold (seed 42): on fold 0, seed alone spans 1.9 points, comparable to the class-text effect (+1.17 to +1.48)</li>
+<li>With only the input layer trained, the random-init arm could not learn: there, Pre − Random compares a working model with chance</li>
+<li>Full-training Laya: mixed code versions and GPU types; conventional models trained on CPU</li>
+
+<li>DREAMT: descriptive only, no subject-paired tests</li>
+</ul></section>
+
+
+
+<div id="pb"></div><div id="nav"><span id="pg"></span></div>
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const st={cls:'5',win:'330',lbf:'all',pf:'all',step:'1',inp:'w',dat:'100',dm:'f5',sc:'log',ev:'all'};
+const fmt=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(2);
+const grey=['#000','#333','#555','#888','#bbb'];
+
+/* cohorts */
+const COH={5:{lab:['Wake','REM','N1','N2','N3'],b:[10.4,26.0,7.1,37.8,18.7],d:[24.6,10.5,11.1,50.4,3.4]},
+4:{lab:['Wake','REM','Light','Deep'],b:[10.4,26.0,44.9,18.7],d:[24.6,10.5,61.5,3.4]}};
+const SHADE={Wake:'#e6e6e6',REM:'#b3b3b3',N1:'#8c8c8c',N2:'#4d4d4d',N3:'#000',Light:'#666',Deep:'#000'};
+function coh(){const c=COH[st.cls];[['stB','b'],['stD','d']].forEach(([id,k])=>{$('#'+id).innerHTML=c.lab.map((l,j)=>`<div style="flex:${c[k][j]};background:${SHADE[l]};color:${['Wake','REM'].includes(l)?'#000':'#fff'}">${c[k][j]>6?l+' '+Math.round(c[k][j])+'%':''}</div>`).join('')})}
+
+/* window */
+const WIN={330:[15,33.7,0,''],210:[9,30.16,-3.54,'95% CI [−4.59, −2.22]'],150:[6,28.12,-5.58,'95% CI [−6.81, −3.91]'],30:[0,21.43,-12.27,'95% CI [−15.44, −9.58]']};
+const blk=$('#blk');for(let k=0;k<33;k++)blk.appendChild(document.createElement('i'));
+function win(){const [h,f,d,ci]=WIN[st.win];[...blk.children].forEach((e,k)=>{const dd=Math.abs(k-16);e.className=dd<=1?'tgt':dd<=1+h?'on':'off'});
+$('#winV').textContent=f.toFixed(1)+'%';
+$('#winD').textContent=d?'5-class Macro-F1, '+st.win+' s window ('+d.toFixed(1).replace('-','−')+' vs 330 s)':'5-class Macro-F1, full 330 s window';
+$('#winCI').textContent=ci?'Change '+ci+'.':'';
+$('#winBars').innerHTML=Object.entries(WIN).sort((x,y)=>y[0]-x[0]).map(([w,[,v]])=>`<div style="display:grid;grid-template-columns:6vw 1fr 5vw;gap:1vw;align-items:center;font-size:1.6vw;${w==st.win?'font-weight:800':'color:#999'}"><span>${w} s</span><div class="t"><div class="f" data-w="${v/40*100}" style="width:${v/40*100}%;background:${w==st.win?'#000':'#ccc'}"></div><div class="ref" style="left:${18.5/40*100}%"></div></div><span>${v.toFixed(1)}</span></div>`).join('')}
+
+/* leaderboard */
+const LB=[['Laya, 2-ch wave','wave',38.6,45.9,1],['SLAMSS, 2-ch','wave',36.6,43.7,0],['Laya, random init, 4-ch','wave',36.5,null,1],['Laya, 4-ch wave','wave',36.1,43.1,1],['Laya, 16 statistics','feat',35.3,42.7,1],['HGB, 16 statistics','feat',35.0,42.0,0],['Transformer, 4-ch','wave',34.7,null,0],['SLAMSS, 4-ch','wave',34.5,42.0,0],['Uniform guess','c',18.5,23.4,2],['Always guess N2','c',11.0,15.5,2]];
+function lb(){$('#lb').innerHTML=LB.map(([n,g,a,b,c])=>{const v=st.cls=='5'?a:b;const dim=st.lbf!='all'&&g!=st.lbf&&g!='c';return `<div class="r${dim?' dim':''}"><span>${n}</span><div class="t"><div class="f ${c==1?'':c==0?'gr':'lt'}" data-w="${v?v/50*100:0}"></div></div><span class="v">${v??'<span class=na>n/a</span>'}</span></div>`}).join('');grow('#lb')}
+
+/* forest */
+const PD=[['main','Laya, full training: 2-ch wave − statistics',[3.26,2.64,3.95,'43/47'],[3.22,2.54,3.96]],['main','Laya, input layer only: 2-ch wave − statistics',[3.22,2.51,3.99,'40/47'],[5.56,4.72,6.52]],['main','Conventional: SLAMSS (wave) − HGB (stat)',[1.62,.84,2.53,'32/47'],[1.71,.68,2.71]],['primary','Laya − SLAMSS (4-ch)',[1.62,.70,2.52,'30/47'],[1.13,.15,2.20]],['primary','Laya − HGB (statistics)',[.30,-.19,1.00,'25/47'],[.65,.02,1.55]],['primary','Laya − SLAMSS (2-ch)',[1.94,1.03,2.96,'32/47'],[2.16,1.00,3.43]]];
+const fx=x=>((x+1)/8*100);
+function forest(){$('#forest').innerHTML=PD.map(([g,n,a,b])=>{const [m,l,h]=st.cls=='5'?a:b;const o=l<=0?' o':'';return `<div class="fr${st.pf!='all'&&g!=st.pf?' dim':''}"><span>${n}</span><div class="ft"><div class="z" style="left:${fx(0)}%"></div><div class="ci${o}" style="left:${fx(l)}%;width:${(h-l)/8*100}%"></div><div class="d${o}" style="left:${fx(m)}%"></div></div><span class="v">${fmt(m)}</span></div>`}).join('')+`<div class="fr"><span></span><div class="ticks">${[-1,0,1,2,3,4,5,6,7].map(x=>`<span>${x>0?'+'+x:x}</span>`).join('')}</div><span></span></div>`}
+
+/* attribution */
+const AT={
+'1w':{p:'55,296',arms:[['Pretrained, real text',34.7,''],['Pretrained, pseudowords',33.3,'md'],['Random init',18.1,'gr'],['Linear probe (no LM)',17.9,'lt']],
+ c5:[['Pre − Random',16.59,14.95,17.97,'47/47'],['Pre − Pseudo',1.48,.91,2.03,'36/47']],c4:[['Pre − Random',27.31,25.31,28.99],['Pre − Pseudo',2.02,1.24,2.76]],
+ why:'Criterion met. Random init cannot learn (Pre − Random +16.59); real class names beat pseudowords (+1.48).'},
+'1f':{p:'22,528',arms:[['Pretrained, real text',31.5,''],['Pretrained, pseudowords',30.3,'md'],['Random init',18.5,'gr'],['Linear probe (no LM)',13.1,'lt']],
+ c5:[['Pre − Random',12.97,11.59,13.97,'46/47'],['Pre − Pseudo',1.17,.74,1.60,'37/47']],c4:[['Pre − Random',21.75,20.22,22.91],['Pre − Pseudo',3.30,2.64,3.96]],
+ why:'Criterion met. Random init cannot learn (Pre − Random +12.97); real class names beat pseudowords (+1.17).'},
+'2w':{p:'972,800',arms:[['Pretrained, real text',38.6,''],['Pretrained, pseudowords',39.3,'md'],['Random init',37.4,'gr']],
+ c5:[['Pre − Random',1.24,.45,2.02,'29/47'],['Pre − Pseudo',-.72,-1.39,-.03,'15/47']],c4:[['Pre − Random',2.37,1.35,3.53],['Pre − Pseudo',-1.40,-2.07,-.70]],
+ why:'Criterion not met. With ~1M adapter parameters all arms learn (37.4–39.3); pseudowords beat real class names (−0.72).'},
+'2f':null,
+'3w':{p:'~27.2M',arms:[['Pretrained, real text',38.6,'']],c5:[],c4:[],why:'Full training − input layer + LoRA: −0.01 [−0.53, +0.45]. No pseudoword or random-init arms run.'},
+'3f':{p:'~27.2M',arms:[['Pretrained, real text',35.3,'']],c5:[],c4:[],why:'Full training − input-only: +3.82 [+3.19, +4.34]. No pseudoword or random-init arms run.'}};
+const FZ={1:['tr','fr0','fr0','fr0'],2:['tr','fr0','tr','fr0'],3:['tr','fr0','tr','tr']};
+const cx=x=>((x+3)/33*100);
+function both(stp){const w=AT[stp+'w'],f=AT[stp+'f'];if(!f)return {...w,arms:w.arms.map(x=>[x[0]+' (wave)',x[1],x[2]]),why:w.why+' (16 statistics not run with LoRA adapters.)'};
+const tag=(L,t)=>L.map(x=>[x[0]+' ('+t+')',...x.slice(1)]);
+return {p:w.p+' / '+f.p,arms:[...tag(w.arms,'wave'),...tag(f.arms,'stat')],c5:[...tag(w.c5,'wave'),...tag(f.c5,'stat')],c4:[...tag(w.c4,'wave'),...tag(f.c4,'stat')],
+why:{1:'Criterion met for both inputs. Random init cannot learn (+16.59 wave, +12.97 stat); real text beats pseudowords (+1.48 wave, +1.17 stat).',3:'Full training: 2-ch wave 38.6, statistics 35.3. No pseudoword or random-init arms run.'}[stp]}}
+function attr(){let key=st.step+st.inp;if(st.inp!='b'&&!AT[key]){key='2w';st.inp='w';sync('inp')}
+const a=st.inp=='b'?both(st.step):AT[key];const z=FZ[st.step];
+$('#fz').innerHTML=[['Input layer',st.inp=='f'?'22.5k':st.inp=='b'?'55k / 22.5k':'55k'],['Encoder','421M'],['LoRA adapters','~918k'],['Head + scorer','26.2M']].map(([n,p],j)=>`<div class="${z[j]}">${n} (${p})<b>${z[j]=='tr'?'TRAINED':'FROZEN'}</b></div>`).join('');
+$('#arms').innerHTML=`<div class="l" style="margin:0">${a.p} trained params, 5-class Macro-F1</div>`+a.arms.map(([n,v,c])=>`<div class="r" style="grid-template-columns:${st.inp=='b'?'19vw':'15vw'} 1fr 5vw;${st.inp=='b'?'font-size:1.3vw':''}"><span>${n}</span><div class="t"><div class="f ${c}" data-w="${v/45*100}"></div><div class="ref" style="left:${18.5/45*100}%"></div></div><span class="v">${v}</span></div>`).join('');
+const C=st.cls=='5'?a.c5:a.c4;
+$('#ctr').innerHTML=C.length?`<div class="l" style="margin:0">Contrast vs ±1.0 margin, ${st.cls}-class</div>`+C.map(([n,m,l,h])=>{const o=l<=0?' o':'';return `<div class="fr" style="grid-template-columns:${st.inp=='b'?'13vw':'9vw'} 1fr 6vw;${st.inp=='b'?'font-size:1.3vw':''}"><span>${n}</span><div class="ft"><div class="m" style="left:${cx(-1)}%"></div><div class="z" style="left:${cx(0)}%"></div><div class="m" style="left:${cx(1)}%"></div><div class="ci${o}" style="left:${cx(l)}%;width:${(h-l)/33*100}%"></div><div class="d${o}" style="left:${cx(m)}%"></div></div><span class="v">${fmt(m)}</span></div>`}).join('')+`<div class="fr" style="grid-template-columns:${st.inp=='b'?'13vw':'9vw'} 1fr 6vw;margin-top:0"><span></span><div style="position:relative;height:2.4vh;color:#888;font-size:1.2vw">${[-3,0,10,20,30].map(x=>`<span style="position:absolute;left:${cx(x)}%;transform:translateX(-50%)">${x>0?'+'+x:x<0?'−'+(-x):0}</span>`).join('')}</div><span></span></div>`:'<div class="l">No attribution arms at full training.</div>';
+$('#attrWhy').innerHTML=a.why;
+$$('[data-g=inp] button')[1].style.opacity=st.step=='2'?.3:1;grow('#arms')}
+
+/* data */
+const DA={100:[['Pretrained Laya',36.1,''],['Random-init Laya',36.5,'md'],['Transformer',34.7,'gr']],25:[['Pretrained Laya',29.4,''],['Random-init Laya',32.9,'md'],['Transformer',30.2,'gr']]};
+const DW={100:'4-ch, 5-class Macro-F1. Pretrained − random: −0.40 [−1.03, +0.23], no difference.',25:'Random init beats pretrained by 3.53 [−4.36, −2.61]. Caveat: ~¼ the optimizer steps (~10.6k vs ~42.5k).'};
+function dat(){$('#dbars').innerHTML=DA[st.dat].map(([n,v,c])=>`<div class="r"><span>${n}</span><div class="t"><div class="f ${c}" data-w="${v/45*100}"></div></div><span class="v">${v}</span></div>`).join('');$('#dwhy').innerHTML=DW[st.dat];grow('#dbars')}
+
+/* dreamt */
+const DR=[['Laya, 4-ch random init',26.1,33.0,32.6,36.5,null],['Transformer, 4-ch',26.1,37.7,33.1,34.7,null],['Laya, 4-ch',24.1,32.6,30.0,36.1,43.1],['HGB, statistics',23.5,31.8,29.5,35.0,42.0],['SLAMSS, 4-ch',23.3,35.0,29.9,34.5,42.0],['Laya, statistics',21.5,28.8,28.1,35.3,42.7]];
+const DRF={f5:[13.4,'Always guess N2: 13.4','Black = DREAMT; grey tick = same model on BIDSleep; ( ) = drop. Drop: 8.6–13.8 points (descriptive: BIDSleep subject-level vs DREAMT epoch-level).'],
+acc:[50.4,'Always guess N2 = 50.4%','No model beats always guessing N2. Models call 13–38% of epochs deep sleep vs 3.4% true. (BIDSleep accuracy not reported.)'],
+f4:[19.0,'Always guess N2: 19.0','Black = DREAMT; grey tick = same model on BIDSleep; ( ) = drop: 12.1–14.6 points. BIDSleep 4-class not computed for random-init Laya and Transformer.']};
+function dr(){const k=st.dm,ix={f5:1,acc:2,f4:3}[k],[rv,rl,w]=DRF[k];const mx=k=='acc'?60:50;
+const bi=k=='f5'?4:k=='f4'?5:-1;
+$('#dr').innerHTML=DR.map(r=>{const bv=bi>0?r[bi]:null;const drop=bv!=null?` <span style="color:#888;font-weight:400">(−${(bv-r[ix]).toFixed(1)})</span>`:'';
+return `<div class="r" style="grid-template-columns:24vw 1fr 11vw"><span>${r[0]}</span><div class="t"><div class="f" data-w="${r[ix]/mx*100}"></div>${bv!=null?`<div class="ref" style="left:${bv/mx*100}%;border-left:4px solid #999"></div>`:''}</div><span class="v">${r[ix]}${drop}</span></div>`}).join('')
++`<div class="drref" style="left:calc(25.2vw + (100% - 37.4vw) * ${rv/mx});"><i>${rl}</i></div>`;
+$('#drwhy').innerHTML=w;grow('#dr')}
+
+/* speed */
+const SP=[['Transformer (GPU)',.064],['SLAMSS (CPU)',.41],['HGB (CPU)',.64],['Laya statistics (GPU)',3.93],['Laya 4-ch (GPU)',4.27],['Laya random (GPU)',4.38]];
+function sp(){$('#sp').innerHTML=SP.map(([n,v])=>{const w=st.sc=='log'?(Math.log10(v)+1.5)/(Math.log10(5)+1.5)*100:v/4.5*100;return `<div class="r" style="grid-template-columns:15vw 1fr 6vw"><span>${n}</span><div class="t"><div class="f ${n.startsWith('Laya')?'':'gr'}" data-w="${w}"></div></div><span class="v">${v}</span></div>`}).join('');grow('#sp')}
+
+/* evidence */
+const EV=[['Waveform > statistics (Laya)','Strong','s'],['Longer context helps','Strong','s'],['Laya ~60–70× slower','Strong','s'],['Waveform > statistics (conventional models)','Moderate–strong','s'],['Laya > SLAMSS on waveform','Moderate','s'],['~1M trained params match full training (2-ch)','Moderate','s'],['Language drives decisions, input layer only','Supported by rule','s'],['Language drives decisions, + LoRA adapters','Not supported','n'],['Pretraining helps at full training','Not supported','n'],['Laya vs HGB on statistics','No difference','x'],['Generalizes to DREAMT','Poor (all models)','x']];
+function ev(){$('#evt').innerHTML=EV.map(([a,b,g])=>`<tr style="opacity:${st.ev=='all'||st.ev==g?1:.12}"><td>${a}</td><td>${b}</td></tr>`).join('')}
+
+function grow(sel){const box=$(sel);if(!box)return;requestAnimationFrame(()=>requestAnimationFrame(()=>box.querySelectorAll('.f').forEach(f=>f.style.width=f.dataset.w+'%')))}
+const R={cls:()=>{coh();lb();forest();attr()},win,lbf:lb,pf:forest,step:attr,inp:attr,dat,dm:dr,sc:sp,ev};
+function sync(g){$$(`[data-g=${g}] button`).forEach(b=>b.classList.toggle('a',b.dataset.v==st[g]))}
+$$('.tg').forEach(t=>t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const g=t.dataset.g;if(g=='inp'&&st.step=='2'&&b.dataset.v=='f')return;st[g]=b.dataset.v;sync(g);R[g]();abbr()}));
+[coh,win,lb,forest,attr,dr,sp,ev].forEach(f=>{try{f()}catch(e){console.error(e)}});
+
+
+/* abbreviations footnote */
+const AB=[['SLAMSS','Sequence-to-sequence LSTM for Automated Mobile Sleep Staging',/\bSLAMSS\b/],
+['LSTM','Long Short-Term Memory',/\bLSTM\b/],
+['HGB','Histogram Gradient Boosting',/\bHGB\b/],
+['TBME','IEEE Transactions on Biomedical Engineering',/\bTBME\b/],['EEG','Electroencephalography',/\bEEG\b/],['DREAMT','Dataset for Real-time sleep stage EstimAtion using Multisensor wearable Technology',/\bDREAMT\b/],
+['LoRA','Low-Rank Adaptation',/\bLoRA\b/],
+['CNN','Convolutional Neural Network',/\bCNN\b/],
+['RNN','Recurrent Neural Network',/\bRNN\b/],
+['REM','Rapid Eye Movement sleep',/\bREM\b/],
+['N1 / N2 / N3','Non-REM sleep stage 1 / 2 / 3',/\bN[123]\b/],
+['W','Wake',/\bW, N1\b|\bW, Light\b/],
+['HR','Heart Rate',/\bHR\b/],['Linear projection','e<sub>k</sub> = W·x<sub>k</sub> + b, one weight matrix W (1,024 × 50) and bias b shared by all 33 segments',/Linear projection/],['BVP','Blood Volume Pulse',/\bBVP\b/],['PSG','Polysomnography',/\bPSG\b/],['LM','Language Model',/\bLM\b/],['Acc.','Acceleration',/\bAcc\./],['SD','Standard Deviation',/\bSD\b/],['bpm','beats per minute',/\bbpm\b/],
+['CV','Cross-Validation',/\bCV\b/],
+['CI','Confidence Interval',/\bCI\b/],
+['κ','Cohen\'s kappa (agreement beyond chance)',/κ/],
+['GPU / CPU','Graphics / Central Processing Unit',/\b(GPU|CPU)\b/],
+['ms','milliseconds',/\bms\b/],
+['2-ch / 4-ch','2 channels (acc. magnitude + HR) / 4 channels (3 acc. axes + HR)',/\d-ch\b/],
+['Pre / Pseudo','Pretrained with real class text / Pretrained with pseudoword class text',/\b(Pre|Pseudo)\b/],
+['k / M','thousand / million parameters',/\d(k|M)\b/],
+['hidden 1,024','hidden size of ModernBERT-large: inside the encoder every token is one vector of 1,024 numbers, so each input token (text or signal) must also be 1,024 numbers long',/\bhidden\b/]];
+function abbr(){$$('.s').forEach(sl=>{sl.querySelector('.abbr')?.remove();const t=sl.innerText,skip=(sl.dataset.abbrSkip||'').split('|');const hit=AB.filter(a=>a[2].test(t)&&!skip.includes(a[0]));if(!hit.length)return;const d=document.createElement('div');d.className='abbr';d.innerHTML=hit.map(a=>`<b>${a[0]}</b> ${a[1]}`).join('; ');sl.appendChild(d)})}
+
+
+/* slide 3 visuals */
+(function(){const raw=[[0.6,0],[5.3,0],[9.8,0],[15.1,0],[19.7,1],[24.4,0],[58.2,0]];
+const r=$('#hrRaw');r.innerHTML=raw.map(([t,o])=>`<i class="${o?'out':''}" style="left:${t/60*100}%"></i>`).join('');
+const ob=new Set(raw.filter(x=>!x[1]).map(x=>Math.floor(x[0])));
+$('#hrGrid').innerHTML=Array.from({length:60},(_,k)=>`<i class="${ob.has(k)?'ob':k==19?'rm':''}"></i>`).join('');
+$('#hrFill').innerHTML=Array.from({length:60},(_,k)=>`<i class="${ob.has(k)?'ob':k<24?'ip':''}"></i>`).join('');
+})();
+(function(){const f=$('#folds');if(!f)return;const n=[10,10,9,9,9];
+f.innerHTML=n.map((_,r)=>`<div class="fd" style="transition-delay:${r*.15}s"><span>Run ${r+1}</span>${n.map((m,c)=>`<i class="${c==r?'te':''}">${m}</i>`).join('')}</div>`).join('');})();
+/* ===================== Slide 4 · Input Construction ===================== */
+/* static strips: 33 window segments, 33 input columns, 33 embedding columns (segments 16–18 = target epoch) */
+(function(){
+ const cells=stagger=>Array.from({length:33},(_,k)=>`<i class="${k>=15&&k<=17?'t':''}"${stagger?` style="transition-delay:${k*25}ms"`:''}></i>`).join('');
+ const seg=$('#seg33'),vin=$('#vin'),vout=$('#vout');
+ if(seg)seg.innerHTML=cells(false);
+ if(vin)vin.innerHTML=cells(false);
+ if(vout)vout.innerHTML=cells(true);   /* embedding columns grow in one after another */
+ $$('#secIn .alc .tk').forEach((e,k)=>e.style.transitionDelay=(0.6+k*.05)+'s');
+})();
+
+/* Night row: 2 × 20 epochs with a gap; a 330 s window slides over them and is marked kept / dropped */
+(function(){const el=$('#nt0');if(!el)return;
+const A=20,G=3,T=2*A+G,u=100/T,ux=j=>j<A?j:j+G;   /* A epochs per side, G gap slots, u = % per slot */
+let h='';for(let j=0;j<2*A;j++)h+=`<i class="${j<5||j>=2*A-5?'ctx':''}" style="left:${ux(j)*u}%;width:${u}%"></i>`;
+h+=`<span class="sl sl-l"></span><span class="sl sl-r"></span>`+
+ `<span class="se se-l">night<br>start</span><span class="se se-r">night<br>end</span>`+
+ `<span class="e30b" style="left:${0.5*u}%">30 s<small>(epoch)</small></span>`+
+ `<span class="dots" style="left:${A*u}%;width:${G*u}%">…</span>`+
+ `<div class="win0" id="w0"></div>`+
+ `<span class="tg0" id="tg0"><svg><rect x="0" y="0" width="100%" height="100%" fill="none" stroke="#000" stroke-width="2.5"/><line x1="0" y1="0" x2="100%" y2="100%" stroke="#000" stroke-width="2.5" stroke-linecap="round"/><line x1="100%" y1="0" x2="0" y2="100%" stroke="#000" stroke-width="2.5" stroke-linecap="round"/></svg></span>`+
+ `<span class="kd" id="kd"></span>`;
+el.innerHTML=h;const w=$('#w0'),kd=$('#kd'),tg=$('#tg0');
+const seq=[...Array(15).keys(),...Array.from({length:15},(_,i)=>25+i)];let q=0,wasOn=false,prevK=-1;
+function show(k){
+ const reset=prevK>=0&&k<prevK,cross=prevK>=0&&prevK<A&&k>=A;
+ [w,tg,kd].forEach(e=>e.style.transition=reset?'left .9s ease-in-out, width .9s ease-in-out':cross?'left .55s ease, width .55s ease':'');
+ prevK=k;
+ const t=ux(k),lo=k<A?ux(0):ux(A),hi=k<A?ux(A-1):ux(2*A-1),L=Math.max(t-5,lo),R=Math.min(t+5,hi);
+ w.style.left=`calc(${L*u}% - 5px)`;w.style.width=`calc(${(R-L+1)*u}% + 10px)`;
+ const ok=k>=5&&k<=2*A-6;
+ tg.style.left=t*u+'%';tg.style.width=u+'%';tg.classList.toggle('x',!ok);
+ kd.textContent=ok?'kept':'dropped';   /* set the label first so its width is measured (was empty on the first call) */
+ const W=el.getBoundingClientRect().width||1,lw=kd.offsetWidth||0,cx=(t+0.5)*u/100*W;
+ kd.style.left=Math.max(lw/2+4,Math.min(cx,W-lw/2-4))+'px'}
+(function tick(){const on=el.closest('.s').classList.contains('on');let d=600;
+ if(!on){wasOn=false}else{if(!wasOn){q=0;wasOn=true}const k=seq[q],r=prevK>=0&&k<prevK,c=prevK>=0&&prevK<A&&k>=A;show(k);q=(q+1)%seq.length;d=r?900+1200:c?550+600:600}
+ setTimeout(tick,d)})();show(0);})();
+
+/* current segment index: cycles 0…32 (extra dwell on segment 1 after the 0.9 s wrap slide) */
+window.SCI=0;(function(){const sec=$('#secIn');if(!sec)return;
+(function tick(){let dl=450;
+ if(sec.classList.contains('on')){window.SCI=(window.SCI+1)%33;if(window.SCI==0)dl=900+450}
+ setTimeout(tick,dl)})();})();
+
+/* sliding cursors (.cz) on the current segment in Window / input / embedding strips */
+(function(){const ids=['seg33','vin','vout'];
+const mk=()=>ids.forEach(id=>{const c=$('#'+id);if(c&&!c.querySelector('.cz')){const z=document.createElement('span');z.className='cz '+(id=='seg33'?'czs':'czc');c.appendChild(z)}});
+let last=-1;function place(){mk();const k=window.SCI||0,wrap=last>=0&&k<last;last=k;
+ ids.forEach(id=>{const c=$('#'+id);if(!c)return;const cell=c.children[k],z=c.querySelector('.cz');if(!cell||!z)return;
+  const pad=id=='seg33'?5:3;z.style.transition=wrap?'left .9s ease-in-out':'left .35s ease';
+  z.style.left=(cell.offsetLeft-pad)+'px';z.style.width=(cell.offsetWidth+2*pad)+'px'})}
+(function loop(){place();setTimeout(loop,120)})();})();
+
+/* Laya lanes. Every lane is 6.2vh tall = one 1,024-d vector (same height as the token vectors).
+   vec  : 7 hidden-state vectors (the 6th, black, is the target token's); arcs above = every token
+          attends to every other token in each layer (arcs from the target token in black).
+   score: the 5 stage-name hidden states (W N1 N2 N3 REM), each reduced by the MLP to one score bar. */
+{let pid=0;
+ const vec=(x,w,dark)=>{const id='lnp'+(pid++),c=dark?'#000':'#555';
+  return `<defs><pattern id="${id}" width="4" height="7.2" patternUnits="userSpaceOnUse"><rect width="4" height="3.6" fill="${c}"/></pattern></defs>`+
+   `<rect x="${x}" y="0" width="${w}" height="100" fill="url(#${id})" stroke="${c}" stroke-width="1" vector-effect="non-scaling-stroke"/>`};
+ document.querySelectorAll('#secIn svg.ln').forEach(g=>{let h='';g.setAttribute('viewBox','0 0 100 100');
+  if(g.dataset.ln=='vec')for(let i=0;i<7;i++)h+=vec(3+14*i,8,i==5);
+  else [30,22,90,45,38].forEach((v,i)=>{h+=`<rect x="${20*i+3}" y="${100-v}" width="8" height="${v}" fill="${i==2?'#000':'#bbb'}"/>`+vec(20*i+13,5,false)});
+  g.innerHTML=h});
+ const cx=i=>7+14*i,arc=(i,j)=>`M${cx(i)} 30Q${(cx(i)+cx(j))/2} ${30-2*Math.min(28,(cx(j)-cx(i))*.34)} ${cx(j)} 30`;   /* ∩ arcs standing on the lane */
+ let grey='',blk='';for(let i=0;i<7;i++)for(let j=i+1;j<7;j++)(i==5||j==5?(blk+=arc(i,j)):(grey+=arc(i,j)));
+ document.querySelectorAll('#secIn svg.arc').forEach(g=>{g.setAttribute('viewBox','0 0 100 30');
+  g.innerHTML=`<path d="${grey}" fill="none" stroke="#999" stroke-width=".8" vector-effect="non-scaling-stroke"/>`+
+   `<path d="${blk}" fill="none" stroke="#000" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`})}
+
+/* connectors drawn into svg#lnk every frame while the slide is shown.
+   Grammar: a bracket spans the wide side (a whole row or vector); a straight arrow touches the narrow side (one item). */
+(function(){const sec=$('#secIn'),svg=$('#lnk');if(!sec||!svg)return;
+const R=e=>e.getBoundingClientRect(),op=e=>+getComputedStyle(e.closest('.ir')).opacity;
+const FF='font-family="Helvetica Neue,Helvetica,Arial,sans-serif"';
+/* labels beside a moving arrow. Normally a label is fixed to the arrow (same frame, no lag); when it changes sides
+   its offset from the arrow eases over. During the 0.9 s slide back from segment 33 to segment 1 the label does not
+   ride along: it goes straight to its place at segment 1 and waits there for the arrow.
+   lab(key, live x, live side, x at the destination segment, side there, text width) → label's left x. */
+const GL={wrapUntil:0,lk:-1},cv=document.createElement('canvas').getContext('2d'),
+ tw=(t,px)=>{cv.font=`${px}px "Helvetica Neue",Helvetica,Arial,sans-serif`;return cv.measureText(t).width},
+ lab=(key,lx,lside,dx,dside,w,fs)=>{const off=sd=>sd?-fs*.6-w:fs*.6;
+  if(performance.now()<GL.wrapUntil){GL[key]=off(dside);return dx+off(dside)}
+  const g=GL[key],t=off(lside);GL[key]=g==null?t:g+(t-g)*.15;return lx+GL[key]};
+function draw(){const o=R(sec);if(!o.width)return;
+ const X=v=>v-o.left,Y=v=>v-o.top,fs=innerWidth*.01;let h='';
+ const grp=(a,s)=>`<g opacity="${a}" fill="none" stroke="#000" stroke-width="2">${s}</g>`;
+ /* brackets: 2px #000, 8px ticks, snapped to whole pixels and drawn crisp so every bracket has the same weight */
+ const rd=Math.round,D=devicePixelRatio||1,bw=Math.max(1,rd(2*D)),hp=bw%2?.5:0,   /* bracket weight: a whole number of device pixels */
+  sx=v=>(rd((v+o.left)*D-hp)+hp)/D-o.left,sy=v=>(rd((v+o.top)*D-hp)+hp)/D-o.top,   /* snap to the device-pixel grid */
+  bk=(x1,x2,y,t)=>`<path shape-rendering="crispEdges" stroke-width="${bw/D}" d="M${sx(x1)} ${sy(y+t)}V${sy(y)}H${sx(x2)}V${sy(y+t)}"/>`,
+  side=(x,y1,y2,t)=>`<path shape-rendering="crispEdges" stroke-width="${bw/D}" d="M${sx(x+t)} ${sy(y1)}H${sx(x)}V${sy(y2)}H${sx(x+t)}"/>`,   /* ]  bracket at the right of a block when t < 0 */
+  over=(x1,x2,y)=>bk(x1,x2,y,8),     /* ‾|‾‾|‾ bracket above */
+  under=(x1,x2,y)=>bk(x1,x2,y,-8),   /* |__| bracket below */
+  arr=(x,y1,y2)=>`<path d="M${x} ${y1}V${y2-7}"/><path d="M${x-5} ${y2-8}L${x} ${y2}L${x+5} ${y2-8}z" fill="#000" stroke="none"/>`,
+  dn=(x,y)=>`<path d="M${x-5} ${y-9}L${x} ${y}L${x+5} ${y-9}z" fill="#000"/>`;
+ {const kk=window.SCI||0;if(kk<GL.lk)GL.wrapUntil=performance.now()+950;GL.lk=kk}   /* cursor wrapped 33 → 1 */
+ const w=$('#w0'),kd=$('#kd'),seg=$('#seg33'),sgw=sec.querySelector('.sgw'),vec=sec.querySelector('.vec'),vin=$('#vin'),vout=$('#vout'),k=window.SCI||0;
+
+ /* 0. brackets of HTML boxes: under the Window row (.brk), under the Laya boxes, under text / signal tokens.
+       The line runs along the box's top (or the .brk's bottom); the ticks point up at what it spans. */
+ {const ub=(e,y)=>{const r=R(e);return grp(op(e),under(X(r.left)+1,X(r.right)-1,y(r)))};
+  sec.querySelectorAll('.brk').forEach(e=>h+=ub(e,r=>Y(r.bottom)-1));
+  sec.querySelectorAll('.laya-br,.albr span').forEach(e=>h+=ub(e,r=>Y(r.top)+1))}
+
+ /* 1. Night → Window: the framed window becomes the whole Window row (bracket above the row's labels) */
+ if(w&&sgw){const a=R(w),t=R(sgw),x=X((a.left+a.right)/2),by=Math.round(Y(t.top)-10);
+  h+=grp(Math.min(op(w),op(sgw))*(kd&&kd.textContent=='dropped'?.3:1),over(X(t.left),X(t.right),by)+arr(x,Y(a.bottom)+3,by-1))}
+
+ /* 2. Window → Segment: one 10 s segment becomes the whole 50-value vector */
+ const s16=$('#seg33 .cz')||(seg&&seg.children[k]);
+ if(s16&&vec){const a=R(s16),b=R(vec),x=X((a.left+a.right)/2),y1=Y(a.bottom)+3,by=Math.round(Y(b.top)-10);
+  const ex=Math.min(Math.max(x,X(b.left)+14),X(b.right)-14),bent=Math.abs(ex-x)>1,my=bent?y1+(by-y1)*.45:by;
+  const sl=`<path d="M${x} ${y1}V${my}H${ex}V${by-8}"/><path d="M${ex-5} ${by-9}L${ex} ${by-1}L${ex+5} ${by-9}z" fill="#000" stroke="none"/>`;
+  const bs=sec.querySelector('.brk span'),ty=bs?Y(R(bs).bottom)+fs*1.05:by-4,lt=`segment ${k+1} of 33`,
+   gc=seg.children[k],gx=gc?X(R(gc).left+R(gc).width/2):x,gex=Math.min(Math.max(gx,X(b.left)+14),X(b.right)-14),
+   lr=x>o.width*.62,dr=gx>o.width*.62,
+   tx=lab('seg',lr?Math.min(x,ex):Math.max(x,ex),lr,dr?Math.min(gx,gex):Math.max(gx,gex),dr,tw(lt,fs),fs);
+  const tl=`<text x="${tx}" y="${ty}" font-size="${fs}" fill="#555" stroke="none" ${FF}>${lt}</text>`;
+  h+=grp(Math.min(op(s16),op(vec)),over(X(b.left),X(b.right),by)+sl+tl)}
+
+ /* 3. Segment → Embedding: the whole vector becomes one column of the 33 × 50 input */
+ const c16=$('#vin .cz')||(vin&&vin.children[k]);
+ if(vec&&c16){const a=R(vec),c=R(c16),y1=Math.round(Y(a.bottom)+12),cx=X((c.left+c.right)/2),ey=Y(c.top)-3,
+   lt='10 samples (10 s at 1 Hz) × (2 ch × 2 [value, validity] + 1 [target flag]) = 50 values',w=tw(lt,fs),
+   gc=vin.children[k],gx=gc?X(R(gc).left+R(gc).width/2):cx,
+   tx=lab('smp',cx,cx+fs*.6+w>X(a.right),gx,gx+fs*.6+w>X(a.right),w,fs);
+  const tl=`<text x="${tx}" y="${y1+fs*1.05}" dominant-baseline="central" font-size="${fs}" fill="#555" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round" ${FF}>10 samples (10 s at 1 Hz) × (2 ch × 2 [value, validity] + 1 [target flag]) = 50 values</text>`;
+  h+=grp(Math.min(op(vec),op(c16)),under(X(a.left),X(a.right),y1)+arr(cx,y1,ey)+tl)}
+
+ /* 4. dashed text-to-text link: "330 s = 33 segments × 10 s" → "33 segments × 50 values" */
+ {const t1=sec.querySelector('.brk span'),t2=sec.querySelector('.pc1');
+  if(t1&&t2){const a=R(t1),c=R(t2),al=Math.min(op(t1),op(t2)),ib=R(sec.querySelector('.ir .ib'));
+   const y1=Y((a.top+a.bottom)/2),y2=Y((c.top+c.bottom)/2),x1=X(a.left)-6,x2=X(c.left)-6,xr=X(ib.left)-fs*.9;
+   h+=`<g opacity="${al}"><path d="M${x1} ${y1}H${xr}V${y2}H${x2-8}" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="6 4"/>`+
+    `<path d="M${x2-9} ${y2-5}L${x2} ${y2}L${x2-9} ${y2+5}z" fill="#000"/></g>`}}
+
+ /* 5. the whole 33 × 1,024 strip becomes the 33 soft "signal tokens": a bracket at the strip's right edge,
+       one arrow from its middle into "33 signal tokens". The Prompt card is shifted so the arrow is straight. */
+ {const sb=$('#sigbox'),pw=sec.querySelector('.prw');
+  if(sb&&vout&&pw){const c=R(vout),cur=+(pw.dataset.dy||0),nat=Y((R(sb).top+R(sb).bottom)/2)-cur,
+    dy=Math.max(Math.round(Y((c.top+c.bottom)/2)-nat),Math.round(Y(R(vec).bottom)+12+fs*1.1-(Y(R(pw).top)-cur)));   /* "Prompt" stays clear of the Segment bracket */
+   if(Math.abs(dy-cur)>.5){pw.dataset.dy=dy;pw.style.transform=`translateY(${dy}px)`}
+   const b=R(sb),prL=X(R(pw.querySelector('.pr')).left),al=op(sb),y=Y((b.top+b.bottom)/2),
+    xb=X(c.right)+16,x2=(prL+2+X(b.left))/2+6.5,xm=(xb+prL)/2;
+   h+=grp(al,side(xb,Y(c.top),Y(c.bottom),-8)+`<path d="M${xb} ${y}H${x2-8}"/><path d="M${x2-9} ${y-5}L${x2} ${y}L${x2-9} ${y+5}z" fill="#000" stroke="none"/>`)+
+    `<text opacity="${al}" text-anchor="middle" font-size="${fs}" fill="#555" ${FF}><tspan x="${xm}" y="${y-fs*1.1-6}">soft</tspan><tspan x="${xm}" dy="${fs*1.1}">tokens</tspan></text>`}}
+
+ /* 6. Linear projection: the current input column goes straight down into the same embedding column,
+       and in the captions the framed "50 values" points down to the framed "1,024 dimensions" */
+ {const c1=$('#vin .cz'),c2=$('#vout .cz'),n1=$('#n50'),n2=$('#n1k'),lb=sec.querySelector('.pc2 b'),la=sec.querySelector('.lane');
+  /* the Linear projection line: dotted, from right after the label's last letter across all 33 columns */
+  if(lb&&la){const b=R(lb),y=rd(Y((b.top+b.bottom)/2))+.5;
+   h+=`<path opacity="${op(lb)}" d="M${X(b.right)+6} ${y}H${X(R(la).right)}" stroke="#000" stroke-width="1.5" stroke-dasharray="1.5 3" fill="none"/>`}
+  if(c1&&c2){const a=R(c1),c=R(c2),x=rd(X((a.left+a.right)/2));h+=grp(op(c1),arr(x,Y(a.bottom)+1,Y(c.top)-1))}
+  if(n1&&n2){const a=R(n1),c=R(n2),x=rd(X((a.left+a.right)/2));h+=grp(op(n1),arr(x,Y(a.bottom)+2,Y(c.top)-1))}}
+
+ /* 7. Prompt card → "tokenize" → the token sequence (same bracket as connectors 1 and 2) */
+ {const pr=sec.querySelector('.prw .pr'),alc=sec.querySelector('.alc');
+  if(pr&&alc){const a=R(pr),c=R(alc),al=op(alc);
+   const x1=X(c.left),x2=X(c.right),xm=(Math.max(x1,X(a.left)+20)+Math.min(x2,X(a.right)-20))/2,y0=Y(a.bottom)+3,by=Math.round(Y(R(alc.closest('.alrow')).top)+1);   /* = the Laya boxes' top border */
+   h+=grp(al,over(x1,x2,by)+arr(xm,y0,by-1))+
+    `<text x="${xm+fs*.5}" y="${(y0+by)/2+fs*.35}" font-size="${fs}" fill="#555" opacity="${al}" ${FF}>tokenize</text>`}}
+
+ /* 8. 1,024-d lane: dashed top/bottom lines through encoder, head and scorer (not in the gap before the tokens) */
+ {const alv=sec.querySelector('.alv'),sc=sec.querySelector('.alrow .c3');
+  if(alv&&sc){const a=R(alv),al=op(alv),y1=Y(a.top)+.75,y2=Y(a.bottom)-.75,x1=X(R(sc).left),x2=X(R([...sec.querySelectorAll('.alrow .alenc')].pop()).right);
+   h+=`<path opacity="${al}" d="M${x1} ${y1}H${x2}M${x1} ${y2}H${x2}" stroke="#000" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>`}}
+
+ svg.setAttribute('viewBox',`0 0 ${o.width} ${o.height}`);svg.innerHTML=h}
+(function loop(){if(sec.classList.contains('on'))draw();requestAnimationFrame(loop)})();})();
+/* =================== end slide 4 =================== */
+/* laser pointer: press L to toggle; hold Shift for a short trail */
+(function(){const cv=document.createElement('canvas');cv.id='laser';document.body.appendChild(cv);
+const cx=cv.getContext('2d');let on=false,pts=[],mx=-99,my=-99;
+function fit(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}fit();addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(e.key=='l'||e.key=='L'){on=!on;document.body.classList.toggle('laser-on',on);pts=[]}});
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(on)pts.push({x:mx,y:my,t:performance.now()})});
+(function draw(){const r=devicePixelRatio,now=performance.now();cx.clearRect(0,0,cv.width,cv.height);
+ if(on){pts=pts.filter(p=>now-p.t<350);
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],k=1-(now-b.t)/350;
+   cx.strokeStyle=`rgba(230,0,0,${.55*k})`;cx.lineWidth=7*k*r;cx.lineCap='round';cx.beginPath();cx.moveTo(a.x*r,a.y*r);cx.lineTo(b.x*r,b.y*r);cx.stroke()}
+  const g=cx.createRadialGradient(mx*r,my*r,0,mx*r,my*r,16*r);g.addColorStop(0,'rgba(255,40,40,1)');g.addColorStop(.35,'rgba(230,0,0,.9)');g.addColorStop(1,'rgba(230,0,0,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(mx*r,my*r,16*r,0,7);cx.fill()}
+ requestAnimationFrame(draw)})();})();
+/* slides */
+document.querySelectorAll('.f').forEach(f=>{if(f.dataset.w===undefined)f.dataset.w=parseFloat(f.style.width)||0});
+const S=$$('.s');let i=0;
+function go(n){abbr();i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));
+S[i].querySelectorAll('.f').forEach(f=>f.style.width='0');requestAnimationFrame(()=>requestAnimationFrame(()=>S[i].querySelectorAll('.f').forEach(f=>f.style.width=f.dataset.w+'%')));
+$('#pg').textContent=(i+1);$('#pb').style.width=((i+1)/S.length*100)+'%';try{history.replaceState(null,'','#'+(i+1))}catch(_){}}
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key==' '){e.preventDefault();go(i+1)}else if(e.key=='ArrowLeft'){e.preventDefault();go(i-1)}else if(e.key=='f')document.documentElement.requestFullscreen?.()});
+const edge=()=>innerWidth*0.06;
+addEventListener('click',e=>{if(e.target.closest('button'))return;if(e.clientX<edge())go(i-1);else if(e.clientX>innerWidth-edge())go(i+1)});
+let wl=0;addEventListener('wheel',e=>{const now=Date.now();if(now-wl<600)return;const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<10)return;wl=now;go(d>0?i+1:i-1)},{passive:true});
+let h0=1;try{h0=parseInt(location.hash.slice(1))||1}catch(_){}go(h0-1);
+</script></body></html>

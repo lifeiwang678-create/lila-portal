@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LILA-S · Sleep — Pinned Briefing Decks</title>
+<style>
+:root{--ink:#0f172a;--muted:#475569;--soft:#64748b;--line:#e2e8f0;--bg:#f8fafc;
+--b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5fd;--b700:#1d4ed8;--b800:#1e40af;--b900:#1e3a8a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);
+-webkit-font-smoothing:antialiased;line-height:1.45}
+a{color:var(--b700)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+padding:10px 20px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.back{font-size:13px;font-weight:700;text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.back:hover{background:var(--b50);color:var(--b800);border-color:var(--b200)}
+.brand{display:flex;align-items:center;gap:8px}
+.branch{font-size:14px;font-weight:800;color:var(--b900);background:var(--b50);border:1px solid var(--b200);padding:5px 10px;border-radius:10px}
+.tag{font-size:11px;font-weight:700;color:var(--b800);background:#fff;border:1px solid var(--b200);padding:3px 8px;border-radius:999px}
+main{max-width:1440px;margin:0 auto;padding:20px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.hero h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em}
+.lede{margin:4px 0 0;color:var(--muted);font-size:14px}
+.count{font-size:12px;font-weight:800;color:var(--b800);background:var(--b50);border:1px solid var(--b200);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
+.switcher{display:flex;flex-direction:column;gap:8px;position:sticky;top:64px}
+.deck-btn{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:10px 12px;border-radius:14px;
+border:2px solid var(--line);background:#fff;color:var(--ink);font:inherit;cursor:pointer;transition:all .16s ease}
+.deck-btn:hover{border-color:var(--b200);background:#fbfdff}
+.deck-btn[aria-selected="true"]{border-color:var(--b300);background:var(--b50);box-shadow:0 6px 18px -8px rgba(30,64,175,.35)}
+.deck-btn:focus-visible{outline:3px solid var(--b300);outline-offset:2px}
+.deck-idx{font-size:11px;font-weight:800;color:var(--b700);background:#fff;border:1px solid var(--b200);border-radius:8px;padding:2px 6px}
+.deck-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.deck-title{font-size:13px;font-weight:800;overflow-wrap:anywhere}
+.deck-date{font-size:11px;color:var(--soft);font-weight:600}
+.viewer{background:#fff;border:2px solid var(--b200);border-radius:18px;padding:12px;min-width:0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px 10px}
+.vt{display:flex;flex-direction:column;min-width:0}
+.vt-title{font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.vt-sub{font-size:12px;color:var(--muted)}
+.tools{display:flex;gap:8px;flex-shrink:0}
+.tool{font:inherit;font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px;border:1px solid var(--b200);
+background:var(--b50);color:var(--b800);text-decoration:none;cursor:pointer}
+.tool:hover{background:var(--b100)}
+.frame-wrap{position:relative;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.frame-wrap:fullscreen{border-radius:0;border:0;aspect-ratio:auto}
+.frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.hint{margin:8px 4px 0;font-size:11px;color:var(--soft)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.meta-card{border:1px solid var(--line);background:#f8fafc;border-radius:12px;padding:10px 12px}
+.meta-card h3{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--b800)}
+.meta-card p{margin:0;font-size:12px;color:var(--muted)}
+.meta-card ul{margin:0;padding-left:16px;font-size:12px;color:var(--ink)}
+.meta-card li{margin:2px 0}
+.meta-card ul.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{margin:0;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid var(--b200);color:var(--b900)}
+.meta-date{margin-top:6px!important;font-weight:700;color:var(--soft)!important}
+.empty{border:2px dashed var(--b200);background:#fff;border-radius:18px;padding:40px 20px;text-align:center;color:var(--muted);font-size:14px}
+footer{max-width:1440px;margin:0 auto;padding:4px 20px 24px;font-size:11px;color:var(--soft)}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.switcher{position:static}.hero{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="top"><a class="back" href="../index.html">← LILA Portal</a><div class="brand"><span class="branch">LILA-S · Sleep</span><span class="tag">v1 Anchor</span></div></header>
+<main>
+<section class="hero"><div><h1>Pinned briefing decks</h1><p class="lede">Interactive sleep-research decks, embedded exactly as published.</p></div><span class="count" id="deck-count">2 pinned decks</span></section>
+<div id="lila-s-app"><div class="layout"><nav class="switcher" id="deck-switcher" role="tablist" aria-label="Pinned briefing decks"><button type="button" role="tab" class="deck-btn" aria-selected="true" tabindex="0" data-key="progress-briefing-deck-65120ed1" data-src="./decks/progress-briefing-deck-65120ed1.html"><span class="deck-idx">01</span><span class="deck-txt"><span class="deck-title">Wrist Sleep Staging Deck</span><span class="deck-date">Updated 2026-12-17</span></span></button>
+<button type="button" role="tab" class="deck-btn" aria-selected="false" tabindex="-1" data-key="bidsleep-progress-deck-20261216-synthesized-editorial-v2-16d6204d" data-src="./decks/bidsleep-progress-deck-20261216-synthesized-editorial-v2-16d6204d.html"><span class="deck-idx">02</span><span class="deck-txt"><span class="deck-title">BIDSleep · Weekly Progress · 17 Dec 2026</span><span class="deck-date">Updated 2026-12-17</span></span></button></nav>
+<section class="viewer"><div class="toolbar"><div class="vt"><span class="vt-title" id="viewer-title">Wrist Sleep Staging Deck</span><span class="vt-sub" id="viewer-sub">BIDSleep: 47 subjects, 253 nights | DREAMT: 100 subjects, external test only</span></div><div class="tools"><a class="tool" id="open-tab" href="./decks/progress-briefing-deck-65120ed1.html" target="_blank" rel="noopener">Open in new tab ↗</a><button type="button" class="tool" id="fullscreen-btn">Fullscreen ⛶</button></div></div>
+<div class="frame-wrap" id="frame-wrap"><iframe id="deck-frame" src="./decks/progress-briefing-deck-65120ed1.html" title="Wrist Sleep Staging Deck" allow="fullscreen" allowfullscreen></iframe></div>
+<p class="hint">Click inside the deck, then use ← / → to step through slides.</p>
+<div class="meta" id="deck-meta"><div class="meta-card"><h3>Summary</h3><p>Can a pretrained language model stage sleep from wrist signals? BIDSleep: 47 subjects, 253 nights | DREAMT: 100 subjects, external test only. Covers: Experimental Workflow · Signal Preprocessing · Input Construction · Training Protocol · 16 Window Statistics as Tokens · Sleep-Stage Distribution of the Two Datasets.</p><p class="meta-date">Updated 2026-12-17</p></div><div class="meta-card"><h3>Covered sections</h3><ul class="chips"><li>Experimental Workflow</li><li>Signal Preprocessing</li><li>Input Construction</li><li>Training Protocol</li><li>16 Window Statistics as Tokens</li><li>Sleep-Stage Distribution of the Two Datasets</li></ul></div></div></section></div></div>
+</main>
+<footer>LILA-S · Sleep · <a href="../index.html">Back to the LILA Portal</a></footer>
+<script type="application/json" id="lila-s-decks-data">{"schemaVersion":1,"branch":"LILA-S","subpage":"lila-s/index.html","decks":[{"id":"reporting-sync-progress-briefing-deck-65120ed1","slug":"progress-briefing-deck","filename":"progress-briefing-deck-65120ed1.html","deckPath":"lila-s/decks/progress-briefing-deck-65120ed1.html","relativeDeckPath":"decks/progress-briefing-deck-65120ed1.html","title":"Wrist Sleep Staging Deck","subtitle":"BIDSleep: 47 subjects, 253 nights | DREAMT: 100 subjects, external test only","summary":"Can a pretrained language model stage sleep from wrist signals? BIDSleep: 47 subjects, 253 nights | DREAMT: 100 subjects, external test only. Covers: Experimental Workflow · Signal Preprocessing · Input Construction · Training Protocol · 16 Window Statistics as Tokens · Sleep-Stage Distribution of the Two Datasets.","headings":["Experimental Workflow","Signal Preprocessing","Input Construction","Training Protocol","16 Window Statistics as Tokens","Sleep-Stage Distribution of the Two Datasets"],"findings":[],"next":[],"author":"Reporting · Pinned Deck","status":"In Progress","updatedAt":"2026-12-17","pinnedAt":"2026-12-17T04:45:30Z","contentSha256":"a53d8307f6ac7a4a2c3f7c11764e0f565dd873e4fa01b5ff83ead08543666a03"},{"id":"reporting-sync-bidsleep-progress-deck-20261216-synthesized-editorial-v2-16d6204d","slug":"bidsleep-progress-deck-20261216-synthesized-editorial-v2","filename":"bidsleep-progress-deck-20261216-synthesized-editorial-v2-16d6204d.html","deckPath":"lila-s/decks/bidsleep-progress-deck-20261216-synthesized-editorial-v2-16d6204d.html","relativeDeckPath":"decks/bidsleep-progress-deck-20261216-synthesized-editorial-v2-16d6204d.html","title":"BIDSleep · Weekly Progress · 17 Dec 2026","subtitle":"15-feature text · LoRA fine-tuning · 47 subjects","summary":"Does pretraining still matter once Laya is fine-tuned on readable text? 15-feature text · LoRA fine-tuning · 47 subjects. Findings: Zero-shot fails; LoRA works; pretraining helps; What 5 folds will settle. Covers: BIDSleep Setup · 15-Feature Text Prompt · Why LoRA Only · Three LoRA Arms · Benchmark · Paired Differences.","headings":["BIDSleep Setup","15-Feature Text Prompt","Why LoRA Only","Three LoRA Arms","Benchmark","Paired Differences"],"findings":["Zero-shot fails","LoRA works; pretraining helps","What 5 folds will settle"],"next":["Finish 7 remaining runs","Check all 15 runs","Analyze data"],"author":"Reporting · Pinned Deck","status":"In Progress","updatedAt":"2026-12-17","pinnedAt":"2026-12-17T04:41:56Z","contentSha256":"b1467db8b610bf56c3d1ddf17714df1634f21f81ac4d3723522a5e462f3d616a"}]}</script>
+<script>
+(function () {
+  "use strict";
+  var DATA_URL = "../data/lila_s_decks.json";
+  var PATH_RE = /^decks\/[a-z0-9][a-z0-9-]*-[0-9a-f]{8}\.html$/;
+  var app = document.getElementById("lila-s-app");
+  var countEl = document.getElementById("deck-count");
+  var decks = [];
+  var currentKey = null;
+
+  function clean(m) {
+    if (!m || m.branch !== "LILA-S" || !Array.isArray(m.decks)) return null;
+    return m.decks.filter(function (d) {
+      return d && typeof d.relativeDeckPath === "string" && PATH_RE.test(d.relativeDeckPath) &&
+        typeof d.title === "string";
+    });
+  }
+  function keyOf(d) { return d.relativeDeckPath.slice(6, -5); }
+  function srcOf(d) { return "./" + d.relativeDeckPath; }
+  function strList(v) { return Array.isArray(v) ? v.filter(function (x) { return typeof x === "string" && x; }) : []; }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function countText(n) { return n + (n === 1 ? " pinned deck" : " pinned decks"); }
+  function pad(i) { return (i < 9 ? "0" : "") + (i + 1); }
+
+  function metaCard(title, items, chips) {
+    var card = el("div", "meta-card");
+    card.appendChild(el("h3", null, title));
+    var ul = el("ul", chips ? "chips" : null);
+    items.forEach(function (x) { ul.appendChild(el("li", null, x)); });
+    card.appendChild(ul);
+    return card;
+  }
+  function renderMeta(d) {
+    var meta = document.getElementById("deck-meta");
+    if (!meta) return;
+    meta.textContent = "";
+    var s = el("div", "meta-card");
+    s.appendChild(el("h3", null, "Summary"));
+    s.appendChild(el("p", null, d.summary || ""));
+    if (d.updatedAt) s.appendChild(el("p", "meta-date", "Updated " + d.updatedAt));
+    meta.appendChild(s);
+    var h = strList(d.headings), f = strList(d.findings), n = strList(d.next);
+    if (h.length) meta.appendChild(metaCard("Covered sections", h, true));
+    if (f.length) meta.appendChild(metaCard("Key findings", f, false));
+    if (n.length) meta.appendChild(metaCard("Next steps", n, false));
+  }
+
+  function select(key, updateHash) {
+    var d = null;
+    for (var i = 0; i < decks.length; i++) if (keyOf(decks[i]) === key) d = decks[i];
+    if (!d) return;
+    currentKey = key;
+    var frame = document.getElementById("deck-frame");
+    var src = srcOf(d);
+    if (frame && frame.getAttribute("src") !== src) frame.setAttribute("src", src);
+    if (frame) frame.setAttribute("title", d.title);
+    var open = document.getElementById("open-tab");
+    if (open) open.setAttribute("href", src);
+    var t = document.getElementById("viewer-title");
+    if (t) t.textContent = d.title;
+    var sub = document.getElementById("viewer-sub");
+    if (sub) sub.textContent = d.subtitle || "";
+    Array.prototype.forEach.call(app.querySelectorAll(".deck-btn"), function (b) {
+      var on = b.getAttribute("data-key") === key;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    });
+    renderMeta(d);
+    if (updateHash && window.history && history.replaceState) {
+      try { history.replaceState(null, "", "#" + key); } catch (e) { /* some local viewers refuse */ }
+    }
+  }
+
+  function renderAll(list, keepKey) {
+    decks = list;
+    if (countEl) countEl.textContent = countText(list.length);
+    app.textContent = "";
+    if (!list.length) {
+      app.appendChild(el("div", "empty", "No pinned briefing decks are published for LILA-S yet."));
+      currentKey = null;
+      return;
+    }
+    var layout = el("div", "layout");
+    var nav = el("nav", "switcher");
+    nav.id = "deck-switcher";
+    nav.setAttribute("role", "tablist");
+    nav.setAttribute("aria-label", "Pinned briefing decks");
+    list.forEach(function (d, i) {
+      var b = el("button", "deck-btn");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("data-key", keyOf(d));
+      b.setAttribute("data-src", srcOf(d));
+      b.appendChild(el("span", "deck-idx", pad(i)));
+      var txt = el("span", "deck-txt");
+      txt.appendChild(el("span", "deck-title", d.title));
+      txt.appendChild(el("span", "deck-date", "Updated " + (d.updatedAt || "")));
+      b.appendChild(txt);
+      nav.appendChild(b);
+    });
+    var viewer = el("section", "viewer");
+    var bar = el("div", "toolbar");
+    var vt = el("div", "vt");
+    var vtt = el("span", "vt-title"); vtt.id = "viewer-title";
+    var vts = el("span", "vt-sub"); vts.id = "viewer-sub";
+    vt.appendChild(vtt); vt.appendChild(vts);
+    var tools = el("div", "tools");
+    var open = el("a", "tool", "Open in new tab ↗");
+    open.id = "open-tab"; open.target = "_blank"; open.rel = "noopener";
+    var fs = el("button", "tool", "Fullscreen ⛶");
+    fs.type = "button"; fs.id = "fullscreen-btn";
+    tools.appendChild(open); tools.appendChild(fs);
+    bar.appendChild(vt); bar.appendChild(tools);
+    var wrap = el("div", "frame-wrap"); wrap.id = "frame-wrap";
+    var frame = el("iframe"); frame.id = "deck-frame";
+    frame.setAttribute("allow", "fullscreen"); frame.setAttribute("allowfullscreen", "");
+    wrap.appendChild(frame);
+    viewer.appendChild(bar); viewer.appendChild(wrap);
+    viewer.appendChild(el("p", "hint", "Click inside the deck, then use ← / → to step through slides."));
+    var meta = el("div", "meta"); meta.id = "deck-meta";
+    viewer.appendChild(meta);
+    layout.appendChild(nav); layout.appendChild(viewer);
+    app.appendChild(layout);
+    var key = keepKey;
+    if (!list.some(function (d) { return keyOf(d) === key; })) key = keyOf(list[0]);
+    select(key, false);
+  }
+
+  function hashKey() { return decodeURIComponent((location.hash || "").replace(/^#/, "")); }
+
+  app.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var btn = t && t.closest ? t.closest(".deck-btn") : null;
+    if (btn) { select(btn.getAttribute("data-key"), true); return; }
+    var fsb = t && t.closest ? t.closest("#fullscreen-btn") : null;
+    if (fsb) {
+      var w = document.getElementById("frame-wrap");
+      if (!w) return;
+      var req = w.requestFullscreen || w.webkitRequestFullscreen;
+      if (req) { try { var p = req.call(w); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+  });
+  app.addEventListener("keydown", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest(".deck-btn") : null;
+    if (!btn || (ev.key !== "ArrowDown" && ev.key !== "ArrowUp")) return;
+    var btns = Array.prototype.slice.call(app.querySelectorAll(".deck-btn"));
+    var i = btns.indexOf(btn) + (ev.key === "ArrowDown" ? 1 : -1);
+    if (i < 0 || i >= btns.length) return;
+    ev.preventDefault();
+    btns[i].focus();
+    select(btns[i].getAttribute("data-key"), true);
+  });
+  window.addEventListener("hashchange", function () { if (hashKey() !== currentKey) select(hashKey(), false); });
+
+  var inline = null;
+  try { inline = JSON.parse(document.getElementById("lila-s-decks-data").textContent); } catch (e) { inline = null; }
+  decks = clean(inline) || [];
+  if (decks.length) {
+    var start = hashKey();
+    select(decks.some(function (d) { return keyOf(d) === start; }) ? start : keyOf(decks[0]), false);
+  }
+
+  if (window.fetch) {
+    fetch(DATA_URL, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (m) {
+      var fresh = clean(m);
+      if (fresh && JSON.stringify(fresh) !== JSON.stringify(decks)) renderAll(fresh, currentKey);
+    }).catch(function () { /* offline or opened from disk: keep the embedded copy */ });
+  }
+})();
+</script>
+</body>
+</html>
