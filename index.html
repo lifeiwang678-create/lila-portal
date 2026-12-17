@@ -1406,7 +1406,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-1.5" id="lh-log-filters">
           <button type="button" data-lh-filter="ALL" class="lh-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900 text-white" data-i18n="lhFiltAll">All</button>
-          <button type="button" data-lh-filter="Part 2 Design" class="lh-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Part 2 Design</button>
+          <button type="button" data-lh-filter="Rule Discovery" class="lh-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Rule Discovery</button>
           <button type="button" data-lh-filter="Offline Improvement" class="lh-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Offline Improvement</button>
           <button type="button" data-lh-filter="Literature" class="lh-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Literature</button>
           <button type="button" data-lh-filter="Baseline" class="lh-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Baseline</button>
@@ -5320,11 +5320,11 @@
       {
             "id": "lh-2026-12-15-p2",
             "date": "2026-12-15",
-            "tag": "Part 2 Design",
+            "tag": "Rule Discovery",
             "title": {
-                  "en": "Window-Level Prompt Construction & Offline Agent Rule Discovery (Part 2)",
-                  "ja": "ウィンドウ単位の入力構築とオフラインAgent規則発見 (Part 2)",
-                  "zh": "按窗口构建输入与离线 Agent 规则发现方案（第二部分）"
+                  "en": "Window-Level Prompt Construction & Offline Agent Rule Discovery",
+                  "ja": "ウィンドウ単位の入力構築とオフラインAgent規則発見",
+                  "zh": "按窗口构建输入与离线 Agent 规则发现方案"
             },
             "changes": {
                   "en": "Frozen local LLM weights; formulated 5 prompt actions (Keep, Drop, Quality Warning, Add Motion, Full) conditioned on wrist motion and Orphanidou PPG quality q. Agent discovers <= 2 frozen rules offline only if Oracle(5) - Oracle(Keep) >= 1 pp.",
@@ -5332,9 +5332,9 @@
                   "zh": "固定本地 LLM 参数，围绕手腕运动与 Orphanidou PPG 质量指标 q 设计 5 种输入动作（保留、删除、质量标注、补充、完整上下文）；仅当 5 种输入的 Oracle 上限比保留基线高 ≥ 1 pp 时启动离线 Agent 归纳 ≤ 2 条冻结规则。"
             },
             "result": {
-                  "en": "Pre-validation confirmed PPG quality q monotonically tracks wrist HR error vs. chest ECG: WESAD MAE 17.1 (G1) -> 1.2 bpm (G4), with ~37% of windows breaking 'motion -> bad'; PPG-DaLiA MAE 19.3 (G1) -> 2.1 bpm (G4).",
-                  "ja": "事前検証でPPG品質qが胸部ECG基準の手首心拍誤差と単調相関することを確認：WESAD MAE 17.1 (G1) -> 1.2 bpm (G4、約37%が運動=低品質に反例)、PPG-DaLiA 19.3 -> 2.1 bpm。",
-                  "zh": "预实验验证 PPG 质量 q 与腕部心率误差单调相关：WESAD MAE 从 G1 17.1 降至 G4 1.2 bpm（约 37% 窗口打破“运动即低质”），PPG-DaLiA 从 19.3 降至 2.1 bpm。"
+                  "en": "Descriptive check confirmed Orphanidou q inversely tracks wrist HR error vs. chest ECG: WESAD MAE 17.1 (G1) -> 1.2 bpm (G4), with ~37% of windows differing from 'motion -> bad'; PPG-DaLiA MAE 19.3 (G1) -> 2.1 bpm (G4).",
+                  "ja": "記述的分析で PPG 品質 q が胸部 ECG 基準の手首心拍誤差と逆相関することを確認：WESAD MAE 17.1 (G1) -> 1.2 bpm (G4、約37%が運動=低品質と不一致)、PPG-DaLiA 19.3 -> 2.1 bpm。",
+                  "zh": "描述性预验证表明 Orphanidou q 与腕部心率误差呈反向关系：WESAD MAE 从 G1 17.1 降至 G4 1.2 bpm（约 37% 窗口不符合“动即差”），PPG-DaLiA 从 19.3 降至 2.1 bpm。"
             },
             "blocker": {
                   "en": "PPG-DaLiA has 62% windows at q = 0 (degenerating P25/50/75 quantiles); add q > 0 binary split or smooth SQI before running Agent.",
@@ -5447,7 +5447,7 @@
 
     const LH_STAGE_CAPTIONS = {
       en: [
-        "Stage 1 · Sense & Quality: Compute missingness (m_t) and roughness (r_t) per 5s wearable window.",
+        "Stage 1 · Sense & Quality: Compute missingness (m_t) and roughness (r_t) per wearable window.",
         "Stage 2 · Policy Gate & Repair: Decide accept / repair / abstain before passing features to scoring.",
         "Stage 3 · Held-Out Eval: Measure selective risk-coverage (AURC) under strict subject-disjoint splits.",
         "Stage 4 · Offline Improvement: Inspect failure cases, propose JSON policy edits, commit only if validation passes."
@@ -5616,7 +5616,7 @@
           { id: "b3", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4", title: "3. How I Plan to Do It", leaves: [
             "First measure gap & check entry gate: Oracle(5) − Oracle(Keep) ≥ 1 pp",
             "Offline on dev subjects: Agent forms hypotheses, checks paired queries & counterexamples to freeze ≤ 2 simple rules",
-            "Test on unseen subjects (zero Agent cost at runtime) vs. fixed input, TPE & random search"
+            "Test on unseen subjects (no Agent call at runtime) vs. fixed input, TPE & random search"
           ]}
         ]
       },
@@ -5651,12 +5651,12 @@
           { id: "b2", color: "#d97706", bg: "#fffbeb", border: "#fde68a", title: "2. 有什么想法", leaves: [
             "不改本地 LLM 参数（低成本、免微调、保留本地部署优势）",
             "按 60 秒窗口动态切换 5 种输入动作：保留 / 删除 / 质量标注 / 补充运动 / 完整上下文",
-            "只根据当前窗口看得到的条件（手腕运动 + PPG 质量 q）决定怎么给模型喂数据"
+            "只根据当前窗口看得到的条件（手腕运动 + PPG 质量 q）决定如何构建模型输入"
           ]},
           { id: "b3", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4", title: "3. 打算怎么做", leaves: [
-            "先量出本地与闭源的差距，并卡住启动门槛：Oracle(5 种) − Oracle(保留) ≥ 1 pp",
-            "在开发集上离线让 Agent 提对立假设、查配对收益和反例，归纳出 ≤ 2 条简单冻结规则",
-            "到没见过的新受试者上只执行冻结规则（零 Agent 开销），对比固定输入、TPE 和随机搜索"
+            "先量化本地与闭源差距，并确认启动门槛：Oracle(5 种) − Oracle(保留) ≥ 1 pp",
+            "在开发集上离线让 Agent 提对立假设、调用配对查询与反例检索，归纳出 ≤ 2 条简单冻结规则",
+            "到没见过的新受试者上只执行冻结规则（不调用 Agent），对比固定输入、TPE 和随机搜索"
           ]}
         ]
       }
@@ -5666,20 +5666,20 @@
       en: [
         { tag: "Done · WESAD", cls: "border-teal-200 bg-teal-50/40", badgeCls: "bg-teal-100 text-teal-800", plan: "12.10 Plan: Ablation with same robust classifier (repair vs. no_repair)", outcome: "12.15 Result: Confirmed WESAD gain (0.2767 → 0.1927, Holm p=0.0061, 13/15); 800 random trials showed that space saturated." },
         { tag: "Done · HHAR", cls: "border-amber-200 bg-amber-50/40", badgeCls: "bg-amber-100 text-amber-900", plan: "12.10 Plan: Validate across HHAR / DREAMT", outcome: "12.15 Result: Exposed WESAD→HHAR threshold mismatch; outer-loop fixed it (~0.065), motivating richer prompt actions." },
-        { tag: "Part 2 · Frozen LLM", cls: "border-blue-200 bg-blue-50/40", badgeCls: "bg-blue-100 text-blue-800", plan: "12.10 Plan: Gemma replaces per-window rule policy", outcome: "12.15 Design: Freeze local LLM; Agent offline discovers <= 2 frozen rules over 5 prompt actions with Oracle >= 1 pp gate." },
-        { tag: "Done · PPG SQI", cls: "border-purple-200 bg-purple-50/40", badgeCls: "bg-purple-100 text-purple-800", plan: "12.10 Open Q: Ground signal quality beyond motion", outcome: "12.15 Result: Orphanidou q tracks wrist HR error on WESAD (17.1→1.2 bpm) & PPG-DaLiA (19.3→2.1 bpm); 37% non-redundant with motion." }
+        { tag: "Frozen LLM · Rules", cls: "border-blue-200 bg-blue-50/40", badgeCls: "bg-blue-100 text-blue-800", plan: "12.10 Plan: Gemma replaces per-window rule policy", outcome: "12.15 Design: Freeze local LLM; Agent offline discovers <= 2 frozen rules over 5 prompt actions with Oracle >= 1 pp gate." },
+        { tag: "Done · PPG SQI", cls: "border-purple-200 bg-purple-50/40", badgeCls: "bg-purple-100 text-purple-800", plan: "12.10 Open Q: Ground signal quality beyond motion", outcome: "12.15 Result: Orphanidou q tracks wrist HR error on WESAD (17.1→1.2 bpm) & PPG-DaLiA (19.3→2.1 bpm); ~37% differ from motion-only." }
       ],
       ja: [
         { tag: "完了 · WESAD", cls: "border-teal-200 bg-teal-50/40", badgeCls: "bg-teal-100 text-teal-800", plan: "12.10 計画: 同一分類器での repair 有無アブレーション", outcome: "12.15 結果: WESAD で有意改善 (0.2767 → 0.1927, p=0.0061, 13/15)。800試行で飽和を確認し新空間へ移行。" },
         { tag: "完了 · HHAR", cls: "border-amber-200 bg-amber-50/40", badgeCls: "bg-amber-100 text-amber-900", plan: "12.10 計画: HHAR / DREAMT での検証", outcome: "12.15 結果: 閾値ミスマッチを発見し外ループで修復 (~0.065)。5種の入力操作空間へ拡張。" },
-        { tag: "Part 2 · 重み固定", cls: "border-blue-200 bg-blue-50/40", badgeCls: "bg-blue-100 text-blue-800", plan: "12.10 計画: Gemma で窓ごとのルール判断を置換", outcome: "12.15 設計: LLM重みを固定し、5種のPrompt操作からオフラインAgentで最大2本の凍結規則を探索（Oracle>=1pp条件）。" },
-        { tag: "完了 · PPG 品質", cls: "border-purple-200 bg-purple-50/40", badgeCls: "bg-purple-100 text-purple-800", plan: "12.10 論点: 運動量以外の品質指標の有効性", outcome: "12.15 結果: Orphanidou q が心拍誤差と単調相関（WESAD 17.1→1.2, DaLiA 19.3→2.1 bpm）、37%は運動と独立。" }
+        { tag: "重み固定 · 規則発見", cls: "border-blue-200 bg-blue-50/40", badgeCls: "bg-blue-100 text-blue-800", plan: "12.10 計画: Gemma で窓ごとのルール判断を置換", outcome: "12.15 設計: LLM重みを固定し、5種のPrompt操作からオフラインAgentで最大2本の凍結規則を探索（Oracle>=1pp条件）。" },
+        { tag: "完了 · PPG 品質", cls: "border-purple-200 bg-purple-50/40", badgeCls: "bg-purple-100 text-purple-800", plan: "12.10 論点: 運動量以外の品質指標の有効性", outcome: "12.15 結果: Orphanidou q が心拍誤差と単調相関（WESAD 17.1→1.2, DaLiA 19.3→2.1 bpm）、約37%は運動量と一致しない。" }
       ],
       zh: [
         { tag: "已完成 · WESAD", cls: "border-teal-200 bg-teal-50/40", badgeCls: "bg-teal-100 text-teal-800", plan: "12.10 上周计划：用同一分类器做开/关修复消融", outcome: "12.15 结果：WESAD 显著改善 (0.2767 → 0.1927, p=0.0061, 13/15)；800 次随机试验证实原空间已饱和。" },
         { tag: "已完成 · HHAR", cls: "border-amber-200 bg-amber-50/40", badgeCls: "bg-amber-100 text-amber-900", plan: "12.10 上周计划：跨数据集验证 HHAR / DREAMT", outcome: "12.15 结果：暴露跨库阈值错配，外环一次修至 ~0.065；推动升级为 5 种 Prompt 构建动作。" },
-        { tag: "第二部分 · 冻结权重", cls: "border-blue-200 bg-blue-50/40", badgeCls: "bg-blue-100 text-blue-800", plan: "12.10 上周计划：用本地 LLM 替换逐窗口规则", outcome: "12.15 新方案：固定本地 LLM 参数，离线 Agent 从 5 种输入动作中归纳 ≤ 2 条冻结规则（先过 Oracle ≥ 1 pp 门槛）。" },
-        { tag: "已完成 · PPG 质量", cls: "border-purple-200 bg-purple-50/40", badgeCls: "bg-purple-100 text-purple-800", plan: "12.10 待验证：质量指标是否独立于运动", outcome: "12.15 实测：Orphanidou q 单调反映腕部心率误差（WESAD 17.1→1.2、DaLiA 19.3→2.1 bpm），37% 窗口独立于运动。" }
+        { tag: "冻结权重 · 规则发现", cls: "border-blue-200 bg-blue-50/40", badgeCls: "bg-blue-100 text-blue-800", plan: "12.10 上周计划：用本地 LLM 替换逐窗口规则", outcome: "12.15 新方案：固定本地 LLM 参数，离线 Agent 从 5 种输入动作中归纳 ≤ 2 条冻结规则（先过 Oracle ≥ 1 pp 门槛）。" },
+        { tag: "已完成 · PPG 质量", cls: "border-purple-200 bg-purple-50/40", badgeCls: "bg-purple-100 text-purple-800", plan: "12.10 待验证：质量指标是否独立于运动", outcome: "12.15 实测：Orphanidou q 单调反映腕部心率误差（WESAD 17.1→1.2、DaLiA 19.3→2.1 bpm），约 37% 窗口不符合“动即差”。" }
       ]
     };
 
@@ -5758,12 +5758,12 @@
           "Built LILA-H F1 prototype (15-fold LOSO, calibrated CI, 36/36 zero-leak numerical audit, local LLM).",
           "Confirmed WESAD same-classifier repair gain (AURC 0.2767 → 0.1927, Holm p = 0.0061, 13/15 subjects improved) and verified saturation after 800 random trials.",
           "Validated cross-dataset HHAR transfer: exposed WESAD→HHAR threshold mismatch and confirmed outer-loop policy recovery (~0.065).",
-          "Completed Part 2 PPG quality pre-validation: Orphanidou q monotonically tracks wrist HR error vs. chest ECG (WESAD 17.1 → 1.2 bpm, ~37% non-redundant with motion; PPG-DaLiA 19.3 → 2.1 bpm).",
+          "Completed descriptive PPG quality check: Orphanidou q inversely tracks wrist HR error vs. chest ECG (WESAD 17.1 → 1.2 bpm, ~~37% differ from motion-only; PPG-DaLiA 19.3 → 2.1 bpm).",
           "Finalized the 5-action window prompt framework and offline Agent rule-discovery design."
         ],
         planTitle: "Concrete Next Plan",
         planItems: [
-          "Finish Part 1 local-LLM evaluation runs across datasets to pick the strongest fixed starting configuration for Part 2.",
+          "Select the strongest fixed baseline prompt configuration per dataset as the starting point for window-level adaptation.",
           "Compute the Oracle entry gate on cached predictions: proceed to Agent search only where Oracle(5) − Oracle(Keep) ≥ 1 pp.",
           "Handle PPG-DaLiA's 62% q = 0 windows by adding a q > 0 binary split or smooth SQI metric so quantiles do not degenerate.",
           "Run the offline Agent on dev subjects to discover ≤ 2 frozen rules (P25/50/75 thresholds) with paired queries and counterexample checks.",
@@ -5776,12 +5776,12 @@
           "LILA-H F1 プロトタイプを構築（15分割LOSO、較正済みCI、数値監査 36/36 遮断、ローカルLLM連携）。",
           "WESAD 同一分類器検証で修復効果を確認（AURC 0.2767 → 0.1927, p = 0.0061, 13/15名改善）、追加800試行で飽和を特定。",
           "HHAR への転移検証で閾値ミスマッチを発見し、外ループでの方針回復 (~0.065) を確認。",
-          "Part 2 の PPG 品質事前検証を完了：Orphanidou q が胸部ECG基準の心拍誤差と単調相関（WESAD 17.1 → 1.2 bpm、約37%が運動と独立；PPG-DaLiA 19.3 → 2.1 bpm）。",
+          "PPG 品質の事前検証を完了：Orphanidou q が胸部ECG基準の心拍誤差と単調相関（WESAD 17.1 → 1.2 bpm、約37%が運動と独立；PPG-DaLiA 19.3 → 2.1 bpm）。",
           "5種の入力操作とオフラインAgent規則発見の設計を確定。"
         ],
         planTitle: "今後具体的に進めること",
         planItems: [
-          "Part 1 のローカルLLM評価を完了させ、Part 2 の出発点となる最良の固定構成を選定する。",
+          "各データセットで最良の固定ベースライン構成を選定し、窓単位の入力適応の出発点を確定する。",
           "キャッシュ済み予測行列から起動条件 Oracle(5種) − Oracle(維持) ≥ 1 pp を確認した上で Agent 探索に進む。",
           "PPG-DaLiA で 62% が q = 0 になる退化問題に対し、q > 0 の二値条件や連続 SQI 指標を追加する。",
           "開発被験者でオフライン Agent を動かし、対立仮説・反例検証から最大2本の凍結規則（P25/50/75）を抽出する。",
@@ -5791,18 +5791,18 @@
       zh: {
         doneTitle: "已经做了什么",
         doneItems: [
-          "搭好 LILA-H F1 原型（15 折受试者分离 LOSO、校准置信度 CI、数值审计 36/36 零泄露、接入本地 LLM）。",
+          "构建 LILA-H F1 原型（15 折受试者分离 LOSO、校准置信度 CI、数值审计 36/36 零泄露、接入本地 LLM）。",
           "在 WESAD 上跑完同一分类器的消融验证：确认修复显著有效（AURC 0.2767 → 0.1927，p = 0.0061，13/15 人改善），并测出额外 800 次随机采样已饱和。",
           "完成 HHAR 跨库验证：暴露 WESAD→HHAR 阈值错配，并用离线外环修至 ~0.065。",
-          "完成第二部分 PPG 质量预验证：Orphanidou q 单调追踪腕部心率误差（WESAD 17.1 → 1.2 bpm，约 37% 窗口打破“动即差”；PPG-DaLiA 19.3 → 2.1 bpm）。",
-          "定下第二部分“不改参数、按窗切换 5 种输入 + 离线 Agent 找冻结规则”的整体方案。"
+          "完成 PPG 质量预验证：Orphanidou q 单调追踪腕部心率误差（WESAD 17.1 → 1.2 bpm，约 37% 窗口打破“动即差”；PPG-DaLiA 19.3 → 2.1 bpm）。",
+          "确定“不改参数、按窗切换 5 种输入 + 离线 Agent 发现冻结规则”的整体方案。"
         ],
         planTitle: "目前具体打算怎么做",
         planItems: [
-          "跑完第一部分本地 LLM 正式评测，选出每个数据集的最佳固定配置作为第二部分起点。",
+          "确定每个数据集的最佳固定输入基线配置，作为按窗动态调整的起点。",
           "用缓存预测矩阵先算启动门槛：只在 Oracle(5 种) − Oracle(保留) ≥ 1 pp 的库上启动 Agent。",
           "解决 PPG-DaLiA 有 62% 窗口 q = 0 的退化问题（加入 q > 0 二值条件或连续型 SQI 指标）。",
-          "在开发集上跑离线 Agent，提对立假设、查配对收益和反例，归纳出 ≤ 2 条简单冻结规则（阈值取 P25/50/75）。",
+          "在开发集上跑离线 Agent，提对立假设、调用配对查询与反例检索，归纳出 ≤ 2 条简单冻结规则（阈值取 P25/50/75）。",
           "在没见过的新受试者上验证假设 H1–H3，与最佳固定输入、效用估计器、TPE 及随机搜索做公平对比。"
         ]
       }
