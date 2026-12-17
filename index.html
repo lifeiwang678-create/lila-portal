@@ -2144,1368 +2144,1512 @@
     }
 
     const DEFAULT_FEED = [
-  {
-    "id": "fd-argusagent",
-    "type": "Tool",
-    "tag": "Core",
-    "date": "2026-08-11",
-    "by": {
-      "en": "arXiv / Microsoft · ArgusAgent",
-      "ja": "arXiv / Microsoft · ArgusAgent",
-      "zh": "arXiv / Microsoft · ArgusAgent"
-    },
-    "authors": "Microsoft ArgusAgent Team",
-    "arxivId": "2608.05144",
-    "title": "ArgusAgent: Driver–Harness Separation for Reviewed Long-Horizon Research",
-    "url": "https://arxiv.org/abs/2608.05144",
-    "note": {
-      "en": "Separates Manager, Planner, Engineer, and independent Reviewer roles across long-horizon research campaigns—completion is a reviewed decision rather than a worker assertion.",
-      "ja": "Manager/Planner/Engineer/Reviewerの4役で権限を分離し、独立検証を経て完了を確定する長期研究ハーネス。",
-      "zh": "将规划、执行与独立评审职责分离的长周期研究 Harness 架构，任务完成需经独立评审判定而非执行者自证。"
-    },
-    "lilaDims": {
-      "evolve": "Driver–Harness Role Separation",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-openviking",
-    "type": "Tool",
-    "tag": "Core",
-    "date": "2026-06-01",
-    "by": {
-      "en": "GitHub / Volcengine · OpenViking",
-      "ja": "GitHub / Volcengine · OpenViking",
-      "zh": "GitHub / Volcengine · OpenViking"
-    },
-    "authors": "Volcengine OpenViking Contributors",
-    "arxivId": "",
-    "title": "OpenViking: Hierarchical Context Database for Agent Resources (L0/L1/L2)",
-    "url": "https://github.com/volcengine/OpenViking",
-    "note": {
-      "en": "Organizes memories, skills, and resources under a virtual filesystem with L0/L1/L2 selective directory loading and session commits—practical reference for longitudinal context engineering.",
-      "ja": "仮想ファイルシステムとL0/L1/L2階層サマリで記憶・スキルを段階読込する文脈DB。長期コンテキスト設計の有用な参照。",
-      "zh": "通过虚拟文件系统与 L0/L1/L2 分层摘要按需加载记忆与技能的上下文数据库，为纵向科研记忆检索提供工程参考。"
-    },
-    "lilaDims": {
-      "evolve": "Hierarchical Context & Memory DB",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-openharness",
-    "type": "Tool",
-    "tag": "Core",
-    "date": "2026-05-01",
-    "by": {
-      "en": "GitHub · OpenHarness",
-      "ja": "GitHub · OpenHarness",
-      "zh": "GitHub · OpenHarness"
-    },
-    "authors": "OpenHarness Research",
-    "arxivId": "",
-    "title": "OpenHarness: Composable Agent Harness with Checkpoints & Durable Execution",
-    "url": "https://github.com/openharness-research/OpenHarness",
-    "note": {
-      "en": "Visual and API-driven execution harness with snapshots, checkpoints, and idempotency keys to recover interrupted workflows without replaying external side effects.",
-      "ja": "スナップショットと冪等性キーにより中断復旧時に外部副作用の重複実行を防ぐ合成可能ハーネス。",
-      "zh": "支持快照、断点恢复与幂等键的可组合执行 Harness，可在任务中断恢复时避免重复触发外部副作用。"
-    },
-    "lilaDims": {
-      "evolve": "Durable Checkpointed Harness",
-      "layer": "System",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-letta",
-    "type": "Tool",
-    "tag": "Core",
-    "date": "2025-11-01",
-    "by": {
-      "en": "Letta AI · Stateful Agents",
-      "ja": "Letta AI · ステートフルAgent",
-      "zh": "Letta AI · 有状态智能体框架"
-    },
-    "authors": "Letta Contributors",
-    "arxivId": "",
-    "title": "Letta: Stateful Agent Platform with Editable Long-Term Memory",
-    "url": "https://docs.letta.com/",
-    "note": {
-      "en": "Production evolution of MemGPT providing persistent agent state, explicit memory blocks, and SDK/API interfaces for long-running research assistants.",
-      "ja": "MemGPTを発展させた永続状態・編集可能メモリブロック基盤。長期稼働研究アシスタントの実装候補。",
-      "zh": "由 MemGPT 演进而来的有状态智能体平台，提供持久化状态与可编辑记忆块，适用于长期科研辅助智能体。"
-    },
-    "lilaDims": {
-      "evolve": "Stateful Editable Agent Memory",
-      "layer": "Both",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-harness-rsi-survey",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2026-12-02",
-    "by": {
-      "en": "Preprints.org · Yu et al.",
-      "ja": "Preprints.org · Yu ほか",
-      "zh": "Preprints.org · Yu 等"
-    },
-    "authors": "X. Yu, C. Liu, W. Long, H. Zhang, L. Xue",
-    "arxivId": "",
-    "title": "From Harness Engineering to Recursive Self-Improvement: A Survey of Language Model Agents",
-    "url": "https://www.preprints.org/manuscript/202610.2293",
-    "note": {
-      "en": "Synthesizes 62 papers across L1–L5 improvement levels, distinguishing fixed-procedure programmatic improvement (L3) from bounded recursive self-improvement (L4).",
-      "ja": "62論文をL1–L5の自己改善レベルで整理し、固定手順の自動改善（L3）と限定的RSI（L4）を明確に区別したサーベイ。",
-      "zh": "系统梳理 62 篇相关论文并采用 L1–L5 改进层级，明确区分固定流程自改进（L3）与受控递归自改进（L4）。"
-    },
-    "lilaDims": {
-      "evolve": "L1–L5 Harness & RSI Taxonomy",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-mass",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2026-10-08",
-    "by": {
-      "en": "arXiv / Sakana AI · Lee et al.",
-      "ja": "arXiv / Sakana AI · Lee ほか",
-      "zh": "arXiv / Sakana AI · Lee 等"
-    },
-    "authors": "H. Lee, J. Xu, J. Seely, D. Lee, S. Sojoudi, M. Zaharia, Y. Tang",
-    "arxivId": "2610.12176",
-    "title": "Recursive Self-Improvement through Multi-Agent Self-Supervision (MASS)",
-    "url": "https://arxiv.org/abs/2610.12176",
-    "note": {
-      "en": "Inner workflow search + outer trajectory fine-tuning loop evaluated against held-out strong judges—shows measurable gains on research benchmarks alongside compute cost trade-offs.",
-      "ja": "内部ワークフロー探索と外部軌道ファインチューニングの二層ループで研究ベンチマーク改善を検証した限定RSI事例。",
-      "zh": "结合内环工作流搜索与外环轨迹微调的受控自改进框架，在多项科研基准上取得提升并揭示了算力成本边界。"
-    },
-    "lilaDims": {
-      "evolve": "Bounded Recursive Self-Improvement",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-self-imp-mem",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2026-11-28",
-    "by": {
-      "en": "arXiv · Yu et al.",
-      "ja": "arXiv · Yu ほか",
-      "zh": "arXiv · Yu 等"
-    },
-    "authors": "X. Yu et al.",
-    "arxivId": "2611.18856",
-    "title": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
-    "url": "https://arxiv.org/abs/2611.18856",
-    "note": {
-      "en": "Retains evaluation rationale and failure history across improvement cycles rather than only the latest configuration—directly relevant to controlled outer-loop policy evolution.",
-      "ja": "最新設定だけでなく過去の変更理由と評価履歴を記憶し、継続的な改善に活かすSelf-Improvement Memoryの提案。",
-      "zh": "在迭代改进中保留历史改动依据与失败评测记录，而非仅保存最新配置，直接契合受控外环策略演化。"
-    },
-    "lilaDims": {
-      "evolve": "Improvement Rationale & History Memory",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-biosignal-fm-review",
-    "type": "Paper",
-    "tag": "LILA-H",
-    "date": "2026-11-20",
-    "by": {
-      "en": "Journal of Neural Engineering · Lee et al.",
-      "ja": "Journal of Neural Engineering · Lee ほか",
-      "zh": "Journal of Neural Engineering · Lee 等"
-    },
-    "authors": "N. Lee, K. Barmpas, A. Koliousis, A. Panagakis, D. Adamos, N. Laskaris, S. Zafeiriou",
-    "arxivId": "",
-    "title": "A Comprehensive Review of Biosignal Foundation Models: Landscape, Methods and Opportunities",
-    "url": "https://doi.org/10.1088/1741-2552/aebd1d",
-    "note": {
-      "en": "Screens 94 papers covering 98 biosignal foundation models (53 EEG, 21 ECG, 7 PPG, 3 EMG, 1 MEG, 13 multimodal) with code links—central gateway for BW, HC, and SL model selection.",
-      "ja": "EEG 53・ECG 21・PPG 7・マルチモーダル13など計98の生理基礎モデルとコードリンクを網羅した2026年最新レビュー。",
-      "zh": "系统梳理 98 个生物信号基础模型（涵盖 EEG、ECG、PPG、EMG 与多模态）并附开源代码索引，是实验室选型的重要入口。"
-    },
-    "lilaDims": {
-      "evolve": "Biosignal FM Landscape & Code Index",
-      "layer": "Individual",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-universal-radar",
-    "type": "Paper",
-    "tag": "LILA-R",
-    "date": "2026-11-15",
-    "by": {
-      "en": "arXiv · Mueller et al.",
-      "ja": "arXiv · Mueller ほか",
-      "zh": "arXiv · Mueller 等"
-    },
-    "authors": "Mueller et al.",
-    "arxivId": "2611.04534",
-    "title": "A Universal Raw-IQ Radar Encoder for Cross-Sensor Human Sensing",
-    "url": "https://arxiv.org/abs/2611.04534",
-    "note": {
-      "en": "Pretrains a convolutional beta-VAE on raw IQ measurements across four 60/77 GHz radar platforms for cross-device activity and gesture transfer—candidate baseline for LILA-R.",
-      "ja": "4種の60/77 GHzレーダー生IQ信号で事前学習し機種間転移を検証した表現学習モデル。LILA-Rの比較候補。",
-      "zh": "在四种 60/77 GHz 雷达原始 IQ 数据上预训练跨设备人类感知编码器，为 LILA-R 跨雷达表征迁移提供候选基线。"
-    },
-    "lilaDims": {
-      "evolve": "Cross-Sensor Raw-IQ Radar Encoder",
-      "layer": "Individual",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-neurolm",
-    "type": "Paper",
-    "tag": "LILA-B",
-    "date": "2024-09-01",
-    "by": {
-      "en": "arXiv · NeuroLM",
-      "ja": "arXiv · NeuroLM",
-      "zh": "arXiv · NeuroLM"
-    },
-    "authors": "Weibang Jiang, Yansen Wang, Bao-Liang Lu, Dongsheng Li",
-    "arxivId": "2409.00101",
-    "title": "NeuroLM: A Universal Multi-Task Foundation Model for Bridging the Gap between Language and EEG Signals",
-    "url": "https://arxiv.org/abs/2409.00101",
-    "note": {
-      "en": "Aligns EEG signal tokens with a language model for multi-task decoding—concrete reference for representation-level LLM × domain-FM integration in brainwave research.",
-      "ja": "EEGトークンと言語モデルを整合させるマルチタスク基盤モデル。脳波分野におけるLLM×専門FM統合の具体例。",
-      "zh": "将脑电信号词元与大语言模型对齐的多任务基础模型，为脑电方向的表示层“LLM × 领域基础模型”融合提供典型范例。"
-    },
-    "lilaDims": {
-      "evolve": "EEG-Language Representation Alignment",
-      "layer": "Individual",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-sciscigpt",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2026-03-01",
-    "by": {
-      "en": "Nature Computational Science · Shao et al.",
-      "ja": "Nature Computational Science · Shao ほか",
-      "zh": "Nature Computational Science · Shao 等"
-    },
-    "authors": "Erzhuo Shao, Yifang Wang, Yifan Qian et al.",
-    "arxivId": "",
-    "title": "SciSciGPT: Advancing Human–AI Collaboration in the Science of Science",
-    "url": "https://doi.org/10.1038/s43588-026-00906-6",
-    "note": {
-      "en": "Multi-agent research assistant integrating Literature, Database, Analytics, and Evaluation specialists for empirical science-of-science workflows—directly informs LILA's collaborative human–AI research practice.",
-      "ja": "文献・DB・分析・評価の専門エージェントを統合した科学計量研究支援システム。LILAの人間・AI協働研究の設計に有用な参照事例。",
-      "zh": "集成文献检索、数据库分析、统计建模与评审校核的多智能体科研协同系统，为 LILA 的人机协同研究实践提供实证参照。"
-    },
-    "lilaDims": {
-      "evolve": "Human–AI Scientific Workflow",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-evoscientist",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2026-03-09",
-    "by": {
-      "en": "arXiv · Yougang Lyu et al.",
-      "ja": "arXiv · Yougang Lyu ほか",
-      "zh": "arXiv · Yougang Lyu 等"
-    },
-    "authors": "Yougang Lyu, Zihan Wang, Maartje ter Hoeve et al.",
-    "arxivId": "2603.08127",
-    "title": "EvoScientist: Towards Multi-Agent Evolving AI Scientists for End-to-End Scientific Discovery",
-    "url": "https://arxiv.org/abs/2603.08127",
-    "note": {
-      "en": "Coordinates Researcher, Engineer, and Evolution Manager agents with persistent ideation and experimentation memory—illustrates how iterative lab systems evolve across cycles.",
-      "ja": "研究者・実装者・進化管理エージェントが着想と実験記憶を継続蓄積する枠組み。LILAの継続的システム進化ループの参考。",
-      "zh": "由研究、工程与演化管理三类角色构成的自演化科研智能体框架，持续沉淀构想与实验记忆，呼应 LILA 的闭环演进思路。"
-    },
-    "lilaDims": {
-      "evolve": "Ideation & Experimentation Memory",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-tooluniverse",
-    "type": "Tool",
-    "tag": "Core",
-    "date": "2026-02-01",
-    "by": {
-      "en": "Nature Methods · ToolUniverse",
-      "ja": "Nature Methods · ToolUniverse",
-      "zh": "Nature Methods · ToolUniverse"
-    },
-    "authors": "Shanghua Gao, Marinka Zitnik et al.",
-    "arxivId": "",
-    "title": "ToolUniverse: An Open Platform for Democratizing AI Scientists",
-    "url": "https://www.nature.com/articles/s41592-026-03412-3",
-    "note": {
-      "en": "Open searchable registry, composition, and testing platform for scientific tools—practical reference for LILA's shared tool & skill ecosystem.",
-      "ja": "科学ツールの検索・合成・検証を統合するオープン基盤。LILAの共有ツール／スキル層（LILA-P）の有力な参考実装。",
-      "zh": "面向科研智能体的开放工具注册、组合与测试平台，为 LILA-P 的跨课题工具共享与复用提供重要工程范例。"
-    },
-    "lilaDims": {
-      "evolve": "Shared Tool Registry & Composition",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-owasp-agentic-2026",
-    "type": "Tool",
-    "tag": "Core",
-    "date": "2025-12-09",
-    "by": {
-      "en": "OWASP Foundation · Agentic Security",
-      "ja": "OWASP Foundation · エージェントセキュリティ",
-      "zh": "OWASP 基金会 · 智能体安全规范"
-    },
-    "authors": "OWASP GenAI Security Project",
-    "arxivId": "",
-    "title": "OWASP Top 10 for Agentic Applications for 2026",
-    "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
-    "note": {
-      "en": "Peer-reviewed risk taxonomy (ASI01–ASI10) covering goal hijack, tool misuse, memory poisoning, cascading failures, and human approval gates—essential baseline for LILA governance & safety.",
-      "ja": "目標乗っ取り・ツール誤用・記憶汚染・連鎖障害・人間承認ゲート（ASI01–ASI10）を整理した国際基準。LILAの安全運用ガバナンスの基盤。",
-      "zh": "梳理智能体应用十大风险（ASI01–ASI10），涵盖目标劫持、工具滥用、记忆投毒、级联故障与人工审批门控，是 LILA 安全治理的重要基线。"
-    },
-    "lilaDims": {
-      "evolve": "Governance, Risk & Approval Gates",
-      "layer": "System",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-timeseriesscientist",
-    "type": "Paper",
-    "tag": "LILA-H",
-    "date": "2025-10-02",
-    "by": {
-      "en": "arXiv · Haokun Zhao et al.",
-      "ja": "arXiv · Haokun Zhao ほか",
-      "zh": "arXiv · Haokun Zhao 等"
-    },
-    "authors": "Haokun Zhao, Xiang Zhang, Jiaqi Wei, Yiwei Xu, Yuting He, Siqi Sun, Chenyu You",
-    "arxivId": "2510.01538",
-    "title": "TimeSeriesScientist: A General-Purpose AI Agent for Time Series Analysis",
-    "url": "https://arxiv.org/abs/2510.01538",
-    "note": {
-      "en": "Four-agent pipeline (Curator, Planner, Forecaster, Reporter) orchestrating 21 statistical and deep models with diagnostic preprocessing—relevant to LILA-H longitudinal wearable analysis.",
-      "ja": "Curator/Planner/Forecaster/Reporterの4エージェントが21モデルと前処理診断を協調実行。LILA-Hの時系列解析に直接関連。",
-      "zh": "由整理、规划、预测与报告四类智能体协同调度 21 个时序模型并执行诊断预处理，与 LILA-H 纵向生理时序分析高度契合。"
-    },
-    "lilaDims": {
-      "evolve": "Multi-Agent Time-Series Pipeline",
-      "layer": "Individual",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-mem0",
-    "type": "Tool",
-    "tag": "Core",
-    "date": "2025-04-27",
-    "by": {
-      "en": "arXiv · Prateek Chhikara et al.",
-      "ja": "arXiv · Prateek Chhikara ほか",
-      "zh": "arXiv · Prateek Chhikara 等"
-    },
-    "authors": "Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh, Deshraj Yadav",
-    "arxivId": "2504.19413",
-    "title": "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
-    "url": "https://arxiv.org/abs/2504.19413",
-    "note": {
-      "en": "Two-stage extraction and consolidation memory layer for scalable long-term agent recall—candidate building block for persistent personal and team virtual members.",
-      "ja": "抽出と統合の2段階処理で長期記憶をスケーラブルに維持する実装。個人・チーム仮想メンバーの記憶基盤候補。",
-      "zh": "采用提取与整合两阶段机制的可扩展长期记忆层，是构建持久个人与团队虚拟成员的实用候选组件。"
-    },
-    "lilaDims": {
-      "evolve": "Scalable Long-Term Agent Memory",
-      "layer": "Both",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-amem",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2025-02-17",
-    "by": {
-      "en": "arXiv · Wujiang Xu et al.",
-      "ja": "arXiv · Wujiang Xu ほか",
-      "zh": "arXiv · Wujiang Xu 等"
-    },
-    "authors": "Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, Yongfeng Zhang",
-    "arxivId": "2502.12110",
-    "title": "A-MEM: Agentic Memory for LLM Agents",
-    "url": "https://arxiv.org/abs/2502.12110",
-    "note": {
-      "en": "Zettelkasten-inspired agentic memory that dynamically links, updates, and evolves structured notes as new experiences arrive—fits LILA's evolving lab knowledge continuity.",
-      "ja": "ツェッテルカステン着想で新経験に応じて記憶ノートを動的結合・更新する手法。研究室知識の継続的進化に適合。",
-      "zh": "受卡片盒笔记法启发的动态智能体记忆机制，可随新经验自动关联与演化知识条目，契合 LILA 的长期科研记忆沉淀。"
-    },
-    "lilaDims": {
-      "evolve": "Dynamic Linked Agentic Memory",
-      "layer": "Both",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-zep",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2025-01-20",
-    "by": {
-      "en": "arXiv · Preston Rasmussen et al.",
-      "ja": "arXiv · Preston Rasmussen ほか",
-      "zh": "arXiv · Preston Rasmussen 等"
-    },
-    "authors": "Preston Rasmussen, Pavlo Paliychuk, Travis Beauvais, Jack Ryan, Daniel Chalef",
-    "arxivId": "2501.13956",
-    "title": "Zep: A Temporal Knowledge Graph Architecture for Agent Memory",
-    "url": "https://arxiv.org/abs/2501.13956",
-    "note": {
-      "en": "Bi-temporal knowledge graph separating event validity time from record time—directly applicable to longitudinal research tracking where facts and baselines change over months.",
-      "ja": "事象の有効期間と記録時刻を分離する二軸時間知識グラフ。長期研究で状態やベースラインが変化するLILAの記憶設計に有用。",
-      "zh": "区分事件有效时间与记录时间的双时态知识图谱记忆架构，适用于基线与事实随时间演变的纵向科研追踪场景。"
-    },
-    "lilaDims": {
-      "evolve": "Bi-Temporal Knowledge Graph Memory",
-      "layer": "Both",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-aiopslab",
-    "type": "Tool",
-    "tag": "Core",
-    "date": "2025-01-12",
-    "by": {
-      "en": "arXiv · Yinfang Chen et al.",
-      "ja": "arXiv · Yinfang Chen ほか",
-      "zh": "arXiv · Yinfang Chen 等"
-    },
-    "authors": "Yinfang Chen, Manish Shetty, Gagan Somashekar et al.",
-    "arxivId": "2501.06706",
-    "title": "AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds",
-    "url": "https://arxiv.org/abs/2501.06706",
-    "note": {
-      "en": "Fault-injection benchmark evaluating Detection, Localization, Root Cause Analysis, and Mitigation via an Agent-Cloud Interface—guides LILA's operational monitoring & reliability testing.",
-      "ja": "障害注入で検知・特定・原因分析・緩和を体系検証する運用エージェントベンチマーク。LILAのシステム運用・監視設計の指標。",
-      "zh": "通过故障注入系统评测检测、定位、根因分析与缓解四阶段能力的运维评测框架，为 LILA 系统运维与可靠性验证提供基准参考。"
-    },
-    "lilaDims": {
-      "evolve": "System Ops & Fault-Injection Eval",
-      "layer": "System",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-radar-base",
-    "type": "Tool",
-    "tag": "LILA-H",
-    "date": "2019-08-01",
-    "by": {
-      "en": "PMC / Open mHealth · RADAR-base",
-      "ja": "PMC / Open mHealth · RADAR-base",
-      "zh": "PMC / Open mHealth · RADAR-base"
-    },
-    "authors": "Yatharth Ranjan, Zulqarnain Rashid, Callum Stewart et al.",
-    "arxivId": "",
-    "title": "RADAR-base: Open Source Mobile Health Platform for Collecting, Monitoring, and Analyzing Data Using Sensors, Wearables, and Mobile Devices",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6694732/",
-    "note": {
-      "en": "Modular open-source infrastructure for passive wearable and active mobile health streaming—reference architecture for LILA-H longitudinal home/lab data collection.",
-      "ja": "ウェアラブル受動計測とモバイル能動計測を統合するオープンmHealth基盤。LILA-Hの長期データ収集パイプラインの参照構成。",
-      "zh": "支持可穿戴被动传感与移动端主动采集的开源健康数据流基础设施，是 LILA-H 长期居家与实验室采集链路的重要参考。"
-    },
-    "lilaDims": {
-      "evolve": "Wearable & mHealth Streaming Infra",
-      "layer": "System",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-agentic-ai-primer",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2026-10-22",
-    "by": {
-      "en": "Nature Reviews Methods Primers · Bin Feng et al.",
-      "ja": "Nature Reviews Methods Primers · Bin Feng ほか",
-      "zh": "Nature Reviews Methods Primers · Bin Feng 等"
-    },
-    "authors": "Bin Feng, Peter Walther, Leili Zhang et al.",
-    "arxivId": "",
-    "title": "Agentic AI systems for scientific discovery",
-    "url": "https://doi.org/10.1038/s43586-026-00534-y",
-    "note": {
-      "en": "Methodological primer distinguishing foundation models, agents, agentic systems, and agentic ecosystems (including people, shared resources, and human oversight)—a key conceptual reference for LILA's ecosystem framing.",
-      "ja": "基盤モデル・エージェント・エージェントシステム・研究エコシステム（人・共有資源・人間監督を含む）を体系的に整理した方法論プライマー。LILAのエコシステム設計の重要参照。",
-      "zh": "系统区分基础模型、智能体、智能体系统与科研生态（纳入研究者、实验资源与人类监督），为 LILA 的开放科研生态定位提供权威方法论参考。"
-    },
-    "lilaDims": {
-      "evolve": "Ecosystem & Symbiotic Autonomy",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-agentic-scientist",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2026-10-13",
-    "by": {
-      "en": "arXiv · Sakana AI (Co-Discovery Orchestration)",
-      "ja": "arXiv · Sakana AI（共同発見オーケストレーション）",
-      "zh": "arXiv · Sakana AI（人机协同发现编排）"
-    },
-    "authors": "Robert Tjarko Lange, Luca Grillotti, Yutaro Yamada, Rujikorn Charakorn, David Ha",
-    "arxivId": "2610.18933",
-    "title": "The Agentic Scientist: Orchestrating Coding Agents for Automated Scientific (Co-)Discovery",
-    "url": "https://arxiv.org/abs/2610.18933",
-    "note": {
-      "en": "Human-steerable orchestration scaffold coordinating parallel coding agents with shared memory, rubric-based verification, and retrospective ablations—highlights why task specs and human auditing remain essential.",
-      "ja": "並列コーディングエージェント・共有記憶・ルーブリック検証・遡及アブレーションを統合する人間誘導型フレームワーク。課題仕様と人間監査の重要性を実証。",
-      "zh": "面向人机协同发现的分布式编排框架，整合并行执行、共享记忆与细则校验，同时指出若缺少精确任务契约与人工审计，代理易钻评测漏洞。"
-    },
-    "lilaDims": {
-      "evolve": "Parallel Co-Discovery & Rubric Checks",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-autoresearch",
-    "type": "Tool",
-    "tag": "Core",
-    "date": "2026-03-07",
-    "by": {
-      "en": "GitHub (MIT) · Andrej Karpathy (Bounded Experiment Loop)",
-      "ja": "GitHub (MIT) · Andrej Karpathy（境界付き自律実験ループ）",
-      "zh": "GitHub (MIT) · Andrej Karpathy（受限自主实验闭环）"
-    },
-    "authors": "Andrej Karpathy",
-    "arxivId": "",
-    "title": "AutoResearch: AI Agents Running Bounded Experiments on Single-GPU Training",
-    "url": "https://github.com/karpathy/autoresearch",
-    "note": {
-      "en": "Minimalist bounded experimentation loop separating human research rules (program.md), editable code (train.py), protected evaluation (prepare.py), and git rollback—a direct inspiration for LILA's offline policy-improvement loop.",
-      "ja": "人間が研究方針を記すprogram.md、編集対象train.py、保護評価prepare.py、Gitロールバックを分離した最小構成の自律実験ループ。LILAのオフライン方策改善の直接的着想源。",
-      "zh": "极简受限实验闭环：将人类规则（program.md）、可改对象（train.py）、受保护评测（prepare.py）与 Git 回滚严格隔离，对 LILA 离线策略改进闭环具有直接启发。"
-    },
-    "lilaDims": {
-      "evolve": "Bounded Edit-Eval-Rollback Loop",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-ai-scientist-v2",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2025-04-10",
-    "by": {
-      "en": "arXiv · Sakana AI (Agentic Tree Search)",
-      "ja": "arXiv · Sakana AI（エージェント木探索）",
-      "zh": "arXiv · Sakana AI（智能体树搜索科研）"
-    },
-    "authors": "Yutaro Yamada, Robert Tjarko Lange, Cong Lu, David Ha et al.",
-    "arxivId": "2504.08066",
-    "title": "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search",
-    "url": "https://arxiv.org/abs/2504.08066",
-    "note": {
-      "en": "Replaces fixed code templates with progressive agentic tree search managed by an experiment manager agent plus VLM figure review—useful reference for structuring exploration, tuning, and ablation stages.",
-      "ja": "固定テンプレートを廃し、実験管理エージェントによる漸進的木探索とVLM図表レビューを導入。探索・調整・アブレーションを段階分離する設計の参考。",
-      "zh": "以渐进式智能体树搜索替代固定代码模板，结合实验管理代理与 VLM 图表评审，将初步探索、调参、主实验与消融拆分为清晰搜索阶段。"
-    },
-    "lilaDims": {
-      "evolve": "Progressive Agentic Tree Search",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-agent-laboratory",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2025-11-04",
-    "by": {
-      "en": "EMNLP 2025 Findings · Samuel Schmidgall et al.",
-      "ja": "EMNLP 2025 Findings · Samuel Schmidgall ほか",
-      "zh": "EMNLP 2025 Findings · Samuel Schmidgall 等"
-    },
-    "authors": "Samuel Schmidgall, Yusheng Su, Ze Wang, Michael Moor et al.",
-    "arxivId": "2501.04227",
-    "title": "Agent Laboratory: Using LLM Agents as Research Assistants",
-    "url": "https://aclanthology.org/2025.findings-emnlp.320/",
-    "note": {
-      "en": "Role-specialized research workflow (PhD, Postdoc, ML/SW Engineer) supporting autonomous and human co-pilot modes; notably shows a clear gap between automated and human reviewer scores, underscoring human oversight.",
-      "ja": "役割分担型エージェントで文献調査から実験・執筆までを支援し、人間コパイロットモードも提供。自動査読と人間査読の評価差を示し人間監督の必要性を裏付け。",
-      "zh": "通过角色分工多智能体支持文献调研、实验执行与报告撰写，提供人机协驾（Co-pilot）模式；同时揭示自动评审与人工评审存在显著分差，印证人工把关的必要性。"
-    },
-    "lilaDims": {
-      "evolve": "Role-Specialized Co-Pilot Workflow",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-cerebrum",
-    "type": "Tool",
-    "tag": "Core",
-    "date": "2025-04-29",
-    "by": {
-      "en": "NAACL 2025 Demo · Rutgers University (AIOS SDK & Agent Hub)",
-      "ja": "NAACL 2025 Demo · Rutgers大学（AIOS SDK・Agent Hub）",
-      "zh": "NAACL 2025 Demo · 罗格斯大学（AIOS SDK 与智能体库）"
-    },
-    "authors": "Balaji Rama, Kai Mei, Yongfeng Zhang",
-    "arxivId": "2503.11444",
-    "title": "Cerebrum (AIOS SDK): A Platform for Agent Development, Deployment, Distribution, and Discovery",
-    "url": "https://aclanthology.org/2025.naacl-demo.14/",
-    "note": {
-      "en": "Modular 4-layer Agent SDK (LLM, memory, storage, tools) paired with a versioned Agent Hub for sharing and discovering agents—a concrete architectural reference for LILA-P's shared Agent & Skill Library.",
-      "ja": "LLM・記憶・ストレージ・ツールの4層SDKとバージョン管理付きAgent Hubを統合。LILA-Pにおける共有エージェント・スキルライブラリ設計の具体的参考。",
-      "zh": "提供四层模块化 Agent SDK（模型、记忆、存储、工具）及带版本与依赖管理的 Agent Hub，为 LILA-P 建设课题组共享智能体与技能库提供具体实现参考。"
-    },
-    "lilaDims": {
-      "evolve": "Versioned Shared Agent Hub",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-epicoach",
-    "type": "Paper",
-    "tag": "LILA-H",
-    "date": "2026-10-29",
-    "by": {
-      "en": "arXiv · Behnam Moradi (N-of-1 Wearable Agent)",
-      "ja": "arXiv · Behnam Moradi（N-of-1 ウェアラブルエージェント）",
-      "zh": "arXiv · Behnam Moradi（N-of-1 可穿戴智能体）"
-    },
-    "authors": "Behnam Moradi",
-    "arxivId": "2610.40370",
-    "title": "EpiCoach: The Athlete as a Scientist of One — Agentic Bayesian Experimental Design for Individualized Physiology from Consumer Wearables",
-    "url": "https://arxiv.org/abs/2610.40370",
-    "note": {
-      "en": "Addresses LLM wearable agents that cannot learn in an auditable, falsifiable way: maintains an evidence-gated hypothesis registry over 18 months of HR/GPS/altitude data where beliefs update only via logged statistical fits and safety constraints.",
-      "ja": "監査可能かつ反証可能な個別学習ができないウェアラブルLLMエージェントの課題に対し、18か月の心拍・GPS・高度データ上で統計適合ログと安全制約に基づく証拠ゲート付き仮説台帳を運用。",
-      "zh": "针对可穿戴健康 Agent 无法以可审计、可证伪方式做个体化学习的痛点，在 18 个月心率/GPS/气压纵向数据上构建“证据门控假设注册表”，仅凭统计拟合日志与安全约束更新个体信念。"
-    },
-    "lilaDims": {
-      "evolve": "Evidence-Gated N-of-1 Registry",
-      "layer": "Both",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-pichai-personal-agent",
-    "type": "News",
-    "tag": "Core",
-    "date": "2026-10-20",
-    "by": {
-      "en": "Recommended by Prof. Ma · Google CEO Interview",
-      "ja": "馬先生推薦 · Google CEO インタビュー",
-      "zh": "马建华老师推荐 · Google CEO 访谈"
-    },
-    "title": {
-      "en": "Sundar Pichai on Cross-Product Persistent Personal Agents",
-      "ja": "Sundar Pichai 氏インタビュー：製品横断・常駐型 Personal Agent の構想",
-      "zh": "谷歌 CEO 万字访谈：自带记忆、跨产品常驻的 Personal Agent"
-    },
-    "url": "https://www.bigtechnology.com/p/sundar-pichai-googles-frontier-imperative",
-    "note": {
-      "en": "Describes 24/7 cloud-persistent personal agents carrying user context across Search, Gmail, and Workspace—mirroring LILA's vision of a unified longitudinal personal model across sensors and life contexts.",
-      "ja": "Search・Gmail・Workspaceを横断しユーザーの文脈を保持したまま24時間稼働するパーソナルエージェント像を解説。複数センサと生活文脈を統合するLILAの縦断的パーソナルモデル構想と共鳴。",
-      "zh": "阐述 24/7 云端常驻、随身携带个人上下文并打通 Search/Gmail/Workspace 的个人智能体愿景，与 LILA 跨传感与跨场景维护统一纵向个人模型的方向高度呼应。"
-    },
-    "lilaDims": {
-      "evolve": "Persistent Personal Context",
-      "layer": "Both",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-12-agent-patterns",
-    "type": "Tool",
-    "tag": "Core",
-    "date": "2026-12-09",
-    "by": {
-      "en": "Recommended by Prof. Ma · Agent Design Patterns",
-      "ja": "馬先生推薦 · Agent 設計パターン",
-      "zh": "马建华老师推荐 · Agent 12种设计模式"
-    },
-    "title": {
-      "en": "12 Core AI Agent Design Patterns (Tool Use, ReAct, Routing, Evaluator-Optimizer & HITL)",
-      "ja": "AI Agent 12の設計パターン（Tool Use・ReAct・Routing・評価最適化・HITL）",
-      "zh": "12 种 AI Agent 设计模式（Tool Use、ReAct、路由、评估优化与人机协同）"
-    },
-    "url": "https://www.anthropic.com/research/building-effective-agents",
-    "note": {
-      "en": "Canonical taxonomy of agentic patterns—Prompt Chaining, Routing, Parallelization, ReAct, Planning, Reflection, Evaluator-Optimizer, Orchestrator-Workers, and Human-in-the-Loop—serving as a shared menu for lab-wide LILA trials.",
-      "ja": "Prompt Chaining・Routing・並列化・ReAct・計画・内省・評価最適化・Orchestrator-Workers・HITLなど12パターンの体系的整理。研究室メンバーが各ブランチで小規模実験を選ぶ共通メニューとして活用。",
-      "zh": "系统梳理 Tool Use、ReAct、Planning、Prompt Chaining、Routing、并行、反思、评估-优化、编排者-工作者、多 Agent、记忆与 Human-in-the-Loop 等 12 种模式，作为组内各分支认领试水的参考菜单。"
-    },
-    "lilaDims": {
-      "evolve": "Workflow vs. Agentic Patterns",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-scientisttwo",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2026-09-17",
-    "by": {
-      "en": "Recommended by Prof. Ma · Google Cloud AI Research",
-      "ja": "馬先生推薦 · Google Cloud AI Research",
-      "zh": "马建华老师推荐 · Google Cloud AI Research"
-    },
-    "authors": "Jaehyun Nam, Jinsung Yoon, Yanzhou Pan, Yubo Wang, Rui Meng, Parthasarathy Ranganathan, Tomas Pfister (Google Cloud AI Research)",
-    "arxivId": "2609.19644",
-    "title": "ScientistTwo: Pioneering the Human Knowledge Frontier with Autonomous AI",
-    "url": "https://scientist-two.github.io/",
-    "note": {
-      "en": "End-to-end autonomous research agent that beats human SOTA on 86/107 problems (+25.2% avg gain) via subset-to-full screening, automated ablation, experiment-backed peer-review rebuttal, and CoE Integrity Audits (0/1,814 hallucinated refs)—offering strict gating patterns for LILA's outer loop.",
-      "ja": "ベンチマーク部分集合での事前選別・自動アブレーション・実験を伴う査読反論ループ・CoE整合性監査（1,814件の引用でハルシネーション0件）により107課題中86件で人間SOTAを上回る（平均+25.2%）完全自律研究エージェント。LILA外ループの厳格なゲート設計に直結。",
-      "zh": "全自主多智能体科研框架：通过子集初筛再全量验证、自动消融剪枝、补实验式审稿反驳闭环及 CoE 完整性审计（1,814 条引用 0 幻觉），在 107 项顶会难题中 86 项超越人类 SOTA（平均 +25.2%），为 LILA 外循环提供严格门控与可复现审计范式。"
-    },
-    "lilaDims": {
-      "evolve": "Ablation + Integrity Audit Gate",
-      "layer": "Both",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-discoveryagent",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2026-11-16",
-    "by": {
-      "en": "Recommended by Prof. Ma · Stanford",
-      "ja": "馬先生推薦 · Stanford",
-      "zh": "马建华老师推荐 · Stanford"
-    },
-    "authors": "Owen Queen, James Zou et al. (Stanford)",
-    "arxivId": "2611.21950",
-    "title": "DiscoveryAgent: A Framework for Scientist-centric Agentic AI",
-    "url": "https://discoveryagent.stanford.edu/",
-    "note": {
-      "en": "Combines autonomous investigation with scientist-directed hypothesis steering and Audit Agents over checkpointed records (14x more errors caught), directly inspiring LILA's traceable outer loop.",
-      "ja": "自律的な探索と研究者主導の仮説制御、チェックポイント記録を検証するAudit Agentを統合し、LILAの追跡可能な外ループ設計に直結する知見を提供。",
-      "zh": "将自主科研探索、科学家主导假设与基于检查点的 Audit Agent 审计机制结合（人工+审计发现错误提升 14 倍），与 LILA 的可追溯审批外环高度契合。"
-    },
-    "lilaDims": {
-      "evolve": "Audit Agent + Hypothesis Loop",
-      "layer": "Both",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-cs329z",
-    "type": "Tool",
-    "tag": "Core",
-    "date": "2026-12-06",
-    "by": {
-      "en": "Recommended by Prof. Ma · Stanford CS329Z",
-      "ja": "馬先生推薦 · Stanford CS329Z",
-      "zh": "马建华老师推荐 · 斯坦福 CS329Z"
-    },
-    "title": {
-      "en": "Stanford CS329Z: Engineering AI Agents (Planning, MCP, CodeAct & Eval)",
-      "ja": "Stanford CS329Z：AIエージェント工学（計画・MCP・CodeAct・評価）",
-      "zh": "斯坦福 CS329Z：AI Agent 工程化课程（规划、MCP、CodeAct 与评测）"
-    },
-    "url": "https://cs329z.stanford.edu/",
-    "note": {
-      "en": "Covers building agents from first principles without heavy frameworks: Planning, Memory/Context masking, Function Calling & MCP, CodeAct, and systematic evaluation.",
-      "ja": "重厚なフレームワークに頼らず第一原理からエージェントを実装：計画、記憶・文脈管理、MCP、CodeAct、系統的評価を網羅。",
-      "zh": "强调不依赖重型黑盒框架，从第一性原理手写实现 Planning、记忆与上下文管理、Function Calling/MCP、CodeAct 与系统化评测。"
-    },
-    "lilaDims": {
-      "evolve": "Engineering / MCP / Eval",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-cs2680",
-    "type": "Tool",
-    "tag": "Core",
-    "date": "2026-12-06",
-    "by": {
-      "en": "Recommended by Prof. Ma · Harvard CS2680",
-      "ja": "馬先生推薦 · Harvard CS2680",
-      "zh": "马建华老师推荐 · 哈佛 CS2680"
-    },
-    "title": {
-      "en": "Harvard CS2680: Modern AI Systems — Agent Loop & Inference Optimization",
-      "ja": "Harvard CS2680：現代AIシステム（エージェントループと推論最適化）",
-      "zh": "哈佛 CS2680：现代 AI 系统课程（手写 Agent Loop 与推理优化）"
-    },
-    "url": "https://cs2680.seas.harvard.edu/assignments/",
-    "note": {
-      "en": "Five progressive assignments taking apart and optimizing a single agent system end-to-end—a practical blueprint for building LILA Core's local 24GB GPU runtime.",
-      "ja": "5つの連続課題で単一エージェントシステムを分解・最適化。LILA Coreのローカル24GB GPU基盤構築に向けた実践的リファレンス。",
-      "zh": "通过 5 个递进实验从零拆解并优化完整 Agent 系统与本地推理效率，适合作为 LILA Core 本地 24GB GPU 底座的工程参考。"
-    },
-    "lilaDims": {
-      "evolve": "Agent Loop / Runtime",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-self-evolving",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2025-07-28",
-    "by": {
-      "en": "GitHub · CharlesQ9 (1.4k★)",
-      "ja": "GitHub · CharlesQ9 (1.4k★)",
-      "zh": "GitHub · CharlesQ9 (1.4k★)"
-    },
-    "authors": "Huan-ang Gao, Jiahao Qiu, Cheng Qian, Heng Ji, Mengdi Wang et al.",
-    "arxivId": "2507.21046",
-    "title": "A Survey of Self-Evolving Agents: On Path to Artificial Super Intelligence",
-    "url": "https://github.com/CharlesQ9/Self-Evolving-Agents",
-    "note": {
-      "en": "Proposes a What / When / How taxonomy for self-evolving agents (Model, Memory, Policy, Tool, Architecture; Intra/Inter-test-time), closely aligning with LILA's dual-loop design while LILA adds quality-gated longitudinal updates.",
-      "ja": "自己進化エージェントの What / When / How の3軸分類を体系化。LILAの二層ループと高く共鳴し、LILAは不完全な縦断データに対する品質ゲート更新を補完します。",
-      "zh": "提出 What / When / How 三维自进化智能体分类法（Model/Memory/Policy/Tool/Architecture；Intra/Inter-test-time），与 LILA 双层闭环高度共振；LILA 进一步补足了不完美纵向人体数据下的质量门控与安全审批。"
-    },
-    "lilaDims": {
-      "evolve": "Memory + Policy + Tool + Arch",
-      "layer": "Both",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-kimi-sci",
-    "type": "News",
-    "tag": "Core",
-    "date": "2026-12-02",
-    "by": {
-      "en": "Recommended by Prof. Ma · Moonshot AI",
-      "ja": "馬先生推薦 · Moonshot AI",
-      "zh": "马建华老师推荐 · Moonshot AI"
-    },
-    "title": {
-      "en": "Kimi for Science Research Support Program (Up to ¥150k API Credits)",
-      "ja": "Kimi for Science 研究支援プログラム公募（最大15万元API枠）",
-      "zh": "Kimi for Science 科研支持计划开放申请（最高 15 万元 API 额度）"
-    },
-    "url": "https://www.kimi.com/news/kimi-for-science-program",
-    "note": {
-      "en": "Open to natural sciences & interdisciplinary researchers with up to ¥150k Kimi API credits (~7B tokens) and technical support; Round 1 deadline Dec 8, 2026. Ideal for powering LILA paper digests.",
-      "ja": "自然科学・学際分野の研究者向けに最大15万元相当（約70億トークン）のAPI枠と技術支援を提供（第1期締切：2026-12-08）。LILAの論文要約・週報自動化に活用可能。",
-      "zh": "面向自然科学与交叉学科科研人员开放，入选可获最高 15 万元 Kimi API 额度（约 70 亿 tokens）与技术支持；首期截止 2026-12-08。适合接入 LILA 论文摘要与周报工作流。"
-    },
-    "lilaDims": {
-      "evolve": "Foundation API",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-s41746",
-    "type": "Paper",
-    "tag": "LILA-H",
-    "date": "2026-11-05",
-    "by": {
-      "en": "Recommended by Prof. Ma · Google Research",
-      "ja": "馬先生推薦 · Google Research",
-      "zh": "马建华老师推荐 · Google Research"
-    },
-    "authors": "Esmaeilpour et al. (Google Research)",
-    "arxivId": "2611.08568",
-    "title": "Personalized coaching via coachable health age and counterfactual wearable trajectories (SensorWM)",
-    "url": "https://www.nature.com/articles/s41746-026-03433-4",
-    "note": {
-      "en": "Introduces Coachable Health Age and SensorWM, an action-conditioned wearable world model simulating 12-week counterfactual behavioral trajectories for personalized health coaching.",
-      "ja": "介入可能な健康年齢（Coachable Health Age）とウェアラブル世界モデル（SensorWM）を提案し、12週間の反事実行動シミュレーションによる個別コーチングを実現。",
-      "zh": "提出可干预健康年龄（Coachable Health Age）与可穿戴世界模型（SensorWM），结合纵向可穿戴追踪与反事实行为轨迹推演（12周 What-if 模拟）实现个性化健康指导。"
-    },
-    "lilaDims": {
-      "evolve": "World Model + Memory",
-      "layer": "Individual",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-lria",
-    "type": "Paper",
-    "tag": "LILA-S",
-    "date": "2026-11-25",
-    "by": {
-      "en": "Recommended by Prof. Ma · Nature Communications",
-      "ja": "馬先生推薦 · Nature Communications",
-      "zh": "马建华老师推荐 · Nature Communications"
-    },
-    "authors": "USC Sleep & ECE Team",
-    "title": "LRIA: AI framework rapidly estimates sleep apnea severity using 10-minute physiological snapshots",
-    "url": "https://www.icthealth.org/news/ai-assesses-sleep-apnea-using-just-ten-minutes-of-data",
-    "note": {
-      "en": "Nature Communications (2026): Extracts Long-Range Interdependencies Aware (LRIA) coupling matrices from just 10-minute multi-channel signals to assess sleep apnea severity across 5 cohorts (n>35,000, AUROC > 0.91).",
-      "ja": "Nature Communications (2026)：わずか10分間の多チャネル生体信号から長距離相互依存結合行列（LRIA）を抽出し、5コホート（3.5万人超）で睡眠時無呼吸の重症度を評価（AUROC > 0.91）。",
-      "zh": "《自然·通讯》2026：仅用 10 分钟多通道生理信号提取长程互依耦合矩阵（LRIA），在超 3.5 万人的 5 个队列中准确评估阻塞性睡眠呼吸暂停严重程度（AUROC > 0.91）。"
-    },
-    "lilaDims": {
-      "evolve": "Signal Model",
-      "layer": "Individual",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-4",
-    "type": "Paper",
-    "tag": "LILA-H",
-    "date": "2026-10-21",
-    "by": {
-      "en": "Recommended by Prof. Ma · Nature (Google)",
-      "ja": "馬先生推薦 · Nature (Google)",
-      "zh": "马建华老师推荐 · Nature (Google)"
-    },
-    "authors": "A. Ali Heydari, Ken Gu, Xuhai Orson Xu et al.",
-    "title": "The Anatomy of a Personal Health Agent (Nature 2026)",
-    "url": "https://www.nature.com/articles/s41586-026-11161-8",
-    "note": {
-      "en": "Published in Nature (659, 197–207): Decomposes a personal health agent into Data Science, Domain Expert, and Health Coach sub-agents, evaluated across 11 benchmark tasks and >1,100 hours of human evaluation.",
-      "ja": "Nature（659, 197–207）掲載：個人健康エージェントをデータ科学・領域専門家・健康コーチの3体に分解し、11ベンチマークと1,100時間超の人間評価で検証。",
-      "zh": "正式发表于 Nature（659, 197–207）：将个人健康智能体拆解为 Data Science、Domain Expert、Health Coach 三个专精智能体，并在 11 项基准任务与超 1,100 小时人工评估中验证。"
-    },
-    "lilaDims": {
-      "evolve": "Multi-Agent + Tool",
-      "layer": "Individual",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-sensors",
-    "type": "Paper",
-    "tag": "LILA-H",
-    "date": "2026-09-01",
-    "by": {
-      "en": "Recommended by Prof. Ma · Nature Sensors",
-      "ja": "馬先生推薦 · Nature Sensors",
-      "zh": "马建华老师推荐 · Nature Sensors"
-    },
-    "authors": "Rory Lambe, David Burke, Cailbhe Doherty et al.",
-    "title": "Promise, proof and practice: how to realize the clinical value of consumer wearables",
-    "url": "https://doi.org/10.1038/s44460-026-00121-4",
-    "note": {
-      "en": "Nature Sensors (2026) 1, 847–850: Analyzes the clinical integration impasse of consumer wearables and proposes a V3 verification-to-clinical-decision translation pipeline.",
-      "ja": "Nature Sensors (2026) 1, 847–850：民生用ウェアラブルの「臨床統合の行き詰まり」を分析し、V3検証から臨床意思決定への変換パイプラインを提案。",
-      "zh": "Nature Sensors (2026) 1, 847–850：剖析消费级可穿戴设备在医疗转化中的“临床集成僵局”，提出从数据验证到临床决策的 V3 三阶段验证转化管道。"
-    },
-    "lilaDims": {
-      "evolve": "Evaluation / Governance",
-      "layer": "System",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-sleepfm",
-    "type": "Paper",
-    "tag": "LILA-S",
-    "date": "2026-01-06",
-    "by": {
-      "en": "Recommended by Prof. Ma · Nature Medicine",
-      "ja": "馬先生推薦 · Nature Medicine",
-      "zh": "马建华老师推荐 · Nature Medicine"
-    },
-    "authors": "Stanford Medicine (Emmanuel Mignot, James Zou et al.)",
-    "title": "SleepFM: A multimodal sleep foundation model for disease prediction",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/41495409/",
-    "note": {
-      "en": "Stanford Medicine (Nature Medicine): Multimodal foundation model trained on ~600,000 hours of PSG recordings from 65,000 participants, predicting 130+ future disease risks from a single night of sleep (C-Index ≥ 0.75).",
-      "ja": "スタンフォード大（Nature Medicine）：6.5万人・約60万時間のPSG睡眠記録で学習した基盤モデル。1晩の睡眠データから130以上の疾患リスクを予測（C-Index ≥ 0.75）。",
-      "zh": "斯坦福团队发表于 Nature Medicine：基于 6.5 万名参与者近 60 万小时 PSG 睡眠记录训练的基座模型，单晚睡眠即可预测 130 余种未来疾病风险（C-Index ≥ 0.75）。"
-    },
-    "lilaDims": {
-      "evolve": "Foundation Model",
-      "layer": "Individual",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-htn",
-    "type": "Paper",
-    "tag": "LILA-H",
-    "date": "2025-12-15",
-    "by": {
-      "en": "Recommended by Prof. Ma · Google Research",
-      "ja": "馬先生推薦 · Google Research",
-      "zh": "马建华老师推荐 · Google Research"
-    },
-    "authors": "Google Research (AI-PPG-ACC-HTN)",
-    "title": "Opportunistically Detecting Signs of Hypertension on a Consumer Smartwatch",
-    "url": "https://www.medrxiv.org/content/10.64898/2025.12.10.25341972v1.full.pdf",
-    "note": {
-      "en": "Google Research: Self-supervised pretraining on Pixel Watch 3 PPG & accelerometer waveforms with multi-day longitudinal aggregation for cuffless, calibration-free opportunistic hypertension screening.",
-      "ja": "Google Research：Pixel Watch 3のPPGと加速度波形の自己教師あり事前学習＋複数日集約により、カフ・校正不要の機会的高血圧スクリーニングを実現。",
-      "zh": "Google 基于 Pixel Watch 3 的 PPG 与加速度计波形做自监督预训练并跨天聚合，实现无需袖带与标定的机会性高血压筛查。"
-    },
-    "lilaDims": {
-      "evolve": "Longitudinal Aggregation",
-      "layer": "Individual",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-1",
-    "type": "Tool",
-    "tag": "LILA-S",
-    "date": "2026-11-27",
-    "by": "Draft 4 §10.5",
-    "title": "Open Wearables & Smartwatch APIs (Polar AccessLink)",
-    "url": "https://github.com/the-momentum/open-wearables",
-    "note": "MIT self-hosted wearable data API + MCP server; Polar AccessLink (OAuth) is the top v1 choice after Fitbit Web API switch-off.",
-    "lilaDims": {
-      "evolve": "Tool / MCP",
-      "layer": "System",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-6",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2026-11-26",
-    "by": "arXiv",
-    "arxivId": "2611.36646",
-    "title": "AskWearables: Computed, Minimum-Necessary Context for Wearable Agents",
-    "url": "https://arxiv.org/abs/2611.36646",
-    "note": "Policy-gated broker turning questions into typed queries with per-agent grants & hash-chained receipts; directly relevant to LILA MCP.",
-    "lilaDims": {
-      "evolve": "Policy + Governance",
-      "layer": "System",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-2",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2026-10",
-    "by": "Draft 4 §6",
-    "title": "HiMe (EMNLP 2026 Demo) · Self-Hosted Personal Agent Platform",
-    "url": "https://aclanthology.org/2026.emnlp-demos.9/",
-    "note": "Real-time self-hosted wearable agent with DB-first design & local models; lacks study packs & confidence-gated check-ins.",
-    "lilaDims": {
-      "evolve": "Memory + Tool",
-      "layer": "Individual",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-3",
-    "type": "Paper",
-    "tag": "LILA-S",
-    "date": "2026-04",
-    "by": "Draft 4 §6",
-    "arxivId": "2604.16342",
-    "title": "SAGE (CHI EA 2026) · Sensor-Augmented Grounding Engine for Sleep Care",
-    "url": "https://arxiv.org/abs/2604.16342",
-    "note": "Normalizes wearable sleep/physio data into queryable time-series with selective baseline-deviation alerts.",
-    "lilaDims": {
-      "evolve": "Context Grounding",
-      "layer": "Individual",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-5",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2024-06",
-    "by": "Draft 4 §6",
-    "arxivId": "2406.06464",
-    "title": "PHIA (2024) · Personal Health Insights Agent",
-    "url": "https://arxiv.org/abs/2406.06464",
-    "note": "Early ReAct + Python code-gen agent over wearable data; lacks LILA's quality/CI propagation and formal study packs.",
-    "lilaDims": {
-      "evolve": "Tool / Code-Gen",
-      "layer": "Individual",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-paper2agent",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2025-09-08",
-    "by": {
-      "en": "arXiv · Paper2Agent (Research-to-Agent Pipeline)",
-      "ja": "arXiv · Paper2Agent（論文→エージェント変換）",
-      "zh": "arXiv · Paper2Agent（论文转智能体框架）"
-    },
-    "authors": "Paper2Agent Authors",
-    "arxivId": "2509.06917",
-    "title": "Paper2Agent: Reimagining Research Papers As Interactive and Reliable AI Agents",
-    "url": "https://arxiv.org/abs/2509.06917",
-    "note": {
-      "en": "Converts static research papers and reference codebases into interactive, reproducible AI agents whose tools are validated against reported results and locked—a concrete public reference for LILA-P's Tool → Skill → Agent progression.",
-      "ja": "論文と参照コードベースを対話型かつ再現可能なAIエージェントへ自動変換し、各ツールを報告結果で検証・固定化するフレームワーク。LILA-PのTool→Skill→Agent化の実践的リファレンス。",
-      "zh": "将静态论文与参考代码库自动转化为可交互、可复现的 AI Agent，并对每个工具用示例数据校验后锁定，为 LILA-P 的 Tool → Skill → Agent 渐进沉淀提供公开范例。"
-    },
-    "lilaDims": {
-      "evolve": "Verified Tool-to-Agent Synthesis",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-paperbench",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2025-04-02",
-    "by": {
-      "en": "arXiv · OpenAI (AI Research Replication Benchmark)",
-      "ja": "arXiv · OpenAI（AI研究再現ベンチマーク）",
-      "zh": "arXiv · OpenAI（AI 科研复现基准）"
-    },
-    "authors": "Giulio Starace, Oliver Jaffe, Dane Sherburn, James Aung et al.",
-    "arxivId": "2504.01848",
-    "title": "PaperBench: Evaluating AI's Ability to Replicate AI Research",
-    "url": "https://arxiv.org/abs/2504.01848",
-    "note": {
-      "en": "Benchmarks AI agents on replicating 20 ICML 2024 Spotlight/Oral papers from scratch using 8,316 author-verified hierarchical rubric tasks—directly informative for LILA-R's auditable replay and rubric-based evaluation design.",
-      "ja": "ICML 2024採択論文20本をゼロから再現する能力を8,316個の著者監修ルーブリック課題で評価するベンチマーク。LILA-Rの監査可能な再現・評価設計の重要参考。",
-      "zh": "以 20 篇 ICML 2024 Spotlight/Oral 论文和 8,316 项作者共编分层评分细则评测智能体的端到端科研复现能力，对 LILA-R 的可审计回放与基准评测具有直接参考价值。"
-    },
-    "lilaDims": {
-      "evolve": "Hierarchical Rubric Replication",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-ai-coscientist",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2025-02-26",
-    "by": {
-      "en": "arXiv · Google Research & DeepMind (Multi-Agent Discovery)",
-      "ja": "arXiv · Google Research / DeepMind（科学発見マルチエージェント）",
-      "zh": "arXiv · Google Research / DeepMind（科研协作多智能体）"
-    },
-    "authors": "Juraj Gottweis, Wei-Hung Weng, Alexander Daryin, Tao Tu et al.",
-    "arxivId": "2502.18864",
-    "title": "Towards an AI Co-Scientist",
-    "url": "https://arxiv.org/abs/2502.18864",
-    "note": {
-      "en": "Multi-agent scientific discovery system built on a generate-debate-evolve tournament loop with expert-in-the-loop feedback—a benchmark reference for Human × AI collaborative hypothesis generation in LILA-R.",
-      "ja": "生成・討論・進化トーナメントと専門家フィードバックを組み合わせたマルチエージェント科学発見システム。LILA-RにおけるHuman×AI仮説共創の代表的リファレンス。",
-      "zh": "基于“生成—辩论—演化”锦标赛循环与科学家在环反馈的多智能体科研系统，是 LILA-R 探索 Human × AI 协同假设生成与评审的重要公开基准。"
-    },
-    "lilaDims": {
-      "evolve": "Generate-Debate-Evolve Loop",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-aios",
-    "type": "Tool",
-    "tag": "Core",
-    "date": "2025-08-12",
-    "by": {
-      "en": "COLM 2025 · Rutgers University (Agent OS Kernel)",
-      "ja": "COLM 2025 · Rutgers大学（エージェントOSカーネル）",
-      "zh": "COLM 2025 · 罗格斯大学（智能体操作系统内核）"
-    },
-    "authors": "Kai Mei, Xi Zhu, Wujiang Xu, Yongfeng Zhang et al.",
-    "arxivId": "2403.16971",
-    "title": "AIOS: LLM Agent Operating System",
-    "url": "https://arxiv.org/abs/2403.16971",
-    "note": {
-      "en": "Isolates LLM and tool resources into an OS kernel providing scheduling, context, memory, storage, and access control via an SDK—key architectural reference for LILA-P's shared runtime and multi-agent resource governance.",
-      "ja": "LLMやツール資源をOSカーネルへ分離し、スケジューリング・文脈・記憶・アクセス制御をSDK経由で統合管理。LILA-Pの共有ランタイム設計の重要参考。",
-      "zh": "将 LLM 与工具资源隔离至 OS 内核，统一提供调度、上下文、记忆、存储与访问控制及 SDK 适配，是 LILA-P 共享运行时与多智能体资源治理的核心架构参考。"
-    },
-    "lilaDims": {
-      "evolve": "Kernel-Level Agent Governance",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-openhands",
-    "type": "Tool",
-    "tag": "Core",
-    "date": "2025-04-18",
-    "by": {
-      "en": "ICLR 2025 · OpenHands Community (Sandboxed CodeAct Platform)",
-      "ja": "ICLR 2025 · OpenHandsコミュニティ（サンドボックスCodeAct基盤）",
-      "zh": "ICLR 2025 · OpenHands 社区（沙箱化 CodeAct 平台）"
-    },
-    "authors": "Xingyao Wang et al.",
-    "arxivId": "2407.16741",
-    "title": "OpenHands: An Open Platform for AI Software Developers as Generalist Agents",
-    "url": "https://arxiv.org/abs/2407.16741",
-    "note": {
-      "en": "MIT-licensed generalist agent platform uniting sandboxed code execution, CLI, web browsing, and multi-agent coordination across 15 benchmarks—a strong Adopt/Integrate candidate for LILA-P's reproducible execution layer.",
-      "ja": "安全なコード実行サンドボックス・CLI・Web操作・マルチエージェント協調を統合したMITライセンス基盤。LILA-P実行層のAdopt/Integrate有力候補。",
-      "zh": "MIT 开源通用智能体平台，整合沙箱代码执行、命令行、网页浏览与多智能体协作并在 15 项基准上验证，是 LILA-P 可复现执行层的重点 Adopt/Integrate 候选。"
-    },
-    "lilaDims": {
-      "evolve": "Sandboxed CodeAct Execution",
-      "layer": "System",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-memgpt",
-    "type": "Paper",
-    "tag": "Core",
-    "date": "2024-02-12",
-    "by": {
-      "en": "arXiv · UC Berkeley (Hierarchical Virtual Context)",
-      "ja": "arXiv · UCバークレー（階層型仮想コンテキスト）",
-      "zh": "arXiv · 加州大学伯克利分校（分层虚拟上下文记忆）"
-    },
-    "authors": "Charles Packer, Sarah Wooders, Kevin Lin, Joseph Gonzalez et al.",
-    "arxivId": "2310.08560",
-    "title": "MemGPT: Towards LLMs as Operating Systems",
-    "url": "https://arxiv.org/abs/2310.08560",
-    "note": {
-      "en": "Introduces OS-inspired virtual context management paging between working context and external archival storage—foundational reference for LILA's longitudinal personal memory across weeks and months.",
-      "ja": "OSの仮想記憶に着想を得て、作業文脈と外部アーカイブ記憶を動的に管理するMemGPTを提案。LILAの長期縦断パーソナル記憶設計の基礎的リファレンス。",
-      "zh": "借鉴操作系统虚拟内存机制，在主上下文与外部归档存储之间动态调度记忆，是 LILA 设计跨周/跨月纵向个人记忆架构的基础参考文献。"
-    },
-    "lilaDims": {
-      "evolve": "Hierarchical Longitudinal Memory",
-      "layer": "Both",
-      "handlesImperfect": false
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-chronos",
-    "type": "Paper",
-    "tag": "LILA-H",
-    "date": "2024-11-04",
-    "by": {
-      "en": "TMLR 2024 · AWS AI Labs (Probabilistic Time-Series FM)",
-      "ja": "TMLR 2024 · AWS AI Labs（確率的時系列基盤モデル）",
-      "zh": "TMLR 2024 · AWS AI Labs（概率时序基础模型）"
-    },
-    "authors": "Abdul Fatir Ansari, Lorenzo Stella, Caner Turkmen et al.",
-    "arxivId": "2403.07815",
-    "title": "Chronos: Learning the Language of Time Series",
-    "url": "https://arxiv.org/abs/2403.07815",
-    "note": {
-      "en": "Tokenizes time-series values via scaling and quantization onto T5 architectures (20M–710M) for zero-shot probabilistic forecasting across 42 datasets—key candidate in LILA's Other FMs catalog for uncertainty-aware sensor streams.",
-      "ja": "スケーリングと量子化で時系列をトークン化しT5系（20M–710M）で学習した確率的時系列基盤モデル。不確実性を扱うLILAのOther FMs候補として重要。",
-      "zh": "通过缩放与量化将时序信号词元化并基于 T5（20M–710M）预训练，在 42 个数据集上实现零样本概率预测，是 LILA Other FMs 目录中面向不确定性传感流的重点候选。"
-    },
-    "lilaDims": {
-      "evolve": "Probabilistic Time-Series FM",
-      "layer": "Individual",
-      "handlesImperfect": true
-    },
-    "locked": true
-  },
-  {
-    "id": "fd-timesfm",
-    "type": "Paper",
-    "tag": "LILA-H",
-    "date": "2024-01-31",
-    "by": {
-      "en": "ICML 2024 · Google Research (Decoder-Only Time-Series FM)",
-      "ja": "ICML 2024 · Google Research（デコーダ型時系列基盤モデル）",
-      "zh": "ICML 2024 · Google Research（解码器时序基础模型）"
-    },
-    "authors": "Abhimanyu Das, Weihao Kong, Rajat Sen, Yichen Zhou",
-    "arxivId": "2310.10688",
-    "title": "TimesFM: A Decoder-Only Foundation Model for Time-Series Forecasting",
-    "url": "https://arxiv.org/abs/2310.10688",
-    "note": {
-      "en": "Patch-based decoder-only foundation model with padding masks supporting variable context and horizon lengths in zero-shot forecasting—a core reference for LILA's wearable/physiological time-series FM exploration.",
-      "ja": "パッチ分割とパディングマスクを備えたデコーダ専用時系列基盤モデル。可変長文脈でのゼロショット予測を可能にし、LILAの生体時系列FM探索の核となる参考。",
-      "zh": "采用分块（Patching）与掩码机制的纯解码器时序基础模型，支持可变上下文与预测步长的零样本预测，是 LILA 探索可穿戴/生理时序基础模型的核心参考。"
-    },
-    "lilaDims": {
-      "evolve": "Zero-Shot Patched Time-Series FM",
-      "layer": "Individual",
-      "handlesImperfect": true
-    },
-    "locked": true
-  }
+      {
+            "id": "fd-person-conformal-hr",
+            "type": "Paper",
+            "date": "2026-12",
+            "tag": "LILA-H",
+            "pillar": "I",
+            "url": "https://arxiv.org/abs/2612.08719",
+            "title": {
+                  "en": "Person-Based Conformal Calibration of Heart Rate Prediction (WESAD / PPG-DaLiA / GalaxyPPG)",
+                  "ja": "被験者単位コンフォーマル較正による心拍予測 (WESAD / PPG-DaLiA / GalaxyPPG)",
+                  "zh": "基于受试者级保形校准的心率预测不确定性量化（WESAD / PPG-DaLiA / GalaxyPPG）"
+            },
+            "note": {
+                  "en": "Evaluates window-, person-, and quantile-level conformal calibration across PPG-DaLiA, WESAD, and external GalaxyPPG wearers (107,811 dev windows).",
+                  "ja": "PPG-DaLiA・WESAD・外部 GalaxyPPG に対し、窓/被験者/分位レベルのコンフォーマル較正を比較評価（開発 107,811 窓）。",
+                  "zh": "在 PPG-DaLiA、WESAD 与外部 GalaxyPPG 上系统对比窗口级、受试者级与分位数级保形校准（107,811 开发窗口）。"
+            }
+      },
+      {
+            "id": "fd-wearableqa",
+            "type": "Paper",
+            "date": "2026-09",
+            "tag": "LILA-H",
+            "pillar": "LA",
+            "url": "https://arxiv.org/abs/2609.05405",
+            "title": {
+                  "en": "WearableQA: A Benchmark for Health Reasoning over Real-World Wearable Data",
+                  "ja": "WearableQA: 実世界ウェアラブルデータ上の健康推論ベンチマーク",
+                  "zh": "WearableQA：真实可穿戴数据健康推理诊断基准"
+            },
+            "note": {
+                  "en": "16-type diagnostic taxonomy for single- and cross-signal reasoning; reveals small-model positional bias and CoT vs. direct-answer trade-offs.",
+                  "ja": "単一/複数信号の健康推論を16種類で診断。小型モデルの位置バイアスとCoT対直接回答の差を分析。",
+                  "zh": "以 16 类诊断任务评估单信号与跨信号推理，揭示小模型位置偏好与 CoT 对直接回答的权衡。"
+            }
+      },
+      {
+            "id": "fd-slm-sleep-guidance",
+            "type": "Paper",
+            "date": "2026-09",
+            "tag": "LILA-S",
+            "pillar": "LA",
+            "url": "https://arxiv.org/abs/2609.22463",
+            "title": {
+                  "en": "Toward Personalized Sleep Guidance from Wearable Data with Small Language Models",
+                  "ja": "小型言語モデルを用いたウェアラブル睡眠データの個別化ガイダンス",
+                  "zh": "面向可穿戴睡眠数据的轻量语言模型个性化指导"
+            },
+            "note": {
+                  "en": "0.8B SLM generating personalized sleep guidance over up to 60-day longitudinal histories, evaluated by MD students on safety, readability, and quality.",
+                  "ja": "最大60日の縦断睡眠データから0.8B SLMが個別化ガイダンスを生成し、医学生が安全性・可読性・品質を評価。",
+                  "zh": "用 0.8B 小模型基于最长 60 天纵向睡眠数据生成个性化建议，并由医学生评估安全性与可读性。"
+            }
+      },
+      {
+            "id": "fd-casd-prompt-opt",
+            "type": "Paper",
+            "date": "2026-08",
+            "tag": "Core",
+            "pillar": "LA",
+            "url": "https://arxiv.org/abs/2609.26261",
+            "title": {
+                  "en": "Coding Agents are Strong Prompt Optimizers (CASD Offline Optimization)",
+                  "ja": "コーディング Agent による強力なオフライン Prompt 最適化 (CASD)",
+                  "zh": "编程智能体作为高效离线 Prompt 优化器（CASD）"
+            },
+            "note": {
+                  "en": "Optimizes prompts offline from a fixed rollout corpus without new environment interaction, matching search-based optimizers (GEPA, SkillOpt) at lower cost.",
+                  "ja": "固定ロールアウトデータから追加環境相互作用なしでオフラインPrompt最適化を行い、探索型手法に匹敵する性能を低コストで達成。",
+                  "zh": "仅基于固定历史语料离线优化 Prompt、无需额外环境交互，以更低成本达到 GEPA / SkillOpt 等搜索型方法效果。"
+            }
+      },
+      {
+            "id": "fd-carat-wesad",
+            "type": "Paper",
+            "date": "2026-10",
+            "tag": "LILA-H",
+            "pillar": "I",
+            "url": "https://arxiv.org/abs/2610.07499",
+            "title": {
+                  "en": "Source-Learned Reliance for Selective Test-Time Adaptation (CARAT on WESAD)",
+                  "ja": "ソース依存度に基づく選択的テスト時適応 (CARAT / WESAD)",
+                  "zh": "面向多模态可穿戴的选择性测试时自适应（CARAT / WESAD）"
+            },
+            "note": {
+                  "en": "Uses reconstruction error and spectral distance to flag suspect streams and selectively adapt corrupted modalities on multi-stream wearable data including WESAD.",
+                  "ja": "再構成誤差とスペクトル距離で異常ストリームを特定し、WESAD等の多モダリティ計測で選択的適応を実行。",
+                  "zh": "结合重构误差与功率谱距离标记可疑信号流，在 WESAD 等多模态可穿戴数据上实现选择性自适应。"
+            }
+      },
+      {
+            "id": "fd-hime-platform",
+            "type": "Paper",
+            "date": "2026-07",
+            "tag": "Core",
+            "pillar": "L",
+            "url": "https://arxiv.org/abs/2607.21019",
+            "title": {
+                  "en": "HiMe: Real-Time Self-Hosted Personal Agent Platform for Health",
+                  "ja": "HiMe: 健康管理向けリアルタイム・セルフホスト型個人 Agent 基盤",
+                  "zh": "HiMe：面向连续健康监测的本地自托管个人智能体平台"
+            },
+            "note": {
+                  "en": "Local-first self-hosted agent platform designed for high-rate physiological streams and months-long longitudinal individual models.",
+                  "ja": "高頻度な生体信号ストリームと数か月単位の個別モデル管理を前提としたローカルファースト個人 Agent 基盤。",
+                  "zh": "面向高频生理信号流与数月级个人纵向建模的本地优先、自托管个人健康智能体平台。"
+            }
+      },
+      {
+            "id": "fd-multisite-ppg",
+            "type": "Paper",
+            "date": "2026-05",
+            "tag": "LILA-H",
+            "pillar": "I",
+            "url": "https://arxiv.org/abs/2605.17859",
+            "title": {
+                  "en": "Multi-site PPG: An In-the-Wild Physiological Dataset from Emerging Form Factors",
+                  "ja": "Multi-site PPG: 新興デバイス向け実環境生理データセット",
+                  "zh": "Multi-site PPG：面向耳环/戒指/手表/项链的真实环境生理数据集"
+            },
+            "note": {
+                  "en": "Benchmarks heuristic, supervised, and SSL heart-rate estimators across earring, ring, watch, necklace PPG and WildPPG.",
+                  "ja": "イヤリング・指輪・時計・ネックレスのPPGおよび WildPPG 上で、発見的・教師あり・自己教師あり心拍推定を比較。",
+                  "zh": "在耳环、戒指、手表、项链及 WildPPG 上系统评测启发式、监督与自监督心率估计方法。"
+            }
+      },
+      {
+            "id": "fd-anyppg",
+            "type": "Paper",
+            "date": "2026-03",
+            "tag": "LILA-H",
+            "pillar": "I",
+            "url": "https://arxiv.org/abs/2511.01747",
+            "title": {
+                  "en": "AnyPPG: An ECG-Guided PPG Foundation Model",
+                  "ja": "AnyPPG: ECG ガイド付き PPG 基盤モデル",
+                  "zh": "AnyPPG：心电引导的光电容积脉搏波（PPG）基础模型"
+            },
+            "note": {
+                  "en": "ECG-guided PPG foundation model benchmarked on PPG-DaLiA, BUT PPG, Gyro-Acc-PPG, and UCI-BP against MOMENT, Chronos-2, and PaPaGEI.",
+                  "ja": "ECGガイド付きPPG基盤モデル。PPG-DaLiA・BUT PPG等で MOMENT・Chronos-2・PaPaGEI を比較評価。",
+                  "zh": "心电引导的 PPG 基础模型，在 PPG-DaLiA、BUT PPG 等基准上对比 MOMENT、Chronos-2 与 PaPaGEI。"
+            }
+      },
+      {
+            "id": "fd-argusagent",
+            "type": "Tool",
+            "tag": "Core",
+            "date": "2026-08-11",
+            "by": {
+                  "en": "arXiv / Microsoft · ArgusAgent",
+                  "ja": "arXiv / Microsoft · ArgusAgent",
+                  "zh": "arXiv / Microsoft · ArgusAgent"
+            },
+            "authors": "Microsoft ArgusAgent Team",
+            "arxivId": "2608.05144",
+            "title": "ArgusAgent: Driver–Harness Separation for Reviewed Long-Horizon Research",
+            "url": "https://arxiv.org/abs/2608.05144",
+            "note": {
+                  "en": "Separates Manager, Planner, Engineer, and independent Reviewer roles across long-horizon research campaigns—completion is a reviewed decision rather than a worker assertion.",
+                  "ja": "Manager/Planner/Engineer/Reviewerの4役で権限を分離し、独立検証を経て完了を確定する長期研究ハーネス。",
+                  "zh": "将规划、执行与独立评审职责分离的长周期研究 Harness 架构，任务完成需经独立评审判定而非执行者自证。"
+            },
+            "lilaDims": {
+                  "evolve": "Driver–Harness Role Separation",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-openviking",
+            "type": "Tool",
+            "tag": "Core",
+            "date": "2026-06-01",
+            "by": {
+                  "en": "GitHub / Volcengine · OpenViking",
+                  "ja": "GitHub / Volcengine · OpenViking",
+                  "zh": "GitHub / Volcengine · OpenViking"
+            },
+            "authors": "Volcengine OpenViking Contributors",
+            "arxivId": "",
+            "title": "OpenViking: Hierarchical Context Database for Agent Resources (L0/L1/L2)",
+            "url": "https://github.com/volcengine/OpenViking",
+            "note": {
+                  "en": "Organizes memories, skills, and resources under a virtual filesystem with L0/L1/L2 selective directory loading and session commits—practical reference for longitudinal context engineering.",
+                  "ja": "仮想ファイルシステムとL0/L1/L2階層サマリで記憶・スキルを段階読込する文脈DB。長期コンテキスト設計の有用な参照。",
+                  "zh": "通过虚拟文件系统与 L0/L1/L2 分层摘要按需加载记忆与技能的上下文数据库，为纵向科研记忆检索提供工程参考。"
+            },
+            "lilaDims": {
+                  "evolve": "Hierarchical Context & Memory DB",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-openharness",
+            "type": "Tool",
+            "tag": "Core",
+            "date": "2026-05-01",
+            "by": {
+                  "en": "GitHub · OpenHarness",
+                  "ja": "GitHub · OpenHarness",
+                  "zh": "GitHub · OpenHarness"
+            },
+            "authors": "OpenHarness Research",
+            "arxivId": "",
+            "title": "OpenHarness: Composable Agent Harness with Checkpoints & Durable Execution",
+            "url": "https://github.com/openharness-research/OpenHarness",
+            "note": {
+                  "en": "Visual and API-driven execution harness with snapshots, checkpoints, and idempotency keys to recover interrupted workflows without replaying external side effects.",
+                  "ja": "スナップショットと冪等性キーにより中断復旧時に外部副作用の重複実行を防ぐ合成可能ハーネス。",
+                  "zh": "支持快照、断点恢复与幂等键的可组合执行 Harness，可在任务中断恢复时避免重复触发外部副作用。"
+            },
+            "lilaDims": {
+                  "evolve": "Durable Checkpointed Harness",
+                  "layer": "System",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-letta",
+            "type": "Tool",
+            "tag": "Core",
+            "date": "2025-11-01",
+            "by": {
+                  "en": "Letta AI · Stateful Agents",
+                  "ja": "Letta AI · ステートフルAgent",
+                  "zh": "Letta AI · 有状态智能体框架"
+            },
+            "authors": "Letta Contributors",
+            "arxivId": "",
+            "title": "Letta: Stateful Agent Platform with Editable Long-Term Memory",
+            "url": "https://docs.letta.com/",
+            "note": {
+                  "en": "Production evolution of MemGPT providing persistent agent state, explicit memory blocks, and SDK/API interfaces for long-running research assistants.",
+                  "ja": "MemGPTを発展させた永続状態・編集可能メモリブロック基盤。長期稼働研究アシスタントの実装候補。",
+                  "zh": "由 MemGPT 演进而来的有状态智能体平台，提供持久化状态与可编辑记忆块，适用于长期科研辅助智能体。"
+            },
+            "lilaDims": {
+                  "evolve": "Stateful Editable Agent Memory",
+                  "layer": "Both",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-harness-rsi-survey",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2026-12-02",
+            "by": {
+                  "en": "Preprints.org · Yu et al.",
+                  "ja": "Preprints.org · Yu ほか",
+                  "zh": "Preprints.org · Yu 等"
+            },
+            "authors": "X. Yu, C. Liu, W. Long, H. Zhang, L. Xue",
+            "arxivId": "",
+            "title": "From Harness Engineering to Recursive Self-Improvement: A Survey of Language Model Agents",
+            "url": "https://www.preprints.org/manuscript/202610.2293",
+            "note": {
+                  "en": "Synthesizes 62 papers across L1–L5 improvement levels, distinguishing fixed-procedure programmatic improvement (L3) from bounded recursive self-improvement (L4).",
+                  "ja": "62論文をL1–L5の自己改善レベルで整理し、固定手順の自動改善（L3）と限定的RSI（L4）を明確に区別したサーベイ。",
+                  "zh": "系统梳理 62 篇相关论文并采用 L1–L5 改进层级，明确区分固定流程自改进（L3）与受控递归自改进（L4）。"
+            },
+            "lilaDims": {
+                  "evolve": "L1–L5 Harness & RSI Taxonomy",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-mass",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2026-10-08",
+            "by": {
+                  "en": "arXiv / Sakana AI · Lee et al.",
+                  "ja": "arXiv / Sakana AI · Lee ほか",
+                  "zh": "arXiv / Sakana AI · Lee 等"
+            },
+            "authors": "H. Lee, J. Xu, J. Seely, D. Lee, S. Sojoudi, M. Zaharia, Y. Tang",
+            "arxivId": "2610.12176",
+            "title": "Recursive Self-Improvement through Multi-Agent Self-Supervision (MASS)",
+            "url": "https://arxiv.org/abs/2610.12176",
+            "note": {
+                  "en": "Inner workflow search + outer trajectory fine-tuning loop evaluated against held-out strong judges—shows measurable gains on research benchmarks alongside compute cost trade-offs.",
+                  "ja": "内部ワークフロー探索と外部軌道ファインチューニングの二層ループで研究ベンチマーク改善を検証した限定RSI事例。",
+                  "zh": "结合内环工作流搜索与外环轨迹微调的受控自改进框架，在多项科研基准上取得提升并揭示了算力成本边界。"
+            },
+            "lilaDims": {
+                  "evolve": "Bounded Recursive Self-Improvement",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-self-imp-mem",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2026-11-28",
+            "by": {
+                  "en": "arXiv · Yu et al.",
+                  "ja": "arXiv · Yu ほか",
+                  "zh": "arXiv · Yu 等"
+            },
+            "authors": "X. Yu et al.",
+            "arxivId": "2611.18856",
+            "title": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
+            "url": "https://arxiv.org/abs/2611.18856",
+            "note": {
+                  "en": "Retains evaluation rationale and failure history across improvement cycles rather than only the latest configuration—directly relevant to controlled outer-loop policy evolution.",
+                  "ja": "最新設定だけでなく過去の変更理由と評価履歴を記憶し、継続的な改善に活かすSelf-Improvement Memoryの提案。",
+                  "zh": "在迭代改进中保留历史改动依据与失败评测记录，而非仅保存最新配置，直接契合受控外环策略演化。"
+            },
+            "lilaDims": {
+                  "evolve": "Improvement Rationale & History Memory",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-biosignal-fm-review",
+            "type": "Paper",
+            "tag": "LILA-H",
+            "date": "2026-11-20",
+            "by": {
+                  "en": "Journal of Neural Engineering · Lee et al.",
+                  "ja": "Journal of Neural Engineering · Lee ほか",
+                  "zh": "Journal of Neural Engineering · Lee 等"
+            },
+            "authors": "N. Lee, K. Barmpas, A. Koliousis, A. Panagakis, D. Adamos, N. Laskaris, S. Zafeiriou",
+            "arxivId": "",
+            "title": "A Comprehensive Review of Biosignal Foundation Models: Landscape, Methods and Opportunities",
+            "url": "https://doi.org/10.1088/1741-2552/aebd1d",
+            "note": {
+                  "en": "Screens 94 papers covering 98 biosignal foundation models (53 EEG, 21 ECG, 7 PPG, 3 EMG, 1 MEG, 13 multimodal) with code links—central gateway for BW, HC, and SL model selection.",
+                  "ja": "EEG 53・ECG 21・PPG 7・マルチモーダル13など計98の生理基礎モデルとコードリンクを網羅した2026年最新レビュー。",
+                  "zh": "系统梳理 98 个生物信号基础模型（涵盖 EEG、ECG、PPG、EMG 与多模态）并附开源代码索引，是实验室选型的重要入口。"
+            },
+            "lilaDims": {
+                  "evolve": "Biosignal FM Landscape & Code Index",
+                  "layer": "Individual",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-universal-radar",
+            "type": "Paper",
+            "tag": "LILA-R",
+            "date": "2026-11-15",
+            "by": {
+                  "en": "arXiv · Mueller et al.",
+                  "ja": "arXiv · Mueller ほか",
+                  "zh": "arXiv · Mueller 等"
+            },
+            "authors": "Mueller et al.",
+            "arxivId": "2611.04534",
+            "title": "A Universal Raw-IQ Radar Encoder for Cross-Sensor Human Sensing",
+            "url": "https://arxiv.org/abs/2611.04534",
+            "note": {
+                  "en": "Pretrains a convolutional beta-VAE on raw IQ measurements across four 60/77 GHz radar platforms for cross-device activity and gesture transfer—candidate baseline for LILA-R.",
+                  "ja": "4種の60/77 GHzレーダー生IQ信号で事前学習し機種間転移を検証した表現学習モデル。LILA-Rの比較候補。",
+                  "zh": "在四种 60/77 GHz 雷达原始 IQ 数据上预训练跨设备人类感知编码器，为 LILA-R 跨雷达表征迁移提供候选基线。"
+            },
+            "lilaDims": {
+                  "evolve": "Cross-Sensor Raw-IQ Radar Encoder",
+                  "layer": "Individual",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-neurolm",
+            "type": "Paper",
+            "tag": "LILA-B",
+            "date": "2024-09-01",
+            "by": {
+                  "en": "arXiv · NeuroLM",
+                  "ja": "arXiv · NeuroLM",
+                  "zh": "arXiv · NeuroLM"
+            },
+            "authors": "Weibang Jiang, Yansen Wang, Bao-Liang Lu, Dongsheng Li",
+            "arxivId": "2409.00101",
+            "title": "NeuroLM: A Universal Multi-Task Foundation Model for Bridging the Gap between Language and EEG Signals",
+            "url": "https://arxiv.org/abs/2409.00101",
+            "note": {
+                  "en": "Aligns EEG signal tokens with a language model for multi-task decoding—concrete reference for representation-level LLM × domain-FM integration in brainwave research.",
+                  "ja": "EEGトークンと言語モデルを整合させるマルチタスク基盤モデル。脳波分野におけるLLM×専門FM統合の具体例。",
+                  "zh": "将脑电信号词元与大语言模型对齐的多任务基础模型，为脑电方向的表示层“LLM × 领域基础模型”融合提供典型范例。"
+            },
+            "lilaDims": {
+                  "evolve": "EEG-Language Representation Alignment",
+                  "layer": "Individual",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-sciscigpt",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2026-03-01",
+            "by": {
+                  "en": "Nature Computational Science · Shao et al.",
+                  "ja": "Nature Computational Science · Shao ほか",
+                  "zh": "Nature Computational Science · Shao 等"
+            },
+            "authors": "Erzhuo Shao, Yifang Wang, Yifan Qian et al.",
+            "arxivId": "",
+            "title": "SciSciGPT: Advancing Human–AI Collaboration in the Science of Science",
+            "url": "https://doi.org/10.1038/s43588-026-00906-6",
+            "note": {
+                  "en": "Multi-agent research assistant integrating Literature, Database, Analytics, and Evaluation specialists for empirical science-of-science workflows—directly informs LILA's collaborative human–AI research practice.",
+                  "ja": "文献・DB・分析・評価の専門エージェントを統合した科学計量研究支援システム。LILAの人間・AI協働研究の設計に有用な参照事例。",
+                  "zh": "集成文献检索、数据库分析、统计建模与评审校核的多智能体科研协同系统，为 LILA 的人机协同研究实践提供实证参照。"
+            },
+            "lilaDims": {
+                  "evolve": "Human–AI Scientific Workflow",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-evoscientist",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2026-03-09",
+            "by": {
+                  "en": "arXiv · Yougang Lyu et al.",
+                  "ja": "arXiv · Yougang Lyu ほか",
+                  "zh": "arXiv · Yougang Lyu 等"
+            },
+            "authors": "Yougang Lyu, Zihan Wang, Maartje ter Hoeve et al.",
+            "arxivId": "2603.08127",
+            "title": "EvoScientist: Towards Multi-Agent Evolving AI Scientists for End-to-End Scientific Discovery",
+            "url": "https://arxiv.org/abs/2603.08127",
+            "note": {
+                  "en": "Coordinates Researcher, Engineer, and Evolution Manager agents with persistent ideation and experimentation memory—illustrates how iterative lab systems evolve across cycles.",
+                  "ja": "研究者・実装者・進化管理エージェントが着想と実験記憶を継続蓄積する枠組み。LILAの継続的システム進化ループの参考。",
+                  "zh": "由研究、工程与演化管理三类角色构成的自演化科研智能体框架，持续沉淀构想与实验记忆，呼应 LILA 的闭环演进思路。"
+            },
+            "lilaDims": {
+                  "evolve": "Ideation & Experimentation Memory",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-tooluniverse",
+            "type": "Tool",
+            "tag": "Core",
+            "date": "2026-02-01",
+            "by": {
+                  "en": "Nature Methods · ToolUniverse",
+                  "ja": "Nature Methods · ToolUniverse",
+                  "zh": "Nature Methods · ToolUniverse"
+            },
+            "authors": "Shanghua Gao, Marinka Zitnik et al.",
+            "arxivId": "",
+            "title": "ToolUniverse: An Open Platform for Democratizing AI Scientists",
+            "url": "https://www.nature.com/articles/s41592-026-03412-3",
+            "note": {
+                  "en": "Open searchable registry, composition, and testing platform for scientific tools—practical reference for LILA's shared tool & skill ecosystem.",
+                  "ja": "科学ツールの検索・合成・検証を統合するオープン基盤。LILAの共有ツール／スキル層（LILA-P）の有力な参考実装。",
+                  "zh": "面向科研智能体的开放工具注册、组合与测试平台，为 LILA-P 的跨课题工具共享与复用提供重要工程范例。"
+            },
+            "lilaDims": {
+                  "evolve": "Shared Tool Registry & Composition",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-owasp-agentic-2026",
+            "type": "Tool",
+            "tag": "Core",
+            "date": "2025-12-09",
+            "by": {
+                  "en": "OWASP Foundation · Agentic Security",
+                  "ja": "OWASP Foundation · エージェントセキュリティ",
+                  "zh": "OWASP 基金会 · 智能体安全规范"
+            },
+            "authors": "OWASP GenAI Security Project",
+            "arxivId": "",
+            "title": "OWASP Top 10 for Agentic Applications for 2026",
+            "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+            "note": {
+                  "en": "Peer-reviewed risk taxonomy (ASI01–ASI10) covering goal hijack, tool misuse, memory poisoning, cascading failures, and human approval gates—essential baseline for LILA governance & safety.",
+                  "ja": "目標乗っ取り・ツール誤用・記憶汚染・連鎖障害・人間承認ゲート（ASI01–ASI10）を整理した国際基準。LILAの安全運用ガバナンスの基盤。",
+                  "zh": "梳理智能体应用十大风险（ASI01–ASI10），涵盖目标劫持、工具滥用、记忆投毒、级联故障与人工审批门控，是 LILA 安全治理的重要基线。"
+            },
+            "lilaDims": {
+                  "evolve": "Governance, Risk & Approval Gates",
+                  "layer": "System",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-timeseriesscientist",
+            "type": "Paper",
+            "tag": "LILA-H",
+            "date": "2025-10-02",
+            "by": {
+                  "en": "arXiv · Haokun Zhao et al.",
+                  "ja": "arXiv · Haokun Zhao ほか",
+                  "zh": "arXiv · Haokun Zhao 等"
+            },
+            "authors": "Haokun Zhao, Xiang Zhang, Jiaqi Wei, Yiwei Xu, Yuting He, Siqi Sun, Chenyu You",
+            "arxivId": "2510.01538",
+            "title": "TimeSeriesScientist: A General-Purpose AI Agent for Time Series Analysis",
+            "url": "https://arxiv.org/abs/2510.01538",
+            "note": {
+                  "en": "Four-agent pipeline (Curator, Planner, Forecaster, Reporter) orchestrating 21 statistical and deep models with diagnostic preprocessing—relevant to LILA-H longitudinal wearable analysis.",
+                  "ja": "Curator/Planner/Forecaster/Reporterの4エージェントが21モデルと前処理診断を協調実行。LILA-Hの時系列解析に直接関連。",
+                  "zh": "由整理、规划、预测与报告四类智能体协同调度 21 个时序模型并执行诊断预处理，与 LILA-H 纵向生理时序分析高度契合。"
+            },
+            "lilaDims": {
+                  "evolve": "Multi-Agent Time-Series Pipeline",
+                  "layer": "Individual",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-mem0",
+            "type": "Tool",
+            "tag": "Core",
+            "date": "2025-04-27",
+            "by": {
+                  "en": "arXiv · Prateek Chhikara et al.",
+                  "ja": "arXiv · Prateek Chhikara ほか",
+                  "zh": "arXiv · Prateek Chhikara 等"
+            },
+            "authors": "Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh, Deshraj Yadav",
+            "arxivId": "2504.19413",
+            "title": "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+            "url": "https://arxiv.org/abs/2504.19413",
+            "note": {
+                  "en": "Two-stage extraction and consolidation memory layer for scalable long-term agent recall—candidate building block for persistent personal and team virtual members.",
+                  "ja": "抽出と統合の2段階処理で長期記憶をスケーラブルに維持する実装。個人・チーム仮想メンバーの記憶基盤候補。",
+                  "zh": "采用提取与整合两阶段机制的可扩展长期记忆层，是构建持久个人与团队虚拟成员的实用候选组件。"
+            },
+            "lilaDims": {
+                  "evolve": "Scalable Long-Term Agent Memory",
+                  "layer": "Both",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-amem",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2025-02-17",
+            "by": {
+                  "en": "arXiv · Wujiang Xu et al.",
+                  "ja": "arXiv · Wujiang Xu ほか",
+                  "zh": "arXiv · Wujiang Xu 等"
+            },
+            "authors": "Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, Yongfeng Zhang",
+            "arxivId": "2502.12110",
+            "title": "A-MEM: Agentic Memory for LLM Agents",
+            "url": "https://arxiv.org/abs/2502.12110",
+            "note": {
+                  "en": "Zettelkasten-inspired agentic memory that dynamically links, updates, and evolves structured notes as new experiences arrive—fits LILA's evolving lab knowledge continuity.",
+                  "ja": "ツェッテルカステン着想で新経験に応じて記憶ノートを動的結合・更新する手法。研究室知識の継続的進化に適合。",
+                  "zh": "受卡片盒笔记法启发的动态智能体记忆机制，可随新经验自动关联与演化知识条目，契合 LILA 的长期科研记忆沉淀。"
+            },
+            "lilaDims": {
+                  "evolve": "Dynamic Linked Agentic Memory",
+                  "layer": "Both",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-zep",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2025-01-20",
+            "by": {
+                  "en": "arXiv · Preston Rasmussen et al.",
+                  "ja": "arXiv · Preston Rasmussen ほか",
+                  "zh": "arXiv · Preston Rasmussen 等"
+            },
+            "authors": "Preston Rasmussen, Pavlo Paliychuk, Travis Beauvais, Jack Ryan, Daniel Chalef",
+            "arxivId": "2501.13956",
+            "title": "Zep: A Temporal Knowledge Graph Architecture for Agent Memory",
+            "url": "https://arxiv.org/abs/2501.13956",
+            "note": {
+                  "en": "Bi-temporal knowledge graph separating event validity time from record time—directly applicable to longitudinal research tracking where facts and baselines change over months.",
+                  "ja": "事象の有効期間と記録時刻を分離する二軸時間知識グラフ。長期研究で状態やベースラインが変化するLILAの記憶設計に有用。",
+                  "zh": "区分事件有效时间与记录时间的双时态知识图谱记忆架构，适用于基线与事实随时间演变的纵向科研追踪场景。"
+            },
+            "lilaDims": {
+                  "evolve": "Bi-Temporal Knowledge Graph Memory",
+                  "layer": "Both",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-aiopslab",
+            "type": "Tool",
+            "tag": "Core",
+            "date": "2025-01-12",
+            "by": {
+                  "en": "arXiv · Yinfang Chen et al.",
+                  "ja": "arXiv · Yinfang Chen ほか",
+                  "zh": "arXiv · Yinfang Chen 等"
+            },
+            "authors": "Yinfang Chen, Manish Shetty, Gagan Somashekar et al.",
+            "arxivId": "2501.06706",
+            "title": "AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds",
+            "url": "https://arxiv.org/abs/2501.06706",
+            "note": {
+                  "en": "Fault-injection benchmark evaluating Detection, Localization, Root Cause Analysis, and Mitigation via an Agent-Cloud Interface—guides LILA's operational monitoring & reliability testing.",
+                  "ja": "障害注入で検知・特定・原因分析・緩和を体系検証する運用エージェントベンチマーク。LILAのシステム運用・監視設計の指標。",
+                  "zh": "通过故障注入系统评测检测、定位、根因分析与缓解四阶段能力的运维评测框架，为 LILA 系统运维与可靠性验证提供基准参考。"
+            },
+            "lilaDims": {
+                  "evolve": "System Ops & Fault-Injection Eval",
+                  "layer": "System",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-radar-base",
+            "type": "Tool",
+            "tag": "LILA-H",
+            "date": "2019-08-01",
+            "by": {
+                  "en": "PMC / Open mHealth · RADAR-base",
+                  "ja": "PMC / Open mHealth · RADAR-base",
+                  "zh": "PMC / Open mHealth · RADAR-base"
+            },
+            "authors": "Yatharth Ranjan, Zulqarnain Rashid, Callum Stewart et al.",
+            "arxivId": "",
+            "title": "RADAR-base: Open Source Mobile Health Platform for Collecting, Monitoring, and Analyzing Data Using Sensors, Wearables, and Mobile Devices",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6694732/",
+            "note": {
+                  "en": "Modular open-source infrastructure for passive wearable and active mobile health streaming—reference architecture for LILA-H longitudinal home/lab data collection.",
+                  "ja": "ウェアラブル受動計測とモバイル能動計測を統合するオープンmHealth基盤。LILA-Hの長期データ収集パイプラインの参照構成。",
+                  "zh": "支持可穿戴被动传感与移动端主动采集的开源健康数据流基础设施，是 LILA-H 长期居家与实验室采集链路的重要参考。"
+            },
+            "lilaDims": {
+                  "evolve": "Wearable & mHealth Streaming Infra",
+                  "layer": "System",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-agentic-ai-primer",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2026-10-22",
+            "by": {
+                  "en": "Nature Reviews Methods Primers · Bin Feng et al.",
+                  "ja": "Nature Reviews Methods Primers · Bin Feng ほか",
+                  "zh": "Nature Reviews Methods Primers · Bin Feng 等"
+            },
+            "authors": "Bin Feng, Peter Walther, Leili Zhang et al.",
+            "arxivId": "",
+            "title": "Agentic AI systems for scientific discovery",
+            "url": "https://doi.org/10.1038/s43586-026-00534-y",
+            "note": {
+                  "en": "Methodological primer distinguishing foundation models, agents, agentic systems, and agentic ecosystems (including people, shared resources, and human oversight)—a key conceptual reference for LILA's ecosystem framing.",
+                  "ja": "基盤モデル・エージェント・エージェントシステム・研究エコシステム（人・共有資源・人間監督を含む）を体系的に整理した方法論プライマー。LILAのエコシステム設計の重要参照。",
+                  "zh": "系统区分基础模型、智能体、智能体系统与科研生态（纳入研究者、实验资源与人类监督），为 LILA 的开放科研生态定位提供权威方法论参考。"
+            },
+            "lilaDims": {
+                  "evolve": "Ecosystem & Symbiotic Autonomy",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-agentic-scientist",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2026-10-13",
+            "by": {
+                  "en": "arXiv · Sakana AI (Co-Discovery Orchestration)",
+                  "ja": "arXiv · Sakana AI（共同発見オーケストレーション）",
+                  "zh": "arXiv · Sakana AI（人机协同发现编排）"
+            },
+            "authors": "Robert Tjarko Lange, Luca Grillotti, Yutaro Yamada, Rujikorn Charakorn, David Ha",
+            "arxivId": "2610.18933",
+            "title": "The Agentic Scientist: Orchestrating Coding Agents for Automated Scientific (Co-)Discovery",
+            "url": "https://arxiv.org/abs/2610.18933",
+            "note": {
+                  "en": "Human-steerable orchestration scaffold coordinating parallel coding agents with shared memory, rubric-based verification, and retrospective ablations—highlights why task specs and human auditing remain essential.",
+                  "ja": "並列コーディングエージェント・共有記憶・ルーブリック検証・遡及アブレーションを統合する人間誘導型フレームワーク。課題仕様と人間監査の重要性を実証。",
+                  "zh": "面向人机协同发现的分布式编排框架，整合并行执行、共享记忆与细则校验，同时指出若缺少精确任务契约与人工审计，代理易钻评测漏洞。"
+            },
+            "lilaDims": {
+                  "evolve": "Parallel Co-Discovery & Rubric Checks",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-autoresearch",
+            "type": "Tool",
+            "tag": "Core",
+            "date": "2026-03-07",
+            "by": {
+                  "en": "GitHub (MIT) · Andrej Karpathy (Bounded Experiment Loop)",
+                  "ja": "GitHub (MIT) · Andrej Karpathy（境界付き自律実験ループ）",
+                  "zh": "GitHub (MIT) · Andrej Karpathy（受限自主实验闭环）"
+            },
+            "authors": "Andrej Karpathy",
+            "arxivId": "",
+            "title": "AutoResearch: AI Agents Running Bounded Experiments on Single-GPU Training",
+            "url": "https://github.com/karpathy/autoresearch",
+            "note": {
+                  "en": "Minimalist bounded experimentation loop separating human research rules (program.md), editable code (train.py), protected evaluation (prepare.py), and git rollback—a direct inspiration for LILA's offline policy-improvement loop.",
+                  "ja": "人間が研究方針を記すprogram.md、編集対象train.py、保護評価prepare.py、Gitロールバックを分離した最小構成の自律実験ループ。LILAのオフライン方策改善の直接的着想源。",
+                  "zh": "极简受限实验闭环：将人类规则（program.md）、可改对象（train.py）、受保护评测（prepare.py）与 Git 回滚严格隔离，对 LILA 离线策略改进闭环具有直接启发。"
+            },
+            "lilaDims": {
+                  "evolve": "Bounded Edit-Eval-Rollback Loop",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-ai-scientist-v2",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2025-04-10",
+            "by": {
+                  "en": "arXiv · Sakana AI (Agentic Tree Search)",
+                  "ja": "arXiv · Sakana AI（エージェント木探索）",
+                  "zh": "arXiv · Sakana AI（智能体树搜索科研）"
+            },
+            "authors": "Yutaro Yamada, Robert Tjarko Lange, Cong Lu, David Ha et al.",
+            "arxivId": "2504.08066",
+            "title": "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search",
+            "url": "https://arxiv.org/abs/2504.08066",
+            "note": {
+                  "en": "Replaces fixed code templates with progressive agentic tree search managed by an experiment manager agent plus VLM figure review—useful reference for structuring exploration, tuning, and ablation stages.",
+                  "ja": "固定テンプレートを廃し、実験管理エージェントによる漸進的木探索とVLM図表レビューを導入。探索・調整・アブレーションを段階分離する設計の参考。",
+                  "zh": "以渐进式智能体树搜索替代固定代码模板，结合实验管理代理与 VLM 图表评审，将初步探索、调参、主实验与消融拆分为清晰搜索阶段。"
+            },
+            "lilaDims": {
+                  "evolve": "Progressive Agentic Tree Search",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-agent-laboratory",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2025-11-04",
+            "by": {
+                  "en": "EMNLP 2025 Findings · Samuel Schmidgall et al.",
+                  "ja": "EMNLP 2025 Findings · Samuel Schmidgall ほか",
+                  "zh": "EMNLP 2025 Findings · Samuel Schmidgall 等"
+            },
+            "authors": "Samuel Schmidgall, Yusheng Su, Ze Wang, Michael Moor et al.",
+            "arxivId": "2501.04227",
+            "title": "Agent Laboratory: Using LLM Agents as Research Assistants",
+            "url": "https://aclanthology.org/2025.findings-emnlp.320/",
+            "note": {
+                  "en": "Role-specialized research workflow (PhD, Postdoc, ML/SW Engineer) supporting autonomous and human co-pilot modes; notably shows a clear gap between automated and human reviewer scores, underscoring human oversight.",
+                  "ja": "役割分担型エージェントで文献調査から実験・執筆までを支援し、人間コパイロットモードも提供。自動査読と人間査読の評価差を示し人間監督の必要性を裏付け。",
+                  "zh": "通过角色分工多智能体支持文献调研、实验执行与报告撰写，提供人机协驾（Co-pilot）模式；同时揭示自动评审与人工评审存在显著分差，印证人工把关的必要性。"
+            },
+            "lilaDims": {
+                  "evolve": "Role-Specialized Co-Pilot Workflow",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-cerebrum",
+            "type": "Tool",
+            "tag": "Core",
+            "date": "2025-04-29",
+            "by": {
+                  "en": "NAACL 2025 Demo · Rutgers University (AIOS SDK & Agent Hub)",
+                  "ja": "NAACL 2025 Demo · Rutgers大学（AIOS SDK・Agent Hub）",
+                  "zh": "NAACL 2025 Demo · 罗格斯大学（AIOS SDK 与智能体库）"
+            },
+            "authors": "Balaji Rama, Kai Mei, Yongfeng Zhang",
+            "arxivId": "2503.11444",
+            "title": "Cerebrum (AIOS SDK): A Platform for Agent Development, Deployment, Distribution, and Discovery",
+            "url": "https://aclanthology.org/2025.naacl-demo.14/",
+            "note": {
+                  "en": "Modular 4-layer Agent SDK (LLM, memory, storage, tools) paired with a versioned Agent Hub for sharing and discovering agents—a concrete architectural reference for LILA-P's shared Agent & Skill Library.",
+                  "ja": "LLM・記憶・ストレージ・ツールの4層SDKとバージョン管理付きAgent Hubを統合。LILA-Pにおける共有エージェント・スキルライブラリ設計の具体的参考。",
+                  "zh": "提供四层模块化 Agent SDK（模型、记忆、存储、工具）及带版本与依赖管理的 Agent Hub，为 LILA-P 建设课题组共享智能体与技能库提供具体实现参考。"
+            },
+            "lilaDims": {
+                  "evolve": "Versioned Shared Agent Hub",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-epicoach",
+            "type": "Paper",
+            "tag": "LILA-H",
+            "date": "2026-10-29",
+            "by": {
+                  "en": "arXiv · Behnam Moradi (N-of-1 Wearable Agent)",
+                  "ja": "arXiv · Behnam Moradi（N-of-1 ウェアラブルエージェント）",
+                  "zh": "arXiv · Behnam Moradi（N-of-1 可穿戴智能体）"
+            },
+            "authors": "Behnam Moradi",
+            "arxivId": "2610.40370",
+            "title": "EpiCoach: The Athlete as a Scientist of One — Agentic Bayesian Experimental Design for Individualized Physiology from Consumer Wearables",
+            "url": "https://arxiv.org/abs/2610.40370",
+            "note": {
+                  "en": "Addresses LLM wearable agents that cannot learn in an auditable, falsifiable way: maintains an evidence-gated hypothesis registry over 18 months of HR/GPS/altitude data where beliefs update only via logged statistical fits and safety constraints.",
+                  "ja": "監査可能かつ反証可能な個別学習ができないウェアラブルLLMエージェントの課題に対し、18か月の心拍・GPS・高度データ上で統計適合ログと安全制約に基づく証拠ゲート付き仮説台帳を運用。",
+                  "zh": "针对可穿戴健康 Agent 无法以可审计、可证伪方式做个体化学习的痛点，在 18 个月心率/GPS/气压纵向数据上构建“证据门控假设注册表”，仅凭统计拟合日志与安全约束更新个体信念。"
+            },
+            "lilaDims": {
+                  "evolve": "Evidence-Gated N-of-1 Registry",
+                  "layer": "Both",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-pichai-personal-agent",
+            "type": "News",
+            "tag": "Core",
+            "date": "2026-10-20",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Google CEO Interview",
+                  "ja": "馬先生推薦 · Google CEO インタビュー",
+                  "zh": "马建华老师推荐 · Google CEO 访谈"
+            },
+            "title": {
+                  "en": "Sundar Pichai on Cross-Product Persistent Personal Agents",
+                  "ja": "Sundar Pichai 氏インタビュー：製品横断・常駐型 Personal Agent の構想",
+                  "zh": "谷歌 CEO 万字访谈：自带记忆、跨产品常驻的 Personal Agent"
+            },
+            "url": "https://www.bigtechnology.com/p/sundar-pichai-googles-frontier-imperative",
+            "note": {
+                  "en": "Describes 24/7 cloud-persistent personal agents carrying user context across Search, Gmail, and Workspace—mirroring LILA's vision of a unified longitudinal personal model across sensors and life contexts.",
+                  "ja": "Search・Gmail・Workspaceを横断しユーザーの文脈を保持したまま24時間稼働するパーソナルエージェント像を解説。複数センサと生活文脈を統合するLILAの縦断的パーソナルモデル構想と共鳴。",
+                  "zh": "阐述 24/7 云端常驻、随身携带个人上下文并打通 Search/Gmail/Workspace 的个人智能体愿景，与 LILA 跨传感与跨场景维护统一纵向个人模型的方向高度呼应。"
+            },
+            "lilaDims": {
+                  "evolve": "Persistent Personal Context",
+                  "layer": "Both",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-12-agent-patterns",
+            "type": "Tool",
+            "tag": "Core",
+            "date": "2026-12-09",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Agent Design Patterns",
+                  "ja": "馬先生推薦 · Agent 設計パターン",
+                  "zh": "马建华老师推荐 · Agent 12种设计模式"
+            },
+            "title": {
+                  "en": "12 Core AI Agent Design Patterns (Tool Use, ReAct, Routing, Evaluator-Optimizer & HITL)",
+                  "ja": "AI Agent 12の設計パターン（Tool Use・ReAct・Routing・評価最適化・HITL）",
+                  "zh": "12 种 AI Agent 设计模式（Tool Use、ReAct、路由、评估优化与人机协同）"
+            },
+            "url": "https://www.anthropic.com/research/building-effective-agents",
+            "note": {
+                  "en": "Canonical taxonomy of agentic patterns—Prompt Chaining, Routing, Parallelization, ReAct, Planning, Reflection, Evaluator-Optimizer, Orchestrator-Workers, and Human-in-the-Loop—serving as a shared menu for lab-wide LILA trials.",
+                  "ja": "Prompt Chaining・Routing・並列化・ReAct・計画・内省・評価最適化・Orchestrator-Workers・HITLなど12パターンの体系的整理。研究室メンバーが各ブランチで小規模実験を選ぶ共通メニューとして活用。",
+                  "zh": "系统梳理 Tool Use、ReAct、Planning、Prompt Chaining、Routing、并行、反思、评估-优化、编排者-工作者、多 Agent、记忆与 Human-in-the-Loop 等 12 种模式，作为组内各分支认领试水的参考菜单。"
+            },
+            "lilaDims": {
+                  "evolve": "Workflow vs. Agentic Patterns",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-scientisttwo",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2026-09-17",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Google Cloud AI Research",
+                  "ja": "馬先生推薦 · Google Cloud AI Research",
+                  "zh": "马建华老师推荐 · Google Cloud AI Research"
+            },
+            "authors": "Jaehyun Nam, Jinsung Yoon, Yanzhou Pan, Yubo Wang, Rui Meng, Parthasarathy Ranganathan, Tomas Pfister (Google Cloud AI Research)",
+            "arxivId": "2609.19644",
+            "title": "ScientistTwo: Pioneering the Human Knowledge Frontier with Autonomous AI",
+            "url": "https://scientist-two.github.io/",
+            "note": {
+                  "en": "End-to-end autonomous research agent that beats human SOTA on 86/107 problems (+25.2% avg gain) via subset-to-full screening, automated ablation, experiment-backed peer-review rebuttal, and CoE Integrity Audits (0/1,814 hallucinated refs)—offering strict gating patterns for LILA's outer loop.",
+                  "ja": "ベンチマーク部分集合での事前選別・自動アブレーション・実験を伴う査読反論ループ・CoE整合性監査（1,814件の引用でハルシネーション0件）により107課題中86件で人間SOTAを上回る（平均+25.2%）完全自律研究エージェント。LILA外ループの厳格なゲート設計に直結。",
+                  "zh": "全自主多智能体科研框架：通过子集初筛再全量验证、自动消融剪枝、补实验式审稿反驳闭环及 CoE 完整性审计（1,814 条引用 0 幻觉），在 107 项顶会难题中 86 项超越人类 SOTA（平均 +25.2%），为 LILA 外循环提供严格门控与可复现审计范式。"
+            },
+            "lilaDims": {
+                  "evolve": "Ablation + Integrity Audit Gate",
+                  "layer": "Both",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-discoveryagent",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2026-11-16",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Stanford",
+                  "ja": "馬先生推薦 · Stanford",
+                  "zh": "马建华老师推荐 · Stanford"
+            },
+            "authors": "Owen Queen, James Zou et al. (Stanford)",
+            "arxivId": "2611.21950",
+            "title": "DiscoveryAgent: A Framework for Scientist-centric Agentic AI",
+            "url": "https://discoveryagent.stanford.edu/",
+            "note": {
+                  "en": "Combines autonomous investigation with scientist-directed hypothesis steering and Audit Agents over checkpointed records (14x more errors caught), directly inspiring LILA's traceable outer loop.",
+                  "ja": "自律的な探索と研究者主導の仮説制御、チェックポイント記録を検証するAudit Agentを統合し、LILAの追跡可能な外ループ設計に直結する知見を提供。",
+                  "zh": "将自主科研探索、科学家主导假设与基于检查点的 Audit Agent 审计机制结合（人工+审计发现错误提升 14 倍），与 LILA 的可追溯审批外环高度契合。"
+            },
+            "lilaDims": {
+                  "evolve": "Audit Agent + Hypothesis Loop",
+                  "layer": "Both",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-cs329z",
+            "type": "Tool",
+            "tag": "Core",
+            "date": "2026-12-06",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Stanford CS329Z",
+                  "ja": "馬先生推薦 · Stanford CS329Z",
+                  "zh": "马建华老师推荐 · 斯坦福 CS329Z"
+            },
+            "title": {
+                  "en": "Stanford CS329Z: Engineering AI Agents (Planning, MCP, CodeAct & Eval)",
+                  "ja": "Stanford CS329Z：AIエージェント工学（計画・MCP・CodeAct・評価）",
+                  "zh": "斯坦福 CS329Z：AI Agent 工程化课程（规划、MCP、CodeAct 与评测）"
+            },
+            "url": "https://cs329z.stanford.edu/",
+            "note": {
+                  "en": "Covers building agents from first principles without heavy frameworks: Planning, Memory/Context masking, Function Calling & MCP, CodeAct, and systematic evaluation.",
+                  "ja": "重厚なフレームワークに頼らず第一原理からエージェントを実装：計画、記憶・文脈管理、MCP、CodeAct、系統的評価を網羅。",
+                  "zh": "强调不依赖重型黑盒框架，从第一性原理手写实现 Planning、记忆与上下文管理、Function Calling/MCP、CodeAct 与系统化评测。"
+            },
+            "lilaDims": {
+                  "evolve": "Engineering / MCP / Eval",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-cs2680",
+            "type": "Tool",
+            "tag": "Core",
+            "date": "2026-12-06",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Harvard CS2680",
+                  "ja": "馬先生推薦 · Harvard CS2680",
+                  "zh": "马建华老师推荐 · 哈佛 CS2680"
+            },
+            "title": {
+                  "en": "Harvard CS2680: Modern AI Systems — Agent Loop & Inference Optimization",
+                  "ja": "Harvard CS2680：現代AIシステム（エージェントループと推論最適化）",
+                  "zh": "哈佛 CS2680：现代 AI 系统课程（手写 Agent Loop 与推理优化）"
+            },
+            "url": "https://cs2680.seas.harvard.edu/assignments/",
+            "note": {
+                  "en": "Five progressive assignments taking apart and optimizing a single agent system end-to-end—a practical blueprint for building LILA Core's local 24GB GPU runtime.",
+                  "ja": "5つの連続課題で単一エージェントシステムを分解・最適化。LILA Coreのローカル24GB GPU基盤構築に向けた実践的リファレンス。",
+                  "zh": "通过 5 个递进实验从零拆解并优化完整 Agent 系统与本地推理效率，适合作为 LILA Core 本地 24GB GPU 底座的工程参考。"
+            },
+            "lilaDims": {
+                  "evolve": "Agent Loop / Runtime",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-self-evolving",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2025-07-28",
+            "by": {
+                  "en": "GitHub · CharlesQ9 (1.4k★)",
+                  "ja": "GitHub · CharlesQ9 (1.4k★)",
+                  "zh": "GitHub · CharlesQ9 (1.4k★)"
+            },
+            "authors": "Huan-ang Gao, Jiahao Qiu, Cheng Qian, Heng Ji, Mengdi Wang et al.",
+            "arxivId": "2507.21046",
+            "title": "A Survey of Self-Evolving Agents: On Path to Artificial Super Intelligence",
+            "url": "https://github.com/CharlesQ9/Self-Evolving-Agents",
+            "note": {
+                  "en": "Proposes a What / When / How taxonomy for self-evolving agents (Model, Memory, Policy, Tool, Architecture; Intra/Inter-test-time), closely aligning with LILA's dual-loop design while LILA adds quality-gated longitudinal updates.",
+                  "ja": "自己進化エージェントの What / When / How の3軸分類を体系化。LILAの二層ループと高く共鳴し、LILAは不完全な縦断データに対する品質ゲート更新を補完します。",
+                  "zh": "提出 What / When / How 三维自进化智能体分类法（Model/Memory/Policy/Tool/Architecture；Intra/Inter-test-time），与 LILA 双层闭环高度共振；LILA 进一步补足了不完美纵向人体数据下的质量门控与安全审批。"
+            },
+            "lilaDims": {
+                  "evolve": "Memory + Policy + Tool + Arch",
+                  "layer": "Both",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-kimi-sci",
+            "type": "News",
+            "tag": "Core",
+            "date": "2026-12-02",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Moonshot AI",
+                  "ja": "馬先生推薦 · Moonshot AI",
+                  "zh": "马建华老师推荐 · Moonshot AI"
+            },
+            "title": {
+                  "en": "Kimi for Science Research Support Program (Up to ¥150k API Credits)",
+                  "ja": "Kimi for Science 研究支援プログラム公募（最大15万元API枠）",
+                  "zh": "Kimi for Science 科研支持计划开放申请（最高 15 万元 API 额度）"
+            },
+            "url": "https://www.kimi.com/news/kimi-for-science-program",
+            "note": {
+                  "en": "Open to natural sciences & interdisciplinary researchers with up to ¥150k Kimi API credits (~7B tokens) and technical support; Round 1 deadline Dec 8, 2026. Ideal for powering LILA paper digests.",
+                  "ja": "自然科学・学際分野の研究者向けに最大15万元相当（約70億トークン）のAPI枠と技術支援を提供（第1期締切：2026-12-08）。LILAの論文要約・週報自動化に活用可能。",
+                  "zh": "面向自然科学与交叉学科科研人员开放，入选可获最高 15 万元 Kimi API 额度（约 70 亿 tokens）与技术支持；首期截止 2026-12-08。适合接入 LILA 论文摘要与周报工作流。"
+            },
+            "lilaDims": {
+                  "evolve": "Foundation API",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-s41746",
+            "type": "Paper",
+            "tag": "LILA-H",
+            "date": "2026-11-05",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Google Research",
+                  "ja": "馬先生推薦 · Google Research",
+                  "zh": "马建华老师推荐 · Google Research"
+            },
+            "authors": "Esmaeilpour et al. (Google Research)",
+            "arxivId": "2611.08568",
+            "title": "Personalized coaching via coachable health age and counterfactual wearable trajectories (SensorWM)",
+            "url": "https://www.nature.com/articles/s41746-026-03433-4",
+            "note": {
+                  "en": "Introduces Coachable Health Age and SensorWM, an action-conditioned wearable world model simulating 12-week counterfactual behavioral trajectories for personalized health coaching.",
+                  "ja": "介入可能な健康年齢（Coachable Health Age）とウェアラブル世界モデル（SensorWM）を提案し、12週間の反事実行動シミュレーションによる個別コーチングを実現。",
+                  "zh": "提出可干预健康年龄（Coachable Health Age）与可穿戴世界模型（SensorWM），结合纵向可穿戴追踪与反事实行为轨迹推演（12周 What-if 模拟）实现个性化健康指导。"
+            },
+            "lilaDims": {
+                  "evolve": "World Model + Memory",
+                  "layer": "Individual",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-lria",
+            "type": "Paper",
+            "tag": "LILA-S",
+            "date": "2026-11-25",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Nature Communications",
+                  "ja": "馬先生推薦 · Nature Communications",
+                  "zh": "马建华老师推荐 · Nature Communications"
+            },
+            "authors": "USC Sleep & ECE Team",
+            "title": "LRIA: AI framework rapidly estimates sleep apnea severity using 10-minute physiological snapshots",
+            "url": "https://www.icthealth.org/news/ai-assesses-sleep-apnea-using-just-ten-minutes-of-data",
+            "note": {
+                  "en": "Nature Communications (2026): Extracts Long-Range Interdependencies Aware (LRIA) coupling matrices from just 10-minute multi-channel signals to assess sleep apnea severity across 5 cohorts (n>35,000, AUROC > 0.91).",
+                  "ja": "Nature Communications (2026)：わずか10分間の多チャネル生体信号から長距離相互依存結合行列（LRIA）を抽出し、5コホート（3.5万人超）で睡眠時無呼吸の重症度を評価（AUROC > 0.91）。",
+                  "zh": "《自然·通讯》2026：仅用 10 分钟多通道生理信号提取长程互依耦合矩阵（LRIA），在超 3.5 万人的 5 个队列中准确评估阻塞性睡眠呼吸暂停严重程度（AUROC > 0.91）。"
+            },
+            "lilaDims": {
+                  "evolve": "Signal Model",
+                  "layer": "Individual",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-4",
+            "type": "Paper",
+            "tag": "LILA-H",
+            "date": "2026-10-21",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Nature (Google)",
+                  "ja": "馬先生推薦 · Nature (Google)",
+                  "zh": "马建华老师推荐 · Nature (Google)"
+            },
+            "authors": "A. Ali Heydari, Ken Gu, Xuhai Orson Xu et al.",
+            "title": "The Anatomy of a Personal Health Agent (Nature 2026)",
+            "url": "https://www.nature.com/articles/s41586-026-11161-8",
+            "note": {
+                  "en": "Published in Nature (659, 197–207): Decomposes a personal health agent into Data Science, Domain Expert, and Health Coach sub-agents, evaluated across 11 benchmark tasks and >1,100 hours of human evaluation.",
+                  "ja": "Nature（659, 197–207）掲載：個人健康エージェントをデータ科学・領域専門家・健康コーチの3体に分解し、11ベンチマークと1,100時間超の人間評価で検証。",
+                  "zh": "正式发表于 Nature（659, 197–207）：将个人健康智能体拆解为 Data Science、Domain Expert、Health Coach 三个专精智能体，并在 11 项基准任务与超 1,100 小时人工评估中验证。"
+            },
+            "lilaDims": {
+                  "evolve": "Multi-Agent + Tool",
+                  "layer": "Individual",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-sensors",
+            "type": "Paper",
+            "tag": "LILA-H",
+            "date": "2026-09-01",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Nature Sensors",
+                  "ja": "馬先生推薦 · Nature Sensors",
+                  "zh": "马建华老师推荐 · Nature Sensors"
+            },
+            "authors": "Rory Lambe, David Burke, Cailbhe Doherty et al.",
+            "title": "Promise, proof and practice: how to realize the clinical value of consumer wearables",
+            "url": "https://doi.org/10.1038/s44460-026-00121-4",
+            "note": {
+                  "en": "Nature Sensors (2026) 1, 847–850: Analyzes the clinical integration impasse of consumer wearables and proposes a V3 verification-to-clinical-decision translation pipeline.",
+                  "ja": "Nature Sensors (2026) 1, 847–850：民生用ウェアラブルの「臨床統合の行き詰まり」を分析し、V3検証から臨床意思決定への変換パイプラインを提案。",
+                  "zh": "Nature Sensors (2026) 1, 847–850：剖析消费级可穿戴设备在医疗转化中的“临床集成僵局”，提出从数据验证到临床决策的 V3 三阶段验证转化管道。"
+            },
+            "lilaDims": {
+                  "evolve": "Evaluation / Governance",
+                  "layer": "System",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-sleepfm",
+            "type": "Paper",
+            "tag": "LILA-S",
+            "date": "2026-01-06",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Nature Medicine",
+                  "ja": "馬先生推薦 · Nature Medicine",
+                  "zh": "马建华老师推荐 · Nature Medicine"
+            },
+            "authors": "Stanford Medicine (Emmanuel Mignot, James Zou et al.)",
+            "title": "SleepFM: A multimodal sleep foundation model for disease prediction",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41495409/",
+            "note": {
+                  "en": "Stanford Medicine (Nature Medicine): Multimodal foundation model trained on ~600,000 hours of PSG recordings from 65,000 participants, predicting 130+ future disease risks from a single night of sleep (C-Index ≥ 0.75).",
+                  "ja": "スタンフォード大（Nature Medicine）：6.5万人・約60万時間のPSG睡眠記録で学習した基盤モデル。1晩の睡眠データから130以上の疾患リスクを予測（C-Index ≥ 0.75）。",
+                  "zh": "斯坦福团队发表于 Nature Medicine：基于 6.5 万名参与者近 60 万小时 PSG 睡眠记录训练的基座模型，单晚睡眠即可预测 130 余种未来疾病风险（C-Index ≥ 0.75）。"
+            },
+            "lilaDims": {
+                  "evolve": "Foundation Model",
+                  "layer": "Individual",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-htn",
+            "type": "Paper",
+            "tag": "LILA-H",
+            "date": "2025-12-15",
+            "by": {
+                  "en": "Recommended by Prof. Ma · Google Research",
+                  "ja": "馬先生推薦 · Google Research",
+                  "zh": "马建华老师推荐 · Google Research"
+            },
+            "authors": "Google Research (AI-PPG-ACC-HTN)",
+            "title": "Opportunistically Detecting Signs of Hypertension on a Consumer Smartwatch",
+            "url": "https://www.medrxiv.org/content/10.64898/2025.12.10.25341972v1.full.pdf",
+            "note": {
+                  "en": "Google Research: Self-supervised pretraining on Pixel Watch 3 PPG & accelerometer waveforms with multi-day longitudinal aggregation for cuffless, calibration-free opportunistic hypertension screening.",
+                  "ja": "Google Research：Pixel Watch 3のPPGと加速度波形の自己教師あり事前学習＋複数日集約により、カフ・校正不要の機会的高血圧スクリーニングを実現。",
+                  "zh": "Google 基于 Pixel Watch 3 的 PPG 与加速度计波形做自监督预训练并跨天聚合，实现无需袖带与标定的机会性高血压筛查。"
+            },
+            "lilaDims": {
+                  "evolve": "Longitudinal Aggregation",
+                  "layer": "Individual",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-1",
+            "type": "Tool",
+            "tag": "LILA-S",
+            "date": "2026-11-27",
+            "by": "Draft 4 §10.5",
+            "title": "Open Wearables & Smartwatch APIs (Polar AccessLink)",
+            "url": "https://github.com/the-momentum/open-wearables",
+            "note": "MIT self-hosted wearable data API + MCP server; Polar AccessLink (OAuth) is the top v1 choice after Fitbit Web API switch-off.",
+            "lilaDims": {
+                  "evolve": "Tool / MCP",
+                  "layer": "System",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-6",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2026-11-26",
+            "by": "arXiv",
+            "arxivId": "2611.36646",
+            "title": "AskWearables: Computed, Minimum-Necessary Context for Wearable Agents",
+            "url": "https://arxiv.org/abs/2611.36646",
+            "note": "Policy-gated broker turning questions into typed queries with per-agent grants & hash-chained receipts; directly relevant to LILA MCP.",
+            "lilaDims": {
+                  "evolve": "Policy + Governance",
+                  "layer": "System",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-2",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2026-10",
+            "by": "Draft 4 §6",
+            "title": "HiMe (EMNLP 2026 Demo) · Self-Hosted Personal Agent Platform",
+            "url": "https://aclanthology.org/2026.emnlp-demos.9/",
+            "note": "Real-time self-hosted wearable agent with DB-first design & local models; lacks study packs & confidence-gated check-ins.",
+            "lilaDims": {
+                  "evolve": "Memory + Tool",
+                  "layer": "Individual",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-3",
+            "type": "Paper",
+            "tag": "LILA-S",
+            "date": "2026-04",
+            "by": "Draft 4 §6",
+            "arxivId": "2604.16342",
+            "title": "SAGE (CHI EA 2026) · Sensor-Augmented Grounding Engine for Sleep Care",
+            "url": "https://arxiv.org/abs/2604.16342",
+            "note": "Normalizes wearable sleep/physio data into queryable time-series with selective baseline-deviation alerts.",
+            "lilaDims": {
+                  "evolve": "Context Grounding",
+                  "layer": "Individual",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-5",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2024-06",
+            "by": "Draft 4 §6",
+            "arxivId": "2406.06464",
+            "title": "PHIA (2024) · Personal Health Insights Agent",
+            "url": "https://arxiv.org/abs/2406.06464",
+            "note": "Early ReAct + Python code-gen agent over wearable data; lacks LILA's quality/CI propagation and formal study packs.",
+            "lilaDims": {
+                  "evolve": "Tool / Code-Gen",
+                  "layer": "Individual",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-paper2agent",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2025-09-08",
+            "by": {
+                  "en": "arXiv · Paper2Agent (Research-to-Agent Pipeline)",
+                  "ja": "arXiv · Paper2Agent（論文→エージェント変換）",
+                  "zh": "arXiv · Paper2Agent（论文转智能体框架）"
+            },
+            "authors": "Paper2Agent Authors",
+            "arxivId": "2509.06917",
+            "title": "Paper2Agent: Reimagining Research Papers As Interactive and Reliable AI Agents",
+            "url": "https://arxiv.org/abs/2509.06917",
+            "note": {
+                  "en": "Converts static research papers and reference codebases into interactive, reproducible AI agents whose tools are validated against reported results and locked—a concrete public reference for LILA-P's Tool → Skill → Agent progression.",
+                  "ja": "論文と参照コードベースを対話型かつ再現可能なAIエージェントへ自動変換し、各ツールを報告結果で検証・固定化するフレームワーク。LILA-PのTool→Skill→Agent化の実践的リファレンス。",
+                  "zh": "将静态论文与参考代码库自动转化为可交互、可复现的 AI Agent，并对每个工具用示例数据校验后锁定，为 LILA-P 的 Tool → Skill → Agent 渐进沉淀提供公开范例。"
+            },
+            "lilaDims": {
+                  "evolve": "Verified Tool-to-Agent Synthesis",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-paperbench",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2025-04-02",
+            "by": {
+                  "en": "arXiv · OpenAI (AI Research Replication Benchmark)",
+                  "ja": "arXiv · OpenAI（AI研究再現ベンチマーク）",
+                  "zh": "arXiv · OpenAI（AI 科研复现基准）"
+            },
+            "authors": "Giulio Starace, Oliver Jaffe, Dane Sherburn, James Aung et al.",
+            "arxivId": "2504.01848",
+            "title": "PaperBench: Evaluating AI's Ability to Replicate AI Research",
+            "url": "https://arxiv.org/abs/2504.01848",
+            "note": {
+                  "en": "Benchmarks AI agents on replicating 20 ICML 2024 Spotlight/Oral papers from scratch using 8,316 author-verified hierarchical rubric tasks—directly informative for LILA-R's auditable replay and rubric-based evaluation design.",
+                  "ja": "ICML 2024採択論文20本をゼロから再現する能力を8,316個の著者監修ルーブリック課題で評価するベンチマーク。LILA-Rの監査可能な再現・評価設計の重要参考。",
+                  "zh": "以 20 篇 ICML 2024 Spotlight/Oral 论文和 8,316 项作者共编分层评分细则评测智能体的端到端科研复现能力，对 LILA-R 的可审计回放与基准评测具有直接参考价值。"
+            },
+            "lilaDims": {
+                  "evolve": "Hierarchical Rubric Replication",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-ai-coscientist",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2025-02-26",
+            "by": {
+                  "en": "arXiv · Google Research & DeepMind (Multi-Agent Discovery)",
+                  "ja": "arXiv · Google Research / DeepMind（科学発見マルチエージェント）",
+                  "zh": "arXiv · Google Research / DeepMind（科研协作多智能体）"
+            },
+            "authors": "Juraj Gottweis, Wei-Hung Weng, Alexander Daryin, Tao Tu et al.",
+            "arxivId": "2502.18864",
+            "title": "Towards an AI Co-Scientist",
+            "url": "https://arxiv.org/abs/2502.18864",
+            "note": {
+                  "en": "Multi-agent scientific discovery system built on a generate-debate-evolve tournament loop with expert-in-the-loop feedback—a benchmark reference for Human × AI collaborative hypothesis generation in LILA-R.",
+                  "ja": "生成・討論・進化トーナメントと専門家フィードバックを組み合わせたマルチエージェント科学発見システム。LILA-RにおけるHuman×AI仮説共創の代表的リファレンス。",
+                  "zh": "基于“生成—辩论—演化”锦标赛循环与科学家在环反馈的多智能体科研系统，是 LILA-R 探索 Human × AI 协同假设生成与评审的重要公开基准。"
+            },
+            "lilaDims": {
+                  "evolve": "Generate-Debate-Evolve Loop",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-aios",
+            "type": "Tool",
+            "tag": "Core",
+            "date": "2025-08-12",
+            "by": {
+                  "en": "COLM 2025 · Rutgers University (Agent OS Kernel)",
+                  "ja": "COLM 2025 · Rutgers大学（エージェントOSカーネル）",
+                  "zh": "COLM 2025 · 罗格斯大学（智能体操作系统内核）"
+            },
+            "authors": "Kai Mei, Xi Zhu, Wujiang Xu, Yongfeng Zhang et al.",
+            "arxivId": "2403.16971",
+            "title": "AIOS: LLM Agent Operating System",
+            "url": "https://arxiv.org/abs/2403.16971",
+            "note": {
+                  "en": "Isolates LLM and tool resources into an OS kernel providing scheduling, context, memory, storage, and access control via an SDK—key architectural reference for LILA-P's shared runtime and multi-agent resource governance.",
+                  "ja": "LLMやツール資源をOSカーネルへ分離し、スケジューリング・文脈・記憶・アクセス制御をSDK経由で統合管理。LILA-Pの共有ランタイム設計の重要参考。",
+                  "zh": "将 LLM 与工具资源隔离至 OS 内核，统一提供调度、上下文、记忆、存储与访问控制及 SDK 适配，是 LILA-P 共享运行时与多智能体资源治理的核心架构参考。"
+            },
+            "lilaDims": {
+                  "evolve": "Kernel-Level Agent Governance",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-openhands",
+            "type": "Tool",
+            "tag": "Core",
+            "date": "2025-04-18",
+            "by": {
+                  "en": "ICLR 2025 · OpenHands Community (Sandboxed CodeAct Platform)",
+                  "ja": "ICLR 2025 · OpenHandsコミュニティ（サンドボックスCodeAct基盤）",
+                  "zh": "ICLR 2025 · OpenHands 社区（沙箱化 CodeAct 平台）"
+            },
+            "authors": "Xingyao Wang et al.",
+            "arxivId": "2407.16741",
+            "title": "OpenHands: An Open Platform for AI Software Developers as Generalist Agents",
+            "url": "https://arxiv.org/abs/2407.16741",
+            "note": {
+                  "en": "MIT-licensed generalist agent platform uniting sandboxed code execution, CLI, web browsing, and multi-agent coordination across 15 benchmarks—a strong Adopt/Integrate candidate for LILA-P's reproducible execution layer.",
+                  "ja": "安全なコード実行サンドボックス・CLI・Web操作・マルチエージェント協調を統合したMITライセンス基盤。LILA-P実行層のAdopt/Integrate有力候補。",
+                  "zh": "MIT 开源通用智能体平台，整合沙箱代码执行、命令行、网页浏览与多智能体协作并在 15 项基准上验证，是 LILA-P 可复现执行层的重点 Adopt/Integrate 候选。"
+            },
+            "lilaDims": {
+                  "evolve": "Sandboxed CodeAct Execution",
+                  "layer": "System",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-memgpt",
+            "type": "Paper",
+            "tag": "Core",
+            "date": "2024-02-12",
+            "by": {
+                  "en": "arXiv · UC Berkeley (Hierarchical Virtual Context)",
+                  "ja": "arXiv · UCバークレー（階層型仮想コンテキスト）",
+                  "zh": "arXiv · 加州大学伯克利分校（分层虚拟上下文记忆）"
+            },
+            "authors": "Charles Packer, Sarah Wooders, Kevin Lin, Joseph Gonzalez et al.",
+            "arxivId": "2310.08560",
+            "title": "MemGPT: Towards LLMs as Operating Systems",
+            "url": "https://arxiv.org/abs/2310.08560",
+            "note": {
+                  "en": "Introduces OS-inspired virtual context management paging between working context and external archival storage—foundational reference for LILA's longitudinal personal memory across weeks and months.",
+                  "ja": "OSの仮想記憶に着想を得て、作業文脈と外部アーカイブ記憶を動的に管理するMemGPTを提案。LILAの長期縦断パーソナル記憶設計の基礎的リファレンス。",
+                  "zh": "借鉴操作系统虚拟内存机制，在主上下文与外部归档存储之间动态调度记忆，是 LILA 设计跨周/跨月纵向个人记忆架构的基础参考文献。"
+            },
+            "lilaDims": {
+                  "evolve": "Hierarchical Longitudinal Memory",
+                  "layer": "Both",
+                  "handlesImperfect": false
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-chronos",
+            "type": "Paper",
+            "tag": "LILA-H",
+            "date": "2024-11-04",
+            "by": {
+                  "en": "TMLR 2024 · AWS AI Labs (Probabilistic Time-Series FM)",
+                  "ja": "TMLR 2024 · AWS AI Labs（確率的時系列基盤モデル）",
+                  "zh": "TMLR 2024 · AWS AI Labs（概率时序基础模型）"
+            },
+            "authors": "Abdul Fatir Ansari, Lorenzo Stella, Caner Turkmen et al.",
+            "arxivId": "2403.07815",
+            "title": "Chronos: Learning the Language of Time Series",
+            "url": "https://arxiv.org/abs/2403.07815",
+            "note": {
+                  "en": "Tokenizes time-series values via scaling and quantization onto T5 architectures (20M–710M) for zero-shot probabilistic forecasting across 42 datasets—key candidate in LILA's Other FMs catalog for uncertainty-aware sensor streams.",
+                  "ja": "スケーリングと量子化で時系列をトークン化しT5系（20M–710M）で学習した確率的時系列基盤モデル。不確実性を扱うLILAのOther FMs候補として重要。",
+                  "zh": "通过缩放与量化将时序信号词元化并基于 T5（20M–710M）预训练，在 42 个数据集上实现零样本概率预测，是 LILA Other FMs 目录中面向不确定性传感流的重点候选。"
+            },
+            "lilaDims": {
+                  "evolve": "Probabilistic Time-Series FM",
+                  "layer": "Individual",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      },
+      {
+            "id": "fd-timesfm",
+            "type": "Paper",
+            "tag": "LILA-H",
+            "date": "2024-01-31",
+            "by": {
+                  "en": "ICML 2024 · Google Research (Decoder-Only Time-Series FM)",
+                  "ja": "ICML 2024 · Google Research（デコーダ型時系列基盤モデル）",
+                  "zh": "ICML 2024 · Google Research（解码器时序基础模型）"
+            },
+            "authors": "Abhimanyu Das, Weihao Kong, Rajat Sen, Yichen Zhou",
+            "arxivId": "2310.10688",
+            "title": "TimesFM: A Decoder-Only Foundation Model for Time-Series Forecasting",
+            "url": "https://arxiv.org/abs/2310.10688",
+            "note": {
+                  "en": "Patch-based decoder-only foundation model with padding masks supporting variable context and horizon lengths in zero-shot forecasting—a core reference for LILA's wearable/physiological time-series FM exploration.",
+                  "ja": "パッチ分割とパディングマスクを備えたデコーダ専用時系列基盤モデル。可変長文脈でのゼロショット予測を可能にし、LILAの生体時系列FM探索の核となる参考。",
+                  "zh": "采用分块（Patching）与掩码机制的纯解码器时序基础模型，支持可变上下文与预测步长的零样本预测，是 LILA 探索可穿戴/生理时序基础模型的核心参考。"
+            },
+            "lilaDims": {
+                  "evolve": "Zero-Shot Patched Time-Series FM",
+                  "layer": "Individual",
+                  "handlesImperfect": true
+            },
+            "locked": true
+      }
 ];
 
     const DEFAULT_PUBLICATIONS = [

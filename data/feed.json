@@ -1,5 +1,149 @@
 [
   {
+    "id": "fd-person-conformal-hr",
+    "type": "Paper",
+    "date": "2026-12",
+    "tag": "LILA-H",
+    "pillar": "I",
+    "url": "https://arxiv.org/abs/2612.08719",
+    "title": {
+      "en": "Person-Based Conformal Calibration of Heart Rate Prediction (WESAD / PPG-DaLiA / GalaxyPPG)",
+      "ja": "被験者単位コンフォーマル較正による心拍予測 (WESAD / PPG-DaLiA / GalaxyPPG)",
+      "zh": "基于受试者级保形校准的心率预测不确定性量化（WESAD / PPG-DaLiA / GalaxyPPG）"
+    },
+    "note": {
+      "en": "Evaluates window-, person-, and quantile-level conformal calibration across PPG-DaLiA, WESAD, and external GalaxyPPG wearers (107,811 dev windows).",
+      "ja": "PPG-DaLiA・WESAD・外部 GalaxyPPG に対し、窓/被験者/分位レベルのコンフォーマル較正を比較評価（開発 107,811 窓）。",
+      "zh": "在 PPG-DaLiA、WESAD 与外部 GalaxyPPG 上系统对比窗口级、受试者级与分位数级保形校准（107,811 开发窗口）。"
+    }
+  },
+  {
+    "id": "fd-wearableqa",
+    "type": "Paper",
+    "date": "2026-09",
+    "tag": "LILA-H",
+    "pillar": "LA",
+    "url": "https://arxiv.org/abs/2609.05405",
+    "title": {
+      "en": "WearableQA: A Benchmark for Health Reasoning over Real-World Wearable Data",
+      "ja": "WearableQA: 実世界ウェアラブルデータ上の健康推論ベンチマーク",
+      "zh": "WearableQA：真实可穿戴数据健康推理诊断基准"
+    },
+    "note": {
+      "en": "16-type diagnostic taxonomy for single- and cross-signal reasoning; reveals small-model positional bias and CoT vs. direct-answer trade-offs.",
+      "ja": "単一/複数信号の健康推論を16種類で診断。小型モデルの位置バイアスとCoT対直接回答の差を分析。",
+      "zh": "以 16 类诊断任务评估单信号与跨信号推理，揭示小模型位置偏好与 CoT 对直接回答的权衡。"
+    }
+  },
+  {
+    "id": "fd-slm-sleep-guidance",
+    "type": "Paper",
+    "date": "2026-09",
+    "tag": "LILA-S",
+    "pillar": "LA",
+    "url": "https://arxiv.org/abs/2609.22463",
+    "title": {
+      "en": "Toward Personalized Sleep Guidance from Wearable Data with Small Language Models",
+      "ja": "小型言語モデルを用いたウェアラブル睡眠データの個別化ガイダンス",
+      "zh": "面向可穿戴睡眠数据的轻量语言模型个性化指导"
+    },
+    "note": {
+      "en": "0.8B SLM generating personalized sleep guidance over up to 60-day longitudinal histories, evaluated by MD students on safety, readability, and quality.",
+      "ja": "最大60日の縦断睡眠データから0.8B SLMが個別化ガイダンスを生成し、医学生が安全性・可読性・品質を評価。",
+      "zh": "用 0.8B 小模型基于最长 60 天纵向睡眠数据生成个性化建议，并由医学生评估安全性与可读性。"
+    }
+  },
+  {
+    "id": "fd-casd-prompt-opt",
+    "type": "Paper",
+    "date": "2026-08",
+    "tag": "Core",
+    "pillar": "LA",
+    "url": "https://arxiv.org/abs/2609.26261",
+    "title": {
+      "en": "Coding Agents are Strong Prompt Optimizers (CASD Offline Optimization)",
+      "ja": "コーディング Agent による強力なオフライン Prompt 最適化 (CASD)",
+      "zh": "编程智能体作为高效离线 Prompt 优化器（CASD）"
+    },
+    "note": {
+      "en": "Optimizes prompts offline from a fixed rollout corpus without new environment interaction, matching search-based optimizers (GEPA, SkillOpt) at lower cost.",
+      "ja": "固定ロールアウトデータから追加環境相互作用なしでオフラインPrompt最適化を行い、探索型手法に匹敵する性能を低コストで達成。",
+      "zh": "仅基于固定历史语料离线优化 Prompt、无需额外环境交互，以更低成本达到 GEPA / SkillOpt 等搜索型方法效果。"
+    }
+  },
+  {
+    "id": "fd-carat-wesad",
+    "type": "Paper",
+    "date": "2026-10",
+    "tag": "LILA-H",
+    "pillar": "I",
+    "url": "https://arxiv.org/abs/2610.07499",
+    "title": {
+      "en": "Source-Learned Reliance for Selective Test-Time Adaptation (CARAT on WESAD)",
+      "ja": "ソース依存度に基づく選択的テスト時適応 (CARAT / WESAD)",
+      "zh": "面向多模态可穿戴的选择性测试时自适应（CARAT / WESAD）"
+    },
+    "note": {
+      "en": "Uses reconstruction error and spectral distance to flag suspect streams and selectively adapt corrupted modalities on multi-stream wearable data including WESAD.",
+      "ja": "再構成誤差とスペクトル距離で異常ストリームを特定し、WESAD等の多モダリティ計測で選択的適応を実行。",
+      "zh": "结合重构误差与功率谱距离标记可疑信号流，在 WESAD 等多模态可穿戴数据上实现选择性自适应。"
+    }
+  },
+  {
+    "id": "fd-hime-platform",
+    "type": "Paper",
+    "date": "2026-07",
+    "tag": "Core",
+    "pillar": "L",
+    "url": "https://arxiv.org/abs/2607.21019",
+    "title": {
+      "en": "HiMe: Real-Time Self-Hosted Personal Agent Platform for Health",
+      "ja": "HiMe: 健康管理向けリアルタイム・セルフホスト型個人 Agent 基盤",
+      "zh": "HiMe：面向连续健康监测的本地自托管个人智能体平台"
+    },
+    "note": {
+      "en": "Local-first self-hosted agent platform designed for high-rate physiological streams and months-long longitudinal individual models.",
+      "ja": "高頻度な生体信号ストリームと数か月単位の個別モデル管理を前提としたローカルファースト個人 Agent 基盤。",
+      "zh": "面向高频生理信号流与数月级个人纵向建模的本地优先、自托管个人健康智能体平台。"
+    }
+  },
+  {
+    "id": "fd-multisite-ppg",
+    "type": "Paper",
+    "date": "2026-05",
+    "tag": "LILA-H",
+    "pillar": "I",
+    "url": "https://arxiv.org/abs/2605.17859",
+    "title": {
+      "en": "Multi-site PPG: An In-the-Wild Physiological Dataset from Emerging Form Factors",
+      "ja": "Multi-site PPG: 新興デバイス向け実環境生理データセット",
+      "zh": "Multi-site PPG：面向耳环/戒指/手表/项链的真实环境生理数据集"
+    },
+    "note": {
+      "en": "Benchmarks heuristic, supervised, and SSL heart-rate estimators across earring, ring, watch, necklace PPG and WildPPG.",
+      "ja": "イヤリング・指輪・時計・ネックレスのPPGおよび WildPPG 上で、発見的・教師あり・自己教師あり心拍推定を比較。",
+      "zh": "在耳环、戒指、手表、项链及 WildPPG 上系统评测启发式、监督与自监督心率估计方法。"
+    }
+  },
+  {
+    "id": "fd-anyppg",
+    "type": "Paper",
+    "date": "2026-03",
+    "tag": "LILA-H",
+    "pillar": "I",
+    "url": "https://arxiv.org/abs/2511.01747",
+    "title": {
+      "en": "AnyPPG: An ECG-Guided PPG Foundation Model",
+      "ja": "AnyPPG: ECG ガイド付き PPG 基盤モデル",
+      "zh": "AnyPPG：心电引导的光电容积脉搏波（PPG）基础模型"
+    },
+    "note": {
+      "en": "ECG-guided PPG foundation model benchmarked on PPG-DaLiA, BUT PPG, Gyro-Acc-PPG, and UCI-BP against MOMENT, Chronos-2, and PaPaGEI.",
+      "ja": "ECGガイド付きPPG基盤モデル。PPG-DaLiA・BUT PPG等で MOMENT・Chronos-2・PaPaGEI を比較評価。",
+      "zh": "心电引导的 PPG 基础模型，在 PPG-DaLiA、BUT PPG 等基准上对比 MOMENT、Chronos-2 与 PaPaGEI。"
+    }
+  },
+  {
     "id": "fd-argusagent",
     "type": "Tool",
     "tag": "Core",
