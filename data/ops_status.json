@@ -1,23 +1,21 @@
 {
-  "last_checked": "2026-12-15T07:13:41Z",
+  "last_checked": "2026-12-20T16:29:18Z",
   "total_links": 95,
-  "broken_links": [],
+  "broken_links": [
+    {
+      "url": "https://doi.org/10.1038/s43588-026-00906-6",
+      "status": 404
+    }
+  ],
   "missing_images": [],
   "active_branches": [
-    "LILA-S",
-    "LILA-H",
-    "LILA-E",
     "LILA-A",
-    "LILA-C",
     "LILA-B",
-    "LILA-Rob"
+    "LILA-C",
+    "LILA-E",
+    "LILA-H",
+    "LILA-Rob",
+    "LILA-S"
   ],
-  "missing_branches": [],
-  "eval_metrics": {
-    "last_replay": "2026-12-17T02:43:15Z",
-    "passed": 6,
-    "total": 6,
-    "accuracy": 100.0
-  },
-  "last_updated": "2026-12-17"
+  "missing_branches": []
 }
