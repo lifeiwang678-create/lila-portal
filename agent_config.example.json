@@ -1,0 +1,6 @@
+{
+  "base_url": "http://127.0.0.1:8000/v1",
+  "model": "YOUR_SERVED_MODEL_ID",
+  "timeout_seconds": 120,
+  "max_tokens": 1800
+}

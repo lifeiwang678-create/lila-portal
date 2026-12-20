@@ -1216,6 +1216,35 @@
           </div>
         </div>
 
+        <!-- Local LLM Agents: private execution, explicitly reviewed public output -->
+        <div id="local-agent-card" class="bg-white rounded-2xl border border-indigo-200 p-4 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 id="local-agent-heading" class="text-sm font-extrabold text-slate-900">Local LLM Research Agents</h3>
+              <p id="local-agent-description" class="text-xs text-slate-600 mt-1">Runs on a lab computer using a configured local model. The portal displays only explicitly approved public results.</p>
+            </div>
+            <span id="local-agent-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">No published run yet</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <div id="local-agent-knowledge-title" class="text-xs font-extrabold text-indigo-900">Knowledge Agent · Local documents</div>
+              <p id="local-agent-knowledge-desc" class="text-xs text-slate-600 mt-1">Search PDF, DOCX and text documents, choose additional searches, and generate cited answers. Private answers never appear here.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-indigo-50 p-3">
+              <div id="local-agent-paper-title" class="text-xs font-extrabold text-indigo-900">Paper Scout · Model-directed search</div>
+              <p id="local-agent-paper-desc" class="text-xs text-slate-600 mt-1">Select public arXiv queries, evaluate retrieved papers, and prepare a reviewable recommendation draft.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="local-agent-output-title" class="text-xs font-bold text-slate-700">Human-approved literature recommendations</div>
+            <div class="flex flex-wrap gap-2">
+              <a id="local-agent-guide" href="https://github.com/lifeiwang678-create/lila-portal/blob/main/LOCAL_AGENT_SETUP_ZH.md" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Setup guide ↗</a>
+              <button type="button" id="local-agent-refresh" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">Refresh published report</button>
+            </div>
+          </div>
+          <div id="local-agent-report" class="space-y-2 text-xs" aria-live="polite"></div>
+        </div>
+
         <!-- Instant Data Query & Jump Results -->
         <div id="agent-query-results" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
           <div class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="qResTitle">Query Results &amp; Direct Jumps</div>
@@ -4755,6 +4784,7 @@
       const qs = document.getElementById("agent-query-input"); if (qs) qs.placeholder = phMap.q;
       renderPillar(); renderProgressBoard(); renderPublications(); renderFeed(); renderSubOv(); renderSubHow(); renderSubBuild(); renderT7Subtab(); renderAutonomy(); renderReply(); renderLayerDetail(); renderHwDetail(); renderRmDetail(); renderFigureViewer(); renderOrch(); renderSimulator();
       renderOvStep(); if (typeof renderLilah === 'function') renderLilah();
+      if (typeof renderLocalAgent === 'function') renderLocalAgent();
     }
 
     function switchTab(tabId) {
@@ -6461,9 +6491,87 @@
       });
     }
 
+    // No browser-side model requests or credentials. Only approved, public JSON.
+    let localAgentReport = null;
+    let localAgentLoading = false;
+    let localAgentError = false;
+    const LOCAL_AGENT_TEXT = {
+      en: {
+        heading: "Local LLM Research Agents", description: "Runs on a lab computer using a configured local model. The portal displays only explicitly approved public results.",
+        knowledgeTitle: "Knowledge Agent · Local documents", knowledgeDesc: "Search PDF, DOCX and text documents, choose additional searches, and generate cited answers. Private answers never appear here.",
+        paperTitle: "Paper Scout · Model-directed search", paperDesc: "Select public arXiv queries, evaluate retrieved papers, and prepare a reviewable recommendation draft.",
+        outputTitle: "Human-approved literature recommendations", guide: "Setup guide ↗", refresh: "Refresh published report",
+        pending: "No published run yet", approved: "Human-reviewed export", loading: "Loading…", unavailable: "Report unavailable", empty: "No reviewed recommendations have been published. Configure and run the local agent using the setup guide.",
+        none: "The reviewed report contains no recommendations.", updated: "Published", open: "Open arXiv ↗"
+      },
+      zh: {
+        heading: "本地 LLM 研究 Agent", description: "在实验室电脑上连接已配置的本地模型执行。网页仅显示明确经过人工审核的公开结果。",
+        knowledgeTitle: "知识 Agent · 本地文档", knowledgeDesc: "检索 PDF、DOCX 及文本，自主选择补充检索，生成带出处的回答。内部文档和回答不会显示在公开网页。",
+        paperTitle: "文献 Agent · 模型自主检索", paperDesc: "自主选择公开 arXiv 检索式，分析检索结果，形成待人工审核的文献推荐。",
+        outputTitle: "人工审核后的公开文献推荐", guide: "配置说明 ↗", refresh: "刷新公开报告",
+        pending: "暂无已发布运行结果", approved: "人工审核发布", loading: "正在读取…", unavailable: "无法读取报告", empty: "尚未发布经过审核的推荐。请按照配置说明在实验室电脑上运行本地 Agent。",
+        none: "已审核报告中没有推荐条目。", updated: "发布时间", open: "打开 arXiv ↗"
+      },
+      ja: {
+        heading: "ローカル LLM 研究エージェント", description: "研究室の PC で設定したローカルモデルを使用します。公開ポータルには、人が承認した公開結果だけが表示されます。",
+        knowledgeTitle: "知識エージェント · ローカル文書", knowledgeDesc: "PDF、DOCX、テキストを検索し、追加検索を判断して出典付き回答を生成します。内部回答は公開されません。",
+        paperTitle: "論文エージェント · モデル主導の検索", paperDesc: "公開 arXiv の検索式を選択し、取得した論文を評価してレビュー用の推薦案を作成します。",
+        outputTitle: "人による承認済み論文推薦", guide: "設定ガイド ↗", refresh: "公開レポートを更新",
+        pending: "未公開", approved: "人による承認済み", loading: "読み込み中…", unavailable: "レポート取得不可", empty: "承認済みの推薦はまだありません。設定ガイドに従い研究室 PC で実行してください。",
+        none: "承認済みレポートに推薦はありません。", updated: "公開日時", open: "arXiv を開く ↗"
+      }
+    };
+    function renderLocalAgent() {
+      const t = LOCAL_AGENT_TEXT[state.lang] || LOCAL_AGENT_TEXT.en;
+      const fields = {heading: "heading", description: "description", "knowledge-title": "knowledgeTitle", "knowledge-desc": "knowledgeDesc",
+        "paper-title": "paperTitle", "paper-desc": "paperDesc", "output-title": "outputTitle", guide: "guide", refresh: "refresh"};
+      Object.entries(fields).forEach(([id, key]) => { const el = document.getElementById("local-agent-" + id); if (el) el.textContent = t[key]; });
+      const badge = document.getElementById("local-agent-badge");
+      const box = document.getElementById("local-agent-report");
+      if (!badge || !box) return;
+      const approved = !localAgentError && localAgentReport?.status === "human_approved";
+      badge.textContent = localAgentLoading ? t.loading : (localAgentError ? t.unavailable : approved ? t.approved : t.pending);
+      badge.className = "text-[11px] font-bold px-2.5 py-1 rounded-full " + (approved ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-700");
+      box.replaceChildren();
+      const msg = (value) => { const p = document.createElement("p"); p.className = "text-slate-500"; p.textContent = value; box.appendChild(p); };
+      if (localAgentLoading) { msg(t.loading); return; }
+      if (localAgentError) { msg(t.unavailable); return; }
+      if (!approved) { msg(t.empty); return; }
+      msg(t.updated + ": " + String(localAgentReport.published_at || "").slice(0, 25));
+      const items = Array.isArray(localAgentReport.recommendations) ? localAgentReport.recommendations.slice(0, 5) : [];
+      if (!items.length) { msg(t.none); return; }
+      items.forEach(item => {
+        if (!item || !/^(?:\d{4}\.\d{4,5}|[a-z][a-z.\-]+\/\d{7})$/.test(item.id || "")) return;
+        const card = document.createElement("div"); card.className = "rounded-xl border border-slate-200 p-3 space-y-1";
+        const title = document.createElement("p"); title.className = "font-bold text-slate-900";
+        title.textContent = String(item.title || "");
+        const reason = document.createElement("p"); reason.className = "text-slate-600"; reason.textContent = String(item.reason || "");
+        const link = document.createElement("a"); link.className = "font-bold text-indigo-700";
+        link.href = "https://arxiv.org/abs/" + item.id; link.target = "_blank"; link.rel = "noopener noreferrer";
+        link.textContent = t.open + " · " + String(item.date || "").slice(0, 10);
+        card.append(title, reason, link); box.appendChild(card);
+      });
+    }
+    async function loadLocalAgentReport() {
+      localAgentLoading = true; localAgentError = false; renderLocalAgent();
+      try {
+        const response = await fetch("./data/local_agent_papers.json", {cache: "no-store"});
+        if (!response.ok) throw new Error("report");
+        const parsed = await response.json();
+        if (!parsed || parsed.schema_version !== 1 || !["not_published", "human_approved"].includes(parsed.status)) throw new Error("schema");
+        localAgentReport = parsed;
+      } catch (e) {
+        localAgentReport = null; localAgentError = true;
+      } finally {
+        localAgentLoading = false; renderLocalAgent();
+      }
+    }
+    document.getElementById("local-agent-refresh")?.addEventListener("click", loadLocalAgentReport);
+
     applyLanguage();
     renderPathFilter();
     syncRemotePortalData();
+    loadLocalAgentReport();
 
   </script>
 </body>
