@@ -5,6 +5,7 @@ import json
 import os
 import re
 import urllib.parse
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -60,15 +61,27 @@ class LocalClient:
         if not isinstance(self.model, str) or not self.model.strip() or self.model.startswith("YOUR_"):
             raise AgentError("Set LILA_LLM_MODEL to the exact served model ID.")
         self.key = os.environ.get("LILA_LLM_API_KEY") or cfg.get("api_key") or ""
-        self.timeout = max(10, min(300, int(cfg.get("timeout_seconds", 120))))
-        self.max_tokens = max(512, min(4096, int(cfg.get("max_tokens", 1800))))
+        self.timeout = max(10, min(600, int(cfg.get("timeout_seconds", 240))))
+        self.max_tokens = max(512, min(8192, int(cfg.get("max_tokens", 4096))))
+        mode = str(os.environ.get("LILA_LLM_STRUCTURED_OUTPUT") or cfg.get("structured_output", "auto")).lower()
+        if mode not in ("auto", "required", "off"):
+            raise AgentError("structured_output must be auto, required or off.")
+        self.structured_mode = mode
+        self.schema_unavailable = False
+        self.last_response = {}
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
 
-    def ask(self, system, payload):
+    def ask(self, system, payload, schema=None, retry=False):
+        use_schema = schema is not None and self.structured_mode != "off" and not self.schema_unavailable
         body = {"model": self.model, "messages": [
             {"role": "system", "content": system},
             {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
-            "temperature": 0.2, "max_tokens": self.max_tokens, "stream": False}
+            "temperature": 0.0 if schema else 0.2,
+            "max_tokens": min(8192, int(self.max_tokens * (1.5 if retry else 1))),
+            "stream": False}
+        if use_schema:
+            body["response_format"] = {"type": "json_schema", "json_schema": {
+                "name": "lila_agent_action", "strict": True, "schema": schema}}
         headers = {"Content-Type": "application/json"}
         if self.key:
             headers["Authorization"] = f"Bearer {self.key}"
@@ -77,38 +90,127 @@ class LocalClient:
         try:
             with self.opener.open(req, timeout=self.timeout) as resp:
                 data = json.loads(resp.read(4_000_000))
-            content = data["choices"][0]["message"]["content"]
+            choice = data["choices"][0]
+            msg = choice["message"]
+            content = msg.get("content")
+            # Do not use reasoning-only text as executable action.
+            reasoning = msg.get("reasoning_content") or msg.get("reasoning") or ""
+            self.last_response = {
+                "finish_reason": choice.get("finish_reason"),
+                "content": content if isinstance(content, str) else None,
+                "reasoning_char_count": len(reasoning) if isinstance(reasoning, str) else None,
+                "structured_output_requested": use_schema,
+                "max_tokens": body["max_tokens"],
+                "usage": {k: v for k, v in (data.get("usage") or {}).items()
+                          if k in ("prompt_tokens", "completion_tokens", "total_tokens") and isinstance(v, int)}
+            }
             if not isinstance(content, str):
+                if schema is not None:
+                    return ""  # bounded retry in decide(), with local diagnostics if still empty
                 raise AgentError("Model returned no text.")
             return content
+        except urllib.error.HTTPError as exc:
+            if use_schema and self.structured_mode == "auto" and exc.code in (400, 422):
+                self.schema_unavailable = True
+                print(f"[LLM] Server rejected JSON schema (HTTP {exc.code}); trying prompt-only format.", flush=True)
+                return self.ask(system, payload, schema=schema, retry=retry)
+            raise AgentError(f"Local HTTP {exc.code}; check model/server configuration.") from exc
         except AgentError:
             raise
         except Exception as exc:
             raise AgentError(f"Local model request failed ({type(exc).__name__}); check model ID, service, token and context length.") from exc
 
+    def ask_action(self, system, payload, schema, retry=False):
+        return self.ask(system, payload, schema=schema, retry=retry)
+
+    def save_format_failure(self, error):
+        try:
+            dest = private_path(HOME / "reports" / "last_model_response.json")
+            write_json(dest, {**self.last_response, "error": str(error)})
+            return str(dest)
+        except (OSError, AgentError):
+            return None
+
+
+def no_duplicate_keys(pairs):
+    obj = {}
+    for key, val in pairs:
+        if key in obj:
+            raise ValueError("Duplicate JSON key")
+        obj[key] = val
+    return obj
+
+
 def parse_action(raw):
-    text = re.sub(r"<think>.*?</think>", "", raw, flags=re.S).strip()
-    fence = chr(96) * 3
-    if text.startswith(fence) and text.endswith(fence):
-        text = text[3:-3].strip()
-        if text.lower().startswith("json"):
-            text = text[4:].strip()
+    if not isinstance(raw, str) or not raw.strip():
+        raise AgentError("Empty final model content (possibly reasoning or output length limit).")
+    text = re.sub(r"<think>.*?</think>", "", raw, flags=re.S | re.I).strip()
+    # A reasoning template may include a closing tag without an opening one.
+    if re.search(r"<think>", text, flags=re.I):
+        raise AgentError("Incomplete reasoning block; no action executed.")
+    text = re.split(r"</think>", text, flags=re.I)[-1].strip()
+    decoder = json.JSONDecoder(object_pairs_hook=no_duplicate_keys)
     try:
-        result = json.loads(text)
-    except (TypeError, ValueError) as exc:
-        raise AgentError("Expected exactly one JSON action; no action executed.") from exc
+        result = decoder.decode(text)
+    except ValueError:
+        # Accept a unique complete top-level JSON object surrounded by prose/code fences.
+        # Never repair truncated JSON or choose between multiple objects.
+        found = []
+        pos = 0
+        while pos < len(text):
+            if text[pos] not in "{[":
+                pos += 1
+                continue
+            try:
+                item, end = decoder.raw_decode(text, pos)
+            except ValueError:
+                # Refuse malformed leading objects instead of extracting their nested contents.
+                raise AgentError("Malformed JSON action; no action executed.")
+            found.append(item)
+            pos = end
+        if len(found) != 1:
+            raise AgentError("Expected one unambiguous complete JSON action; no action executed.")
+        result = found[0]
     if not isinstance(result, dict) or not isinstance(result.get("action"), str):
         raise AgentError("Missing action field.")
     return result
 
-def decide(client, system, payload):
+
+def action_schema(kind, allowed):
+    props = {"action": {"type": "string", "enum": list(allowed)},
+             "query": {"type": "string"}}
+    if kind == "paper":
+        props["recommendations"] = {"type": "array", "items": {
+            "type": "object", "properties": {"id": {"type": "string"}, "reason": {"type": "string"}},
+            "required": ["id", "reason"], "additionalProperties": False}}
+    elif kind == "knowledge":
+        props.update({"answer": {"type": "string"}, "citations": {"type": "array", "items": {"type": "string"}}})
+    return {"type": "object", "properties": props, "required": list(props),
+            "additionalProperties": False}
+
+
+def decide(client, system, payload, schema=None):
+    # Client-side actions remain verified even if grammar is unavailable.
     for attempt in range(2):
-        raw = client.ask(system, payload if not attempt else {**payload, "format_retry": "Return one valid JSON object only."})
+        request = payload if not attempt else {**payload, "format_retry": "Return one complete JSON object only. No analysis or Markdown."}
+        if hasattr(client, "ask_action"):
+            raw = client.ask_action(system, request, schema, retry=bool(attempt))
+        else:
+            raw = client.ask(system, request)
         try:
-            return parse_action(raw)
-        except AgentError:
-            if attempt:
-                raise
+            obj = parse_action(raw)
+            if schema and obj["action"] not in schema["properties"]["action"]["enum"]:
+                raise AgentError("Action not allowed at this step.")
+            return obj
+        except AgentError as exc:
+            if not attempt:
+                print("[LLM] Invalid action format; retrying once.", flush=True)
+                continue
+            location = client.save_format_failure(exc) if hasattr(client, "save_format_failure") else None
+            if location:
+                raise AgentError(f"{exc} Private diagnostic saved: {location}") from exc
+            raise
+
 
 def field(obj, name, max_len=500):
     val = obj.get(name)

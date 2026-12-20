@@ -9,17 +9,19 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from local_llm import AgentError, LocalClient, validate_endpoint, parse_action, private_path, REPO
+from local_llm import AgentError, LocalClient, validate_endpoint, parse_action, private_path, REPO, action_schema, decide
 from local_knowledge import build_corpus, retrieve
 from lila_local_agent import paper_agent, knowledge_agent, public_projection
 
 class FakeModel:
     def __init__(self, *actions):
         self.actions = iter(actions)
+        self.last = None
         self.calls = []
     def ask(self, system, payload):
         self.calls.append(payload)
-        action = next(self.actions)
+        action = next(self.actions, self.last)
+        self.last = action
         return action if isinstance(action, str) else json.dumps(action)
 
 def arxiv(query, n):
@@ -47,6 +49,69 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(parse_action('<think>reasoning</think>{"action":"finish"}')["action"], "finish")
         with self.assertRaises(AgentError):
             parse_action("not JSON")
+
+    def test_format_variations(self):
+        for raw in [
+            'Here is my action:\n' + chr(96)*3 + 'json\n{"action":"finish","query":""}\n' + chr(96)*3,
+            'Reasoning before closing tag</think>{"action":"finish"}',
+            '{"action":"finish","query":""}'
+        ]:
+            self.assertEqual(parse_action(raw)["action"], "finish")
+        for raw in ['{"action":"finish"} {"action":"search_arxiv"}',
+                    '{"action":"finish","action":"search_arxiv"}',
+                    '<think>{"action":"finish"}', '{"action":']:
+            with self.assertRaises(AgentError):
+                parse_action(raw)
+
+    def test_structured_request_and_fallback(self):
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                self.server.received.append(body)
+                if self.server.reject_schema and "response_format" in body:
+                    payload = b'{"error":"unsupported format"}'
+                    self.send_response(400)
+                else:
+                    payload = json.dumps({"choices": [{"finish_reason":"stop", "message":{"content":json.dumps({"action":"finish","query":""})}}]}).encode()
+                    self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                self.wfile.write(payload)
+            def log_message(self, *args):
+                pass
+        server = HTTPServer(("127.0.0.1", 0), Handler)
+        server.received=[]; server.reject_schema=False
+        thread=threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{
+                "LILA_LLM_BASE_URL": f"http://127.0.0.1:{server.server_port}/v1",
+                "LILA_LLM_MODEL":"mock", "LILA_LLM_STRUCTURED_OUTPUT":"auto"}):
+                c=LocalClient(Path(tmp)/"config.json")
+                schema=action_schema("check", ["finish"])
+                self.assertEqual(decide(c, "system", {}, schema)["action"], "finish")
+                self.assertEqual(server.received[0]["response_format"]["type"], "json_schema")
+                self.assertTrue(c.last_response["structured_output_requested"])
+                server.reject_schema=True
+                self.assertEqual(decide(c, "system", {}, schema)["action"], "finish")
+                self.assertTrue(c.schema_unavailable)
+                self.assertNotIn("response_format",server.received[-1])
+                self.assertFalse(c.last_response["structured_output_requested"])
+        finally:
+            server.shutdown(); server.server_close(); thread.join()
+
+    def test_invalid_response_diagnostic(self):
+        class BadClient(FakeModel):
+            def ask_action(self, system, payload, schema, retry=False):
+                return "not JSON"
+            def save_format_failure(self, error):
+                self.saved = str(error)
+                return "private diagnostic"
+        c=BadClient()
+        with self.assertRaisesRegex(AgentError, "Private diagnostic saved"):
+            decide(c, "system", {}, action_schema("check", ["finish"]))
+        self.assertTrue(c.saved)
 
     def test_model_directed_search(self):
         model = FakeModel(search_action(), search_action("ti:wearable AND abs:agent"),

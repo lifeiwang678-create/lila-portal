@@ -1,5 +1,42 @@
 {
   "schema_version": 1,
-  "status": "not_published",
-  "recommendations": []
+  "status": "human_approved",
+  "published_at": "2026-12-20T08:15:07+00:00",
+  "recommendations": [
+    {
+      "id": "2612.28948",
+      "title": "Omni-PsyBench: Benchmarking Counseling Competence of Text and Speech Language Models over Multi-Session Counseling",
+      "url": "https://arxiv.org/abs/2612.28948",
+      "date": "2026-12-17",
+      "reason": "Relevant because it evaluates LLMs and speech systems in simulated multi-session CBT with persistent memory and evolving affective/cognitive client states, directly addressing longitudinal human-state modeling. Limitations: it is a Chinese-language benchmark based on simulated clients rather than real clinical deployment, and its findings may not generalize beyond the tested text/speech systems."
+    },
+    {
+      "id": "2612.22303",
+      "title": "MIND: A Naturalistic Corpus of Longitudinal Dialogues for Mental State Inference about Non-Ideal Agents",
+      "url": "https://arxiv.org/abs/2612.22303",
+      "date": "2026-12-14",
+      "reason": "Strongly relevant to imperfection-aware human-state research because it uses longitudinal mental-health dialogues to assess LLM inferences about non-ideal agents, including self-presentation and later revisions of clients’ own accounts. Limitations: the best model still answers only 62% of items correctly, and the corpus is centered on mental-health support rather than broader human-state domains."
+    },
+    {
+      "id": "2611.22248",
+      "title": "OAK-Mind: Zero-Training Mental Health Change Inference from Passive Sensing via Knowledge-Grounded Multi-Agent LLMs",
+      "url": "https://arxiv.org/abs/2611.22248",
+      "date": "2026-11-17",
+      "reason": "Relevant because it uses a zero-training multi-agent LLM pipeline to interpret longitudinal passive-sensing behavioral changes and infer baseline-relative mental-health change with human-readable rationale. Limitations: the abstract does not detail all datasets or clinical validation, and performance may depend on sensor availability, data quality, and the reliability of questionnaire-based symptom rating."
+    },
+    {
+      "id": "2611.08721",
+      "title": "Remembering Is Not Enough: Evaluating Timing and Omission in Longitudinal AI Mental Health Support",
+      "url": "https://arxiv.org/abs/2611.08721",
+      "date": "2026-11-05",
+      "reason": "Relevant because it studies longitudinal AI mental-health support beyond single-response safety, focusing on timing, readiness, omission, and evolving user needs across recovery trajectories. Limitations: the evidence comes from 14,256 simulations grounded in donated chatbot histories rather than prospective clinical outcomes, and the scope is limited to suicidal ideation, self-harm, and anxiety crises."
+    },
+    {
+      "id": "2609.25186",
+      "title": "From Pattern Recognizers to Personalized Companions: A Survey of Large Language Models in Mental Health",
+      "url": "https://arxiv.org/abs/2609.25186",
+      "date": "2026-09-21",
+      "reason": "Useful as a survey that organizes LLM mental-health research into phases ending with longitudinal, personalized, stateful cognitive agents, including agent architectures, datasets, and benchmarks relevant to LILA-style branches. Limitations: it is a literature review rather than an empirical study, and its coverage may be bounded by the publication date and the mental-health focus of the surveyed work."
+    }
+  ]
 }

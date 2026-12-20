@@ -6,7 +6,7 @@ import re
 import sys
 import time
 from local_llm import (AgentError, LocalClient, REPO, HOME, private_path,
-                       read_json, write_json, decide, field)
+                       read_json, write_json, decide, field, action_schema)
 from local_knowledge import build_corpus, retrieve
 from paper_scout import fetch_arxiv
 
@@ -41,11 +41,15 @@ def paper_agent(client, goal, search=None, feed=None, delay=3.0):
         '{"action":"finish","recommendations":[{"id":"retrieved ID","reason":"English explanation grounded in abstract, with limitations"}]}. '
         'Search according to goal, adjust queries when useful; max 3 distinct searches and max 5 recommendations. '
         'No made-up IDs, URLs, metrics or studies; empty recommendations are allowed. '
-        'Queries go to PUBLIC arXiv: no private information. When final_step is true, you must finish.')
+        'Queries go to PUBLIC arXiv: no private information. When final_step is true, you must finish. '
+        'Return all fields: action, query, recommendations. For search use recommendations: []; for finish use query: an empty string.')
     for step in range(5):
         final = step == 4 or len(queries) == 3
+        allowed = ["finish"] if final else (["search_arxiv", "finish"] if queries else ["search_arxiv"])
+        print(f"[Paper {step+1}/5] Asking local model; {len(queries)}/3 searches used.", flush=True)
         action = decide(client, system, {"goal": goal, "step": step+1, "final_step": final,
-            "remaining_searches": 3-len(queries), "history": trace, "candidates": list(candidates.values())})
+            "remaining_searches": 3-len(queries), "history": trace, "candidates": list(candidates.values())},
+            schema=action_schema("paper", allowed))
         if action["action"] == "search_arxiv":
             if final:
                 raise AgentError("Search budget exhausted.")
@@ -57,6 +61,7 @@ def paper_agent(client, goal, search=None, feed=None, delay=3.0):
             if queries and delay:
                 time.sleep(delay)
             queries.add(q.casefold())
+            print(f"[Paper] Searching public arXiv: {q}", flush=True)
             added = []
             for row in search(q, 5)[:5]:
                 aid = str(row.get("arxivId", ""))
@@ -69,6 +74,7 @@ def paper_agent(client, goal, search=None, feed=None, delay=3.0):
                     "abstract": str(row.get("abstract") or row.get("note", ""))[:1500]}
                 added.append(aid)
             trace.append({"action": "search_arxiv", "query": q, "new_ids": added})
+            print(f"[Paper] {len(added)} new candidates; {len(candidates)} total.", flush=True)
         elif action["action"] == "finish":
             if not queries:
                 raise AgentError("Search before finishing.")
@@ -101,11 +107,15 @@ def knowledge_agent(client, question, docs, warnings):
         'or {"action":"finish","answer":"answer with [D1]-style source IDs","citations":["D1"]}. '
         'Max 3 searches; use different search terms when evidence is incomplete. '
         'Cite only retrieved IDs and state limitations; when there is no evidence, say so. '
-        'Do not fabricate facts or page numbers. When final_step is true, finish.')
+        'Do not fabricate facts or page numbers. When final_step is true, finish. '
+        'Return all fields: action, query, answer, citations. For search use empty answer and citations; for finish use an empty query.')
     for step in range(5):
         final = step == 4 or len(queries) == 3
+        allowed = ["finish"] if final else (["search_documents", "finish"] if queries else ["search_documents"])
+        print(f"[Knowledge {step+1}/5] Asking local model; {len(queries)}/3 searches used.", flush=True)
         action = decide(client, system, {"question": question, "step": step+1, "final_step": final,
-            "history": trace, "evidence": list(evidence.values())})
+            "history": trace, "evidence": list(evidence.values())},
+            schema=action_schema("knowledge", allowed))
         if action["action"] == "search_documents":
             if final:
                 raise AgentError("Document search budget exhausted.")
@@ -117,6 +127,7 @@ def knowledge_agent(client, question, docs, warnings):
             for item in found:
                 evidence[item["id"]] = item
             trace.append({"action": "search_documents", "query": q, "found_ids": [x["id"] for x in found]})
+            print(f"[Knowledge] Retrieved {len(found)} local chunks.", flush=True)
         elif action["action"] == "finish":
             if not queries:
                 raise AgentError("Search the documents before answering.")
@@ -163,6 +174,7 @@ def main():
     p.add_argument("--config", help="Private config outside repository, default ~/.lila-agent/config.json")
     subs = p.add_subparsers(dest="command", required=True)
     subs.add_parser("check", help="Send a real local model test request")
+    subs.add_parser("check-json", help="Test structured JSON action output, without running tools")
     paper = subs.add_parser("paper", help="Search public literature; save private draft")
     paper.add_argument("--goal", default=DEFAULT_GOAL, help="PUBLIC literature goal only")
     know = subs.add_parser("knowledge", help="Local document question answering")
@@ -184,6 +196,13 @@ def main():
         client = LocalClient(args.config)
         if args.command == "check":
             print("Local model responded: " + client.ask("Reply with the single word OK.", {"test": "connection"})[:200])
+        elif args.command == "check-json":
+            print("[LLM] Testing JSON action output (no tool execution).", flush=True)
+            result = decide(client,
+                'Return one JSON object exactly: {"action":"finish","query":""}. No explanation.',
+                {"test": "structured action"}, schema=action_schema("check", ["finish"]))
+            print("JSON action check passed:", result)
+            print("Structured schema requested:", client.last_response.get("structured_output_requested"))
         elif args.command == "paper":
             print("Public literature queries only; no confidential document content is used.")
             report = paper_agent(client, args.goal)

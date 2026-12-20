@@ -117,3 +117,23 @@ publish-paper 仅当明确 --approve 时生成公开 JSON，且只输出公开�
 - 页面显示未发布：这是正常初始状态；需实际运行并人工审核公开报告。
 
 可选：如果电脑安装了 Node.js，运行 node tests/test_portal_panel.js 检查新增面板的三语显示、发布状态、非法 ID 和失败处理（DOM 模拟测试，非完整浏览器渲染）。
+
+## V16 增量修复（LM Studio JSON 动作格式）
+
+本补丁适用于已部署 V15 的仓库，只覆盖 Agent 运行文件、示例配置、测试和本说明；不覆盖 index.html、data/ 或 GitHub Actions。
+
+V15 的普通连接测试只验证聊天接口可调用。V16 新增结构化动作测试：
+
+    python scripts/lila_local_agent.py check-json
+
+通过后再运行：
+
+    python scripts/lila_local_agent.py paper
+
+兼容 LM Studio 的 response_format / JSON Schema（用于限定动作格式），默认 auto；若模型端返回 HTTP 400/422 表示拒绝 schema，则自动尝试一次普通提示格式。通过私有配置中的 structured_output 或 LILA_LLM_STRUCTURED_OUTPUT 环境变量可设置 auto / required / off。网页或 Git 不需要公开内网地址和 API key。
+
+默认输出预算提高至 4096，格式失败时仅重试一次并适当提高输出预算；不完整 JSON、未闭合推理块、歧义动作及非许可动作不会执行。如果仍失败，查看私有诊断（仅记录模型回答内容、完成原因和 token 统计，不发送远程服务、不写入项目目录）：
+
+    Get-Content "$HOME\.lila-agent\reports\last_model_response.json" -Encoding UTF8
+
+如果诊断来自知识 Agent，禁止直接发送包含内部材料内容的日志至公开渠道。不要提交该目录。真实本地模型及 LM Studio 服务器版本的兼容性仍需要在实验室验证。
