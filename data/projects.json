@@ -72,6 +72,17 @@
     "locked": true
   },
   {
+    "id": "reporting-sync-bidsleep-progress-deck-20261219-textfeat15-lora-editoria-ea84c7d6",
+    "branch": "LILA-S",
+    "author": "Pinned Deck · Hongran Ye",
+    "status": "In Progress",
+    "title": "BIDSleep Progress · 15-Feature Text LoRA · 19 Dec 2026",
+    "summary": "Can LoRA teach Laya to stage sleep from plain-text wrist features? Laya (ModernBERT-large backbone) · 15-feature text · 47 subjects · 5 folds. Findings: LoRA fixes collapse?; Pretrained weights matter?; English stage words matter?; Text beats 2-ch waveform? Covers: BIDSleep Setup · 15-Feature Text Prompt · Why LoRA Only · Three LoRA Arms · Benchmark · Paired Differences.",
+    "next": "Why N1 lags → Where text wins → What pretraining adds",
+    "updatedAt": "2026-12-20",
+    "locked": true
+  },
+  {
     "id": "reporting-sync-progress-briefing-deck-65120ed1",
     "branch": "LILA-S",
     "author": "Pinned Deck · Hongran Ye",
