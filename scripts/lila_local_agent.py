@@ -12,7 +12,7 @@ from paper_scout import fetch_arxiv
 
 ARXIV_ID = re.compile(r"^(?:\d{4}\.\d{4,5}|[a-z][a-z.\-]+/\d{7})$")
 DEFAULT_GOAL = ("Find recent public arXiv studies on longitudinal, imperfection-aware, "
-                "LLM/agent-assisted human-state research across relevant LILA branches. "
+                "LLM/agent-assisted human-state research across relevant LILA-R (Research) branches. "
                 "Exclude papers already in the portal and explain each recommendation.")
 PUBLIC_REPORT = REPO / "data" / "local_agent_papers.json"
 

@@ -1,8 +1,8 @@
 # LILA Research Portal
 
-**LILA — Longitudinal · Imperfect data · LLM–Agent enabler**
+**LILA — Longitudinal · Imperfection-Aware · LLM–Agent · Assistance**
 
-Interactive research portal and zero-API-key automation hub for the Hosei University Ma Lab LILA initiative.
+Interactive research portal for the LILA research ecosystem. LILA-I (Infrastructure), LILA-P (Platform), and LILA-R (Research) are complementary structural components; this portal is not the entire ecosystem.
 
 ## Live Portal
 - **GitHub Pages**: `https://lifeiwang678-create.github.io/lila-portal/`

@@ -51,7 +51,7 @@ PowerShell 临时配置（在运行 Agent 的电脑上）：
 
 填写真实 base_url 和 model。环境变量优先于此私有配置。默认仅允许 localhost/回环或私有 IP，并禁止重定向与代理。即使是私有 IP，也只有在实验室授权且确认接收端属于实验室时才能发送内部文档；敏感材料优先使用同机回环地址。若使用局域网 HTTP，请遵循实验室安全规则，不用于不可信网络。
 
-## 3. LILA Knowledge Agent（局域网/本机私有问答）
+## 3. Knowledge Agent（局域网/本机私有文档问答）
 
 PDF 解析需要安装 pypdf；DOCX、TXT、MD 使用 Python 标准库。只有文本提取，无内置 OCR；不读取视频、旧 DOC 或图片。
 
@@ -67,7 +67,7 @@ PDF 解析需要安装 pypdf；DOCX、TXT、MD 使用 Python 标准库。只有�
 
 默认排除 HiLab/Confidential 和 Archive 路径。如果获得明确内部授权，才可以通过额外的 --include-confidential 参数允许本地读取 HiLab；输出仍为私有文件，不要上传到公共仓库。不要把该文件复制到项目目录。
 
-## 4. Local Paper Scout Agent
+## 4. Literature Agent · Paper Scout（本地 LLM）
 
 该任务调用公开 arXiv 搜索；目标必须是公开研究主题，不要输入内部文档、未发表研究细节或个人信息。
 
