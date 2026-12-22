@@ -1,8 +1,8 @@
 # LILA Research Portal
 
-**LILA — Longitudinal · Imperfection-Aware · LLM–Agent · Assistance**
+**LILA — Longitudinal · Imperfect data · LLM–Agent enabler**
 
-Interactive research portal for the LILA research ecosystem. LILA-I (Infrastructure), LILA-P (Platform), and LILA-R (Research) are complementary structural components; this portal is not the entire ecosystem.
+Interactive research portal and zero-API-key automation hub for the Hosei University Ma Lab LILA initiative.
 
 ## Live Portal
 - **GitHub Pages**: `https://lifeiwang678-create.github.io/lila-portal/`
@@ -23,11 +23,3 @@ Interactive research portal for the LILA research ecosystem. LILA-I (Infrastruct
 - `data/`: JSON stores (`projects.json`, `feed.json`, `assets.json`, `ops_status.json`, `eval_traces.json`).
 - `scripts/`: Zero-API-key Python automation scripts (`ops_check.py`, `paper_scout.py`, `weekly_digest.py`, `eval_replay.py`).
 - `.github/workflows/` & `.github/ISSUE_TEMPLATE/`: Scheduled GitHub Actions & weekly update Issue form.
-
-## V15 · Local LLM research agents
-- New: bounded model-directed Knowledge Agent (approved local PDF/DOCX/TXT/MD retrieval with cited answers) and Paper Scout Agent (public arXiv search and candidate selection).
-- Configure a local OpenAI-compatible chat service on the lab computer; no API credentials or private document data in the public portal. Private drafts are stored outside the repository.
-- Human review is required before explicitly exporting paper recommendations to the new three-language Portal Agents panel. Existing rule-based workflows and feed are unchanged.
-- Install optional PDF support with python -m pip install pypdf.
-- Run python scripts/lila_local_agent.py --help and read LOCAL_AGENT_SETUP_ZH.md for the Windows setup and deployment steps.
-- Run python -m unittest discover -s tests -v for offline checks.

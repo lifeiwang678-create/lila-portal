@@ -5,7 +5,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-ALL_BRANCHES = ["LILA-S", "LILA-H", "LILA-E", "LILA-A", "LILA-C", "LILA-B", "LILA-Rob"]
+ALL_BRANCHES = ["LILA-S", "LILA-H", "LILA-E", "LILA-A", "LILA-C", "LILA-B", "LILA-R"]
 
 def parse_issue_body(body: str) -> dict:
     fields = {}
@@ -51,8 +51,6 @@ def main():
     for iss in issues:
         fields = parse_issue_body(iss.get("body", ""))
         branch = fields.get("Branch", "LILA-S").split()[0]
-        if branch == "LILA-R":
-            branch = "LILA-Rob"
         if branch not in ALL_BRANCHES:
             branch = "LILA-S"
         pid = f"issue-{iss['number']}"

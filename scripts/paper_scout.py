@@ -38,7 +38,7 @@ def score_text(text: str) -> int:
     t = text.lower()
     return sum(w for k, w in KEYWORDS_WEIGHT.items() if k in t)
 
-def fetch_arxiv(query: str, max_results: int = 10, include_abstract: bool = False):
+def fetch_arxiv(query: str, max_results: int = 10):
     params = urllib.parse.urlencode({
         "search_query": query,
         "start": 0,
@@ -79,8 +79,6 @@ def fetch_arxiv(query: str, max_results: int = 10, include_abstract: bool = Fals
             "score": score_text(f"{title} {summary}"),
             "locked": True,
         })
-        if include_abstract:
-            entries[-1]["abstract"] = summary
     return entries
 
 def main():
