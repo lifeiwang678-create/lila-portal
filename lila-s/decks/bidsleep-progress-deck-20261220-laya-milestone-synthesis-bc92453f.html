@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Hongran Ye">
+<title>BIDSleep · Laya Milestone Synthesis · 20 Dec 2026</title>
+<style>
+:root{--paper:#FAF8F4;--ink:#161614;--slate:#5C5A54;--mute:#716D64;--sand:#EFECE4;--hair:#DDD7CC;--ox:#9E2A2B;--steel:#3D5A80;
+ --serif:Georgia,"Iowan Old Style","Palatino Linotype",serif;--sans:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow:hidden;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.s{position:absolute;inset:0;padding:5vh 6vw 12vh;display:flex;flex-direction:column;justify-content:flex-start;gap:2.6vh;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .22s}
+.s.hero{justify-content:center;padding-top:4vh;padding-bottom:13vh;gap:2.6vh}
+.s:not(.hero) > h2 + *{margin-top:auto!important}
+.s:not(.hero) > :nth-last-child(1 of :not(.abbr,.hide)){margin-bottom:auto}
+.s.on{opacity:1;pointer-events:auto}
+h1{font-family:var(--serif);font-size:5.6vw;line-height:1.17;font-weight:400;letter-spacing:-.018em}
+h2{font-family:var(--serif);font-size:3.4vw;line-height:1.1;font-weight:400;letter-spacing:-.012em;padding-bottom:1.1vh;border-bottom:3px double #CFC7B8}
+.k{font-size:1.2vw;letter-spacing:.22em;text-transform:uppercase;color:var(--slate);font-weight:600}
+.cover .k{padding-bottom:1.4vh;border-bottom:3px double #CFC7B8;align-self:flex-start}
+.sub{font-size:2vw;color:var(--slate);line-height:1.3}
+.cap{font-size:.98vw;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.nw{white-space:nowrap}
+.hide{display:none!important}
+.cv{display:block;width:100%;height:auto;overflow:visible}
+.cv text{font-family:var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.cv .xn{font-size:11.5px;font-weight:700}
+.cv .xs{font-size:9px;fill:var(--slate)}
+.cv .xa{font-size:9.5px;fill:var(--mute)}
+.cv .xv{font-size:12.5px;font-weight:700}
+.cv .xt{font-size:9px;fill:var(--slate)}
+.cv .xg{font-size:9.2px;font-weight:700;letter-spacing:.11em;fill:var(--mute);text-transform:uppercase}
+.cv .xh{font-size:9.2px;font-weight:700;letter-spacing:.1em;fill:var(--mute);text-transform:uppercase}
+.gx{transform-box:fill-box;transform-origin:0 50%;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.gx.g0{transform:scaleX(0);transition:none}
+.chips{display:flex;gap:.7vw;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:.5vw;border:1px solid var(--ink);padding:.4vh .7vw;font-size:1vw;font-weight:600;white-space:nowrap;background:transparent;color:var(--ink)}
+.chip b{font-weight:800}
+.tgs{display:flex;gap:2vw;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.tgs-l{display:flex;gap:2.2vw;align-items:center;flex-wrap:wrap}
+.tg{display:flex;align-items:center;font-size:1.12vw}
+.tg span{color:var(--mute);margin-right:.8vw;letter-spacing:.14em;text-transform:uppercase;font-size:.9vw;font-weight:700}
+.tg button{font:inherit;font-size:1.08vw;font-weight:600;padding:.55vh .95vw;border:1px solid var(--ink);margin-left:-1px;background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,color .25s;white-space:nowrap}
+.tg button.a{background:var(--ink);color:var(--paper)}
+.tg button:hover{background:var(--sand)}.tg button.a:hover{background:var(--ink)}
+.lgd{display:flex;gap:1.2vw;font-size:.95vw;color:var(--slate);flex-wrap:wrap;align-items:center}
+.lgd span{display:inline-flex;align-items:center;gap:.4vw;white-space:nowrap}
+.lgd svg{width:1.1vw;height:1.1vw;display:block;overflow:visible}
+/* KPI */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr)}
+.kpi > div{padding:0 1.6vw;border-left:1px solid var(--hair)}
+.kpi > div:first-child{padding-left:0;border-left:0}
+.n{font-size:4vw;font-weight:400;letter-spacing:-.02em;line-height:1.3;font-variant-numeric:tabular-nums}
+.l{font-size:1.25vw;color:var(--slate);line-height:1.4}
+.cl3{display:grid;grid-template-columns:repeat(3,1fr)}
+.cl3 > div{padding:1.1vh 1.6vw 0;border-left:1px solid var(--hair);border-top:2px solid var(--ink)}
+.cl3 > div:first-child{padding-left:0;border-left:0}
+.cl3 .n{font-size:3vw;line-height:1.4}
+.cl3 .n small{font-size:1.15vw;color:var(--slate);margin-left:.5vw;letter-spacing:0}
+.cl3 .l{font-size:1.12vw}
+/* two questions */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:3.4vw;align-items:start}
+.qp{border-top:5px solid var(--ink);padding-top:1.4vh;display:flex;flex-direction:column;gap:1.6vh}
+.qp.b{border-top-color:var(--steel)}
+.qp h3{font-family:var(--serif);font-size:1.9vw;font-weight:400;line-height:1.15}
+.qp h3 small{display:block;line-height:1.39;font-family:var(--sans);font-size:.9vw;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:.5vh}
+/* experiment map */
+.mapw{display:grid;grid-template-columns:1fr 18.5vw;gap:2.4vw;align-items:stretch}
+.mx{display:grid;grid-template-columns:12.5vw repeat(4,1fr);gap:.45vw}
+.mx .ch{font-size:1.12vw;font-weight:700;padding-bottom:.6vh;border-bottom:1px solid var(--ink);display:flex;flex-direction:column;justify-content:flex-end;line-height:1.3}
+.mx .ch small{font-size:.86vw;font-weight:400;color:var(--slate)}
+.mx .rh{font-family:var(--serif);font-size:1.35vw;font-weight:700;line-height:1.3;display:flex;flex-direction:column;justify-content:center}
+.mx .rh small{font-family:var(--sans);font-size:.88vw;font-weight:400;color:var(--slate)}
+.mx .c{height:12.4vh;padding:.9vh .7vw;display:flex;flex-direction:column;justify-content:space-between;font-size:.88vw;line-height:1.3;background:#fff;box-shadow:inset 0 0 0 1px var(--hair)}
+.mx .c b{font-size:1.45vw;font-weight:600;letter-spacing:-.01em}
+.mx .c .sd{display:flex;gap:.25vw;align-items:center;color:var(--slate)}
+.mx .c .sd i{display:inline-block;width:.62vw;height:.62vw;border-radius:50%;background:var(--ink)}
+.mx .c .ct{color:var(--slate);white-space:nowrap}
+.mx .c.tx{box-shadow:inset 0 0 0 1px var(--hair),inset .3vw 0 0 var(--ox)}
+.mx .c.wv{box-shadow:inset 0 0 0 1px var(--hair),inset .3vw 0 0 var(--steel)}
+.mx .c.un{background:repeating-linear-gradient(135deg,transparent 0 6px,#EFECE4 6px 7px);box-shadow:none;border:1px dashed #BDB5A6;color:var(--mute);justify-content:center;align-items:center;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.84vw}
+.mx .c.na{background:transparent;box-shadow:none;border:1px solid #EAE5DB}
+.bl{border-top:2px solid var(--ink);padding-top:1vh;display:flex;flex-direction:column;gap:.9vh}
+.bl .it2{display:grid;grid-template-columns:1.5vw 1fr;gap:.2vh .6vw;border-bottom:1px solid var(--hair);padding-bottom:.8vh;font-size:.9vw;color:var(--slate);line-height:1.3}
+.bl .it2 b{display:block;color:var(--ink);font-size:1.05vw}
+.bl .it2 svg{width:1.2vw;height:1.2vw;margin-top:.3vh;overflow:visible}
+.enc{display:flex;align-items:center;gap:1.2vw;background:var(--sand);border-top:1px solid var(--hair);padding:1vh 1.2vw;font-size:1.02vw;color:var(--ink)}
+.enc b{font-family:var(--serif);font-size:1.2vw}
+.enc span{color:var(--slate)}
+/* verdict line */
+.vd{display:flex;gap:1.2vw;flex-wrap:wrap;align-items:center}
+.vd .chip{font-size:1.02vw}
+/* heatmap */
+.hm{display:grid;grid-template-columns:11vw repeat(4,1fr) 9vw;gap:.4vw;align-items:stretch}
+.hm .ch{font-size:1.02vw;font-weight:700;line-height:1.3;padding-bottom:.6vh;border-bottom:1px solid var(--ink);display:flex;flex-direction:column;justify-content:flex-end}
+.hm .ch small{font-size:.84vw;font-weight:400;color:var(--slate)}
+.hm .ch svg{width:1vw;height:1vw;overflow:visible;margin-bottom:.3vh}
+.hm .rh{font-family:var(--serif);font-size:1.5vw;font-weight:700;display:flex;flex-direction:column;justify-content:center;line-height:1.25}
+.hm .rh small{font-family:var(--sans);font-size:.86vw;font-weight:400;color:var(--slate)}
+.hm .cell{height:6.6vh;display:flex;align-items:center;justify-content:center;font-size:1.32vw;font-weight:600}
+.hm .dl{display:flex;align-items:center;justify-content:center}
+.hm .dl span{font-size:1.15vw;font-weight:700;padding:.4vh .6vw;border:1px solid var(--ink);min-width:5.4vw;text-align:center}
+.hm .dl span.p{background:var(--ink);color:var(--paper)}
+.hm .dl span.m{border-color:var(--mute);color:var(--slate)}
+/* regime panels */
+.g3p{display:grid;grid-template-columns:1fr 0.8fr 1.25fr;gap:2.6vw;align-items:start}
+.g3p > div{border-top:2px solid var(--ink);padding-top:1vh}
+.g3p .cap{margin-bottom:.8vh}
+/* conclusions */
+.evbar{display:flex;justify-content:space-between;gap:.9vw;flex-wrap:wrap;align-items:center;font-size:.95vw;color:var(--slate);padding:.8vh 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.evbar > span{display:inline-flex;align-items:center;gap:.5vw}
+.ev{display:inline-flex;align-items:center;gap:.35vw;font-size:.82vw;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:.2vh .45vw;border:1px solid var(--ink);white-space:nowrap;vertical-align:middle;line-height:1.3}
+.ev.s3{background:var(--ink);color:var(--paper)}
+.ev.s2{background:#5C5A54;border-color:#5C5A54;color:var(--paper)}
+.ev.s1{background:var(--paper);color:var(--ink)}
+.ev.s0{border-style:dashed;border-color:var(--mute);color:var(--slate);background:transparent}
+.g3{display:grid;grid-template-columns:1fr 1fr .82fr;gap:2.2vw;align-items:stretch}
+.qbox{border-top:5px solid var(--ink);padding-top:1.1vh;display:flex;flex-direction:column;gap:.7vh}
+.qbox.st{border-top-color:var(--steel)}
+.qbox.dm{border-top:2px dashed var(--mute);padding-top:calc(1.1vh + 3px)}
+.qbox h4{font-family:var(--serif);font-size:1.55vw;font-weight:700;line-height:1.15;margin-bottom:.3vh}
+.it{display:grid;grid-template-columns:4.6vw 1fr;gap:.1vh .8vw;align-items:baseline;border-top:1px solid var(--hair);padding-top:.75vh;min-height:5.2vw}
+.it .q{font-size:1.5vw;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.it .q.y{color:var(--steel)}.it .q.no{color:var(--ox)}.it .q.bd{color:var(--slate)}
+.it .x{font-size:1.06vw;font-weight:600;line-height:1.3}
+.it .x .ev{margin-left:.3vw}
+.it .x small{display:block;font-size:.92vw;font-weight:400;color:var(--slate);margin-top:.2vh;line-height:1.3}
+.ut{display:flex;flex-direction:column;gap:.75vh}
+.ut span{border:1px dashed var(--mute);padding:.75vh .8vw;font-size:1.02vw;color:var(--ink);font-weight:600;background:repeating-linear-gradient(135deg,transparent 0 6px,#F3F0EA 6px 7px)}
+/* next steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1.3vw;align-items:stretch}
+.pb{border-top:2px solid var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--hair);padding:2vh 1.1vw;display:flex;flex-direction:column;gap:1.2vh;min-height:30vh;position:relative}
+.pb .pn{font-family:var(--serif);font-size:3.2vw;line-height:1.17;color:var(--ox)}
+.pb h4{font-family:var(--serif);font-size:1.45vw;font-weight:700;line-height:1.22}
+.pb .wy{font-size:.95vw;color:var(--slate);border-top:1px solid var(--hair);padding-top:1vh;margin-top:auto;line-height:1.3}
+.pb .wy b{display:block;font-size:.8vw;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);margin-bottom:.2vh}
+/* chrome */
+.abbr{position:absolute;left:6vw;bottom:2.1vh;max-width:76vw;max-height:8.5vh;overflow:hidden;font-size:1vw;line-height:1.45;color:var(--slate);border-top:1px solid var(--hair);padding-top:.65vh}
+.abbr b{color:var(--ink);font-weight:700}
+#nav{position:fixed;bottom:2.4vh;right:2.6vw;font-size:1.15vw;color:var(--mute);z-index:6;display:flex;gap:.6vw;align-items:center;font-variant-numeric:tabular-nums}
+#nav button{font:inherit;border:1px solid var(--hair);background:var(--paper);color:var(--slate);padding:.25vh .7vw;cursor:pointer}
+#nav button:hover{border-color:var(--ink);color:var(--ink)}
+#pb{position:fixed;left:0;bottom:0;height:3px;width:0;background:var(--ox);transition:width .4s;z-index:6}
+.fade>*{opacity:0;transform:translateY(.6vh);transition:opacity .32s,transform .32s}
+.on.fade>*{opacity:1;transform:none}
+.on.fade>*:nth-child(2){transition-delay:.08s}.on.fade>*:nth-child(3){transition-delay:.16s}
+.fade>.abbr{transform:none}
+#laser{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+body.laser-on,body.laser-on *{cursor:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#161614"/></marker>
+ <marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3D5A80"/></marker>
+ <marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9E2A2B"/></marker>
+ <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FAF8F4"/><line x1="0" y1="0" x2="0" y2="7" stroke="#DDD7CC" stroke-width="2.4"/></pattern>
+</defs></svg>
+
+<!-- 1 · cover -->
+<section class="s fade hero cover">
+<div class="k">20 Dec 2026 · Hongran Ye</div>
+<h1>Laya Milestone Synthesis</h1>
+<div class="sub">Language semantics vs. raw wrist waveforms for sleep staging</div>
+</section>
+
+<!-- 2 · setup -->
+<section class="s fade">
+<h2>BIDSleep Setup</h2>
+<div class="kpi" id="kpi2"></div>
+<svg class="cv" id="sigflow" viewBox="0 0 880 66" role="img" aria-label="Signal flow">
+ <rect x="1" y="6" width="170" height="54" fill="#fff" stroke="#161614" stroke-width="1.3"/>
+ <text class="xn" x="12" y="29" style="font-size:12.5px">Apple Watch Series 6</text>
+ <text class="xs" x="12" y="46" style="font-size:9.6px">3-axis accelerometer + heart rate</text>
+ <line x1="176" y1="33" x2="237" y2="33" stroke="#161614" stroke-width="1.4" marker-end="url(#ah)"/>
+ <text x="206" y="26" text-anchor="middle" style="font-size:9.2px;font-weight:700">Wrist input</text>
+ <rect x="242" y="6" width="160" height="54" fill="#161614"/>
+ <text class="xn" x="253" y="29" style="font-size:12.5px;fill:#FAF8F4">330 s window</text>
+ <text class="xs" x="253" y="46" style="font-size:9.6px;fill:#CFC7B8">target 30 s at 150–180 s</text>
+ <line x1="407" y1="33" x2="466" y2="33" stroke="#161614" stroke-width="1.4" marker-end="url(#ah)"/>
+ <text x="436" y="26" text-anchor="middle" style="font-size:9.2px;font-weight:700">Predicts</text>
+ <rect x="471" y="6" width="130" height="54" fill="#fff" stroke="#9E2A2B" stroke-width="2"/>
+ <text class="xn" x="482" y="29" style="font-size:12.5px">Sleep stage</text>
+ <text class="xs" x="482" y="46" style="font-size:9.6px">W · N1 · N2 · N3 · REM</text>
+ <line x1="710" y1="33" x2="606" y2="33" stroke="#161614" stroke-width="1.4" marker-end="url(#ah)"/>
+ <text x="658" y="26" text-anchor="middle" style="font-size:9.2px;font-weight:700">Ground-truth labels</text>
+ <rect x="715" y="6" width="164" height="54" fill="#fff" stroke="#161614" stroke-width="1.3"/>
+ <text class="xn" x="726" y="29" style="font-size:12.5px">Dreem 2 EEG headband</text>
+ <text class="xs" x="726" y="46" style="font-size:9.6px">expert-reviewed per 30 s</text>
+</svg>
+<div>
+ <div class="tgs" style="margin-bottom:1vh"><div class="cap" id="mixcap"></div><div class="tg" data-g="cls"><span>Classes</span><button data-v="5" class="a">5-class</button><button data-v="4">4-class</button></div></div>
+ <div id="stmix"></div>
+</div>
+<div class="abbr"><b>Split</b> subject-independent 5-fold cross-validation <span class="nw" id="foldtxt"></span>; identical folds, labels and validity masks for every model. <b>4-class</b> merges N1 + N2 into Light. <b>2-ch</b> acceleration magnitude + heart rate; <b>4-ch</b> 3 acceleration axes + heart rate (1 Hz).</div>
+</section>
+
+<!-- 3 · two questions -->
+<section class="s fade">
+<h2>Two Questions</h2>
+<div class="g2">
+ <div class="qp">
+  <h3><small>Hypothesis A</small>Do English words help?</h3>
+  <svg class="cv" viewBox="0 0 420 196" role="img" aria-label="Control logic for word meaning and pretrained weights">
+   <g id="qa"></g>
+  </svg>
+ </div>
+ <div class="qp b">
+  <h3><small>Hypothesis B</small>Raw waveform or computed features?</h3>
+  <svg class="cv" viewBox="0 0 420 196" role="img" aria-label="Inputs and models compared">
+   <g id="qb"></g>
+  </svg>
+ </div>
+</div>
+<div class="abbr"><b>Pseudoword control</b> text swaps stage names, descriptors and units for token-matched pseudowords; waveform swaps stage names only; weights stay pretrained. <b>Random-init control</b> same input, randomly initialised Laya weights. <b>15 computed features</b> movement + heart-rate summaries over Pre / Target / Post windows.</div>
+</section>
+
+<!-- 4 · experiment map -->
+<section class="s fade">
+<h2>Experiment Map</h2>
+<div class="mapw">
+ <div class="mx" id="mx"></div>
+ <div class="bl" id="bl"></div>
+</div>
+<div class="enc"><b>Laya (ModernBERT-large backbone)</b><span>28-layer encoder · 395,045,634 weights · frozen in every run</span></div>
+<div class="abbr"><b>LoRA</b> low-rank adapters on all 28 attention layers (r = 8, α = 16); 2-ch waveform LoRA also trains a 52,224-weight input projection. <b>Full training</b> input + LoRA + decision head + scorer. Trainable weights shown; ● = one seed. Neural training 8 epochs (32 in one 25% comparison), zero-shot 0, HistGradientBoosting 500 iterations.</div>
+</section>
+
+<!-- 5 · zero-shot -->
+<section class="s fade">
+<h2>Zero-Shot Fails</h2>
+<div class="tgs">
+ <div class="tg" data-g="cls"><span>Classes</span><button data-v="5" class="a">5-class</button><button data-v="4">4-class</button></div>
+ <div class="lgd" id="zsl"></div>
+</div>
+<div id="zsv"></div>
+<div class="cl3" id="zsk"></div>
+<div class="abbr"><b>Bars</b> predicted-stage shares pooled over 213,432 epochs. <b>Macro-F1</b> All (subject-level), 5 folds, n = 47, seed 42. <b>κ</b> Cohen’s kappa (pooled). Uniform-guess reference from an earlier analysis; always-N2 / always-Light is the majority reference.</div>
+</section>
+
+<!-- 6 · words vs weights -->
+<section class="s fade">
+<h2>Words vs. Weights</h2>
+<div class="tgs">
+ <div class="vd">
+  <span class="chip">Consistent English gain with LoRA: <b style="color:#9E2A2B">NO</b> <span class="ev s2">Moderate</span></span>
+  <span class="chip">Pretrained weights with LoRA: <b style="color:#3D5A80">YES</b> <span class="ev s2">Moderate</span></span>
+ </div>
+ <div class="tg" data-g="cls"><span>Classes</span><button data-v="5" class="a">5-class</button><button data-v="4">4-class</button></div>
+</div>
+<div id="fw"></div>
+<div class="abbr"><b>Difference</b> paired subject-level Macro-F1 (points), n = 47, 95% BCa CI (10,000 resamples). Filled dot = CI excludes 0. ◇ single seeds; 3-seed rows average each subject over seeds 42–44 before pairing (post hoc; seeds 43/44 on H100 NVL, seed 42 on A100 80GB).</div>
+</section>
+
+<!-- 7 · where the prior fades -->
+<section class="s fade">
+<h2>Where the Prior Fades</h2>
+<div class="tgs">
+ <div class="cap">Paired subject-level Macro-F1 · BIDSleep n = 47, DREAMT n = 100</div>
+ <div class="tg" data-g="cls"><span>Classes</span><button data-v="5" class="a">5-class</button><button data-v="4">4-class</button></div>
+</div>
+<div id="fp"></div>
+<div class="abbr">Channel set and training depth change together. 25% rows: one quarter of training subjects, seed 42; 32 epochs give 8.56% extra optimiser steps. <b>DREAMT</b> five Laya runs share training subjects and test on 100 external subjects. Grey band = 4-class difference not logged.</div>
+</section>
+
+<!-- 8 · benchmark -->
+<section class="s fade">
+<h2>Benchmark</h2>
+<div class="tgs">
+ <div class="tgs-l">
+  <div class="tg" data-g="met"><span>Metric</span><button data-v="f1" class="a">Subject-level Macro-F1</button><button data-v="acc">Pooled accuracy</button><button data-v="kap">Pooled κ</button></div>
+  <div class="tg" data-g="cls"><span>Classes</span><button data-v="5" class="a">5-class</button><button data-v="4">4-class</button></div>
+ </div>
+ <div class="lgd" id="lbl"></div>
+</div>
+<div id="lb"></div>
+<div class="abbr" id="lbab"></div>
+</section>
+
+<!-- 9 · waveform vs features -->
+<section class="s fade">
+<h2>Waveform vs. Features</h2>
+<div class="tgs">
+ <div class="vd">
+  <span class="chip">2-ch waveform + LoRA beats features: <b style="color:#3D5A80">YES</b> <span class="ev s2">Moderate</span></span>
+  <span class="chip">Every waveform beats features: <b style="color:#9E2A2B">NO</b> <span class="ev s3">Strong</span></span>
+ </div>
+ <div class="tg" data-g="cls"><span>Classes</span><button data-v="5" class="a">5-class</button><button data-v="4">4-class</button></div>
+</div>
+<div id="fv"></div>
+<div class="abbr"><b>Difference</b> waveform − computed features, paired subject-level Macro-F1, n = 47, 95% BCa, seed 42. Rows counting “tree” or “text” are sign-flipped from the reported computed − waveform direction. Tree contrasts also change model family. Most are post hoc. Laya on GPU, trees and SLAMSS on CPU.</div>
+</section>
+
+<!-- 10 · per-stage -->
+<section class="s fade">
+<h2>Per-Stage Trade-offs</h2>
+<div class="tgs">
+ <div class="cap" id="hmcap"></div>
+ <div class="tg" data-g="cls"><span>Classes</span><button data-v="5" class="a">5-class</button><button data-v="4">4-class</button></div>
+</div>
+<div class="hm" id="hm"></div>
+<svg class="cv" id="n1s" viewBox="0 0 880 40" role="img" aria-label="Predicted N1 share"></svg>
+<div class="abbr"><b>Per-stage F1</b> pooled over 213,432 epochs, seed 42; no per-stage confidence intervals exist. Darker cell = higher F1 within the stage. <b>Δ</b> Laya (LoRA, 2-ch waveform) − HistGradientBoosting, arithmetic on displayed values. No waveform + feature fusion run exists.</div>
+</section>
+
+<!-- 11 · depth, channels, seeds -->
+<section class="s fade">
+<h2>Depth, Channels, Seeds</h2>
+<div class="tgs">
+ <div class="cap">Laya, All (subject-level) Macro-F1, n = 47</div>
+ <div class="tg" data-g="cls"><span>Classes</span><button data-v="5" class="a">5-class</button><button data-v="4">4-class</button></div>
+</div>
+<div class="g3p">
+ <div><div class="cap">Training depth · 2-ch waveform</div><svg class="cv" id="rgD" viewBox="0 0 300 210" role="img" aria-label="Training depth"></svg></div>
+ <div><div class="cap">Channels · Full training</div><svg class="cv" id="rgC" viewBox="0 0 240 210" role="img" aria-label="Channel count"></svg></div>
+ <div><div class="cap">Seeds · 2-ch waveform LoRA</div><svg class="cv" id="rgS" viewBox="0 0 380 210" role="img" aria-label="Seeds"></svg></div>
+</div>
+<div class="abbr">Full training ran on H100 NVL with an earlier executor; seed-42 LoRA and Input layer only on A100 80GB. Seeds 43/44 on H100 NVL, so seed and GPU are confounded. Paired 4-class differences were not logged for depth and channel contrasts.</div>
+</section>
+
+<!-- 12 · conclusions -->
+<section class="s fade">
+<h2>Conclusions</h2>
+<div class="evbar">
+ <span><span class="ev s3">Strong</span>several paired tests agree</span>
+ <span><span class="ev s2">Moderate</span>single seed or post hoc mean</span>
+ <span><span class="ev s1">Boundary</span>direction unresolved or no CI</span>
+ <span><span class="ev s0">Untested</span>no valid run</span>
+</div>
+<div class="g3">
+ <div class="qbox">
+  <h4>Language semantics</h4>
+  <div class="it"><span class="q no">NO</span><span class="x">English words consistently help LoRA<span class="ev s2">Moderate</span><small>text −0.04 <span class="nw">(22/47)</span>; 2-ch waveform −0.20 <span class="nw">(3 seeds)</span></small></span></div>
+  <div class="it"><span class="q y">YES</span><span class="x">Pretrained weights help LoRA<span class="ev s2">Moderate</span><small>text +3.46; pseudoword arm +3.50; 2-ch waveform +1.10</small></span></div>
+  <div class="it"><span class="q bd">?</span><span class="x">Prior in 4-ch Full training<span class="ev s1">Boundary</span><small>−0.40; −3.53 at 25% data; −2.02 on DREAMT</small></span></div>
+  <div class="it"><span class="q no">NO</span><span class="x">Zero-shot beats uniform guess<span class="ev s2">Moderate</span><small>16.70 vs 18.5; LoRA adds +20.30 <span class="nw">(47/47)</span></small></span></div>
+ </div>
+ <div class="qbox st">
+  <h4>Raw waveform vs. features</h4>
+  <div class="it"><span class="q y">YES</span><span class="x">2-ch waveform + LoRA beats features<span class="ev s2">Moderate</span><small>+1.16 vs HistGradientBoosting; +1.60 vs text</small></span></div>
+  <div class="it"><span class="q no">NO</span><span class="x">Every waveform beats features<span class="ev s3">Strong</span><small>4-ch Laya −1.33; SLAMSS 4-ch −2.95; Input only −2.70</small></span></div>
+  <div class="it"><span class="q bd">?</span><span class="x">Stage pattern vs tree, seed 42<span class="ev s1">Boundary</span><small>N1 +5.65, N3 +1.52 · W −2.46, REM −0.93 <span class="nw">(pooled F1)</span></small></span></div>
+  <div class="it"><span class="q y">YES</span><span class="x">2-ch beats 4-ch in Full training<span class="ev s2">Moderate</span><small>+2.48 <span class="nw">(40/47)</span></small></span></div>
+ </div>
+ <div class="qbox dm">
+  <h4>Not yet tested</h4>
+  <div class="ut"><span>Instruction-tuned generative decoders</span><span>Full-parameter fine-tuning</span><span>Full-night context</span><span>Waveform + feature fusion</span><span>External cohort for 2-ch / text</span><span>Multi-seed text arms</span><span>PSG signals</span></div>
+ </div>
+</div>
+<div class="abbr">5-class, Macro-F1 differences in points (paired, n = 47; DREAMT n = 100), except zero-shot vs uniform guess (absolute scores). Stage differences are pooled F1 without CIs. Laya, 330 s wrist input. Text tests compare English with pseudowords. No numeric-only LoRA control.</div>
+</section>
+
+<!-- 13 · next steps -->
+<section class="s fade">
+<h2>Next Steps</h2>
+<div class="cap">Proposals from the untested boundaries</div>
+<div class="steps">
+ <div class="pb"><div class="pn">1</div><h4>Repeat 15-feature text arms on seeds 43 and 44</h4><div class="wy"><b>Closes</b>single-seed text evidence</div></div>
+ <div class="pb"><div class="pn">2</div><h4>Fuse 2-ch waveform with 15 features</h4><div class="wy"><b>Closes</b>untested complementarity</div></div>
+ <div class="pb"><div class="pn">3</div><h4>Test 2-ch waveform, text and HistGradientBoosting on DREAMT</h4><div class="wy"><b>Closes</b>no external cohort</div></div>
+ <div class="pb"><div class="pn">4</div><h4>Extend context beyond 330 s</h4><div class="wy"><b>Closes</b>full-night context</div></div>
+ <div class="pb"><div class="pn">5</div><h4>Evaluate instruction-tuned generative decoders</h4><div class="wy"><b>Closes</b>one backbone family</div></div>
+</div>
+<div class="abbr">Order follows the untested boundaries in Conclusions. Proposals only; no approval or schedule implied.</div>
+</section>
+
+<!-- 14 · thank you -->
+<section class="s fade hero" style="align-items:center;text-align:center"><h1 style="font-size:8.5vw">Thank you</h1></section>
+
+<div id="pb"></div>
+<div id="nav"><button id="prv" aria-label="Previous slide">‹</button><span><span id="pg">1</span> / <span id="pt"></span></span><button id="nxt" aria-label="Next slide">›</button></div>
+<canvas id="laser"></canvas>
+
+<script>
+const D={"E":{"zs":{"s5":16.6966,"s4":21.7865,"a5":27.2461,"k5":0.0037,"a4":37.6279,"k4":0.0065,"f5":{"W":0.0,"N1":6.01,"N2":29.04,"N3":12.42,"REM":37.02},"f4":{"W":0.0,"Light":51.8,"Deep":4.76,"REM":31.29},"d5":{"W":0.0,"N1":6.21,"N2":23.38,"N3":8.46,"REM":61.94},"d4":{"W":0.0,"Light":60.37,"Deep":2.65,"REM":36.98},"tp":0,"ep":0},"tl":{"s5":36.9919,"s4":44.2985,"a5":47.1031,"k5":0.2536,"a4":50.8926,"k4":0.2475,"f5":{"W":40.59,"N1":8.67,"N2":52.51,"N3":40.64,"REM":50.64},"f4":{"W":38.74,"Light":57.78,"Deep":39.7,"REM":48.13},"d5":{"W":7.41,"N1":1.34,"N2":47.55,"N3":14.59,"REM":29.12},"d4":{"W":6.0,"Light":56.47,"Deep":13.57,"REM":23.96},"tp":920576,"ep":8},"tp":{"s5":37.0319,"s4":44.2937,"a5":47.4484,"k5":0.2562,"a4":51.1793,"k4":0.2488,"f5":{"W":40.47,"N1":8.68,"N2":53.18,"N3":40.3,"REM":50.84},"f4":{"W":38.39,"Light":58.27,"Deep":39.28,"REM":48.33},"d5":{"W":6.83,"N1":1.31,"N2":48.24,"N3":14.06,"REM":29.55},"d4":{"W":5.45,"Light":57.24,"Deep":13.11,"REM":24.19},"tp":920576,"ep":8},"tr":{"s5":33.5306,"s4":34.6338,"a5":46.695,"k5":0.2347,"a4":49.3928,"k4":0.1731,"f5":{"W":37.64,"N1":1.43,"N2":54.39,"N3":31.28,"REM":50.54},"f4":{"W":33.98,"Light":60.57,"Deep":2.87,"REM":45.72},"d5":{"W":7.44,"N1":0.18,"N2":52.44,"N3":8.72,"REM":31.21},"d4":{"W":5.15,"Light":72.18,"Deep":0.48,"REM":22.2},"tp":920576,"ep":8},"hgb":{"s5":37.4312,"s4":44.7408,"a5":47.9792,"k5":0.2634,"a4":51.5091,"k4":0.2529,"f5":{"W":42.88,"N1":8.55,"N2":53.6,"N3":38.67,"REM":51.96},"f4":{"W":41.33,"Light":58.51,"Deep":37.63,"REM":48.91},"d5":{"W":7.48,"N1":1.27,"N2":48.19,"N3":12.24,"REM":30.81},"d4":{"W":6.18,"Light":57.63,"Deep":11.35,"REM":24.84},"tp":null,"ep":500},"wi":{"s5":34.7277,"s4":42.7244,"a5":46.9161,"k5":0.2379,"a4":50.9717,"k4":0.2302,"f5":{"W":39.33,"N1":1.44,"N2":53.85,"N3":33.83,"REM":50.89},"f4":{"W":38.17,"Light":59.47,"Deep":30.79,"REM":47.83},"d5":{"W":6.62,"N1":0.25,"N2":52.69,"N3":10.69,"REM":29.74},"d4":{"W":5.49,"Light":62.53,"Deep":8.83,"REM":23.16},"tp":55296,"ep":8},"wl":{"s5":38.5913,"s4":45.6391,"a5":47.6915,"k5":0.264,"a4":52.2073,"k4":0.269,"f5":{"W":40.42,"N1":14.2,"N2":54.27,"N3":40.19,"REM":51.03},"f4":{"W":39.81,"Light":59.55,"Deep":39.52,"REM":49.89},"d5":{"W":7.21,"N1":3.5,"N2":49.76,"N3":15.78,"REM":23.75},"d4":{"W":6.52,"Light":56.74,"Deep":14.85,"REM":21.88},"tp":972800,"ep":8},"wf":{"s5":38.5793,"s4":45.8862,"a5":47.8265,"k5":0.2648,"a4":52.3727,"k4":0.2719,"f5":{"W":41.08,"N1":13.27,"N2":53.9,"N3":40.5,"REM":51.73},"f4":{"W":40.4,"Light":59.27,"Deep":40.0,"REM":50.71},"d5":{"W":6.69,"N1":3.19,"N2":49.86,"N3":16.28,"REM":23.97},"d4":{"W":6.02,"Light":56.4,"Deep":15.45,"REM":22.13},"tp":27237377,"ep":8},"w4":{"s5":36.0982,"s4":43.118,"a5":44.8279,"k5":0.2273,"a4":49.3319,"k4":0.2322,"f5":{"W":37.08,"N1":13.4,"N2":51.56,"N3":37.16,"REM":48.01},"f4":{"W":36.75,"Light":56.98,"Deep":37.0,"REM":46.95},"d5":{"W":7.93,"N1":3.37,"N2":47.91,"N3":16.03,"REM":24.76},"d4":{"W":7.22,"Light":54.3,"Deep":15.41,"REM":23.07},"tp":27278337,"ep":8},"dh":{"s5":34.6982,"s4":43.2033,"a5":45.1109,"k5":0.2212,"a4":49.4743,"k4":0.2274,"f5":{"W":41.12,"N1":3.12,"N2":50.16,"N3":38.34,"REM":48.27},"f4":{"W":39.53,"Light":56.45,"Deep":37.73,"REM":46.38},"d5":{"W":6.12,"N1":0.48,"N2":47.92,"N3":14.77,"REM":30.7},"d4":{"W":5.19,"Light":55.21,"Deep":13.94,"REM":25.66},"tp":26378245,"ep":8},"s2":{"s5":36.6384,"s4":43.7246,"a5":46.7681,"k5":0.2428,"a4":51.0832,"k4":0.2369,"f5":{"W":44.96,"N1":9.39,"N2":53.49,"N3":36.01,"REM":48.19},"f4":{"W":44.1,"Light":59.38,"Deep":34.62,"REM":44.89},"d5":{"W":8.93,"N1":1.45,"N2":52.75,"N3":11.65,"REM":25.21},"d4":{"W":7.09,"Light":62.34,"Deep":10.65,"REM":19.92},"tp":736133,"ep":8},"s4":{"s5":34.4819,"s4":41.9833,"a5":43.642,"k5":0.2095,"a4":47.8251,"k4":0.2074,"f5":{"W":40.12,"N1":7.23,"N2":49.25,"N3":34.18,"REM":47.31},"f4":{"W":38.51,"Light":55.64,"Deep":33.6,"REM":44.72},"d5":{"W":8.66,"N1":1.03,"N2":44.74,"N3":14.05,"REM":31.52},"d4":{"W":7.2,"Light":54.15,"Deep":12.86,"REM":25.79},"tp":739717,"ep":8},"wl43":{"s5":38.7739,"s4":45.9692,"a5":48.6169,"k5":0.2757,"a4":52.8609,"k4":0.2789,"f5":{"W":42.6,"N1":13.11,"N2":55.19,"N3":36.93,"REM":53.6},"f4":{"W":42.24,"Light":59.88,"Deep":35.85,"REM":52.68},"d5":{"W":8.2,"N1":3.09,"N2":49.42,"N3":12.31,"REM":26.98},"d4":{"W":7.44,"Light":56.21,"Deep":11.38,"REM":24.97},"tp":972800,"ep":8},"wl44":{"s5":38.8312,"s4":45.6319,"a5":47.9427,"k5":0.2687,"a4":52.3773,"k4":0.2711,"f5":{"W":41.64,"N1":15.97,"N2":54.33,"N3":38.23,"REM":52.28},"f4":{"W":41.2,"Light":59.37,"Deep":37.5,"REM":51.34},"d5":{"W":7.82,"N1":4.04,"N2":48.86,"N3":13.07,"REM":26.21},"d4":{"W":7.07,"Light":56.44,"Deep":12.26,"REM":24.23},"tp":972800,"ep":8},"wlp":{"s5":39.3133,"s4":47.0383,"a5":48.8521,"k5":0.2802,"a4":53.1265,"k4":0.2854,"f5":{"W":42.52,"N1":12.43,"N2":54.65,"N3":42.37,"REM":52.65},"f4":{"W":41.9,"Light":59.79,"Deep":41.78,"REM":51.19},"d5":{"W":7.57,"N1":2.59,"N2":49.28,"N3":16.41,"REM":24.16},"d4":{"W":6.76,"Light":56.06,"Deep":15.46,"REM":21.72},"tp":972800,"ep":8},"wlp43":{"s5":38.0927,"s4":45.6307,"a5":48.4965,"k5":0.2712,"a4":52.7025,"k4":0.2748,"f5":{"W":42.11,"N1":11.11,"N2":55.23,"N3":36.74,"REM":53.14},"f4":{"W":41.6,"Light":59.74,"Deep":35.82,"REM":52.36},"d5":{"W":7.54,"N1":2.66,"N2":49.95,"N3":11.99,"REM":27.86},"d4":{"W":6.79,"Light":56.38,"Deep":11.2,"REM":25.63},"tp":972800,"ep":8},"wlp44":{"s5":39.388,"s4":46.777,"a5":48.7654,"k5":0.2796,"a4":53.239,"k4":0.2862,"f5":{"W":42.25,"N1":14.32,"N2":54.54,"N3":39.4,"REM":54.1},"f4":{"W":41.7,"Light":59.84,"Deep":38.69,"REM":53.18},"d5":{"W":7.32,"N1":3.26,"N2":48.1,"N3":14.08,"REM":27.25},"d4":{"W":6.53,"Light":55.41,"Deep":13.15,"REM":24.92},"tp":972800,"ep":8},"wlr":{"s5":37.3545,"s4":43.2668,"a5":49.5755,"k5":0.2767,"a4":53.409,"k4":0.2596,"f5":{"W":44.27,"N1":5.03,"N2":56.03,"N3":37.21,"REM":53.76},"f4":{"W":42.82,"Light":62.08,"Deep":23.93,"REM":52.02},"d5":{"W":7.43,"N1":0.69,"N2":54.39,"N3":11.32,"REM":26.16},"d4":{"W":6.03,"Light":65.75,"Deep":5.65,"REM":22.57},"tp":972800,"ep":8},"wlr43":{"s5":37.1727,"s4":43.7217,"a5":49.4073,"k5":0.2754,"a4":53.3655,"k4":0.2679,"f5":{"W":44.5,"N1":5.75,"N2":55.37,"N3":33.0,"REM":55.53},"f4":{"W":43.09,"Light":61.03,"Deep":23.73,"REM":54.54},"d5":{"W":6.82,"N1":0.83,"N2":51.4,"N3":9.03,"REM":31.91},"d4":{"W":5.48,"Light":61.09,"Deep":5.35,"REM":28.07},"tp":972800,"ep":8},"wlr44":{"s5":38.3551,"s4":42.3562,"a5":50.1064,"k5":0.2876,"a4":53.6672,"k4":0.263,"f5":{"W":43.84,"N1":8.26,"N2":56.24,"N3":36.04,"REM":55.83},"f4":{"W":41.62,"Light":62.3,"Deep":17.52,"REM":54.61},"d5":{"W":7.03,"N1":1.46,"N2":51.42,"N3":9.82,"REM":30.26},"d4":{"W":5.39,"Light":64.78,"Deep":3.59,"REM":26.24},"tp":972800,"ep":8},"wl3":{"s5":38.7321,"s4":45.7467,"a5":null,"k5":null,"a4":null,"k4":null,"f5":null,"f4":null,"d5":null,"d4":null,"tp":null,"ep":null},"wlp3":{"s5":38.9313,"s4":46.482,"a5":null,"k5":null,"a4":null,"k4":null,"f5":null,"f4":null,"d5":null,"d4":null,"tp":null,"ep":null},"wlr3":{"s5":37.6274,"s4":43.1149,"a5":null,"k5":null,"a4":null,"k4":null,"f5":null,"f4":null,"d5":null,"d4":null,"tp":null,"ep":null}},"P":{"lift":{"5":[20.2953,18.639,21.5694,47,47],"4":[22.512,20.5465,24.0813,47,47]},"txtPw":{"5":[-0.04,-0.3396,0.2735,22,47],"4":[0.0047,-0.3073,0.3065,22,47]},"wavPw3":{"5":[-0.1992,-0.5436,0.1797,20,47],"4":[-0.7352,-1.1068,-0.3239,13,47]},"wavPw42":{"5":[-0.7221,-1.394,-0.0307,15,47],"4":[-1.3992,-2.0702,-0.6986,14,47]},"wavPw43":{"5":[0.6812,0.2001,1.1772,31,47],"4":[0.3385,-0.217,0.9284,27,47]},"wavPw44":{"5":[-0.5568,-1.1395,-0.0638,18,47],"4":[-1.1451,-1.7804,-0.5509,13,47]},"inpPw":{"5":[1.4754,0.9102,2.0323,36,47],"4":[2.0198,1.2422,2.7598,38,47]},"txtRi":{"5":[3.4613,2.7892,4.1429,43,47],"4":[9.6647,8.4413,10.8023,46,47]},"txtPwRi":{"5":[3.5013,2.7914,4.2437,43,47],"4":[9.66,8.4195,10.8174,46,47]},"wavRi3":{"5":[1.1047,0.5575,1.6475,32,47],"4":[2.6318,1.9067,3.438,39,47]},"wavRi42":{"5":[1.2367,0.4533,2.0158,29,47],"4":[2.3723,1.3462,3.5269,34,47]},"wavRi43":{"5":[1.6011,1.0111,2.2543,36,47],"4":[2.2475,1.4724,3.0131,37,47]},"wavRi44":{"5":[0.4762,-0.2756,1.2281,27,47],"4":[3.2757,1.9433,4.5448,38,47]},"w4Ri":{"5":[-0.3966,-1.0261,0.2312,20,47],"4":null},"w4Ri25":{"5":[-3.5335,-4.3592,-2.6116,6,47],"4":null},"w4Ri25e":{"5":[-2.192,-2.8344,-1.5356,8,47],"4":null},"drRi":{"5":[-2.0201,-2.6735,-1.3898,24,100],"4":[-2.6953,-3.5633,-1.8303,29,100]},"encPre":{"5":[1.3999,0.5959,2.16,34,47],"4":null},"encRand":{"5":[1.7965,1.1646,2.4061,37,47],"4":null},"hgbWl":{"5":[1.16,0.4651,1.9932,32,47],"4":[0.8984,0.1084,1.8675,29,47]},"hgbWf":{"5":[-1.1481,-2.0028,-0.4506,17,47],"4":[-1.1455,-2.1313,-0.3058,18,47]},"hgbS2":{"5":[-0.7928,-1.4817,0.1385,15,47],"4":[-1.0162,-1.9654,0.1286,17,47]},"hgbW4":{"5":[-1.3331,-2.224,-0.3528,15,47],"4":[-1.6228,-2.7382,-0.4329,18,47]},"hgbWi":{"5":[-2.7036,-3.5473,-1.7926,8,47],"4":[-2.0164,-3.0902,-0.934,12,47]},"hgbS4":{"5":[-2.9493,-3.9457,-1.9923,9,47],"4":[-2.7575,-4.0351,-1.5512,12,47]},"txtWl":{"5":[-1.5994,-2.439,-0.8833,10,47],"4":[-1.3406,-2.2048,-0.5553,11,47]},"txtHgb":{"5":[-0.4393,-0.9025,-0.0147,19,47],"4":[-0.4423,-1.002,0.1026,19,47]},"depth1":{"5":[3.8636,3.0779,4.5992,43,47],"4":null},"depth2":{"5":[-0.012,-0.5273,0.4461,24,47],"4":null},"chan":{"5":[2.4811,1.7435,3.2446,40,47],"4":null}},"T":{"5":{"W":10.39,"N1":7.12,"N2":37.77,"N3":18.69,"REM":26.03},"4":{"W":10.39,"Light":44.88,"Deep":18.69,"REM":26.03}},"REF":{"maj5":10.91,"maj4":15.41,"uni5":18.5,"uni4":23.4},"COH":{"subjects":47,"nights":253,"epochs":213432,"folds":[10,10,9,9,9],"dreamt":100}};
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const st={cls:'5',met:'f1'};
+const sgn=(x,d=2)=>{const a=Math.abs(x).toFixed(d);return (+a===0?'':(x>0?'+':'−'))+a};
+const f2=v=>v.toFixed(2),r2=v=>Math.round(v*100)/100;
+const C={ink:'#161614',slate:'#5C5A54',mute:'#8A867D',sand:'#EFECE4',hair:'#DDD7CC',paper:'#FAF8F4',ox:'#9E2A2B',steel:'#3D5A80',grey:'#A39D90'};
+const tx=(x,y,s,cls='',a='')=>`<text x="${r2(x)}" y="${r2(y)}"${cls?` class="${cls}"`:''} ${a}>${s}</text>`;
+const ln=(x1,y1,x2,y2,c,w=1,a='')=>`<line x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(x2)}" y2="${r2(y2)}" stroke="${c}" stroke-width="${w}" ${a}/>`;
+const rc=(x,y,w,h,fill,a='')=>`<rect x="${r2(x)}" y="${r2(y)}" width="${r2(Math.max(0,w))}" height="${r2(h)}" fill="${fill}" ${a}/>`;
+const lab2=(x,y,a,b,ga=11.5,gb=9)=>tx(x,y,a,'xn',`style="font-size:${ga}px"`)+(b?tx(x,y+ga+2.4,b,'xs',`style="font-size:${gb}px"`):'');
+const nf=v=>v.toLocaleString('en-US');
+function grow(scope){const b=typeof scope==='string'?$(scope):scope;if(!b)return;const els=[...b.querySelectorAll('.gx')];if(!els.length||!b.closest('.on')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ els.forEach(e=>e.classList.add('g0'));void b.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(e=>e.classList.remove('g0'))))}
+/* markers: shape = model family, colour = input */
+function mk(shape,x,y,col,fill,r=5){const X=r2(x),Y=r2(y),f=fill?col:C.paper,a=`fill="${f}" stroke="${col}" stroke-width="1.8"`;
+ if(shape==='sq')return `<rect x="${r2(x-r*.88)}" y="${r2(y-r*.88)}" width="${r2(r*1.76)}" height="${r2(r*1.76)}" ${a}/>`;
+ if(shape==='tri')return `<polygon points="${X},${r2(y-r*1.1)} ${r2(x+r*1.05)},${r2(y+r*.8)} ${r2(x-r*1.05)},${r2(y+r*.8)}" ${a}/>`;
+ if(shape==='dia')return `<polygon points="${X},${r2(y-r*1.15)} ${r2(x+r*1.05)},${Y} ${X},${r2(y+r*1.15)} ${r2(x-r*1.05)},${Y}" ${a}/>`;
+ return `<circle cx="${X}" cy="${Y}" r="${r}" ${a}/>`}
+const mkIcon=(shape,col,fill)=>`<svg viewBox="-7 -7 14 14">${mk(shape,0,0,col,fill,4.6)}</svg>`;
+const E=D.E,P=D.P;
+const pv=(k,c,flip)=>{const v=P[k][c];if(!v)return null;return flip?[-v[0],-v[2],-v[1],v[3],v[4]]:v};
+
+/* ---------- Slide 2 ---------- */
+const STC={W:['#E9E3D6','#161614'],N1:['#CFC6B5','#161614'],N2:['#625F57','#FAF8F4'],N3:['#33312D','#FAF8F4'],REM:['#AEB8C1','#161614'],Light:['#A39B8B','#161614'],Deep:['#33312D','#FAF8F4']};
+function stackBar(d,x0,y,w,h,title,fs=12){const keys=Object.keys(d),tot=keys.reduce((a,k)=>a+d[k],0);let x=x0,s='';
+ keys.forEach(k=>{const v=d[k],sw=v/tot*w,[bg,fg]=STC[k];
+  s+=`<g><title>${title} · ${k}: ${f2(v)}%</title>${rc(x,y,Math.max(0,sw-1.5),h,bg)}`;
+  const mid=x+(sw-1.5)/2,lbl=(yy,t,size)=>tx(mid,yy,t,'',`text-anchor="middle" style="font-size:${size}px;font-weight:700;fill:${fg}"`);
+  if(sw>=78)s+=lbl(y+h/2+fs*.36,`${k} ${f2(v)}%`,fs);
+  else if(sw>=34)s+=lbl(y+h/2-2.5,k,10)+lbl(y+h/2+10.5,f2(v),9.6);
+  else if(sw>=14)s+=lbl(y+h/2+3.5,k,9.4);
+  s+='</g>';x+=sw});return s}
+function renderS2(){
+ const c=D.COH;
+ $('#kpi2').innerHTML=`<div><div class="n">${c.subjects}</div><div class="l">subjects</div></div><div><div class="n">${c.nights}</div><div class="l">nights</div></div><div><div class="n">${nf(c.epochs)}</div><div class="l">scored 30 s epochs</div></div><div><div class="n">5</div><div class="l">subject-independent folds</div></div>`;
+ $('#foldtxt').textContent='('+c.folds.join(' · ')+' test subjects)';
+ $('#mixcap').textContent=`True stage mix (${nf(c.epochs)} epochs)`;
+ $('#stmix').innerHTML=`<svg class="cv" viewBox="0 0 880 44">${stackBar(D.T[st.cls],0,0,881.5,44,'True stages',12.5)}</svg>`}
+
+/* ---------- Slide 3 (static diagrams) ---------- */
+(function(){
+ const tile=(x,y,w,h,title,l1,l2,hl)=>{let s=rc(x,y,w,h,'#fff',`stroke="${hl?C.ox:C.ink}" stroke-width="${hl?2.2:1.2}"`)+tx(x+w/2,y+20,title,'xn','text-anchor="middle" style="font-size:11px"');
+  s+=tx(x+10,y+42,'Words','xh')+tx(x+w-10,y+42,l1[0],'',`text-anchor="end" style="font-size:10.5px;font-weight:700;fill:${l1[1]?C.ox:C.ink}"`);
+  s+=tx(x+10,y+60,'Weights','xh')+tx(x+w-10,y+60,l2[0],'',`text-anchor="end" style="font-size:10.5px;font-weight:700;fill:${l2[1]?C.ox:C.ink}"`);return s};
+ let a=tile(0,8,128,72,'Pseudoword control',['Pseudowords',1],['Pretrained',0])+tile(146,8,128,72,'Pretrained',['English',0],['Pretrained',0],1)+tile(292,8,128,72,'Random-init control',['English',0],['Random',1]);
+ const br=(x1,x2,y,l1,l2)=>`<path d="M${x1} ${y-12}V${y}H${x2}V${y-12}" fill="none" stroke="${C.ox}" stroke-width="1.6"/>`+tx((x1+x2)/2,y+17,l1,'xn','text-anchor="middle" style="font-size:11px"')+tx((x1+x2)/2,y+31,l2,'xs','text-anchor="middle" style="font-size:9.6px"');
+ a+=br(64,210,104,'Pretrained − Pseudoword','tests word meaning');
+ a+=br(210,356,150,'Pretrained − Random-init','isolates pretrained weights');
+ a+=ln(210,106,210,138,C.hair,1,'stroke-dasharray="2 3"');
+ $('#qa').innerHTML=a;
+ const box=(x,y,w,h,t,sub,col,fill)=>rc(x,y,w,h,fill||'#fff',`stroke="${col}" stroke-width="1.6"`)+tx(x+10,y+19,t,'xn',`style="font-size:11.5px;${fill?'fill:#FAF8F4':''}"`)+(sub?tx(x+10,y+34,sub,'xs',`style="font-size:9.4px;${fill?'fill:#CFC7B8':''}"`):'');
+ let b=box(0,14,150,46,'2-ch / 4-ch waveform','raw 1 Hz signals',C.steel)+box(0,124,150,46,'15 computed features','summaries per window',C.ox);
+ b+=box(250,4,170,46,'Laya','waveform or 15-feature text',C.ink,C.ink)+box(250,74,170,40,'SLAMSS','CNN-BiLSTM, from scratch',C.ink)+box(250,138,170,40,'HistGradientBoosting','gradient-boosted trees',C.ink);
+ b+=`<path d="M152 30 C200 30 205 22 246 22" fill="none" stroke="${C.steel}" stroke-width="1.6" marker-end="url(#ahs)"/>`;
+ b+=`<path d="M152 44 C200 44 205 94 246 94" fill="none" stroke="${C.steel}" stroke-width="1.6" marker-end="url(#ahs)"/>`;
+ b+=`<path d="M152 140 C205 140 200 36 246 36" fill="none" stroke="${C.ox}" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#aho)"/>`;
+ b+=`<path d="M152 156 C200 156 205 158 246 158" fill="none" stroke="${C.ox}" stroke-width="1.6" marker-end="url(#aho)"/>`;
+ b+=tx(166,118,'as English text','',`style="font-size:9.4px;font-weight:700;fill:${C.ox}"`);
+ b+=tx(0,192,'Same folds, same labels, n = 47','xs','style="font-size:9.6px"');
+ $('#qb').innerHTML=b})();
+
+/* ---------- Slide 4 ---------- */
+(function(){
+ const dots=n=>`<span class="sd">${'<i></i>'.repeat(n)}<span style="margin-left:.3vw">${n===3?'seeds 42–44':'seed 42'}</span></span>`;
+ const cell=(cls,num,ctl,hw,n)=>`<div class="c ${cls}"><b>${num}</b><span class="ct">${ctl}</span>${dots(n)}<span class="ct">${hw}</span></div>`;
+ const un='<div class="c un">untested</div>',na='<div class="c na"></div>';
+ let h='<span></span><div class="ch">Zero-shot<small>no training</small></div><div class="ch">Input layer only<small>input projection</small></div><div class="ch">LoRA<small>+ low-rank adapters</small></div><div class="ch">Full training<small>+ decision head, scorer</small></div>';
+ h+='<div class="rh">15-feature text<small>plain English, 239–298 tokens</small></div>'+cell('tx',nf(E.zs.tp),'pretrained only','RTX PRO 4000 Blackwell',1)+na+cell('tx',nf(E.tl.tp),'+ pseudoword, random-init','A100 80GB',1)+un;
+ h+='<div class="rh">2-ch waveform<small>acc. magnitude + heart rate</small></div>'+na+cell('wv',nf(E.wi.tp),'+ pseudoword','A100 80GB',1)+cell('wv',nf(E.wl.tp),'+ pseudoword, random-init','A100 80GB · H100 NVL',3)+cell('wv',nf(E.wf.tp),'pretrained only','H100 NVL',1);
+ h+='<div class="rh">4-ch waveform<small>3 axes + heart rate</small></div>'+na+na+un+cell('wv',nf(E.w4.tp),'+ random-init, 25% data','H100 NVL',1);
+ $('#mx').innerHTML=h;
+ const it=(icon,t,s)=>`<div class="it2">${icon}<span><b>${t}</b>${s}</span></div>`;
+ $('#bl').innerHTML='<div class="cap">Non-language baselines</div>'+
+  it(mkIcon('sq',C.ox,1),'HistGradientBoosting','15 features · 500 iterations · CPU')+
+  it(mkIcon('tri',C.steel,1),'SLAMSS (2-ch waveform)',nf(E.s2.tp)+' trainable · CPU')+
+  it(mkIcon('tri',C.steel,0),'SLAMSS (4-ch waveform)',nf(E.s4.tp)+' trainable · CPU')+
+  it(mkIcon('dia',C.steel,1),'Laya decision head only','4-ch waveform, no encoder · '+nf(E.dh.tp)+' · H100 NVL')})();
+
+/* ---------- Slide 5 ---------- */
+function renderZs(){
+ const c=st.cls,dk='d'+c,L=200,W=880-L;
+ const rows=[['True labels','expert-reviewed',D.T[c]],['Laya (Zero-shot)','15-feature text',E.zs[dk]],['Laya (LoRA, pretrained)','15-feature text',E.tl[dk]]];
+ let s='';rows.forEach(([a,b,d],j)=>{const y=j*54;s+=lab2(0,y+19,a,b,12.5,9.8)+stackBar(d,L,y+2,W+1.5,40,a,12)});
+ $('#zsv').innerHTML=`<svg class="cv" viewBox="0 0 880 160" role="img" aria-label="Predicted stage mix">${s}</svg>`;
+ $('#zsl').innerHTML=Object.keys(D.T[c]).map(k=>`<span><i style="display:inline-block;width:1vw;height:1vw;background:${STC[k][0]};box-shadow:inset 0 0 0 1px #A39D90"></i>${k}</span>`).join('');
+ const lf=pv('lift',c),maj=c==='5'?['always N2',D.REF.maj5]:['always Light',D.REF.maj4],uni=c==='5'?D.REF.uni5:D.REF.uni4,kk=c==='5'?E.zs.k5:E.zs.k4;
+ $('#zsk').innerHTML=`<div><div class="n">${f2(E.zs['s'+c])}</div><div class="l">Laya (Zero-shot) Macro-F1 · κ ${kk.toFixed(4)}<br>uniform guess ${uni.toFixed(1)} · ${maj[0]} ${f2(maj[1])}</div></div>
+  <div><div class="n">${f2(E.tl['s'+c])}</div><div class="l">Laya (LoRA, pretrained) Macro-F1<br>${nf(E.tl.tp)} trainable, 8 epochs</div></div>
+  <div><div class="n">${sgn(lf[0])}<small class="nw">[${sgn(lf[1])}, ${sgn(lf[2])}]</small></div><div class="l">LoRA − Zero-shot, paired<br>LoRA higher in ${lf[3]}/${lf[4]} subjects</div></div>`}
+
+/* ---------- generic forest plot ---------- */
+function forest(el,cfg){
+ const c=st.cls,[a,b]=cfg.dom[c],PX0=262,PX1=548,P_=v=>PX0+(v-a)/(b-a)*(PX1-PX0),RH=cfg.rh||36,GH=21,TOP=24;
+ let n=0;cfg.groups.forEach(g=>{n+=g.rows.length});
+ const H=TOP+cfg.groups.length*GH+n*RH+24,YB=H-22;
+ let s=tx(PX0,13,'Paired difference, points','xh')+tx(612,13,'Diff','xh','text-anchor="end"')+tx(748,13,'95% BCa CI','xh','text-anchor="end"')+tx(880,13,cfg.winHead||'Left higher','xh','text-anchor="end"')+ln(0,TOP-5,880,TOP-5,C.ink,1.2);
+ const ticks=[];for(let t=Math.ceil(a);t<=b;t+=(cfg.step||1))ticks.push(t);
+ ticks.forEach(v=>{s+=ln(P_(v),TOP,P_(v),YB,v?C.hair:C.ink,v?1:1.6,v?'stroke-dasharray="2 3"':'')+tx(P_(v),YB+15,v>0?'+'+v:v<0?'−'+Math.abs(v):0,'xa','text-anchor="middle"')});
+ let y=TOP;
+ cfg.groups.forEach((g,gi)=>{
+  s+=tx(0,y+14,g.t,'xg')+ln(0,y+GH-3,880,y+GH-3,C.hair,1);y+=GH;
+  g.rows.forEach(r=>{
+   const yc=y+RH/2,v=pv(r.k,c,r.flip),col=r.col||C.ox;
+   s+=lab2(0,yc-2.5,r.a,r.b,11.2,9.2);
+   if(!v){s+=rc(PX0,yc-6,PX1-PX0,12,'url(#hatch)','stroke="#CFC7B8" stroke-dasharray="3 2" stroke-width="1"')+tx(612,yc+4,'not logged','xt','text-anchor="end" style="font-size:10.5px"')+tx(748,yc+4,'4-class not logged','xt','text-anchor="end" style="font-size:10px"');y+=RH;return}
+   const [m,lo,hi,k,nn]=v,ex=lo>0||hi<0;
+   s+=`<g><title>${r.a} (${r.b}): ${sgn(m)} [${sgn(lo)}, ${sgn(hi)}]</title>${ln(P_(lo),yc,P_(hi),yc,col,2.4)}${ln(P_(lo),yc-5.5,P_(lo),yc+5.5,col,1.6)}${ln(P_(hi),yc-5.5,P_(hi),yc+5.5,col,1.6)}<circle cx="${r2(P_(m))}" cy="${r2(yc)}" r="4.6" fill="${ex?col:C.paper}" stroke="${col}" stroke-width="1.7"/></g>`;
+   let seedTxt='';
+   if(r.seeds){const sv=r.seeds.map(sk=>P[sk][c]);sv.forEach((q,j)=>{if(!q)return;s+=`<g><title>seed ${42+j}: ${sgn(q[0])}</title>${mk('dia',P_(q[0]),yc-11,col,0,3.4)}</g>`});
+    if(sv.every(q=>q))seedTxt=tx(748,yc+15,'seeds '+sv.map(q=>sgn(q[0])).join(' · '),'xt','text-anchor="end" style="font-size:9.4px"')}
+   s+=tx(612,yc+4.5,sgn(m),'xv','text-anchor="end" style="font-size:13px"')+tx(748,yc+(seedTxt?1.5:4),`[${sgn(lo)}, ${sgn(hi)}]`,'','text-anchor="end" style="font-size:11.5px;fill:#2a2926"')+seedTxt;
+   s+=tx(880,yc+4.5,(r.who?r.who+' ':'')+`${k}/${nn}`,'xv','text-anchor="end" style="font-size:12px"');
+   y+=RH});
+ });
+ $(el).innerHTML=`<svg class="cv" viewBox="0 0 880 ${H}" role="img" aria-label="Paired differences">${s}</svg>`}
+
+/* ---------- Slide 6 ---------- */
+function renderFw(){forest('#fw',{dom:{5:[-2,5],4:[-2,11]},rh:35,groups:[
+ {t:'Pretrained − Pseudoword control · word meaning',rows:[
+  {k:'txtPw',a:'Laya (LoRA)',b:'15-feature text, seed 42'},
+  {k:'wavPw3',a:'Laya (LoRA), 3-seed mean',b:'2-ch waveform',seeds:['wavPw42','wavPw43','wavPw44'],col:C.steel},
+  {k:'inpPw',a:'Laya (Input layer only)',b:'2-ch waveform, seed 42',col:C.steel}]},
+ {t:'Pretrained − Random-init control · pretrained weights',rows:[
+  {k:'txtRi',a:'Laya (LoRA)',b:'15-feature text, seed 42'},
+  {k:'txtPwRi',a:'Laya (LoRA, pseudoword arm)',b:'15-feature text, vs random-init'},
+  {k:'wavRi3',a:'Laya (LoRA), 3-seed mean',b:'2-ch waveform',seeds:['wavRi42','wavRi43','wavRi44'],col:C.steel}]}]})}
+
+/* ---------- Slide 7 ---------- */
+function renderFp(){forest('#fp',{dom:{5:[-5,3],4:[-5,4]},rh:33,groups:[
+ {t:'Pretrained − Random-init control',rows:[
+  {k:'wavRi3',a:'Laya (LoRA), 3-seed mean',b:'2-ch waveform, BIDSleep',col:C.steel},
+  {k:'w4Ri',a:'Laya (Full training)',b:'4-ch waveform, BIDSleep',col:C.steel},
+  {k:'w4Ri25',a:'Laya (Full training)',b:'4-ch waveform, 25% training subjects',col:C.steel},
+  {k:'w4Ri25e',a:'Laya (Full training, 32 epochs)',b:'4-ch waveform, 25% training subjects',col:C.steel},
+  {k:'drRi',a:'Laya (Full training)',b:'4-ch waveform, DREAMT external',col:C.steel}]},
+ {t:'Encoder vs decision head only · 4-ch Full training',rows:[
+  {k:'encPre',a:'Pretrained encoder',b:'− decision head only',col:C.ink},
+  {k:'encRand',a:'Random-init encoder',b:'− decision head only',col:C.ink}]}]})}
+
+/* ---------- Slide 8 ---------- */
+const LB=[
+ {k:'wl3',a:'Laya (LoRA), 3-seed mean',b:'2-ch waveform',sh:'ci',col:C.steel,f:1,hw:'A100 · H100'},
+ {k:'wl',a:'Laya (LoRA)',b:'2-ch waveform',sh:'ci',col:C.steel,f:1,hw:'A100 80GB'},
+ {k:'wf',a:'Laya (Full training)',b:'2-ch waveform',sh:'ci',col:C.steel,f:1,hw:'H100 NVL'},
+ {k:'hgb',a:'HistGradientBoosting',b:'15 features',sh:'sq',col:C.ox,f:1,hw:'CPU'},
+ {k:'tl',a:'Laya (LoRA, pretrained)',b:'15-feature text',sh:'ci',col:C.ox,f:0,hw:'A100 80GB'},
+ {k:'s2',a:'SLAMSS',b:'2-ch waveform',sh:'tri',col:C.steel,f:1,hw:'CPU'},
+ {k:'w4',a:'Laya (Full training)',b:'4-ch waveform',sh:'ci',col:C.steel,f:1,hw:'H100 NVL'},
+ {k:'wi',a:'Laya (Input layer only)',b:'2-ch waveform',sh:'ci',col:C.steel,f:1,hw:'A100 80GB'},
+ {k:'dh',a:'Laya decision head only',b:'4-ch waveform, no encoder',sh:'dia',col:C.steel,f:1,hw:'H100 NVL'},
+ {k:'s4',a:'SLAMSS',b:'4-ch waveform',sh:'tri',col:C.steel,f:0,hw:'CPU'}];
+const LBDOM={f1:{5:[33,40,1],4:[41,47,1]},acc:{5:[43,49,1],4:[47,54,1]},kap:{5:[.20,.27,.01],4:[.20,.28,.01]}};
+function renderLb(){
+ const c=st.cls,m=st.met,[a,b,stp]=LBDOM[m][c],L=262,R=700,X=v=>L+(v-a)/(b-a)*(R-L),TOP=24,RH=26.5,H=TOP+LB.length*RH+26,YB=H-22;
+ const key=m==='f1'?'s'+c:m==='acc'?'a'+c:'k'+c,fmt=m==='kap'?(v=>v.toFixed(4)):f2;
+ let s=tx(790,13,m==='f1'?'Macro-F1':m==='acc'?'Accuracy':'κ','xh','text-anchor="end"')+tx(880,13,'Hardware','xh','text-anchor="end"')+ln(0,TOP-5,880,TOP-5,C.ink,1.2);
+ for(let t=a;t<=b+1e-9;t+=stp){s+=ln(X(t),TOP,X(t),YB,C.hair,1,'stroke-dasharray="2 3"')+tx(X(t),YB+15,m==='kap'?t.toFixed(2):Math.round(t),'xa','text-anchor="middle"')}
+ s+=`<path d="M${L-7} ${YB-4}l4 -6l4 12l4 -6" fill="none" stroke="${C.slate}" stroke-width="1.2"/>`;
+ if(m==='f1')s+=tx(L-14,YB+15,`axis from ${a} · ${c==='5'?'always N2':'always Light'} = ${f2(c==='5'?D.REF.maj5:D.REF.maj4)}`,'xa','text-anchor="end"');
+ LB.forEach((r,j)=>{const y=TOP+j*RH,yc=y+RH/2,v=E[r.k][key];
+  if(j)s+=ln(0,y,880,y,'#EEEAE2',1);
+  s+=lab2(0,yc-3,r.a,r.b,11,8.8);
+  s+=ln(L,yc,R,yc,'#E6E1D7',1);
+  if(v===null||v===undefined){s+=tx(790,yc+4,'pooled n/a','xt','text-anchor="end" style="font-size:10px"');}
+  else{s+=`<g><title>${r.a} (${r.b}): ${fmt(v)}</title>${mk(r.sh,X(v),yc,r.col,r.f,5.4)}</g>`+tx(790,yc+4.5,fmt(v),'xv','text-anchor="end" style="font-size:12.5px"')}
+  s+=tx(880,yc+4,r.hw,'xs','text-anchor="end" style="font-size:9.6px"')});
+ $('#lb').innerHTML=`<svg class="cv" viewBox="0 0 880 ${H}" role="img" aria-label="Benchmark">${s}</svg>`;
+ $('#lbl').innerHTML=`<span>${mkIcon('ci',C.steel,1)}raw waveform</span><span>${mkIcon('sq',C.ox,1)}computed features</span><span>${mkIcon('ci',C.ox,0)}as text</span><span>${mkIcon('tri',C.steel,1)}SLAMSS</span><span>${mkIcon('dia',C.steel,1)}head only</span>`;
+ $('#lbab').innerHTML=m==='f1'?'<b>Macro-F1</b> All (subject-level), 5 folds, n = 47, seed 42; the 3-seed row averages seeds 42–44. Hollow = 4-ch SLAMSS / text input. Axis does not start at 0. SLAMSS and HistGradientBoosting trained on CPU; Laya on GPU.'
+  :`<b>${m==='acc'?'Accuracy':'Cohen’s κ'}</b> pooled over 213,432 epochs, seed 42; no confidence intervals. Pooled values are not available for the 3-seed mean. Axis does not start at 0. SLAMSS and HistGradientBoosting trained on CPU; Laya on GPU.`}
+
+/* ---------- Slide 9 ---------- */
+function renderFv(){forest('#fv',{dom:{5:[-4,3],4:[-5,3]},rh:33,winHead:'Higher in',groups:[
+ {t:'Waveform − HistGradientBoosting (15 features)',rows:[
+  {k:'hgbWl',a:'Laya (LoRA)',b:'2-ch waveform',col:C.steel,who:'waveform'},
+  {k:'hgbWf',a:'Laya (Full training)',b:'2-ch waveform',col:C.steel,flip:1,who:'tree'},
+  {k:'hgbS2',a:'SLAMSS',b:'2-ch waveform',col:C.steel,who:'waveform'},
+  {k:'hgbW4',a:'Laya (Full training)',b:'4-ch waveform',col:C.steel,who:'waveform'},
+  {k:'hgbWi',a:'Laya (Input layer only)',b:'2-ch waveform',col:C.steel,who:'waveform'},
+  {k:'hgbS4',a:'SLAMSS',b:'4-ch waveform',col:C.steel,who:'waveform'}]},
+ {t:'Same backbone, same LoRA depth',rows:[
+  {k:'txtWl',a:'Laya (LoRA)',b:'2-ch waveform − 15-feature text',col:C.ink,flip:1,who:'text'}]}]})}
+
+/* ---------- Slide 10 ---------- */
+const HMC=[['wl','Laya (LoRA)','2-ch waveform','ci',C.steel,1],['hgb','HistGradientBoosting','15 features','sq',C.ox,1],['tl','Laya (LoRA, pretrained)','15-feature text','ci',C.ox,0],['s2','SLAMSS','2-ch waveform','tri',C.steel,1]];
+function renderHm(){
+ const c=st.cls,fk='f'+c,stages=Object.keys(D.T[c]);
+ let h='<span></span>'+HMC.map(([k,a,b,sh,col,f])=>`<div class="ch">${mkIcon(sh,col,f)}${a}<small>${b}</small></div>`).join('')+'<div class="ch" style="text-align:center">Δ<small>2-ch LoRA − tree</small></div>';
+ stages.forEach(sg=>{const vals=HMC.map(([k])=>E[k][fk][sg]),mn=Math.min(...vals),mx=Math.max(...vals);
+  h+=`<div class="rh">${sg}<small>true ${f2(D.T[c][sg])}%</small></div>`;
+  vals.forEach((v,j)=>{const t=mx>mn?(v-mn)/(mx-mn):1,l=Math.round(94-t*66),bg=`hsl(40,8%,${l}%)`,fg=l<55?C.paper:C.ink;
+   h+=`<div class="cell" style="background:${bg};color:${fg}${v===mx?';font-weight:800':''}" title="${HMC[j][1]} (${HMC[j][2]}) · ${sg}: ${f2(v)}">${f2(v)}</div>`});
+  const d=r2(r2(E.wl[fk][sg])-r2(E.hgb[fk][sg]));
+  h+=`<div class="dl"><span class="${d>0?'p':'m'}">${sgn(d)}</span></div>`});
+ $('#hm').innerHTML=h;
+ $('#hmcap').textContent=`${c}-class per-stage F1, pooled over ${nf(D.COH.epochs)} epochs, seed 42`;
+ /* predicted N1 share inset (5-class) */
+ const L=262,R=560,X=v=>L+v/8*(R-L),items=[['True',D.T['5'].N1,C.ink],['2-ch LoRA',E.wl.d5.N1,C.steel],['HistGradientBoosting',E.hgb.d5.N1,C.ox],['Text',E.tl.d5.N1,'#B86F6F'],['SLAMSS',E.s2.d5.N1,'#7F94B3']];
+ let s=lab2(0,15,'Predicted N1 share','5-class, % of epochs',11,8.8)+ln(L,30,R,30,C.hair,1);
+ items.forEach(([n,v,col])=>{s+=`<g><title>${n}: ${f2(v)}%</title>${ln(X(v),8,X(v),30,col,2.4)}</g>`});
+ [0,2,4,6,8].forEach(t=>{s+=tx(X(t),40,t,'xa','text-anchor="middle"')});
+ const rowA=items.slice(0,2),rowB=items.slice(2);
+ [[rowA,14],[rowB,30]].forEach(([row,y])=>{let x=578;row.forEach(([n,v,col])=>{const t=`${n} ${f2(v)}%`;s+=tx(x,y,t,'',`style="font-size:9.4px;font-weight:700;fill:${col}"`);x+=t.length*5.2+12})});
+ $('#n1s').innerHTML=s}
+
+/* ---------- Slide 11 ---------- */
+function renderRg(){
+ const c=st.cls,sk='s'+c;
+ /* depth */
+ {const dom=c==='5'?[33,40]:[41,47],Y=v=>170-(v-dom[0])/(dom[1]-dom[0])*140,pts=[['Input layer only',E.wi,44],['LoRA',E.wl,156],['Full training',E.wf,262]];
+  let s='';for(let t=dom[0];t<=dom[1];t++)s+=ln(0,Y(t),300,Y(t),C.hair,1,'stroke-dasharray="2 3"');
+  s+=`<path d="M${pts.map(p=>p[2]+' '+r2(Y(p[1][sk]))).join('L')}" fill="none" stroke="${C.steel}" stroke-width="2"/>`;
+  pts.forEach(([n,e,x],q)=>{s+=mk('ci',x,Y(e[sk]),C.steel,1,5)+(q===0?tx(x-9,Y(e[sk])+4,f2(e[sk]),'xv','text-anchor="end" style="font-size:12px"'):tx(x,Y(e[sk])-10,f2(e[sk]),'xv','text-anchor="middle" style="font-size:12px"'))+tx(x,186,n,'xn','text-anchor="middle" style="font-size:10px"')+tx(x,199,nf(e.tp),'xs','text-anchor="middle" style="font-size:9px"')});
+  const st1=pv('depth1',c),st2=pv('depth2',c),note=(v,x)=>v?tx(x,150,sgn(v[0]),'xv','text-anchor="middle" style="font-size:11.5px;fill:#3D5A80"')+tx(x,162,`[${sgn(v[1])}, ${sgn(v[2])}] · ${v[3]}/${v[4]}`,'xs','text-anchor="middle" style="font-size:8.6px"'):tx(x,156,'not logged','xs','text-anchor="middle" style="font-size:9px"');
+  s+=note(st1,100)+note(st2,209);
+  $('#rgD').innerHTML=s}
+ /* channels */
+ {const dom=c==='5'?[33,40]:[41,47],Y=v=>170-(v-dom[0])/(dom[1]-dom[0])*140,pts=[['2-ch waveform',E.wf,60],['4-ch waveform',E.w4,180]];
+  let s='';for(let t=dom[0];t<=dom[1];t++)s+=ln(0,Y(t),240,Y(t),C.hair,1,'stroke-dasharray="2 3"');
+  s+=ln(60,Y(E.wf[sk]),180,Y(E.w4[sk]),C.steel,2);
+  pts.forEach(([n,e,x])=>{s+=mk('ci',x,Y(e[sk]),C.steel,1,5)+tx(x,Y(e[sk])-10,f2(e[sk]),'xv','text-anchor="middle" style="font-size:12px"')+tx(x,186,n,'xn','text-anchor="middle" style="font-size:10px"')+tx(x,199,nf(e.tp),'xs','text-anchor="middle" style="font-size:9px"')});
+  const v=pv('chan',c);s+=v?tx(120,154,sgn(v[0]),'xv','text-anchor="middle" style="font-size:11.5px;fill:#3D5A80"')+tx(120,166,`[${sgn(v[1])}, ${sgn(v[2])}] · ${v[3]}/${v[4]}`,'xs','text-anchor="middle" style="font-size:8.6px"'):tx(120,160,'paired diff not logged','xs','text-anchor="middle" style="font-size:9px"');
+  $('#rgC').innerHTML=s}
+ /* seeds */
+ {const dom=c==='5'?[37,40]:[42,47.5],L=124,R=372,X=v=>L+(v-dom[0])/(dom[1]-dom[0])*(R-L);
+  const arms=[['Pretrained',['wl','wl43','wl44'],C.steel,1],['Pseudoword control',['wlp','wlp43','wlp44'],C.slate,0],['Random-init control',['wlr','wlr43','wlr44'],C.grey,1]];
+  let s='';const ticks=c==='5'?[37,38,39,40]:[42,43,44,45,46,47];
+  ticks.forEach(t=>{s+=ln(X(t),24,X(t),182,C.hair,1,'stroke-dasharray="2 3"')+tx(X(t),196,t,'xa','text-anchor="middle"')});
+  const hv=E.hgb[sk];s+=ln(X(hv),16,X(hv),182,C.ox,1.4,'stroke-dasharray="4 3"')+tx(X(hv)+(c==='5'?4:-4),12,`HistGradientBoosting ${f2(hv)}`,'',`text-anchor="${c==='5'?'start':'end'}" style="font-size:9px;font-weight:700;fill:${C.ox}"`);
+  arms.forEach(([n,ks,col,f],j)=>{const y=52+j*52,vals=ks.map(k=>E[k][sk]);
+   s+=tx(0,y-2,n,'xn','style="font-size:10.5px"')+tx(0,y+11,vals.map(f2).join(' · '),'xs','style="font-size:9px"');
+   s+=ln(X(Math.min(...vals)),y+2,X(Math.max(...vals)),y+2,col,1.4);
+   vals.forEach((v,q)=>{s+=`<g><title>${n}, seed ${42+q}: ${f2(v)}</title>${mk('ci',X(v),y+2,col,f,4.6)}</g>`});
+  });
+  $('#rgS').innerHTML=s}
+}
+
+/* ---------- toggles ---------- */
+$$('.tg button').forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('a')));
+const RR={cls:()=>{renderS2();renderZs();renderFw();renderFp();renderLb();renderFv();renderHm();renderRg()},met:renderLb};
+$$('.tg[data-g]').forEach(t=>t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();
+ const g=t.dataset.g;st[g]=b.dataset.v;
+ $$(`.tg[data-g="${g}"] button`).forEach(x=>{x.classList.toggle('a',x.dataset.v===st[g]);x.setAttribute('aria-pressed',x.dataset.v===st[g])});
+ RR[g]();grow($('section.s.on'))}));
+RR.cls();
+
+/* ---------- laser pointer (L) ---------- */
+(function(){const cv=$('#laser'),cx=cv.getContext('2d');let on=false,pts=[],mx=-99,my=-99;
+ function fit(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}fit();addEventListener('resize',fit);
+ addEventListener('keydown',e=>{if(e.key==='l'||e.key==='L'){on=!on;document.body.classList.toggle('laser-on',on);pts=[]}});
+ addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(on)pts.push({x:mx,y:my,t:performance.now()})});
+ (function draw(){const r=devicePixelRatio,now=performance.now();cx.clearRect(0,0,cv.width,cv.height);
+  if(on){pts=pts.filter(p=>now-p.t<350);
+   for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],k=1-(now-b.t)/350;cx.strokeStyle=`rgba(230,0,0,${.55*k})`;cx.lineWidth=7*k*r;cx.lineCap='round';cx.beginPath();cx.moveTo(a.x*r,a.y*r);cx.lineTo(b.x*r,b.y*r);cx.stroke()}
+   const g=cx.createRadialGradient(mx*r,my*r,0,mx*r,my*r,16*r);g.addColorStop(0,'rgba(255,40,40,1)');g.addColorStop(.35,'rgba(230,0,0,.9)');g.addColorStop(1,'rgba(230,0,0,0)');
+   cx.fillStyle=g;cx.beginPath();cx.arc(mx*r,my*r,16*r,0,7);cx.fill()}
+  requestAnimationFrame(draw)})()})();
+
+/* ---------- navigation ---------- */
+const S=$$('section.s');let i=0;$('#pt').textContent=S.length;
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.inert=k!==i});grow(S[i]);
+ $('#pg').textContent=(i+1);$('#pb').style.width=((i+1)/S.length*100)+'%';try{history.replaceState(null,'','#'+(i+1))}catch(_){}}
+function fs(){try{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>{})}catch(_){}}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+ if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();go(i+1)}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(i-1)}
+ else if(k==='Home'){e.preventDefault();go(0)}
+ else if(k==='End'){e.preventDefault();go(S.length-1)}
+ else if(k==='f'||k==='F')fs()});
+$('#prv').addEventListener('click',e=>{e.stopPropagation();go(i-1)});
+$('#nxt').addEventListener('click',e=>{e.stopPropagation();go(i+1)});
+const edge=()=>innerWidth*0.06;
+addEventListener('click',e=>{if(e.target.closest('button'))return;if(e.clientX<edge())go(i-1);else if(e.clientX>innerWidth-edge())go(i+1)});
+let wl=0;addEventListener('wheel',e=>{const now=Date.now();if(now-wl<600)return;const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<10)return;wl=now;go(d>0?i+1:i-1)},{passive:true});
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n&&n-1!==i)go(n-1)});
+let h0=1;try{h0=parseInt(location.hash.slice(1))||1}catch(_){}go(h0-1);
+</script></body></html>

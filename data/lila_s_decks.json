@@ -4,6 +4,40 @@
   "subpage": "lila-s/index.html",
   "decks": [
     {
+      "id": "reporting-sync-bidsleep-progress-deck-20261220-laya-milestone-synthesis-bc92453f",
+      "slug": "bidsleep-progress-deck-20261220-laya-milestone-synthesis",
+      "filename": "bidsleep-progress-deck-20261220-laya-milestone-synthesis-bc92453f.html",
+      "deckPath": "lila-s/decks/bidsleep-progress-deck-20261220-laya-milestone-synthesis-bc92453f.html",
+      "relativeDeckPath": "decks/bidsleep-progress-deck-20261220-laya-milestone-synthesis-bc92453f.html",
+      "title": "BIDSleep · Laya Milestone Synthesis · 20 Dec 2026",
+      "subtitle": "Language semantics vs. raw wrist waveforms for sleep staging",
+      "summary": "Laya Milestone Synthesis. Language semantics vs. raw wrist waveforms for sleep staging. Findings: Language semantics; Raw waveform vs. features; Not yet tested. Covers: BIDSleep Setup · Two Questions · Experiment Map · Zero-Shot Fails · Words vs. Weights · Where the Prior Fades.",
+      "headings": [
+        "BIDSleep Setup",
+        "Two Questions",
+        "Experiment Map",
+        "Zero-Shot Fails",
+        "Words vs. Weights",
+        "Where the Prior Fades"
+      ],
+      "findings": [
+        "Language semantics",
+        "Raw waveform vs. features",
+        "Not yet tested"
+      ],
+      "next": [
+        "Repeat 15-feature text arms on seeds 43 and 44",
+        "Fuse 2-ch waveform with 15 features",
+        "Test 2-ch waveform, text and HistGradientBoosting on DREAMT",
+        "Extend context beyond 330 s"
+      ],
+      "author": "Pinned Deck · Hongran Ye",
+      "status": "In Progress",
+      "updatedAt": "2026-12-21",
+      "pinnedAt": "2026-12-21T06:38:45Z",
+      "contentSha256": "cfc4255693a09c8b44481aff361ad69f2d36a1eba83b3c4317cfb0f7b34e99e8"
+    },
+    {
       "id": "reporting-sync-bidsleep-progress-deck-20261219-textfeat15-lora-editoria-ea84c7d6",
       "slug": "bidsleep-progress-deck-20261219-textfeat15-lora-editoria",
       "filename": "bidsleep-progress-deck-20261219-textfeat15-lora-editoria-ea84c7d6.html",

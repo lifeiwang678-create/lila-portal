@@ -2124,6 +2124,13 @@
           }).join("");
         }
 
+        /* LILA-S-SYNC:START */
+        if (b.id === "LILA-S") {
+          const lilaSDeckCount = 4;
+          const lilaSLbl = state.lang === "zh" ? `📊 打开 LILA-S 交互式简报 (${lilaSDeckCount})` : (state.lang === "ja" ? `📊 LILA-S ブリーフィング資料を開く (${lilaSDeckCount})` : `📊 Open LILA-S briefing decks (${lilaSDeckCount})`);
+          itemsHtml += `<a href="./lila-s/index.html" data-lila-s-subpage="1" class="block w-full py-1.5 px-2.5 rounded-lg border border-blue-200 bg-blue-50/80 hover:bg-blue-100 text-[11px] font-bold text-blue-800 text-center transition">${lilaSLbl} →</a>`;
+        }
+        /* LILA-S-SYNC:END */
         const addLbl = state.lang === "zh" ? "+ 在此分支添加" : (state.lang === "ja" ? "+ この分野に追加" : "+ Add to " + b.id);
         card.innerHTML = `
           <div class="space-y-2.5">
